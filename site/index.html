@@ -80,24 +80,29 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 .t9-job .t9-jobact>span{grid-column:1 / -1}
 .t9-job h3{font-size:24px!important}
 }
-#paths .t9-path>span:nth-child(2){font-size:22px!important}
 details>summary{list-style-position:inside!important}
-#paths{padding:44px 24px!important}
-#paths .t9-path{flex:1 1 320px!important;min-width:0!important;flex-direction:row!important;text-align:left!important;align-items:center!important;padding:14px 18px!important;gap:14px!important}
-#paths .t9-path>span:nth-child(1){width:48px!important;height:48px!important;flex:0 0 auto}
-#paths .t9-path>span:nth-child(1) svg{width:24px;height:24px}
-#paths .t9-path>span:nth-child(2){flex:1 1 auto}
-#paths .t9-path>span:nth-child(3),#paths .t9-path>span:nth-child(5){display:none!important}
-#paths .t9-path>span:nth-child(4){white-space:nowrap;margin-left:auto}
+/* Pick your path — clean separated cards (redesigned 29 Nov 2026). White cards on a light section so each category reads as its own item on desktop and phone. */
+#paths{background:#F2F4F8!important;padding:64px 24px!important}
+#paths .t9-paths-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+#paths .t9-path{flex:none!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;gap:12px!important;padding:24px!important;background:#FFFFFF!important;border:1px solid #E3E8F0!important;border-top:6px solid #1450D2!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(11,27,63,.08)!important;color:#0B1B3F!important}
+#paths .t9-path>span:nth-child(1){width:56px!important;height:56px!important;flex:0 0 auto!important;border:none!important;border-radius:50%!important;background:#1450D2!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#paths .t9-path>span:nth-child(1) svg{width:28px!important;height:28px!important}
+#paths .t9-path>span:nth-child(2){font-family:'Barlow Condensed',sans-serif!important;font-size:28px!important;font-weight:800!important;text-transform:uppercase!important;line-height:1.05!important;color:#0B1B3F!important;flex:none!important}
+#paths .t9-path>span:nth-child(3){display:block!important;font-size:15px!important;line-height:1.5!important;color:#3B4458!important;max-width:none!important}
+#paths .t9-path>span:nth-child(4){display:inline-flex!important;align-items:center!important;gap:6px!important;background:#EEF2FA!important;color:#0B1B3F!important;padding:6px 12px!important;border-radius:999px!important;font-size:14px!important;white-space:nowrap!important;margin-left:0!important}
+#paths .t9-path>span:nth-child(4) strong{font-size:17px!important;color:#0B1B3F!important}
+#paths .t9-path>span:nth-child(5){display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;box-sizing:border-box!important;min-height:48px!important;margin-top:auto!important;padding:12px 16px!important;border-radius:8px!important;background:#0B1B3F!important;color:#FFFFFF!important;font-size:14px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.04em!important}
+#paths .t9-path:nth-child(1){border-top-color:#1450D2!important}#paths .t9-path:nth-child(1)>span:nth-child(1){background:#1450D2!important}
+#paths .t9-path:nth-child(2){border-top-color:#00873E!important}#paths .t9-path:nth-child(2)>span:nth-child(1){background:#00873E!important}
+#paths .t9-path:nth-child(3){border-top-color:#C8201A!important}#paths .t9-path:nth-child(3)>span:nth-child(1){background:#C8201A!important}
+#paths .t9-path:nth-child(4){border-top-color:#6B3FD0!important}#paths .t9-path:nth-child(4)>span:nth-child(1){background:#6B3FD0!important}
+#paths .t9-path:nth-child(5){border-top-color:#0F766E!important}#paths .t9-path:nth-child(5)>span:nth-child(1){background:#0F766E!important}
+#paths .t9-path:nth-child(6){border-top-color:#0B1B3F!important}#paths .t9-path:nth-child(6)>span:nth-child(1){background:#0B1B3F!important}
+@media (max-width:900px){#paths .t9-paths-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:600px){#paths .t9-paths-grid{grid-template-columns:1fr!important;gap:16px!important}#paths{padding:44px 16px!important}#paths .t9-path{padding:20px!important}#paths .t9-path>span:nth-child(2){font-size:24px!important}}
 @media (max-width: 700px){
 .t9-mob{display:inline-flex}
 .t9-filt[data-open="0"]{display:none!important}
-.t9-path{flex:1 1 100%!important;min-width:0!important;flex-direction:row!important;text-align:left!important;align-items:center!important;padding:14px 16px!important;gap:14px!important}
-.t9-path>span:nth-child(1){width:48px!important;height:48px!important;flex:0 0 auto}
-.t9-path>span:nth-child(1) svg{width:24px;height:24px}
-.t9-path>span:nth-child(2){flex:1 1 auto;font-size:22px!important}
-.t9-path>span:nth-child(3),.t9-path>span:nth-child(5){display:none!important}
-.t9-path>span:nth-child(4){white-space:nowrap;margin-left:auto}
 .t9-job{gap:10px 12px!important;padding:14px!important}
 .t9-job>div:first-child{width:42px!important;height:42px!important;font-size:14px!important}
 .t9-job h3{font-size:20px!important;line-height:1.1!important}
@@ -263,13 +268,13 @@ details>summary{list-style-position:inside!important}
 </div>
 </div>
 </section>
-<section id="paths" style="background: #FFFFFF; padding: 64px 24px">
+<section id="paths" style="background: #F2F4F8; padding: 64px 24px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
 <h2 class="t9-reveal" style="margin: 0; font-size: 48px; font-weight: 800; line-height: 1">Pick your path</h2>
 <p style="margin: 0; color: #3B4458; font-size: 17px">Choose your service to see the jobs that fit you.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px">
+<div class="t9-paths-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
 <a class="t9-card t9-path" href="#feed" style="flex: 0 1 340px; min-width: 250px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px 24px; background: #1450D2; border-radius: 16px; color: #FFFFFF; text-decoration: none; box-shadow: 0 8px 20px rgba(11,27,63,0.14)">
 <span style="width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center">
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"></path><path d="M9 12 L11 14 L15 10"></path></svg>
@@ -960,13 +965,13 @@ details>summary{list-style-position:inside!important}
 </div>
 </div>
 </section>
-<section id="paths" style="background: #FFFFFF; padding: 64px 24px">
+<section id="paths" style="background: #F2F4F8; padding: 64px 24px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
 <h2 class="t9-reveal" style="margin: 0; font-size: 48px; font-weight: 800; line-height: 1">Pick your path</h2>
 <p style="margin: 0; color: #3B4458; font-size: 17px">Choose your service to see the jobs that fit you.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px">
+<div class="t9-paths-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
 <a class="t9-card t9-path" href="#feed" onClick="{{goPolice}}" style="flex: 0 1 340px; min-width: 250px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px 24px; background: #1450D2; border-radius: 16px; color: #FFFFFF; text-decoration: none; box-shadow: 0 8px 20px rgba(11,27,63,0.14)">
 <span style="width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center">
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"></path><path d="M9 12 L11 14 L15 10"></path></svg>
