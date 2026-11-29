@@ -87,7 +87,8 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 
 .t9-shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .t9-shop-card{background:#FFFFFF;border-radius:16px;box-shadow:0 6px 18px rgba(11,27,63,.08);border-top:6px solid #1450D2;overflow:hidden;display:flex;flex-direction:column}
-.t9-shop-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#0B1B3F}
+.t9-shop-img{width:100%!important;max-width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;display:block;background:#0B1B3F}
+.t9-shop>*{min-width:0}.t9-shop-card{min-width:0}
 .t9-shop-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .t9-shop-body h3{margin:0;font-size:19px;line-height:1.15;font-weight:800}
 .t9-shop-tag{align-self:flex-start;padding:3px 9px;border-radius:6px;background:#FFD23F;color:#0B1B3F;font-size:12px;font-weight:800;text-transform:uppercase}
@@ -99,7 +100,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 .t9-shop-buy{display:flex;align-items:center;justify-content:center;min-height:48px;padding:14px 16px;background:#0B1B3F;color:#FFFFFF!important;border-radius:8px;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:15px;text-align:center}
 .t9-shop-soon{display:flex;align-items:center;justify-content:center;min-height:48px;padding:14px 16px;background:#E4E7EE;color:#4A5368;border-radius:8px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:15px;text-align:center}
 @media (max-width:900px){.t9-shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.t9-shop{gap:12px}.t9-shop-body{padding:14px;gap:8px}.t9-shop-body h3{font-size:16px}.t9-shop-line{font-size:14px}.t9-shop-price{font-size:22px}.t9-shop-buy,.t9-shop-soon{font-size:13px;min-height:48px;padding:12px 10px}}
+@media (max-width:600px){.t9-shop{grid-template-columns:1fr;gap:20px}.t9-shop-body{padding:14px;gap:8px}.t9-shop-body h3{font-size:16px}.t9-shop-line{font-size:14px}.t9-shop-price{font-size:22px}.t9-shop-buy,.t9-shop-soon{font-size:13px;min-height:48px;padding:12px 10px}}
 </style>
 </head>
 <body>
