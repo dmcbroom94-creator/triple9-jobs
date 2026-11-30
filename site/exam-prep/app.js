@@ -334,7 +334,17 @@
     saveState();
   }
 
-  /* ---------- views ---------- */
+  /* Fixed header shows the current rank + days to its next exam. */
+  function updateHeader() {
+    var hdrRank = $('header-rank');
+    if (hdrRank) hdrRank.textContent = state.rank;
+    var hdrCount = $('header-countdown');
+    if (hdrCount) {
+      if (state.rank === 'Inspector') hdrCount.textContent = fmtDays(daysUntil(INSPECTOR_EXAM)) + ' · Inspector';
+      else if (state.rank === 'NIE') hdrCount.textContent = fmtDays(daysUntil(nextNieSitting().exam)) + ' · NIE';
+      else hdrCount.textContent = fmtDays(daysUntil(SERGEANT_EXAM)) + ' · Sergeant';
+    }
+  }
   var VIEWS = ['dashboard', 'quiz', 'mock', 'review', 'pricing'];
   function showView(name) {
     VIEWS.forEach(function (v) {
@@ -346,6 +356,9 @@
       else a.removeAttribute('aria-current');
     });
     window.scrollTo(0, 0);
+    var activeEl = $('view-' + name);
+    if (activeEl) activeEl.scrollTop = 0; /* app shell: reset the panel scroll, the page itself never scrolls */
+    updateHeader();
     if (name === 'dashboard') renderDashboard();
     if (name === 'quiz') renderQuizPicker();
     if (name === 'mock') renderMockIntro();
@@ -361,6 +374,7 @@
 
   /* ---------- dashboard ---------- */
   function renderDashboard() {
+    updateHeader();
     /* Rank selector */
     $('rank-sergeant').setAttribute('aria-pressed', state.rank === 'Sergeant' ? 'true' : 'false');
     $('rank-inspector').setAttribute('aria-pressed', state.rank === 'Inspector' ? 'true' : 'false');
