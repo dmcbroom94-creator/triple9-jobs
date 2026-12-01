@@ -1,5 +1,5 @@
 {
-  "updated": "18 Nov 2026",
+  "updated": "1 Dec 2026",
   "people": [
     {
       "name": "Laura | Extra Income for Shift Workers",
@@ -48,6 +48,14 @@
       "blurb": "Fitness coaching for emergency-services people around shift work.",
       "photo": "spotlight/james_bluelightcoaching-avatar.jpg",
       "screenshot": "spotlight/james_bluelightcoaching-snapshot.jpg"
+    },
+    {
+      "name": "Rhys Niemann",
+      "handle": "rhys.niemann",
+      "category": "fitness",
+      "blurb": "Online fitness coach — get in shape around shift work.",
+      "photo": "spotlight/rhys.niemann-avatar.jpg",
+      "screenshot": "spotlight/rhys.niemann-snapshot.jpg"
     }
   ]
 }
