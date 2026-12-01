@@ -198,22 +198,6 @@
    "cat": "police",
    "org": "Police Scotland",
    "region": "sco",
-   "title": "ICT Project Manager",
-   "place": "Flexible",
-   "pay": "£57,996",
-   "closes": "Closes 11 Dec 2026",
-   "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5823-ICT-Project-Manager/en-GB",
-   "pmin": 57996,
-   "pmax": 57996,
-   "ptype": "staff",
-   "nations": [
-    "sco"
-   ]
-  },
-  {
-   "cat": "police",
-   "org": "Police Scotland",
-   "region": "sco",
    "title": "Procurement Specialist",
    "place": "Dalmarnock, Glasgow",
    "pay": "£51,637",
@@ -710,7 +694,7 @@
    "region": "ne",
    "title": "Public Inquiries and Data Strategy Adviser",
    "place": "Newcastle",
-   "pay": "£50,154 - £54,696",
+   "pay": "£50,154 - £54,696 (Salary Band 10)",
    "closes": "Closes 13 Dec 2026",
    "url": "https://careers.northumbria.police.uk/jobs/public-inquiries-and-data-strategy-adviser/",
    "pmin": 50154,
@@ -726,7 +710,7 @@
    "region": "ne",
    "title": "Talent Acquisition Adviser",
    "place": "North Tyneside",
-   "pay": "£36,066 - £41,028",
+   "pay": "Band 8, £36,066 – £41,028",
    "closes": "Closes 6 Dec 2026",
    "url": "https://careers.northumbria.police.uk/jobs/talent-acquisition-adviser/",
    "pmin": 36066,
@@ -742,7 +726,7 @@
    "org": "Northumbria Police",
    "region": "ne",
    "title": "Financial Investigator",
-   "place": "Newcastle",
+   "place": "See advert",
    "pay": "£37,329 - £42,465",
    "closes": "Closes 3 Dec 2026",
    "url": "https://careers.northumbria.police.uk/jobs/financial-investigator/",
@@ -759,15 +743,17 @@
    "org": "Northumbria Police",
    "region": "ne",
    "title": "Stores Technician – Part Time",
-   "place": "Northumberland",
-   "pay": "See advert",
+   "place": "Ponteland Police Station",
+   "pay": "Band 3, £26,154 per annum (£15,692.40 pro rata)",
    "closes": "Closes 2 Dec 2026",
    "url": "https://careers.northumbria.police.uk/jobs/stores-technician-part-time/",
    "ptype": "staff",
    "nations": [
     "eng"
    ],
-   "lastCheckedAt": "2026-11-24T00:00:00Z"
+   "lastCheckedAt": "2026-11-24T00:00:00Z",
+   "pmin": 26154,
+   "pmax": 26154
   },
   {
    "cat": "police",
@@ -775,11 +761,11 @@
    "region": "ne",
    "title": "Police Staff Investigator (PIP2) – Op Olympos",
    "place": "North Tyneside",
-   "pay": "£37,329 - £42,465",
+   "pay": "£36,066 - £41,028",
    "closes": "Closes 6 Dec 2026",
    "url": "https://careers.northumbria.police.uk/jobs/psi-pip2-op-olympos/",
-   "pmin": 37329,
-   "pmax": 42465,
+   "pmin": 36066,
+   "pmax": 41028,
    "ptype": "staff",
    "nations": [
     "eng"
@@ -809,7 +795,7 @@
    "region": "ne",
    "title": "Transferee & Re-Joiner Police Constables 2027",
    "place": "Forcewide",
-   "pay": "£31,164 - £50,256",
+   "pay": "£31,164 – £50,256",
    "closes": "Open – see advert",
    "url": "https://careers.northumbria.police.uk/jobs/transferee-re-joiner-police-officers-2027/",
    "pmin": 31164,
@@ -897,7 +883,7 @@
    "title": "On-Call Firefighter (Sutton Scotney)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Sutton Scotney, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -911,7 +897,7 @@
    "title": "On-Call Firefighter (Fleet)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Fleet, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -925,7 +911,7 @@
    "title": "On-Call Firefighter (Stockbridge)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Stockbridge, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -939,7 +925,7 @@
    "title": "On-Call Firefighter (Hartley Wintney)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Hartley Wintney, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -953,7 +939,7 @@
    "title": "On-Call Firefighter (Droxford)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Droxford, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -967,7 +953,7 @@
    "title": "On-Call Firefighter (Whitchurch)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Whitchurch, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -981,7 +967,7 @@
    "title": "On-Call Firefighter (Andover)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Andover, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -995,7 +981,7 @@
    "title": "On-Call Firefighter (Alton)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Alton, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1009,7 +995,7 @@
    "title": "On-Call Firefighter (Winchester)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Winchester, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1023,7 +1009,7 @@
    "title": "On-Call Firefighter (Alresford)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Alresford, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1037,7 +1023,7 @@
    "title": "On-Call Firefighter (Eastleigh)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Eastleigh, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1051,7 +1037,7 @@
    "title": "On-Call Firefighter (Kingsclere)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Kingsclere, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1065,7 +1051,7 @@
    "title": "On-Call Firefighter (Odiham)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Odiham, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1079,7 +1065,7 @@
    "title": "On-Call Firefighter (Romsey)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Romsey, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1093,7 +1079,7 @@
    "title": "On-Call Firefighter (East Cowes)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "East Cowes, Isle of Wight",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1107,7 +1093,7 @@
    "title": "On-Call Firefighter (Cowes)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Cowes, Isle of Wight",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1121,7 +1107,7 @@
    "title": "On-Call Firefighter (Yateley)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Yateley, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1135,7 +1121,7 @@
    "title": "On-Call Firefighter (Overton)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Overton, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1149,7 +1135,7 @@
    "title": "On-Call Firefighter (Rushmoor)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Rushmoor, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1163,7 +1149,7 @@
    "title": "On-Call Firefighter (Beaulieu)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Beaulieu, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1177,7 +1163,7 @@
    "title": "On-Call Firefighter (Burley)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Burley, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1191,7 +1177,7 @@
    "title": "On-Call Firefighter (Brockenhurst)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Brockenhurst, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1205,7 +1191,7 @@
    "title": "On-Call Firefighter (Hamble)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Hamble, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1219,7 +1205,7 @@
    "title": "On-Call Firefighter (Botley)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Botley, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1233,7 +1219,7 @@
    "title": "On-Call Firefighter (Totton)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Totton, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1247,7 +1233,7 @@
    "title": "On-Call Firefighter (Lyndhurst)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Lyndhurst, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1261,7 +1247,7 @@
    "title": "On-Call Firefighter (Ryde)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Ryde, Isle of Wight",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1275,7 +1261,7 @@
    "title": "On-Call Firefighter (Shanklin)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Shanklin, Isle of Wight",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1289,7 +1275,7 @@
    "title": "On-Call Firefighter (Hayling Island)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Hayling Island, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1303,7 +1289,7 @@
    "title": "On-Call Firefighter (Wickham)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Wickham, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1317,7 +1303,7 @@
    "title": "On-Call Firefighter (Liphook)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Liphook, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1331,7 +1317,7 @@
    "title": "On-Call Firefighter (Emsworth)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Emsworth, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1345,7 +1331,7 @@
    "title": "On-Call Firefighter (Petersfield)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Petersfield, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1359,7 +1345,7 @@
    "title": "On-Call Firefighter (Newport)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Newport, Isle of Wight",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1373,7 +1359,7 @@
    "title": "On-Call Firefighter (Freshwater)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Freshwater, Isle of Wight",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1387,7 +1373,7 @@
    "title": "On-Call Firefighter (Sandown)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Sandown, Isle of Wight",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1401,7 +1387,7 @@
    "title": "On-Call Firefighter (Portchester)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Portchester, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1415,7 +1401,7 @@
    "title": "On-Call Firefighter (Basingstoke)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Basingstoke, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1429,7 +1415,7 @@
    "title": "On-Call Firefighter (Bishops Waltham)",
    "org": "Hampshire & Isle of Wight Fire and Rescue Service",
    "place": "Bishops Waltham, Hampshire",
-   "pay": "£2,365 – £6,054 a year retaining fee, plus incident call-out payments (minimum 31 on-call hours a week)",
+   "pay": "Retaining fee £2,365 – £6,054 a year plus incident call-out payments",
    "pmin": 2365,
    "pmax": 6054,
    "closes": "Open – see advert",
@@ -1442,8 +1428,8 @@
    "region": "sco",
    "title": "On Call Firefighter",
    "org": "Scottish Fire and Rescue Service",
-   "place": "Various locations across Scotland",
-   "pay": "£2,827 – £3,768 (see advert; part-time, 48 hours)",
+   "place": "Various across Scotland",
+   "pay": "£2,827 – £3,768 retainer plus incident payments",
    "pmin": 2827,
    "pmax": 3768,
    "closes": "Closes 31 Jan 2027",
@@ -1456,7 +1442,7 @@
    "region": "sco",
    "title": "Volunteer Youth Instructor",
    "org": "Scottish Fire and Rescue Service",
-   "place": "See advert",
+   "place": "11 locations across Scotland",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 5 Apr 2027",
    "url": "https://myjobscotland.gov.uk/emergency-services/scottish-fire-and-rescue-service/jobs/volunteer-youth-instructor-435537"
@@ -1466,7 +1452,7 @@
    "region": "sco",
    "title": "Youth Volunteer Scheme National Officer",
    "org": "Scottish Fire and Rescue Service",
-   "place": "See advert",
+   "place": "Flexible across Scotland",
    "pay": "£41,520 – £43,598",
    "pmin": 41520,
    "pmax": 43598,
@@ -1478,7 +1464,7 @@
    "region": "sco",
    "title": "Assistant Chief Officer",
    "org": "Scottish Fire and Rescue Service",
-   "place": "See advert",
+   "place": "SFRS Headquarters, Cambuslang",
    "pay": "Up to £166,034",
    "pmax": 166034,
    "closes": "Closes 13 Dec 2026",
@@ -1493,7 +1479,7 @@
    "region": "sco",
    "title": "CAD Operator",
    "org": "Scottish Fire and Rescue Service",
-   "place": "See advert",
+   "place": "SFRS Headquarters, Cambuslang",
    "pay": "£36,754 – £38,592",
    "pmin": 36754,
    "pmax": 38592,
@@ -1509,7 +1495,7 @@
    "region": "sco",
    "title": "Operational Intelligence Operator (East HQ, Newbridge)",
    "org": "Scottish Fire and Rescue Service",
-   "place": "Newbridge",
+   "place": "SFRS East HQ, Newbridge",
    "pay": "£31,762 – £33,344",
    "pmin": 31762,
    "pmax": 33344,
@@ -1525,7 +1511,7 @@
    "region": "sco",
    "title": "Operational Intelligence Operator (HQ, Cambuslang)",
    "org": "Scottish Fire and Rescue Service",
-   "place": "Cambuslang",
+   "place": "SFRS Headquarters, Cambuslang",
    "pay": "£31,762 – £33,344",
    "pmin": 31762,
    "pmax": 33344,
@@ -1561,8 +1547,8 @@
    "region": "ne",
    "title": "Group Manager – Transfer or Promotion Opportunity",
    "org": "West Yorkshire Fire and Rescue Service",
-   "place": "West Yorkshire",
-   "pay": "See advert",
+   "place": "Birkenshaw, West Yorkshire",
+   "pay": "Group Manager salary plus 20% Flexible Duty System allowance and 15% Group Manager duty system allowance",
    "closes": "Closes 13 Dec 2026",
    "url": "https://isw.changeworknow.co.uk/west_yorkshire_fire_and_rescue_service/vms/e/careers/positions/bz3m16VBXk45agiM3Bj9RK"
   },
@@ -1582,104 +1568,6 @@
    "cat": "fire",
    "entry": "oncall",
    "hours": "oncall",
-   "region": "ne",
-   "title": "On-Call Firefighter – Allendale, Alnwick, Amble, Belford, Bellingham, Haltwhistle, Ponteland, Rothbury, Seahouses & Wooler",
-   "org": "Northumberland Fire and Rescue Service",
-   "place": "Northumberland",
-   "pay": "On-call retaining fee plus hourly rates – see advert",
-   "closes": "Open – see advert",
-   "url": "https://www.northumberlandfireandrescue.gov.uk/on-call-firefighter-jobs"
-  },
-  {
-   "cat": "fire",
-   "entry": "oncall",
-   "hours": "oncall",
-   "region": "sw",
-   "title": "On-Call Firefighter – register your interest",
-   "org": "Cornwall Fire and Rescue Service",
-   "place": "Cornwall",
-   "pay": "On-call retaining fee plus hourly rates – see advert",
-   "closes": "Register interest – see advert",
-   "url": "https://www.cornwall.gov.uk/fire-and-rescue-service/service-careers/on-call-firefighter/register-your-interest/"
-  },
-  {
-   "cat": "fire",
-   "entry": "oncall",
-   "hours": "oncall",
-   "region": "east",
-   "title": "Register interest – wholetime, on-call, transfer and fire safety roles",
-   "org": "Lincolnshire Fire and Rescue",
-   "place": "Lincolnshire",
-   "pay": "See advert",
-   "closes": "Register interest – see advert",
-   "url": "https://www.lincolnshire.gov.uk/firefighter-recruitment/register-interest-lincolnshire-fire-rescue"
-  },
-  {
-   "cat": "fire",
-   "entry": "oncall",
-   "hours": "oncall",
-   "region": "nw",
-   "title": "On-Call Firefighter – register interest (29 stations)",
-   "org": "Lancashire Fire and Rescue Service",
-   "place": "Lancashire",
-   "pay": "Monthly retainer plus incident and drill fees; new on-call firefighters can initially expect £5,000 – £9,000 a year",
-   "pmin": 5000,
-   "pmax": 9000,
-   "closes": "Register interest – see advert",
-   "url": "https://www.lancsfirerescue.org.uk/careers/on-call-firefighters"
-  },
-  {
-   "cat": "fire",
-   "entry": "oncall",
-   "hours": "oncall",
-   "region": "nw",
-   "title": "On-Call Firefighter – register interest",
-   "org": "Cumbria Fire and Rescue Service",
-   "place": "Cumbria",
-   "pay": "On-call retaining fee plus hourly rates – see advert",
-   "closes": "Register interest – see advert",
-   "url": "https://www.cumbriafire.gov.uk/On-CallRecruitment"
-  },
-  {
-   "cat": "fire",
-   "entry": "oncall",
-   "hours": "oncall",
-   "region": "ne",
-   "title": "On-Call Firefighter",
-   "org": "County Durham and Darlington Fire and Rescue Service",
-   "place": "County Durham and Darlington",
-   "pay": "On-call retaining fee plus hourly rates – see advert",
-   "closes": "Open – see advert",
-   "url": "https://www.ddfire.gov.uk/apply-now-be-call-firefighter"
-  },
-  {
-   "cat": "fire",
-   "entry": "oncall",
-   "hours": "oncall",
-   "region": "wal",
-   "title": "On-Call Firefighter – Mid and West Wales (expression of interest)",
-   "org": "Mid and West Wales Fire and Rescue Service",
-   "place": "Mid and West Wales",
-   "pay": "On-call retaining fee plus hourly rates – see advert",
-   "closes": "Register interest – see advert",
-   "url": "https://www.mawwfire.gov.uk/eng/join-us/on-call-recruitment/"
-  },
-  {
-   "cat": "fire",
-   "entry": "oncall",
-   "hours": "oncall",
-   "region": "wal",
-   "title": "On-Call Firefighter – South Wales (Abertillery, Bridgend, Merthyr Tydfil, Monmouth, Aberdare and more)",
-   "org": "South Wales Fire and Rescue Service",
-   "place": "South Wales (31 stations)",
-   "pay": "On-call retaining fee plus hourly rates – see advert",
-   "closes": "Open – see advert",
-   "url": "https://www.southwales-fire.gov.uk/working-with-us/firefighter-role/on-call-firefighters/"
-  },
-  {
-   "cat": "fire",
-   "entry": "oncall",
-   "hours": "oncall",
    "region": "wal",
    "title": "On-Call Firefighter – register interest (44 stations)",
    "org": "North Wales Fire and Rescue Service",
@@ -1687,18 +1575,6 @@
    "pay": "On-call retaining fee plus hourly rates – see advert",
    "closes": "Register interest – see advert",
    "url": "https://www.northwalesfire.gov.wales/about-us/recruitment-and-vacancies/on-call-firefighters/on-call-firefighter-recruitment/"
-  },
-  {
-   "cat": "fire",
-   "entry": "new",
-   "hours": "shift",
-   "region": "mid",
-   "title": "Wholetime Firefighter",
-   "org": "Hereford & Worcester Fire and Rescue Service",
-   "place": "Herefordshire and Worcestershire",
-   "pay": "See advert",
-   "closes": "Closes 6 Jan 2027",
-   "url": "https://www.hwfire.org.uk/careers/wholetime-firefighter/"
   },
   {
    "cat": "control",
@@ -1726,7 +1602,7 @@
    "region": "se",
    "title": "Police Contact Enquiry Officer – 2 part-time posts (Aylesbury & Milton Keynes)",
    "org": "Thames Valley Police",
-   "place": "Aylesbury and Milton Keynes",
+   "place": "Aylesbury, Milton Keynes",
    "pay": "Band 2E, circa £28,410 a year pro rata, plus 16% shift allowance (18.5 hours a week)",
    "pmin": 28410,
    "pmax": 28410,
@@ -1742,7 +1618,7 @@
    "region": "se",
    "title": "Security Control Room Operator (Counter Terrorism Policing South East)",
    "org": "Thames Valley Police",
-   "place": "Newbury",
+   "place": "Thames Valley / South East",
    "pay": "£32,339 plus 34% shift allowance",
    "pmin": 32339,
    "pmax": 32339,
@@ -1759,7 +1635,7 @@
    "region": "se",
    "title": "Security Control Room Supervisor (Counter Terrorism Policing South East)",
    "org": "Thames Valley Police",
-   "place": "Newbury",
+   "place": "Thames Valley / South East",
    "pay": "See advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15696-Security-Control-Room-Supervisor-CTPSE/en-GB",
@@ -1773,7 +1649,7 @@
    "region": "uk",
    "title": "Higher Investigation Officer – Communications Data Unit (Fraud Investigation Service)",
    "org": "HM Revenue & Customs",
-   "place": "Newcastle (UK – choose preferred location)",
+   "place": "United Kingdom (location chosen on application)",
    "pay": "£38,926 – £47,598",
    "closes": "Closes 14 Dec 2026",
    "url": "https://careers.hmrc.gov.uk/jobs/investigation-officer-united-kingdom",
@@ -1836,7 +1712,7 @@
    "title": "Civil Enforcement Officer",
    "org": "Herefordshire Council",
    "place": "Hereford",
-   "pay": "£26,847 – £29,071 (pro rata for 30-hour part-time)",
+   "pay": "£26,847 – £29,071 (pro rata for 30 hrs)",
    "closes": "Closes 7 Dec 2026",
    "url": "https://www.wmjobs.co.uk/job/283206/civil-enforcement-officer/?TrackID=10",
    "pmin": 26847,
@@ -1866,7 +1742,7 @@
    "title": "Parking Enforcement Officer (2 part-time roles)",
    "org": "East Staffordshire Borough Council",
    "place": "Burton upon Trent",
-   "pay": "£29,542 – £32,046 pro rata",
+   "pay": "£29,542 – £32,046 (pro rata)",
    "closes": "Closes 13 Dec 2026",
    "url": "https://www.wmjobs.co.uk/job/283017/parking-enforcement-officer/",
    "pmin": 29542,
@@ -1941,7 +1817,7 @@
    "region": "lon",
    "title": "Cabin Crew (talent pool)",
    "org": "British Airways",
-   "place": "Heathrow, London",
+   "place": "Heathrow (also Gatwick, London City)",
    "pay": "See advert",
    "closes": "Closes 31 Dec 2026",
    "url": "https://careers.ba.com/job/heathrow/cabin-crew-talent-pool/22348/94593554544",
@@ -1956,10 +1832,10 @@
    "title": "Security Officer (6 posts)",
    "org": "Glasgow City Council",
    "place": "Eastgate, Glasgow",
-   "pay": "£30,450 – £34,221",
+   "pay": "£30,451 – £34,221",
    "closes": "Closes 6 Dec 2026",
    "url": "https://myjobscotland.gov.uk/councils/glasgow/jobs/security-officer-6-posts-497562",
-   "pmin": 30450,
+   "pmin": 30451,
    "pmax": 34221
   },
   {
@@ -1970,7 +1846,7 @@
    "region": "sco",
    "title": "Trading Standards Officer",
    "org": "Glasgow City Council",
-   "place": "Eastgate, Glasgow",
+   "place": "Glasgow",
    "pay": "£45,495 – £52,945",
    "closes": "Closes 6 Dec 2026",
    "url": "https://myjobscotland.gov.uk/councils/glasgow/jobs/trading-standards-officer-497627",
@@ -2018,7 +1894,7 @@
    "region": "sco",
    "title": "Licensing Standards Officer (Regulatory Services)",
    "org": "Argyll & Bute Council",
-   "place": "Mid Argyll, Kintyre and Islands",
+   "place": "Argyll and Bute",
    "pay": "£32,556 – £34,856",
    "closes": "Closes 9 Dec 2026",
    "url": "https://myjobscotland.gov.uk/councils/argyll-bute-council/jobs/licensing-standards-officer-regulatory-services-498360",
@@ -2034,7 +1910,7 @@
    "region": "sco",
    "title": "Environmental Health Officer (Food & Safety)",
    "org": "Midlothian Council",
-   "place": "Dalkeith",
+   "place": "Midlothian",
    "pay": "£44,989 – £49,009 (pro rata)",
    "closes": "Closes 10 Dec 2026",
    "url": "https://myjobscotland.gov.uk/councils/midlothian-council/jobs/environmental-health-officer-food-safety-497495",
@@ -2050,7 +1926,7 @@
    "region": "sco",
    "title": "Environmental Health Officer (REQ07120)",
    "org": "North Lanarkshire Council",
-   "place": "Bellshill",
+   "place": "North Lanarkshire",
    "pay": "£48,503 – £52,252",
    "closes": "Closes 11 Dec 2026",
    "url": "https://myjobscotland.gov.uk/councils/north-lanarkshire-council/jobs/environmental-health-officer-req07120-498681",
@@ -2081,7 +1957,7 @@
    "region": "sco",
    "title": "Trainee Health and Safety Officer, Stornoway (2870)",
    "org": "Comhairle nan Eilean Siar",
-   "place": "Stornoway, Isle of Lewis",
+   "place": "Stornoway",
    "pay": "£36,430 – £39,362",
    "closes": "Closes 7 Dec 2026",
    "url": "https://myjobscotland.gov.uk/councils/comhairle-nan-eilean-siar/jobs/trainee-health-and-safety-officer-stornoway-2870-498156",
@@ -2096,7 +1972,7 @@
    "region": "sco",
    "title": "Health and Safety Officer",
    "org": "Dumfries and Galloway Council",
-   "place": "Dumfries",
+   "place": "Dumfries and Galloway",
    "pay": "£44,394 – £53,124",
    "closes": "Closes 13 Dec 2026",
    "url": "https://myjobscotland.gov.uk/councils/dumfries-and-galloway-council/jobs/health-and-safety-officer-497815",
@@ -2111,7 +1987,7 @@
    "region": "sco",
    "title": "Health & Safety Adviser (Permanent)",
    "org": "Renfrewshire Council",
-   "place": "Paisley",
+   "place": "Renfrewshire",
    "pay": "£46,957 – £49,366",
    "closes": "Closes 3 Dec 2026",
    "url": "https://myjobscotland.gov.uk/councils/renfrewshire-council/jobs/health-safety-adviser-permanent-full-time-497378",
@@ -2126,7 +2002,7 @@
    "region": "sco",
    "title": "Safety & Wellbeing Advisor (2 posts) (REQ07188)",
    "org": "North Lanarkshire Council",
-   "place": "Motherwell",
+   "place": "North Lanarkshire",
    "pay": "£43,589 – £49,231",
    "closes": "Closes 14 Dec 2026",
    "url": "https://myjobscotland.gov.uk/councils/north-lanarkshire-council/jobs/safety-wellbeing-advisor-2-posts-req07188-498941",
@@ -2141,7 +2017,7 @@
    "region": "sco",
    "title": "Engineering Officer (Health and Safety)",
    "org": "South Lanarkshire Council",
-   "place": "Larkhall",
+   "place": "South Lanarkshire",
    "pay": "£42,228 – £48,633",
    "closes": "Closes 5 Jan 2027",
    "url": "https://myjobscotland.gov.uk/councils/south-lanarkshire/jobs/comm-ent-6076-g3-engineering-officer-health-and-safety-600653-496124",
@@ -2636,7 +2512,7 @@
    "org": "British Transport Police",
    "place": "Glasgow and Edinburgh",
    "pay": "Volunteer – unpaid (expenses may be paid)",
-   "closes": "Closes 5 Dec 2026",
+   "closes": "Closes 19 Dec 2026",
    "url": "https://vacancies.btp.police.uk/jobs/job/Special-Constables-Volunteer-Glasgow-and-Edinburgh-May-2027-Intake/1881",
    "ranks": [
     "pc"
@@ -3178,28 +3054,7 @@
    "region": "se",
    "org": "Sussex Police",
    "place": "Sussex",
-   "pay": "Starting £33,164 (includes £2,000 South East allowance), rising to £52,256 within seven years",
-   "closes": "Open – see advert",
-   "url": "https://www.sussex.police.uk/police-forces/sussex-police/areas/careers/jobs/police-officers/police-constable-degree-apprenticeship-pcda/",
-   "title": "Police Constable – new recruits (Degree Apprenticeship, PCDA)",
-   "ptype": "officer",
-   "ranks": [
-    "pc"
-   ],
-   "entry": "new",
-   "hours": "shift",
-   "pmin": 33164,
-   "pmax": 52256
-  },
-  {
-   "cat": "police",
-   "nations": [
-    "eng"
-   ],
-   "region": "se",
-   "org": "Sussex Police",
-   "place": "Sussex",
-   "pay": "Starting £33,164 (includes £2,000 South East allowance), rising to £52,256 within seven years",
+   "pay": "£33,164 starting (incl. £2,000 South East allowance), rising to £52,256",
    "closes": "Register interest – see advert",
    "url": "https://www.sussex.police.uk/police-forces/sussex-police/areas/careers/jobs/police-officers/police-constable-entry-program--pcep/",
    "title": "Police Constable – new recruits (Entry Programme, PCEP) – register interest",
@@ -3220,28 +3075,7 @@
    "region": "se",
    "org": "Sussex Police",
    "place": "Sussex",
-   "pay": "Starting £30,551 (includes £2,000 South East allowance), rising to £48,044 within seven years",
-   "closes": "Register interest – see advert",
-   "url": "https://www.sussex.police.uk/police-forces/sussex-police/areas/careers/jobs/police-officers/degree-holder-entry-programme-dhep/",
-   "title": "Degree Holder Entry Programme (DHEP) – register interest",
-   "ptype": "officer",
-   "ranks": [
-    "pc"
-   ],
-   "entry": "new",
-   "hours": "shift",
-   "pmin": 30551,
-   "pmax": 48044
-  },
-  {
-   "cat": "police",
-   "nations": [
-    "eng"
-   ],
-   "region": "se",
-   "org": "Sussex Police",
-   "place": "Sussex",
-   "pay": "Starting £33,893.16 including unsocial shift allowance of £6,146.16 per year (pro rata)",
+   "pay": "£33,893.16 including unsocial shift allowance (see advert)",
    "closes": "Open – see advert",
    "url": "https://www.sussex.police.uk/police-forces/sussex-police/areas/careers/jobs/pcsos/",
    "title": "Police Community Support Officer (PCSO)",
@@ -3272,45 +3106,6 @@
   },
   {
    "cat": "police",
-   "nations": [
-    "eng"
-   ],
-   "region": "se",
-   "org": "Sussex Police",
-   "place": "Sussex",
-   "pay": "See advert",
-   "closes": "Open – see advert",
-   "url": "https://www.sussex.police.uk/police-forces/sussex-police/areas/careers/jobs/transferees/police-officer-re-joiners/",
-   "title": "Police Officer Re-joiners",
-   "ptype": "officer",
-   "ranks": [
-    "pc"
-   ],
-   "routes": [
-    "rejoiner"
-   ],
-   "hours": "shift"
-  },
-  {
-   "cat": "control",
-   "nations": [
-    "eng"
-   ],
-   "region": "se",
-   "org": "Sussex Police",
-   "place": "Sussex",
-   "pay": "Starting at least £30,897 full-time plus unsocial hours allowance of £10,486 a year on the 24/7 pattern",
-   "closes": "Register interest – see advert",
-   "url": "https://www.sussex.police.uk/police-forces/sussex-police/areas/careers/jobs/control-and-contact-handler/",
-   "title": "Control and Contact Handler (999/101) – register interest",
-   "entry": "new",
-   "hours": "shift",
-   "pmin": 30897,
-   "pmax": 41383,
-   "lastCheckedAt": "2026-11-24T00:00:00Z"
-  },
-  {
-   "cat": "police",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -3330,9 +3125,11 @@
    "title": "Transferee Sergeants / Detective Sergeants & Inspectors",
    "org": "Essex Police",
    "place": "Essex",
-   "pay": "See advert",
+   "pay": "See advert – Home Office scales",
    "closes": "Open – see force website",
-   "url": "https://www.essex.police.uk/police-forces/essex-police/areas/essex-police/ca/careers/police-officers/transfer-opportunities/"
+   "url": "https://www.essex.police.uk/police-forces/essex-police/areas/essex-police/ca/careers/police-officers/transfer-opportunities/",
+   "pmin": 32255,
+   "pmax": 71396
   },
   {
    "cat": "police",
@@ -3387,7 +3184,7 @@
    "org": "Thames Valley Police",
    "region": "se",
    "title": "Police Officer – Transferee",
-   "place": "Thames Valley (Abingdon, Aylesbury, Oxford area, Reading, Slough, Milton Keynes and more)",
+   "place": "Berkshire, Oxfordshire, Buckinghamshire",
    "pay": "National Payscale – see advert",
    "closes": "Closes 31 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14586-Police-Officer-Transferee/en-GB",
@@ -3401,15 +3198,17 @@
    ],
    "routes": [
     "transferee"
-   ]
+   ],
+   "pmin": 32255,
+   "pmax": 52015
   },
   {
    "cat": "police",
    "org": "Thames Valley Police",
    "region": "se",
    "title": "Police Constable – Roads Policing (transferee/returning constables)",
-   "place": "Taplow, Three Mile Cross, Amersham, Milton Keynes, Bicester, Abingdon",
-   "pay": "National Payscale, plus South East Allowance of £3,000 per annum – see advert",
+   "place": "Thames Valley",
+   "pay": "National Payscale – see advert",
    "closes": "Closes 4 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15728-Police-Constable-Roads-Policing/en-GB",
    "ptype": "officer",
@@ -3423,14 +3222,16 @@
    "routes": [
     "transferee",
     "rejoiner"
-   ]
+   ],
+   "pmin": 32255,
+   "pmax": 52015
   },
   {
    "cat": "police",
    "org": "Thames Valley Police",
    "region": "se",
    "title": "Detective Constable – Intelligence Development Officer (SEROCU)",
-   "place": "Kidlington",
+   "place": "Thames Valley / South East",
    "pay": "See advert",
    "closes": "Closes 20 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15635-Detective-Constable-Intelligence-Development-Officer-SEROCU/en-GB",
@@ -3444,15 +3245,17 @@
    ],
    "routes": [
     "transferee"
-   ]
+   ],
+   "pmin": 32255,
+   "pmax": 52015
   },
   {
    "cat": "police",
    "org": "Thames Valley Police",
    "region": "se",
    "title": "Detective Sergeant – Intelligence (SEROCU)",
-   "place": "Reading",
-   "pay": "See advert",
+   "place": "Thames Valley / South East",
+   "pay": "National Payscale – see advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15667-Detective-Sergeant-Intelligence-SEROCU/en-GB",
    "ptype": "officer",
@@ -3465,15 +3268,17 @@
    ],
    "routes": [
     "transferee"
-   ]
+   ],
+   "pmin": 55443,
+   "pmax": 58175
   },
   {
    "cat": "police",
    "org": "Thames Valley Police",
    "region": "se",
    "title": "Detective Sergeant – Investigations (SEROCU)",
-   "place": "Reading",
-   "pay": "See advert",
+   "place": "Thames Valley / South East",
+   "pay": "National Payscale – see advert",
    "closes": "Closes 13 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15731-Detective-Sergeant-Investigations-SEROCU/en-GB",
    "ptype": "officer",
@@ -3486,14 +3291,16 @@
    ],
    "routes": [
     "transferee"
-   ]
+   ],
+   "pmin": 55443,
+   "pmax": 58175
   },
   {
    "cat": "civilian",
    "org": "Thames Valley Police",
    "region": "se",
    "title": "PIP 2 Investigator (Windsor)",
-   "place": "Windsor / Ascot",
+   "place": "Windsor",
    "pay": "Band 3H, circa £41,757 per annum plus 10% shift allowance",
    "closes": "Closes 6 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15752-PIP-2-Investigator-Windsor/en-GB",
@@ -3526,7 +3333,7 @@
    "org": "Thames Valley Police",
    "region": "se",
    "title": "Volunteer – Chaplain (Forcewide)",
-   "place": "Thames Valley",
+   "place": "Thames Valley (forcewide)",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/12748-Volunteer-Chaplains-Forcewide/en-GB",
@@ -3860,30 +3667,6 @@
    ],
    "entry": "volunteer",
    "hours": "flex"
-  },
-  {
-   "cat": "police",
-   "org": "Lancashire Constabulary",
-   "region": "nw",
-   "title": "Transferee Police Officers – all ranks up to Inspector (permanently open)",
-   "place": "Forcewide",
-   "pay": "See advert",
-   "closes": "Open – see force website",
-   "url": "https://joinus.lancashire.police.uk/explore-our-roles/transferee-police-officer/",
-   "ptype": "officer",
-   "nations": [
-    "eng"
-   ],
-   "ranks": [
-    "pc",
-    "dc",
-    "ps",
-    "insp"
-   ],
-   "hours": "shift",
-   "routes": [
-    "transferee"
-   ]
   },
   {
    "cat": "police",
@@ -6104,12 +5887,14 @@
    "region": "nw",
    "title": "Ambulance Care Assistant (ACA) – Patient Transport Services",
    "org": "UK Event Medical Services",
-   "place": "Preston",
-   "pay": "See advert",
+   "place": "Preston, Lancashire",
+   "pay": "£12.71 per hour (≈ £24,785 a year full-time)",
    "closes": "Open – see advert",
    "url": "https://ukeventmedicalserviceslimited.recruitee.com/o/ambulance-care-assistant-aca-patient-transport-services-preston-3",
    "entry": "new",
-   "hours": "shift"
+   "hours": "shift",
+   "pmin": 24785,
+   "pmax": 24785
   },
   {
    "cat": "ambulance",
@@ -6119,7 +5904,7 @@
    "region": "ne",
    "title": "Ambulance Care Assistant (ACA) – Patient Transport Services",
    "org": "UK Event Medical Services",
-   "place": "Scarborough",
+   "place": "Scarborough, North Yorkshire",
    "pay": "See advert",
    "closes": "Open – see advert",
    "url": "https://ukeventmedicalserviceslimited.recruitee.com/o/ambulance-care-assistant-aca-patient-transport-services-scarborough-1",
@@ -6149,7 +5934,7 @@
    "region": "nw",
    "title": "Ambulance Care Assistant (ACA) Qualified – Patient Transport Service",
    "org": "UK Event Medical Services",
-   "place": "Preston",
+   "place": "Preston, Lancashire",
    "pay": "See advert",
    "closes": "Open – see advert",
    "url": "https://ukeventmedicalserviceslimited.recruitee.com/o/ambulance-care-assistant-aca-qualified-patient-transport-service-preston",
@@ -6163,12 +5948,14 @@
    "region": "nw",
    "title": "Emergency Care Assistant and Urgent Care Assistant",
    "org": "UK Event Medical Services",
-   "place": "Preston",
-   "pay": "See advert",
+   "place": "Preston, Lancashire",
+   "pay": "£14.10 per hour plus night uplifts (≈ £27,495 a year full-time)",
    "closes": "Open – see advert",
    "url": "https://ukeventmedicalserviceslimited.recruitee.com/o/emergency-care-assistant-and-urgent-care-assistant-salford-2",
    "entry": "new",
-   "hours": "shift"
+   "hours": "shift",
+   "pmin": 27495,
+   "pmax": 27495
   },
   {
    "cat": "ambulance",
@@ -6178,8 +5965,8 @@
    "region": "nw",
    "title": "Emergency Medical Technician / AAP",
    "org": "UK Event Medical Services",
-   "place": "Preston",
-   "pay": "See advert",
+   "place": "Preston, Lancashire",
+   "pay": "Pay to be confirmed – see advert",
    "closes": "Open – see advert",
    "url": "https://ukeventmedicalserviceslimited.recruitee.com/o/emergency-medical-technician-aap",
    "hours": "shift"
@@ -6192,8 +5979,8 @@
    "region": "nw",
    "title": "Clinical Supervisor – Paramedic (bank)",
    "org": "UK Event Medical Services",
-   "place": "Preston",
-   "pay": "See advert",
+   "place": "Preston, Lancashire",
+   "pay": "Pay to be confirmed – see advert",
    "closes": "Open – see advert",
    "url": "https://ukeventmedicalserviceslimited.recruitee.com/o/clinical-supervisor-paramedic",
    "hours": "flex"
@@ -6256,38 +6043,6 @@
    "url": "https://jobs.ic24.org.uk/jobs/job/Practice-Nurse/747",
    "pmin": 46067,
    "pmax": 46067
-  },
-  {
-   "cat": "ambulance",
-   "skills": [
-    "nurse"
-   ],
-   "region": "se",
-   "title": "Bank Advanced Nurse Practitioner",
-   "org": "IC24",
-   "place": "Hastings",
-   "pay": "£28.90 per hour (≈ £56,355 a year full-time)",
-   "closes": "Open – see advert",
-   "url": "https://jobs.ic24.org.uk/jobs/job/Bank-Advanced-Nurse-Practitioner/544",
-   "pmin": 56355,
-   "pmax": 56355,
-   "hours": "flex"
-  },
-  {
-   "cat": "ambulance",
-   "skills": [
-    "nurse"
-   ],
-   "region": "se",
-   "title": "Bank Practice Nurse",
-   "org": "IC24",
-   "place": "Hastings",
-   "pay": "£22.67 per hour (≈ £44,207 a year full-time)",
-   "closes": "Open – see advert",
-   "url": "https://jobs.ic24.org.uk/jobs/job/Bank-Practice-Nurse/511",
-   "pmin": 44207,
-   "pmax": 44207,
-   "hours": "flex"
   },
   {
    "cat": "ambulance",
@@ -7580,57 +7335,6 @@
    "hours": "shift"
   },
   {
-   "cat": "justice",
-   "title": "Prisoner Custody Officer (court custody & escort) – Croydon",
-   "org": "Serco",
-   "place": "Croydon",
-   "pay": "£28,179 a year (35 hrs), rising to £30,172 by year 4",
-   "closes": "Open – see advert",
-   "url": "https://apply-now.serco.com/UK/job/Croydon-Prisoner-Custody-Officer-Surr-CR9-5AB/1329211757/",
-   "region": "lon",
-   "pmin": 28179,
-   "pmax": 30172,
-   "jroles": [
-    "prison"
-   ],
-   "hours": "shift",
-   "entry": "new"
-  },
-  {
-   "cat": "justice",
-   "title": "Detention Custody Officer – Yarl's Wood IRC, Bedford",
-   "org": "Serco",
-   "place": "Bedford",
-   "pay": "£31,000, rising to £32,000 after probation and £35,000 after two years",
-   "closes": "Open – see advert",
-   "url": "https://apply-now.serco.com/UK/job/Bedford-Detention-Custody-Officer-Bedf-MK44-2FQ/824305202/",
-   "region": "east",
-   "pmin": 31000,
-   "pmax": 35000,
-   "jroles": [
-    "detention"
-   ],
-   "hours": "shift",
-   "entry": "new"
-  },
-  {
-   "cat": "justice",
-   "title": "Prison Officer (Residential / Operations) – Scottish Prison Service",
-   "org": "Scottish Prison Service",
-   "place": "Scotland",
-   "pay": "£30,789 starting, rising to £34,878 within 3 years",
-   "closes": "Register interest – see advert",
-   "url": "https://www.sps.gov.uk/careers/our-roles/prison-officer-careers/operations",
-   "region": "sco",
-   "pmin": 30789,
-   "pmax": 34878,
-   "jroles": [
-    "prison"
-   ],
-   "hours": "shift",
-   "entry": "new"
-  },
-  {
    "cat": "control",
    "title": "NHS 111 Health Advisor",
    "org": "IC24",
@@ -7646,23 +7350,6 @@
    ],
    "hours": "shift",
    "entry": "new"
-  },
-  {
-   "cat": "control",
-   "title": "Control Room Operator",
-   "org": "North West Fire Control",
-   "place": "See advert",
-   "pay": "£30,960, rising to £33,798 after 13 weeks (progression up to £39,048)",
-   "closes": "Open – see advert",
-   "url": "https://www.nwfirecontrol.com/vacancies/control-room-operator/",
-   "region": "nw",
-   "pmin": 30960,
-   "pmax": 39048,
-   "nations": [
-    "eng"
-   ],
-   "hours": "shift",
-   "lastCheckedAt": "2026-11-24T00:00:00Z"
   },
   {
    "cat": "control",
@@ -7760,7 +7447,7 @@
    "region": "sw",
    "title": "Bank Sessional Doctor – Tiverton Urgent Treatment Centre",
    "org": "South Western Ambulance Service NHS Foundation Trust",
-   "place": "Tiverton",
+   "place": "Tiverton, Devon",
    "pay": "Negotiable – see advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9202-26-0291"
@@ -7809,8 +7496,8 @@
    "region": "se",
    "title": "Police Officer – Rejoiner",
    "org": "Thames Valley Police",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Berkshire, Oxfordshire, Buckinghamshire",
+   "pay": "National Pay Scale – see advert",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 31 Dec 2026",
@@ -7828,7 +7515,7 @@
    "region": "se",
    "title": "Financial Investigator (SEROCU regional organised crime unit)",
    "org": "Thames Valley Police",
-   "place": "See advert",
+   "place": "South East",
    "pay": "See advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15670-Financial-Investigator-SEROCU/en-GB"
@@ -7842,7 +7529,7 @@
    "region": "se",
    "title": "Police Driving Instructor",
    "org": "Thames Valley Police",
-   "place": "See advert",
+   "place": "Thames Valley (forcewide)",
    "pay": "See advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15725-Police-Driving-Instructor/en-GB"
@@ -7856,7 +7543,7 @@
    "region": "se",
    "title": "Volunteer – Chaplaincy Assistant",
    "org": "Thames Valley Police",
-   "place": "See advert",
+   "place": "Thames Valley",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 20 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15683-Volunteer-Chaplaincy-Assistant/en-GB",
@@ -7874,8 +7561,8 @@
    "region": "se",
    "title": "Special Constable (volunteer police officer)",
    "org": "Thames Valley Police",
-   "place": "Stations across Thames Valley",
-   "pay": "Volunteer – expenses paid",
+   "place": "Thames Valley (forcewide)",
+   "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 6 Jan 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14158-Special-Constable-Volunteer-Police-Officer/en-GB"
   },
@@ -7894,8 +7581,8 @@
    "region": "se",
    "title": "Special Constable – transferees & rejoiners",
    "org": "Thames Valley Police",
-   "place": "Stations across Thames Valley",
-   "pay": "Volunteer – expenses paid",
+   "place": "Thames Valley (forcewide)",
+   "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 5 Jan 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14159-Transferee-and-rejoiner-Special-Constable-Volunteer-Police-Officer-Forcewide/en-GB"
   },
@@ -7940,7 +7627,7 @@
    "region": "se",
    "title": "Volunteer – Puppy Socialiser, Dog Section (PSV)",
    "org": "Thames Valley Police",
-   "place": "Forcewide",
+   "place": "Thames Valley (forcewide, home based)",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/13333-PSV-Dog-Section-Puppy-Socialisers/en-GB",
@@ -7972,7 +7659,7 @@
    "region": "se",
    "title": "Public Access Assistant (Winchester)",
    "org": "Thames Valley Police",
-   "place": "Winchester / hybrid",
+   "place": "Winchester",
    "pay": "See advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15730-Public-Access-Assistant-Winchester/en-GB"
@@ -7986,7 +7673,7 @@
    "region": "se",
    "title": "Information Governance Manager",
    "org": "Thames Valley Police",
-   "place": "Winchester / hybrid",
+   "place": "Thames Valley",
    "pay": "See advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15740-Information-Governance-Manager/en-GB"
@@ -8004,8 +7691,8 @@
    "region": "se",
    "title": "Police Constable Degree Apprenticeship (PCDA)",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 31 Dec 2027",
@@ -8025,8 +7712,8 @@
    "region": "se",
    "title": "Police Constable – new recruits (Entry Programme, PCEP)",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 31 Dec 2027",
@@ -8046,8 +7733,8 @@
    "region": "se",
    "title": "Detective Constable Entry Programme (DCEP)",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 23 Jul 2027",
@@ -8067,8 +7754,8 @@
    "region": "se",
    "title": "Non-Home Office Police Constable Recruitment",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 29 May 2027",
@@ -8090,8 +7777,8 @@
    "region": "se",
    "title": "Transferee Police Constable",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 28 May 2027",
@@ -8114,8 +7801,8 @@
    "region": "se",
    "title": "Transferee PC to DC Pathway",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 28 May 2027",
@@ -8137,8 +7824,8 @@
    "region": "se",
    "title": "Transferee Detective Constable",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 28 May 2027",
@@ -8160,8 +7847,8 @@
    "region": "se",
    "title": "Transferee Police Sergeant",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£55,443 – £58,175 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 55443,
    "pmax": 58175,
    "closes": "Closes 28 May 2027",
@@ -8183,8 +7870,8 @@
    "region": "se",
    "title": "Transferee Detective Sergeant",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£55,443 – £58,175 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 55443,
    "pmax": 58175,
    "closes": "Closes 28 May 2027",
@@ -8206,8 +7893,8 @@
    "region": "se",
    "title": "Talent Bank – Transferee Police Inspector",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£66,000 – £71,396 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 66000,
    "pmax": 71396,
    "closes": "Closes 16 Jun 2027",
@@ -8229,8 +7916,8 @@
    "region": "se",
    "title": "Talent Bank – Transferee Detective Inspector",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£66,000 – £71,396 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 66000,
    "pmax": 71396,
    "closes": "Closes 16 Jun 2027",
@@ -8252,8 +7939,8 @@
    "region": "se",
    "title": "Talent Bank – Rejoining Police Sergeant",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£55,443 – £58,175 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 55443,
    "pmax": 58175,
    "closes": "Closes 16 Jun 2027",
@@ -8275,8 +7962,8 @@
    "region": "se",
    "title": "Talent Bank – Rejoining Detective Sergeant",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£55,443 – £58,175 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 55443,
    "pmax": 58175,
    "closes": "Closes 16 Jun 2027",
@@ -8298,8 +7985,8 @@
    "region": "se",
    "title": "Talent Bank – Rejoining Police Inspector",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£66,000 – £71,396 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 66000,
    "pmax": 71396,
    "closes": "Closes 16 Jun 2027",
@@ -8321,8 +8008,8 @@
    "region": "se",
    "title": "Talent Bank – Rejoining Detective Inspector",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£66,000 – £71,396 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 66000,
    "pmax": 71396,
    "closes": "Closes 16 Jun 2027",
@@ -8344,8 +8031,8 @@
    "region": "se",
    "title": "Rejoining Police Constable",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 17 Sep 2027",
@@ -8367,8 +8054,8 @@
    "region": "se",
    "title": "Rejoining Detective Constable",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 17 Sep 2027",
@@ -8390,8 +8077,8 @@
    "region": "se",
    "title": "Talent Bank – Detective Constable (Non-Home Office recruitment)",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Hampshire & Isle of Wight",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 16 Jun 2027",
@@ -8410,7 +8097,7 @@
    "region": "se",
    "title": "Police Community Support Officer",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "Hampshire and Isle of Wight",
+   "place": "Hampshire & Isle of Wight",
    "pay": "£27,204 – £29,859 (Scale 4)",
    "pmin": 27204,
    "pmax": 29859,
@@ -8432,7 +8119,7 @@
    "region": "se",
    "title": "Special Constable (volunteer police officer) – Hampshire",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
+   "place": "Hampshire (countywide)",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Mar 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/334-Special-Constable-Hampshire-HIOWC334/en-GB"
@@ -8467,7 +8154,7 @@
    "region": "se",
    "title": "Special Constable – transferee / rejoiner",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
+   "place": "Hampshire (countywide)",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Mar 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/336-Special-Constable-Transferee-Rejoinee-HIOWC336/en-GB"
@@ -8481,7 +8168,7 @@
    "region": "se",
    "title": "Volunteer Cadet Leader",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
+   "place": "Hampshire & Isle of Wight",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/265-Volunteer-Cadet-Leader-HIOWC265/en-GB",
@@ -8497,8 +8184,8 @@
    "region": "se",
    "title": "ACRO Intelligence Researcher",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "See advert",
+   "place": "Near Fareham",
+   "pay": "Scale 5 – see advert",
    "closes": "Closes 7 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/596-ACRO-Intelligence-Researcher-596/en-GB"
   },
@@ -8511,8 +8198,8 @@
    "region": "se",
    "title": "CJU Casework Officer",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
-   "pay": "See advert",
+   "place": "Hampshire",
+   "pay": "Scale 4 – see advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/592-CJU-Casework-Officer-HIOWC592/en-GB"
   },
@@ -8525,7 +8212,7 @@
    "region": "se",
    "title": "Volunteer Citizens in Policing Co-ordinator Administrative Assistant",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
+   "place": "Hampshire & Isle of Wight",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 15 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/477-Volunteer-Citizens-in-Policing-Co-ordinator-Administrative-Assistant-HIOWC477/en-GB",
@@ -8541,7 +8228,7 @@
    "region": "se",
    "title": "Volunteer Vehicle and Cycle Maintenance Support Assistant",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
+   "place": "Hampshire & Isle of Wight",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/306-Volunteer-Vehicle-and-Cycle-Maintenance-Support-Assistant-HIOWC306/en-GB",
@@ -8557,7 +8244,7 @@
    "region": "se",
    "title": "Volunteer IAG Member",
    "org": "Hampshire & Isle of Wight Constabulary",
-   "place": "See advert",
+   "place": "Hampshire & Isle of Wight",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/268-Volunteer-IAG-Member-HIOWC268/en-GB",
@@ -8574,7 +8261,7 @@
    "title": "CJU Casework Officer (Newport, IOW)",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Newport, Isle of Wight",
-   "pay": "See advert",
+   "pay": "Scale 4 – see advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/591-CJU-Casework-Officer-HIOWC591/en-GB"
   },
@@ -8588,7 +8275,7 @@
    "title": "SJU Prosecutions Team Clerk",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Winchester",
-   "pay": "See advert",
+   "pay": "Scale 4 – see advert",
    "closes": "Closes 13 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/584-SJU-Prosecutions-Team-Clerk-HIOWC-584/en-GB"
   },
@@ -8602,7 +8289,7 @@
    "title": "Resource Coordinator Assistant",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Hamble",
-   "pay": "See advert",
+   "pay": "Scale 3 – see advert",
    "closes": "Closes 13 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/593-Resource-Coordinator-Assistant-HIOWC-593/en-GB"
   },
@@ -8616,7 +8303,7 @@
    "title": "Business Support Assistant",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Hamble",
-   "pay": "See advert",
+   "pay": "Scale 4 – see advert",
    "closes": "Closes 6 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/580-Business-Support-Assistant-HIOWC580/en-GB"
   },
@@ -8634,7 +8321,7 @@
    "region": "east",
    "title": "Special Constable (volunteer police officer)",
    "org": "Bedfordshire Police",
-   "place": "Bedfordshire",
+   "place": "Bedfordshire (forcewide)",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Mar 2027",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/1/pl/14/opp/4307-Bedfordshire-Special-Constable/en-GB"
@@ -9055,7 +8742,7 @@
    "org": "Devon & Cornwall Police",
    "place": "Plymouth / Exeter",
    "pay": "See advert",
-   "closes": "Closes 7 Dec 2026",
+   "closes": "Closes 31 Dec 2026",
    "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7911-Contact-Officer/en-GB",
    "region": "sw",
    "cat": "control",
@@ -9781,23 +9468,6 @@
    ]
   },
   {
-   "cat": "police",
-   "ptype": "staff",
-   "nations": [
-    "eng"
-   ],
-   "region": "ne",
-   "title": "Business Services Administrator – MEL",
-   "org": "Northumbria Police",
-   "place": "Middle Engine Lane, Wallsend",
-   "pay": "£26,154",
-   "closes": "Closes 2 Dec 2026",
-   "url": "https://careers.northumbria.police.uk/jobs/business-services-administrator-mel/",
-   "pmin": 26154,
-   "pmax": 26154,
-   "lastCheckedAt": "2026-11-24T00:00:00Z"
-  },
-  {
    "cat": "justice",
    "jroles": [
     "prison"
@@ -9884,24 +9554,6 @@
    ],
    "pmin": 28064,
    "pmax": 33549
-  },
-  {
-   "cat": "justice",
-   "title": "21393 - Qualified Probation Officer - Bedfordshire PDU - East of England",
-   "org": "Ministry of Justice",
-   "place": "Bedford, Luton",
-   "pay": "£37,238 - £44,520",
-   "closes": "Closes 26 Feb 2027",
-   "url": "https://jobs.justice.gov.uk/careers/JobDetail/21393-Qualified-Probation-Officer-Bedfordshire-PDU-East-of-England/21393",
-   "region": "east",
-   "source": "moj",
-   "sourceJobId": "21393",
-   "lastCheckedAt": "2026-11-30T06:29:36Z",
-   "jroles": [
-    "probation"
-   ],
-   "pmin": 37238,
-   "pmax": 44520
   },
   {
    "cat": "justice",
@@ -10317,7 +9969,7 @@
    "pmax": 45529,
    "title": "Senior Licensing Enforcement Officer (2 posts, 12-month fixed term)",
    "org": "Solihull Metropolitan Borough Council",
-   "place": "Solihull",
+   "place": "The Core, Solihull",
    "pay": "£39,481 – £45,529",
    "closes": "Closes 6 Dec 2026",
    "url": "https://www.wmjobs.co.uk/job/282865/senior-licensing-enforcement-officer/"
@@ -10422,7 +10074,7 @@
    "region": "se",
    "title": "Volunteer – Humane Animal Dispatch",
    "org": "Thames Valley Police",
-   "place": "See advert",
+   "place": "Thames Valley",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15669-Volunteer-Humane-Animal-Dispatch/en-GB",
@@ -10502,7 +10154,7 @@
    "region": "se",
    "title": "Volunteer – Police Cadet Scheme Leader (Bracknell and Wokingham)",
    "org": "Thames Valley Police",
-   "place": "Bracknell and Wokingham",
+   "place": "Bracknell, Wokingham",
    "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14210-Volunteer-Cadet-Scheme-Leader-Bracknell-and-Wokingham/en-GB",
@@ -10523,8 +10175,8 @@
    "region": "east",
    "title": "Transferee / Re-joiner Constables & Detective Constables",
    "org": "Bedfordshire Police",
-   "place": "See advert",
-   "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
+   "place": "Bedfordshire (forcewide)",
+   "pay": "See advert – Home Office constable scale",
    "pmin": 32255,
    "pmax": 52015,
    "closes": "Closes 31 Dec 2026",
@@ -10551,7 +10203,7 @@
    "pmax": 52015,
    "title": "Police Constable – National Firearms Instructor (Transferee)",
    "org": "Bedfordshire Police",
-   "place": "Kempston, Huntingdon & Luton Airport",
+   "place": "Kempston, Luton Airport, Huntingdon",
    "pay": "£32,255 – £52,015 (national PC pay scale) + £2,000 NFI payment",
    "closes": "Closes 31 Dec 2026",
    "url": "https://bch.tal.net/vx/mobile-0/appcentre-bed_ext/brand-7/candidate/so/pm/1/pl/14/opp/3839-Police-Constable-National-Firearms-Instructor-Bedfordshire-Transferee-process/en-GB"
@@ -10567,8 +10219,8 @@
    "pmax": 39276,
    "title": "Fixed Intelligence Management Unit (FIMU) Assessor – ERSOU Counter Terrorism Policing",
    "org": "Bedfordshire Police",
-   "place": "Wymondham, Norfolk",
-   "pay": "£39,276 (SO1)",
+   "place": "Wymondham",
+   "pay": "See advert (SO1)",
    "closes": "Closes 6 Dec 2026",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-4/brand-6/candidate/so/pm/1/pl/29/opp/4918-ERSOU-CTP-Police-Staff-SO1-Fixed-Intelligence-Management-Unit-FIMU-Assessor/en-GB"
   },
@@ -10581,9 +10233,9 @@
    "region": "east",
    "title": "Head of Operational Intelligence (ERSOU ROCU, PO5)",
    "org": "Bedfordshire Police",
-   "place": "See advert",
-   "pay": "See advert",
-   "closes": "Closes 13 Dec 2026",
+   "place": "Stevenage",
+   "pay": "See advert (PO5)",
+   "closes": "Closes 10 Jan 2027",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/1/pl/14/opp/4996-ERSOU-ROCU-Police-Staff-PO5-Head-of-Operational-Intelligence/en-GB"
   },
   {
@@ -10595,7 +10247,7 @@
    "region": "east",
    "title": "Digital & Data Engineer",
    "org": "Bedfordshire Police",
-   "place": "See advert",
+   "place": "Kempston (agile)",
    "pay": "See advert",
    "closes": "Closes 12 Dec 2026",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/1/pl/14/opp/5013-Beds-Digital-Data-Engineer/en-GB"
@@ -10609,7 +10261,7 @@
    "region": "east",
    "title": "Facilities Support Officer",
    "org": "Bedfordshire Police",
-   "place": "See advert",
+   "place": "Luton",
    "pay": "See advert",
    "closes": "Closes 4 Dec 2026",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/1/pl/14/opp/5003-Facilities-Support-Officer/en-GB"
@@ -10623,7 +10275,7 @@
    "region": "east",
    "title": "Case Coordinator – Administration of Justice",
    "org": "Cambridgeshire Constabulary",
-   "place": "See advert",
+   "place": "Hatfield",
    "pay": "See advert",
    "closes": "Closes 3 Dec 2026",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-14/brand-5/candidate/so/pm/1/pl/26/opp/5007-Case-Coordinator-Administration-of-Justice/en-GB"
@@ -10655,8 +10307,8 @@
    "region": "east",
    "title": "Special Constable (volunteer police officer)",
    "org": "Hertfordshire Constabulary",
-   "place": "Forcewide, Hertfordshire",
-   "pay": "Voluntary – minimum 16 hours a month",
+   "place": "Hertfordshire (forcewide)",
+   "pay": "Volunteer – unpaid (expenses may be paid)",
    "closes": "Closes 31 Mar 2027",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-4/brand-6/spa-1/candidate/so/pm/1/pl/29/opp/4309-Hertfordshire-Special-Constable/en-GB"
   },
@@ -10675,7 +10327,7 @@
    "region": "east",
    "title": "Police Constable – National Firearms Instructor (Transferee)",
    "org": "Hertfordshire Constabulary",
-   "place": "Kempston (Beds), Luton Airport or Huntingdon (Cambs)",
+   "place": "Kempston, Luton Airport, Huntingdon",
    "pay": "TBC following national pay scale (PC £32,255 – £52,015)",
    "pmin": 32255,
    "pmax": 52015,
@@ -10706,7 +10358,7 @@
    "region": "east",
    "title": "Case Coordinator – Administration of Justice",
    "org": "Hertfordshire Constabulary",
-   "place": "Hatfield, Hertfordshire",
+   "place": "Hatfield",
    "pay": "£28,071 to £33,603",
    "pmin": 28071,
    "pmax": 33603,
@@ -11564,24 +11216,6 @@
   },
   {
    "cat": "justice",
-   "title": "23944 - MAPPA Administrator: London Probation Service",
-   "org": "Ministry of Justice",
-   "place": "London",
-   "pay": "£28,064 - £33,549 In addition, this post attracts a London allowance payment which will be discussed at interview.",
-   "closes": "Closes 11 Dec 2026",
-   "url": "https://jobs.justice.gov.uk/careers/JobDetail/23944-MAPPA-Administrator-London-Probation-Service/23944",
-   "region": "lon",
-   "source": "moj",
-   "sourceJobId": "23944",
-   "lastCheckedAt": "2026-11-20T06:17:43Z",
-   "jroles": [
-    "probation"
-   ],
-   "pmin": 28064,
-   "pmax": 33549
-  },
-  {
-   "cat": "justice",
    "title": "23062 - PEP: Peer Mentor Coordinator - London Probation Service",
    "org": "Ministry of Justice",
    "place": "London",
@@ -11671,38 +11305,6 @@
    "source": "moj",
    "sourceJobId": "21426",
    "lastCheckedAt": "2026-11-30T06:29:30Z",
-   "jroles": [
-    "prison"
-   ]
-  },
-  {
-   "cat": "justice",
-   "title": "202608: Prison Officer - HMP Preston",
-   "org": "Ministry of Justice",
-   "place": "Preston",
-   "pay": "See advert",
-   "closes": "Closes 10 Dec 2026",
-   "url": "https://jobs.justice.gov.uk/careers/JobDetail/Preston-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Preston/21424",
-   "region": "uk",
-   "source": "moj",
-   "sourceJobId": "21424",
-   "lastCheckedAt": "2026-11-30T06:29:31Z",
-   "jroles": [
-    "prison"
-   ]
-  },
-  {
-   "cat": "justice",
-   "title": "202608: Prison Officer - HMP Isle of Wight",
-   "org": "Ministry of Justice",
-   "place": "Isle of Wight",
-   "pay": "See advert",
-   "closes": "Closes 3 Dec 2026",
-   "url": "https://jobs.justice.gov.uk/careers/JobDetail/Isle-of-Wight-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Isle-of-Wight/21412",
-   "region": "uk",
-   "source": "moj",
-   "sourceJobId": "21412",
-   "lastCheckedAt": "2026-11-30T06:29:35Z",
    "jroles": [
     "prison"
    ]
@@ -12433,7 +12035,7 @@
    "title": "Risk and Capabilities Officer – West Yorkshire Resilience Forum (part time, 22.2 hrs)",
    "org": "West Yorkshire Fire and Rescue Service",
    "place": "West Yorkshire",
-   "pay": "See advert",
+   "pay": "Grade 6: £21,342 – £23,106 pro rata (FTE £35,570 – £38,510)",
    "pmin": 35570,
    "pmax": 38510,
    "closes": "Closes 4 Dec 2026",
@@ -13007,7 +12609,7 @@
    "org": "Devon & Cornwall Police",
    "place": "Multiple locations (shared with Dorset Police)",
    "pay": "See advert",
-   "closes": "Closes 4 Dec 2026",
+   "closes": "Closes 7 Dec 2026",
    "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/wid-6/candidate/so/pm/6/pl/1/opp/7695-Category-Manager/en-GB"
   },
   {
@@ -13131,7 +12733,7 @@
    "title": "Fly Tipping Enforcement Officer",
    "org": "Solihull Metropolitan Borough Council",
    "place": "The Core, Solihull",
-   "pay": "£33,673 – £38,510 a year",
+   "pay": "£33,673 – £38,510",
    "closes": "Closes 13 Dec 2026",
    "url": "https://www.wmjobs.co.uk/job/283657/fly-tipping-enforcement-officer/?TrackID=10"
   },
@@ -13201,10 +12803,10 @@
    "title": "Police Constable – new recruits (PCEP), Oxfordshire",
    "org": "Thames Valley Police",
    "place": "Oxfordshire",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "£35,361 (includes £3,105 South East living allowance)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14567-Police-Officer-Police-Constable-Entry-Programme-PCEP/en-GB",
-   "pmin": 32255,
+   "pmin": 35361,
    "pmax": 52015
   },
   {
@@ -13222,10 +12824,10 @@
    "title": "Police Constable – new recruits (PCDA degree apprenticeship), Oxfordshire",
    "org": "Thames Valley Police",
    "place": "Oxfordshire",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "£35,361 (includes £3,105 South East living allowance)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14616-Police-Officer-Police-Constable-Degree-Apprenticeship-PCDA/en-GB",
-   "pmin": 32255,
+   "pmin": 35361,
    "pmax": 52015
   },
   {
@@ -13243,10 +12845,10 @@
    "title": "Police Constable – new recruits (Professional Policing Degree holders), Oxfordshire",
    "org": "Thames Valley Police",
    "place": "Oxfordshire",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "£35,361 (includes £3,105 South East living allowance)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14632-Police-Officer-Professional-Policing-Degree-PC-PPD/en-GB",
-   "pmin": 32255,
+   "pmin": 35361,
    "pmax": 52015
   },
   {
@@ -13264,10 +12866,10 @@
    "title": "Police Constable – new recruits (PCEP), Berkshire",
    "org": "Thames Valley Police",
    "place": "Berkshire",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "£35,361 (includes £3,105 South East living allowance)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14566-Police-Officer-Police-Constable-Entry-Programme-PCEP/en-GB",
-   "pmin": 32255,
+   "pmin": 35361,
    "pmax": 52015
   },
   {
@@ -13285,10 +12887,10 @@
    "title": "Police Constable – new recruits (PCDA degree apprenticeship), Berkshire",
    "org": "Thames Valley Police",
    "place": "Berkshire",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "£35,361 (includes £3,105 South East living allowance)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14615-Police-Officer-Police-Constable-Degree-Apprenticeship-PCDA/en-GB",
-   "pmin": 32255,
+   "pmin": 35361,
    "pmax": 52015
   },
   {
@@ -13306,10 +12908,10 @@
    "title": "Police Constable – new recruits (Professional Policing Degree holders), Berkshire",
    "org": "Thames Valley Police",
    "place": "Berkshire",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "£35,361 (includes £3,105 South East living allowance)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14630-Police-Officer-Professional-Policing-Degree-PC-PPD/en-GB",
-   "pmin": 32255,
+   "pmin": 35361,
    "pmax": 52015
   },
   {
@@ -13327,10 +12929,10 @@
    "title": "Police Constable – new recruits (PCEP), Buckinghamshire",
    "org": "Thames Valley Police",
    "place": "Buckinghamshire",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "£35,361 (includes £3,105 South East living allowance)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14565-Police-Officer-Police-Constable-Entry-Programme-PCEP/en-GB",
-   "pmin": 32255,
+   "pmin": 35361,
    "pmax": 52015
   },
   {
@@ -13348,10 +12950,10 @@
    "title": "Police Constable – new recruits (PCDA degree apprenticeship), Buckinghamshire",
    "org": "Thames Valley Police",
    "place": "Buckinghamshire",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "£35,361 (includes £3,105 South East living allowance)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14587-Police-Officer-Police-Constable-Degree-Apprenticeship-PCDA/en-GB",
-   "pmin": 32255,
+   "pmin": 35361,
    "pmax": 52015
   },
   {
@@ -13369,10 +12971,10 @@
    "title": "Police Constable – new recruits (Professional Policing Degree holders), Buckinghamshire",
    "org": "Thames Valley Police",
    "place": "Buckinghamshire",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "£35,361 (includes £3,105 South East living allowance)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14604-Police-Officer-Professional-Policing-Degree-PC-PPD/en-GB",
-   "pmin": 32255,
+   "pmin": 35361,
    "pmax": 52015
   },
   {
@@ -13419,10 +13021,12 @@
    "region": "se",
    "title": "Police Constable – Intelligence Development Officer (SEROCU)",
    "org": "Thames Valley Police",
-   "place": "See advert",
+   "place": "Thames Valley / South East",
    "pay": "See advert",
    "closes": "Closes 20 Dec 2026",
-   "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15774-Police-Constable-Intelligence-Development-Officer-SEROCU/en-GB"
+   "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15774-Police-Constable-Intelligence-Development-Officer-SEROCU/en-GB",
+   "pmin": 32255,
+   "pmax": 52015
   },
   {
    "cat": "police",
@@ -13436,10 +13040,12 @@
    "region": "se",
    "title": "Detective Sergeant – Covert Operations, 12-month maternity cover (SEROCU)",
    "org": "Thames Valley Police",
-   "place": "See advert",
-   "pay": "See advert",
+   "place": "Thames Valley / South East",
+   "pay": "National Payscale – see advert",
    "closes": "Closes 13 Dec 2026",
-   "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15732-EOI-Detective-Sergeant-Covert-Operations-12-Month-Maternity-Cover-SEROCU/en-GB"
+   "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15732-EOI-Detective-Sergeant-Covert-Operations-12-Month-Maternity-Cover-SEROCU/en-GB",
+   "pmin": 55443,
+   "pmax": 58175
   },
   {
    "cat": "police",
@@ -13458,7 +13064,7 @@
    "title": "Transferee – Luton Airport",
    "org": "Bedfordshire Police",
    "place": "Luton Airport",
-   "pay": "PC scale £32,255 – £52,015 (Home Office scale; see advert)",
+   "pay": "See advert – Home Office constable scale",
    "closes": "Closes 31 Dec 2026",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/1/pl/14/opp/5050-Transferee-Bedfordshire-Luton-Airport/en-GB",
    "pmin": 32255,
@@ -13477,10 +13083,12 @@
    "region": "east",
    "title": "ERSOU ROCU – PC/DC Regional Investigation Team (EIT)",
    "org": "Bedfordshire Police",
-   "place": "See advert",
+   "place": "Eastern Region",
    "pay": "See advert",
    "closes": "Closes 17 Dec 2026",
-   "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/1/pl/14/opp/5024-ERSOU-ROCU-PC-DC-Regional-Investigation-Team-EIT-Eligibility-Details-in-Advert/en-GB"
+   "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/1/pl/14/opp/5024-ERSOU-ROCU-PC-DC-Regional-Investigation-Team-EIT-Eligibility-Details-in-Advert/en-GB",
+   "pmin": 32255,
+   "pmax": 52015
   },
   {
    "cat": "police",
@@ -13497,7 +13105,9 @@
    "place": "Luton Airport",
    "pay": "See advert",
    "closes": "Closes 2 Dec 2026",
-   "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/1/pl/14/opp/4976-ERSOU-CTP-Police-Constable-Borders-Policing-Luton-Airport-Eligibility-Details-in-Advert/en-GB"
+   "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/1/pl/14/opp/4976-ERSOU-CTP-Police-Constable-Borders-Policing-Luton-Airport-Eligibility-Details-in-Advert/en-GB",
+   "pmin": 32255,
+   "pmax": 52015
   },
   {
    "cat": "police",
@@ -13622,8 +13232,8 @@
    "pmax": 52015,
    "title": "Transferee – Response Constables, Detective Constables & Specialist PVP Detectives",
    "org": "Cambridgeshire Constabulary",
-   "place": "Cambridgeshire (countywide)",
-   "pay": "£32,255 – £52,015 (national PC pay scale)",
+   "place": "Cambridgeshire",
+   "pay": "See advert – Home Office constable scale",
    "closes": "Closes 31 Dec 2026",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-14/brand-5/candidate/so/pm/1/pl/26/opp/4851-Cambridgeshire-Transferee-Response-Constables-Detective-Constables-Specialist-PVP-Detectives/en-GB"
   },
@@ -13639,10 +13249,1540 @@
    "pmax": 27204,
    "title": "Detention Officer – Cambridgeshire",
    "org": "Cambridgeshire Constabulary",
-   "place": "Milton (Cambridge) / Thorpe Wood, Peterborough",
+   "place": "Cambridgeshire",
    "pay": "£27,204 + weekend and shift allowances (approx. £7,000 a year extra)",
    "closes": "Closes 31 Jan 2027",
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-14/brand-5/candidate/so/pm/1/pl/26/opp/4076-Detention-Officer-Cambridgeshire/en-GB"
+  },
+  {
+   "cat": "police",
+   "nations": [
+    "eng"
+   ],
+   "region": "se",
+   "title": "PIP2 Investigator",
+   "org": "Thames Valley Police",
+   "place": "Thames Valley",
+   "pay": "See advert",
+   "closes": "Closes 13 Dec 2026",
+   "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15785-PIP2-Investigator/en-GB",
+   "ptype": "staff"
+  },
+  {
+   "cat": "police",
+   "nations": [
+    "eng"
+   ],
+   "region": "se",
+   "title": "Protective Security Manager (CTPSE)",
+   "org": "Thames Valley Police",
+   "place": "Thames Valley / South East",
+   "pay": "See advert",
+   "closes": "Closes 20 Dec 2026",
+   "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/15733-Protective-Security-Manager-CTPSE/en-GB",
+   "ptype": "staff"
+  },
+  {
+   "cat": "police",
+   "nations": [
+    "eng"
+   ],
+   "region": "se",
+   "title": "Force Intelligence Analyst",
+   "org": "Hampshire & Isle of Wight Constabulary",
+   "place": "Basingstoke",
+   "pay": "SO2 – see advert",
+   "closes": "Closes 13 Dec 2026",
+   "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/585-Force-Intelligence-Analyst-HIOWC585/en-GB",
+   "ptype": "staff"
+  },
+  {
+   "cat": "police",
+   "nations": [
+    "eng"
+   ],
+   "region": "se",
+   "title": "Mobile Enforcement Officer",
+   "org": "Hampshire & Isle of Wight Constabulary",
+   "place": "Lyndhurst",
+   "pay": "Scale 4b5 – see advert",
+   "closes": "Closes 27 Dec 2026",
+   "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/603-Mobile-Enforcement-Officer-HIOWC603/en-GB",
+   "ptype": "staff"
+  },
+  {
+   "cat": "police",
+   "nations": [
+    "eng"
+   ],
+   "region": "east",
+   "title": "Head of Operational Intelligence (ERSOU ROCU, PO5)",
+   "org": "Hertfordshire Constabulary",
+   "place": "Stevenage",
+   "pay": "See advert (PO5)",
+   "closes": "Closes 10 Jan 2027",
+   "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-4/brand-6/candidate/so/pm/1/pl/29/opp/4996-ERSOU-ROCU-Police-Staff-PO5-Head-of-Operational-Intelligence/en-GB",
+   "ptype": "staff"
+  },
+  {
+   "cat": "police",
+   "nations": [
+    "eng"
+   ],
+   "region": "east",
+   "title": "ERSOU CTP – Support Services Administration (SC4)",
+   "org": "Hertfordshire Constabulary",
+   "place": "Stevenage (agile)",
+   "pay": "See advert (SC4)",
+   "closes": "Closes 10 Dec 2026",
+   "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-4/brand-6/candidate/so/pm/1/pl/29/opp/4985-ERSOU-CTP-Police-Staff-SC4-Support-Services-Administration/en-GB",
+   "ptype": "staff"
+  },
+  {
+   "cat": "police",
+   "nations": [
+    "eng"
+   ],
+   "region": "east",
+   "title": "Victim and Witness Care Co-ordinator",
+   "org": "Cambridgeshire Constabulary",
+   "place": "Peterborough",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-14/brand-5/candidate/so/pm/1/pl/26/opp/5032-Victim-and-Witness-Care-Co-ordinator/en-GB",
+   "ptype": "staff"
+  },
+  {
+   "cat": "police",
+   "nations": [
+    "eng"
+   ],
+   "region": "east",
+   "title": "Uniform Stores Assistant",
+   "org": "Cambridgeshire Constabulary",
+   "place": "Huntingdon",
+   "pay": "See advert",
+   "closes": "Closes 13 Dec 2026",
+   "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-14/brand-5/candidate/so/pm/1/pl/26/opp/5058-Uniform-Stores-Assistant/en-GB",
+   "ptype": "staff"
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "se",
+   "pmin": 31008,
+   "title": "Police Community Support Officer (PCSO)",
+   "org": "Surrey Police",
+   "place": "Surrey",
+   "pay": "Starting salary up to £31,008 (see advert)",
+   "closes": "Open – see advert",
+   "url": "https://www.surrey.police.uk/police-forces/surrey-police/areas/careers/careers/pcso/"
+  },
+  {
+   "cat": "control",
+   "nations": [
+    "eng"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "se",
+   "pmin": 28372,
+   "pmax": 34850,
+   "title": "Contact Centre Officer (999/101) – expression of interest",
+   "org": "Surrey Police",
+   "place": "Surrey",
+   "pay": "£28,372 in training; £34,850 after training incl. £6,478 shift allowance",
+   "closes": "Register interest – see advert",
+   "url": "https://www.surrey.police.uk/police-forces/surrey-police/areas/careers/careers/contact-centre-officers/"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "Police Enquiry Officer (Front Counter Team)",
+   "org": "Devon & Cornwall Police",
+   "place": "Torquay",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/wid-6/candidate/so/pm/6/pl/1/opp/7899-Police-Enquiry-Officer-Front-Counter-Team/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "Police Enquiry Officer (Part time) (Front Counter Team)",
+   "org": "Devon & Cornwall Police",
+   "place": "Camborne",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/wid-6/candidate/so/pm/6/pl/1/opp/7894-Police-Enquiry-Officer-Part-time-Front-Counter-Team/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "Police Enquiry Officer (Part time) (Front Counter Team)",
+   "org": "Devon & Cornwall Police",
+   "place": "Torquay",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/wid-6/candidate/so/pm/6/pl/1/opp/7897-Police-Enquiry-Officer-Part-time-Front-Counter-Team/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "Police Enquiry Officer (Front Counter Team)",
+   "org": "Devon & Cornwall Police",
+   "place": "Plymouth (Charles Cross)",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/wid-6/candidate/so/pm/6/pl/1/opp/7896-Police-Enquiry-Officer-Front-Counter-Team/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "Warrants PNC Clerk",
+   "org": "Devon & Cornwall Police",
+   "place": "Plymouth (Crownhill)",
+   "pay": "See advert",
+   "closes": "Closes 22 Dec 2026",
+   "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/wid-6/candidate/so/pm/6/pl/1/opp/7918-Warrants-PNC-Clerk/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "Senior SME & Technical Expert (BSIT)",
+   "org": "Devon & Cornwall Police",
+   "place": "Exeter and Winfrith",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/wid-6/candidate/so/pm/6/pl/1/opp/7854-Senior-SME-Technical-Expert-BSIT/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "east",
+   "title": "Mobile Device Examiner - Digital Forensics Unit",
+   "org": "Norfolk Constabulary",
+   "place": "Norfolk",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2410-Mobile-Device-Examiner-Digital-Forensics-Unit/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "east",
+   "title": "Case Assistant - CJS Joint Business Support Team",
+   "org": "Norfolk Constabulary",
+   "place": "Norfolk and Suffolk",
+   "pay": "See advert",
+   "closes": "Closes 18 Dec 2026",
+   "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2492-Case-Assistant-CJS-Joint-Business-Support-Team/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "region": "east",
+   "title": "Special Constable - Suffolk Constabulary",
+   "org": "Suffolk Constabulary",
+   "place": "Suffolk",
+   "pay": "Volunteer – unpaid (expenses may be paid)",
+   "closes": "Closes 26 Feb 2027",
+   "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2514-Special-Constable-Suffolk-Constabulary/en-GB",
+   "ranks": [
+    "pc"
+   ],
+   "entry": "volunteer",
+   "hours": "flex"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "6522 Assistant HR Advisor",
+   "org": "Gloucestershire Constabulary",
+   "place": "Gloucestershire",
+   "pay": "See advert",
+   "closes": "Closes 13 Dec 2026",
+   "url": "https://gloucestershireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/15/opp/1297-6522-Assistant-HR-Advisor/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "VIPER chaperone Volunteer - Various locations",
+   "org": "Avon and Somerset Police",
+   "place": "Various locations",
+   "pay": "Volunteer – unpaid (expenses may be paid)",
+   "closes": "Closes 4 Dec 2026",
+   "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/8391-VIPER-chaperone-Volunteer-Various-locations/en-GB",
+   "entry": "volunteer",
+   "hours": "flex"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "Police Lawyer - Hybrid Working",
+   "org": "Avon and Somerset Police",
+   "place": "Avon and Somerset",
+   "pay": "See advert",
+   "closes": "Closes 22 Dec 2026",
+   "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/8413-Police-Lawyer-Hybrid-Working/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "sw",
+   "title": "Facilities Helpdesk Coordinator",
+   "org": "Wiltshire Police",
+   "place": "Wiltshire",
+   "pay": "See advert",
+   "closes": "Closes 28 Dec 2026",
+   "url": "https://wiltshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/2606-Facilities-Helpdesk-Coordinator/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "ps",
+    "ci",
+    "supt"
+   ],
+   "routes": [
+    "transferee"
+   ],
+   "region": "ne",
+   "title": "Promotion Opportunities – External Applicants (Sergeant to Chief Superintendent)",
+   "org": "Northumbria Police",
+   "place": "Forcewide",
+   "pay": "See advert",
+   "closes": "Open – see advert",
+   "url": "https://careers.northumbria.police.uk/jobs/promotion-opportunities-external-applicants/"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "entry": "volunteer",
+   "hours": "flex",
+   "region": "ne",
+   "title": "Register your Interest – Volunteering with Northumbria Police",
+   "org": "Northumbria Police",
+   "place": "Forcewide",
+   "pay": "Volunteer – unpaid (expenses may be paid)",
+   "closes": "Register interest – see advert",
+   "url": "https://careers.northumbria.police.uk/jobs/register-your-interest-volunteering-with-northumbria-police/"
+  },
+  {
+   "cat": "ambulance",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [
+    "hca"
+   ],
+   "jroles": [],
+   "areas": [],
+   "region": "nw",
+   "title": "Healthcare Assistant – HMP Garth (prison healthcare)",
+   "org": "Practice Plus Group – Health in Justice",
+   "place": "HMP Garth, Lancashire",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://apply.practiceplushij.com/vacancies/16032/healthcare-assistant.html",
+   "hours": "shift",
+   "pmin": 25557,
+   "pmax": 29723
+  },
+  {
+   "cat": "ambulance",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [
+    "hca"
+   ],
+   "jroles": [],
+   "areas": [],
+   "region": "mid",
+   "title": "Healthcare Assistant – HMP Onley (prison healthcare)",
+   "org": "Practice Plus Group – Health in Justice",
+   "place": "HMP Onley, Warwickshire",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://apply.practiceplushij.com/vacancies/16031/healthcare-assistant.html",
+   "hours": "shift"
+  },
+  {
+   "cat": "ambulance",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [
+    "hca"
+   ],
+   "jroles": [],
+   "areas": [],
+   "region": "mid",
+   "title": "Healthcare Assistant – HMP Featherstone (prison healthcare)",
+   "org": "Practice Plus Group – Health in Justice",
+   "place": "HMP Featherstone, Staffordshire",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://apply.practiceplushij.com/vacancies/16021/healthcare-assistant.html",
+   "hours": "shift"
+  },
+  {
+   "cat": "ambulance",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [
+    "nurse"
+   ],
+   "jroles": [],
+   "areas": [],
+   "region": "nw",
+   "title": "Bank Mental Health Nurse – HMP Garth (prison healthcare)",
+   "org": "Practice Plus Group – Health in Justice",
+   "place": "HMP Garth, Lancashire",
+   "pay": "See advert",
+   "closes": "Closes 4 Dec 2026",
+   "url": "https://apply.practiceplushij.com/vacancies/16042/bank-mental-health-nurse.html",
+   "hours": "flex"
+  },
+  {
+   "cat": "ambulance",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [
+    "nurse"
+   ],
+   "jroles": [],
+   "areas": [],
+   "region": "nw",
+   "title": "Bank Primary Care Nurse – HMP Thorn Cross (prison healthcare)",
+   "org": "Practice Plus Group – Health in Justice",
+   "place": "HMP Thorn Cross, Cheshire",
+   "pay": "See advert",
+   "closes": "Closes 9 Dec 2026",
+   "url": "https://apply.practiceplushij.com/vacancies/16022/bank-primary-care-nurse.html",
+   "hours": "flex"
+  },
+  {
+   "cat": "ambulance",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [
+    "nurse"
+   ],
+   "jroles": [],
+   "areas": [],
+   "region": "lon",
+   "title": "Mental Health Clinical Lead – HMP Belmarsh (prison healthcare)",
+   "org": "Practice Plus Group – Health in Justice",
+   "place": "HMP Belmarsh, London",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://apply.practiceplushij.com/vacancies/15976/mental-health-clinical-lead.html",
+   "hours": "shift"
+  },
+  {
+   "cat": "ambulance",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [
+    "nurse"
+   ],
+   "jroles": [],
+   "areas": [],
+   "region": "lon",
+   "title": "Mental Health Clinical Lead – HMP Belmarsh (2nd post) (prison healthcare)",
+   "org": "Practice Plus Group – Health in Justice",
+   "place": "HMP Belmarsh, London",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://apply.practiceplushij.com/vacancies/15962/mental-health-clinical-lead.html",
+   "hours": "shift"
+  },
+  {
+   "cat": "ambulance",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [
+    "hca",
+    "eca"
+   ],
+   "jroles": [],
+   "areas": [],
+   "entry": "volunteer",
+   "hours": "flex",
+   "region": "east",
+   "title": "Community First Responder (volunteer)",
+   "org": "East of England Ambulance Service NHS Trust",
+   "place": "East of England (areas with existing CFR groups)",
+   "pay": "Volunteer – unpaid (expenses may be paid)",
+   "closes": "Register interest – see advert",
+   "url": "https://www.eastamb.nhs.uk/join-the-team/volunteering-and-volunteers/community-first-responders"
+  },
+  {
+   "cat": "ambulance",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [
+    "hca",
+    "eca"
+   ],
+   "jroles": [],
+   "areas": [],
+   "entry": "volunteer",
+   "hours": "flex",
+   "region": "lon",
+   "title": "Community First Responder (volunteer)",
+   "org": "London Ambulance Service NHS Trust",
+   "place": "London",
+   "pay": "Volunteer – unpaid (expenses may be paid)",
+   "closes": "Register interest – see advert",
+   "url": "https://www.londonambulance.nhs.uk/working-for-us/volunteering-with-us/community-first-responders/"
+  },
+  {
+   "cat": "fire",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [],
+   "jroles": [],
+   "areas": [],
+   "entry": "oncall",
+   "hours": "oncall",
+   "region": "nw",
+   "title": "On-Call Firefighter – Holmes Chapel, Malpas, Nantwich, Penketh, Poynton, Tarporley",
+   "org": "Cheshire Fire and Rescue Service",
+   "place": "Cheshire",
+   "pay": "On-call retaining fee plus hourly rates – see advert",
+   "closes": "Open – see advert",
+   "url": "https://www.cheshirefire.gov.uk/jobs/current-vacancies/on-call-firefighters"
+  },
+  {
+   "cat": "fire",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [],
+   "routes": [],
+   "skills": [],
+   "jroles": [],
+   "areas": [],
+   "entry": "oncall",
+   "hours": "oncall",
+   "region": "mid",
+   "title": "On-Call Firefighter – register interest",
+   "org": "Hereford & Worcester Fire and Rescue Service",
+   "place": "Herefordshire and Worcestershire",
+   "pay": "On-call retaining fee plus hourly rates – see advert",
+   "closes": "Register interest – see advert",
+   "url": "https://www.hwfire.org.uk/careers/on-call-firefighter/"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "security",
+    "investigation"
+   ],
+   "region": "sco",
+   "title": "Licensing Standards Officer (Regulatory Services) (second post)",
+   "org": "Argyll & Bute Council",
+   "place": "Argyll and Bute",
+   "pay": "£32,556 – £34,856",
+   "closes": "Closes 9 Dec 2026",
+   "url": "https://myjobscotland.gov.uk/councils/argyll-bute-council/jobs/licensing-standards-officer-regulatory-services-498359",
+   "pmin": 32556,
+   "pmax": 34856
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "safety"
+   ],
+   "region": "sco",
+   "title": "Safety & Wellbeing Assistant (REQ07189)",
+   "org": "North Lanarkshire Council",
+   "place": "North Lanarkshire",
+   "pay": "£31,923 – £34,307",
+   "closes": "Closes 14 Dec 2026",
+   "url": "https://myjobscotland.gov.uk/councils/north-lanarkshire-council/jobs/safety-wellbeing-assistant-req07189-498954",
+   "pmin": 31923,
+   "pmax": 34307
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "safety",
+    "investigation"
+   ],
+   "region": "sco",
+   "title": "Trainee Technical Officer (Food Safety) – Fixed Term (2 posts)",
+   "org": "Glasgow City Council",
+   "place": "Glasgow",
+   "pay": "£26,031 – £27,681",
+   "closes": "Closes 13 Dec 2026",
+   "url": "https://myjobscotland.gov.uk/councils/glasgow/jobs/trainee-technical-officer-food-safety-fixed-term-2-posts-498589",
+   "pmin": 26031,
+   "pmax": 27681
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "safety",
+    "investigation"
+   ],
+   "region": "sco",
+   "title": "Environmental Health Officer – Endrick House (102596)",
+   "org": "Stirling Council",
+   "place": "Stirling",
+   "pay": "£47,976 – £50,865",
+   "closes": "Closes 2 Dec 2026",
+   "url": "https://myjobscotland.gov.uk/councils/stirling-council/jobs/environmental-health-officer-endrick-house-102596-497412",
+   "pmin": 47976,
+   "pmax": 50865
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "supervisor",
+    "investigation"
+   ],
+   "region": "sco",
+   "title": "Team Leader Community Enforcement",
+   "org": "Angus Council",
+   "place": "Angus",
+   "pay": "£53,489 – £57,590",
+   "closes": "Closes 6 Dec 2026",
+   "url": "https://myjobscotland.gov.uk/councils/angus-council/jobs/team-leader-community-enforcement-497279",
+   "pmin": 53489,
+   "pmax": 57590
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "planning",
+    "management"
+   ],
+   "region": "sco",
+   "title": "Night-Time Economy Coordinator",
+   "org": "City of Edinburgh Council",
+   "place": "Waverley Court, Edinburgh",
+   "pay": "£56,392 – £67,457",
+   "closes": "Closes 11 Dec 2026",
+   "url": "https://myjobscotland.gov.uk/councils/city-edinburgh-council/jobs/night-time-economy-coordinator-waverley-court-498704",
+   "pmin": 56392,
+   "pmax": 67457
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "safety"
+   ],
+   "region": "sco",
+   "title": "Health and Safety Advisor",
+   "org": "River Clyde Homes",
+   "place": "Inverclyde",
+   "pay": "£43,986",
+   "closes": "Closes 2 Dec 2026",
+   "url": "https://myjobscotland.gov.uk/organisations/river-clyde-homes/jobs/health-and-safety-advisor-457747",
+   "pmin": 43986,
+   "pmax": 43986
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "safety",
+    "management"
+   ],
+   "region": "sco",
+   "title": "Head of Health & Safety",
+   "org": "Alzheimer Scotland",
+   "place": "Scotland",
+   "pay": "£48,361 – £52,978",
+   "closes": "Closes 7 Dec 2026",
+   "url": "https://myjobscotland.gov.uk/adult-care/alzheimer-scotland/jobs/head-health-safety-496029",
+   "pmin": 48361,
+   "pmax": 52978
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "investigation"
+   ],
+   "region": "mid",
+   "title": "Animal Welfare Licensing Officer, Regulation and Enforcement",
+   "org": "Birmingham City Council",
+   "place": "Birmingham",
+   "pay": "£36,581 – £45,529 (Grade C, consultation grade)",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://www.wmjobs.co.uk/job/283783/animal-welfare-licensing-officer-regulation-and-enforcement/?TrackID=10",
+   "pmin": 36581,
+   "pmax": 45529
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "retail",
+    "management"
+   ],
+   "region": "ne",
+   "title": "Store Manager – Convenience (Harrogate)",
+   "org": "Morrisons",
+   "place": "King Edward Drive, Harrogate",
+   "pay": "Competitive salary plus benefits – see advert",
+   "closes": "Closes 23 Dec 2026",
+   "url": "https://www.morrisons.jobs/jobs/store-manager-convenience-in-harrogate.2927"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "wal"
+   ],
+   "hours": "shift",
+   "entry": "new",
+   "region": "wal",
+   "title": "Police Community Support Officer (PCSO) - Bangor and Rhyl",
+   "org": "British Transport Police",
+   "place": "Bangor and Rhyl, North Wales",
+   "pay": "£29,483.96 per year plus shift allowance of up to 20%",
+   "pmin": 29484,
+   "pmax": 29484,
+   "closes": "Closes 30 Dec 2026",
+   "url": "https://vacancies.btp.police.uk/jobs/job/Police-Community-Support-Officer-Bangor-and-Rhyl/1773"
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "dc"
+   ],
+   "routes": [
+    "transferee",
+    "rejoiner"
+   ],
+   "hours": "shift",
+   "region": "lon",
+   "title": "Transferee and Re-Joiner Detective Constables - London",
+   "org": "British Transport Police",
+   "place": "London",
+   "pay": "Matched to current/previous police salary plus London Weighting and London Allowance (BTP constable scale – see advert)",
+   "closes": "Closes 13 Dec 2026",
+   "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Detective-Constables-London/1732"
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "hours": "shift",
+   "region": "se",
+   "title": "NEOF - PC Tactical Firearms Unit AFO CT",
+   "org": "Ministry of Defence Police",
+   "place": "AWE Group, Berkshire",
+   "pay": "£39,327 to £55,518, depending on location, allowance and experience",
+   "pmin": 39327,
+   "pmax": 55518,
+   "closes": "Register interest – see advert",
+   "url": "https://www.mod.police.uk/careers/current-opportunities/neof-pc-tactical-firearms-unit-officer/",
+   "routes": [
+    "transferee"
+   ]
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "hours": "shift",
+   "region": "se",
+   "title": "NEOF - PC Special Escort Group AFO CT",
+   "org": "Ministry of Defence Police",
+   "place": "AWE Aldermaston, Berkshire",
+   "pay": "£41,327 to £57,518, depending on allowances",
+   "pmin": 41327,
+   "pmax": 57518,
+   "closes": "Register interest – see advert",
+   "url": "https://www.mod.police.uk/careers/current-opportunities/neof-pc-special-escort-group-officer/",
+   "routes": [
+    "transferee"
+   ]
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng",
+    "sco"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "hours": "shift",
+   "region": "sco|se|sw",
+   "title": "NEOF - PC Marine Unit AFO CT",
+   "org": "Ministry of Defence Police",
+   "place": "HMNB Clyde, Portsmouth and Devonport",
+   "pay": "£33,222 to £49,413, depending on allowances",
+   "pmin": 33222,
+   "pmax": 49413,
+   "closes": "Register interest – see advert",
+   "url": "https://www.mod.police.uk/careers/current-opportunities/neof-pc-marine-unit-officer/",
+   "routes": [
+    "transferee"
+   ]
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng",
+    "sco"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "hours": "shift",
+   "region": "uk",
+   "title": "NEOF - PC National Firearms Instructor",
+   "org": "Ministry of Defence Police",
+   "place": "Sites across England and Scotland",
+   "pay": "£33,222 to £55,413, depending on location and allowances",
+   "pmin": 33222,
+   "pmax": 55413,
+   "closes": "Register interest – see advert",
+   "url": "https://www.mod.police.uk/careers/current-opportunities/neof-pc-national-firearms-instructor/",
+   "routes": [
+    "transferee"
+   ]
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "hours": "shift",
+   "region": "east",
+   "title": "NEOF - PC Operational Support Unit Officer",
+   "org": "Ministry of Defence Police",
+   "place": "RAF Wyton, Cambridgeshire",
+   "pay": "£30,643 to £49,413, depending on experience and allowances",
+   "pmin": 30643,
+   "pmax": 49413,
+   "closes": "Register interest – see advert",
+   "url": "https://www.mod.police.uk/careers/current-opportunities/neof-pc-operational-support-unit-officer/",
+   "routes": [
+    "transferee"
+   ]
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "hours": "shift",
+   "region": "se",
+   "title": "New Recruit - PC Tactical Firearms Unit AFO CT",
+   "org": "Ministry of Defence Police",
+   "place": "AWE Group, Berkshire",
+   "pay": "£36,748 - £55,518, depending on location and allowances",
+   "pmin": 36748,
+   "pmax": 55518,
+   "closes": "Register interest – see advert",
+   "url": "https://www.mod.police.uk/careers/current-opportunities/new-recruit-pc-tactical-firearms-unit-officer/",
+   "entry": "new"
+  },
+  {
+   "cat": "police",
+   "org": "Greater Manchester Police",
+   "region": "nw",
+   "title": "CTPNW Data Engineer (Grade H/J) – Data Science Unit",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 3 Jan 2027",
+   "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/984-CTPNW-Data-Engineer-Grade-H-J-Data-Science-Unit-984/en-GB",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ]
+  },
+  {
+   "cat": "police",
+   "org": "Greater Manchester Police",
+   "region": "nw",
+   "title": "CTPNW Ports Officer – Constable – Borders Unit",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 4 Jan 2027",
+   "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/980-CTPNW-Ports-Officer-Constable-Borders-Unit-980/en-GB",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "routes": [
+    "transferee"
+   ],
+   "hours": "shift"
+  },
+  {
+   "cat": "police",
+   "org": "Gwent Police",
+   "region": "wal",
+   "title": "Station Enquiry Officer – Newport Central",
+   "place": "Newport",
+   "pay": "See advert",
+   "closes": "Closes 17 Dec 2026",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-11/brand-3/candidate/so/pm/6/pl/16/opp/10166-Station-Enquiry-Officer-Newport-Central/en-GB",
+   "ptype": "staff",
+   "nations": [
+    "wal"
+   ]
+  },
+  {
+   "cat": "police",
+   "org": "South Wales Police",
+   "region": "wal",
+   "title": "Regional Intelligence Researcher",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-3/candidate/so/pm/6/pl/15/opp/10143-Regional-Intelligence-Researcher/en-GB",
+   "ptype": "staff",
+   "nations": [
+    "wal"
+   ]
+  },
+  {
+   "cat": "police",
+   "org": "North Wales Police",
+   "region": "wal",
+   "title": "Recruitment Administrator",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 17 Dec 2026",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/10185-Recruitment-Administrator/en-GB",
+   "ptype": "staff",
+   "nations": [
+    "wal"
+   ]
+  },
+  {
+   "cat": "police",
+   "org": "Dyfed-Powys Police",
+   "region": "wal",
+   "title": "Police Constable Entry Programme (PCEP) – North Powys",
+   "place": "North Powys",
+   "pay": "See advert",
+   "closes": "Closes 21 Dec 2026",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-3/wid-1/candidate/so/pm/6/pl/17/opp/10173-Police-Constable-Entry-Programme-PCEP-North-Powys/en-GB",
+   "ptype": "officer",
+   "nations": [
+    "wal"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "entry": "new",
+   "hours": "shift"
+  },
+  {
+   "cat": "police",
+   "org": "Lancashire Constabulary",
+   "region": "nw",
+   "title": "CTPNW Counter Terrorism Case Officer (CTCO) Police Constable",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 8 Jan 2027",
+   "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/candidate/so/pm/6/pl/1/opp/7900-P26-146-CTPNW-Counter-Terrorism-Case-Officer-CTCO-Police-Constable/en-GB",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "routes": [
+    "transferee"
+   ],
+   "hours": "shift"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "mid",
+   "title": "Digital Forensic Investigator",
+   "org": "Lincolnshire Police",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 18 Dec 2026",
+   "url": "https://lincs-police.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/356-Digital-Forensic-Investigator/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "mid",
+   "title": "Triage Technician (Digital Forensics Unit)",
+   "org": "Lincolnshire Police",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 18 Dec 2026",
+   "url": "https://lincs-police.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/345-Triage-Technician-Digital-Forensics-Unit/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "mid",
+   "title": "Solicitor",
+   "org": "Derbyshire Constabulary",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10027-Solicitor/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "mid",
+   "title": "Welfare & Logistical Support Volunteer",
+   "org": "Derbyshire Constabulary",
+   "place": "See advert",
+   "pay": "Volunteer – unpaid (expenses may be paid)",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10296-Welfare-Logistical-Support-Volunteer/en-GB",
+   "entry": "volunteer",
+   "hours": "flex"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "mid",
+   "title": "Victim and Witness Care Officer",
+   "org": "West Mercia Police",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6174-Victim-and-Witness-Care-Officer/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "mid",
+   "title": "Victim and Witness Care Officer (part time)",
+   "org": "West Mercia Police",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6175-Victim-and-Witness-Care-Officer-Part-time/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "mid",
+   "title": "Police Staff Investigator (PSI) – PIP level 2 – Permanent",
+   "org": "West Mercia Police",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 1 Feb 2027",
+   "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6131-Police-Staff-Investigator-PSI-PIP-level-2-Permanent-contract/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "eng"
+   ],
+   "region": "mid",
+   "title": "Police Staff Investigator (PSI) – PIP Level 2 – FTC 3 years",
+   "org": "West Mercia Police",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 1 Feb 2027",
+   "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6086-Police-Staff-Investigator-PSI-PIP-Level-2-FTC-3-years/en-GB"
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "region": "mid",
+   "title": "Transferee PC – National Firearms Instructor – Hindlip",
+   "org": "West Mercia Police",
+   "place": "See advert",
+   "pay": "See advert",
+   "closes": "Closes 28 Feb 2027",
+   "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6049-Transferee-PC-National-Firearms-Instructor-Hindlip/en-GB",
+   "ranks": [
+    "pc"
+   ],
+   "routes": [
+    "transferee"
+   ],
+   "hours": "shift"
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "dc"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "ne",
+   "title": "Student Officer – PCEP Detective (December Campaign)",
+   "org": "Humberside Police",
+   "place": "Force-wide, Humberside",
+   "pay": "See advert (Student Police Constable – national scale from £32,255)",
+   "closes": "Closes 20 Dec 2026",
+   "url": "https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/wid-2/candidate/so/pm/6/pl/1/opp/10353-Student-Officer-PCEP-Detective-December-Campaign/en-GB",
+   "pmin": 32255,
+   "pmax": 52015
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "pc"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "ne",
+   "title": "Student Officer – PCEP Uniform (December Campaign)",
+   "org": "Humberside Police",
+   "place": "Force-wide, Humberside",
+   "pay": "See advert (Student Police Constable – national scale from £32,255)",
+   "closes": "Closes 20 Dec 2026",
+   "url": "https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/wid-2/candidate/so/pm/6/pl/1/opp/10354-Student-Officer-PCEP-Uniform-December-Campaign/en-GB",
+   "pmin": 32255,
+   "pmax": 52015
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "transport"
+   ],
+   "region": "ne",
+   "title": "Heavy Vehicle Technician (Emergency Services Fleet Management, Humberside)",
+   "org": "Emergency Services Fleet Management (Humberside) Limited",
+   "place": "Melton, East Yorkshire",
+   "pay": "£30,309 – £34,977 (on-target earnings about £41,000 – £45,000 incl. on-call)",
+   "closes": "Closes 11 Dec 2026",
+   "url": "https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/wid-2/candidate/so/pm/6/pl/1/opp/10351-ESFM-Heavy-Vehicle-Technician/en-GB",
+   "pmin": 30309,
+   "pmax": 34977
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "sco"
+   ],
+   "region": "sco",
+   "title": "Product Lead (Body Worn Video)",
+   "org": "Police Scotland",
+   "place": "Flexible",
+   "pay": "£66,234 – £75,265",
+   "closes": "Closes 11 Dec 2026",
+   "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5816-Product-Lead/en-GB",
+   "pmin": 66234,
+   "pmax": 75265
+  },
+  {
+   "cat": "police",
+   "ptype": "staff",
+   "nations": [
+    "sco"
+   ],
+   "region": "sco",
+   "title": "Youth Crime Co-ordinator",
+   "org": "Police Scotland",
+   "place": "Aberdeen Marischal College",
+   "pay": "£32,542",
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5833-Youth-Crime-Co-ordinator/en-GB",
+   "pmin": 32542,
+   "pmax": 32542
+  },
+  {
+   "cat": "police",
+   "ptype": "officer",
+   "nations": [
+    "eng"
+   ],
+   "ranks": [
+    "pc",
+    "ps"
+   ],
+   "routes": [
+    "transferee"
+   ],
+   "hours": "shift",
+   "region": "se",
+   "title": "Police Officer Transferees (Constable and Sergeant)",
+   "org": "Surrey Police",
+   "place": "Surrey",
+   "pay": "PC £32,255 – £52,015; Sergeant £55,443 – £58,175 (Home Office scales – see advert)",
+   "closes": "Open – see force website",
+   "url": "https://www.surrey.police.uk/police-forces/surrey-police/areas/careers/careers/detective-and-pc-transferees-and-re-joiners/transfer-to-surrey-police/",
+   "pmin": 32255,
+   "pmax": 58175
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "prison"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "sw",
+   "pmin": 34928,
+   "pmax": 39334,
+   "title": "Prison Officer – HMP Exeter",
+   "org": "HM Prison & Probation Service",
+   "place": "Exeter",
+   "pay": "£36,816 (39-hour week incl. 20% unsocial hours; £34,928 at 37 hrs to £39,334 at 41 hrs)",
+   "closes": "Closes 10 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/Exeter-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Exeter/21312"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "prison"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "east",
+   "pmin": 34928,
+   "pmax": 39334,
+   "title": "Prison Officer – HMP Wayland",
+   "org": "HM Prison & Probation Service",
+   "place": "Thetford, Norfolk",
+   "pay": "£36,816 (39-hour week incl. 20% unsocial hours; £34,928 at 37 hrs to £39,334 at 41 hrs)",
+   "closes": "Closes 3 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/Wayland-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Wayland/20620"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "prison"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "se",
+   "pmin": 38428,
+   "pmax": 42834,
+   "title": "Prison Officer – HMP Elmley",
+   "org": "HM Prison & Probation Service",
+   "place": "Sheerness, Kent",
+   "pay": "£40,316 (39-hour week incl. 20% unsocial hours; £38,428 at 37 hrs to £42,834 at 41 hrs)",
+   "closes": "Closes 24 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/Sittingbourne-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Elmley/20530"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "prison"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "se",
+   "pmin": 38428,
+   "pmax": 42834,
+   "title": "Prison Officer – HMP Bullingdon",
+   "org": "HM Prison & Probation Service",
+   "place": "Bicester, Oxfordshire",
+   "pay": "£40,316 (39-hour week incl. 20% unsocial hours; £38,428 at 37 hrs to £42,834 at 41 hrs)",
+   "closes": "Closes 24 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/Bicester-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Bullingdon/20523"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "prison"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "se",
+   "pmin": 36928,
+   "pmax": 41334,
+   "title": "Prison Officer – HMP Send",
+   "org": "HM Prison & Probation Service",
+   "place": "Woking, Surrey",
+   "pay": "£38,816 (39-hour week incl. 20% unsocial hours; £36,928 at 37 hrs to £41,334 at 41 hrs)",
+   "closes": "Closes 10 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/Woking-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202609-Prison-Officer-HMP-Send/21986"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "prison"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "mid",
+   "pmin": 36928,
+   "pmax": 36928,
+   "title": "Prison Officer – HMP Lincoln Futures (Highpoint then Lincoln)",
+   "org": "HM Prison & Probation Service",
+   "place": "HMP Highpoint, then HMP Lincoln",
+   "pay": "£36,928 (37-hour week incl. unsocial hours allowance)",
+   "closes": "Closes 10 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/United-Kingdom-of-Great-Britain-and-Northern-Ireland-202610-Prison-Officer-HMP-Lincoln-Futures/23264"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "prison"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "east|ne",
+   "pmin": 34928,
+   "pmax": 34928,
+   "title": "Prison Officer – HMP Leeds Futures (Whitemoor then Leeds)",
+   "org": "HM Prison & Probation Service",
+   "place": "HMP Whitemoor, then HMP Leeds",
+   "pay": "£34,928 (37-hour week incl. unsocial hours allowance)",
+   "closes": "Closes 10 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/United-Kingdom-of-Great-Britain-and-Northern-Ireland-202610-Prison-Officer-HMP-Leeds-Futures/23262"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "prison"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "uk",
+   "pmin": 34928,
+   "pmax": 40840,
+   "title": "Prison Officer (Women's Prisons) – Advance into Justice",
+   "org": "HM Prison & Probation Service",
+   "place": "Various women's prisons",
+   "pay": "£34,928 (37 hours incl. unsocial hours allowance); £36,928 at HMP Send; £40,840 at HMP Downview",
+   "closes": "Closes 3 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/United-Kingdom-of-Great-Britain-and-Northern-Ireland-20668-Prison-Officer-Womens-Prisons-Advance-into-Justice/20668"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "probation"
+   ],
+   "region": "ne",
+   "pmin": 28064,
+   "pmax": 33549,
+   "title": "Probation Services Officer – Redcar, Cleveland and Middlesbrough",
+   "org": "Ministry of Justice",
+   "place": "Middlesbrough",
+   "pay": "£28,064 – £33,549 (new entrants normally start at £28,064)",
+   "closes": "Closes 21 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/24853-Probation-Services-Officer-Redcar-Cleveland-and-Middlesbrough/24853"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "probation"
+   ],
+   "region": "east",
+   "pmin": 28064,
+   "pmax": 33549,
+   "title": "Probation Services Officer – Hertfordshire",
+   "org": "Ministry of Justice",
+   "place": "Hertfordshire (Cheshunt, St Albans, Stevenage, Watford)",
+   "pay": "£28,064 – £33,549 (new entrants normally start at £28,064)",
+   "closes": "Closes 29 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/24830-Probation-Services-Officer-Hertfordshire-East-of-England/24830"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "probation"
+   ],
+   "region": "nw",
+   "pmin": 28064,
+   "pmax": 33549,
+   "title": "Residential Worker – Bowling Green Approved Premises, Carlisle",
+   "org": "Ministry of Justice",
+   "place": "Carlisle",
+   "pay": "£28,064 – £33,549 pro-rata",
+   "closes": "Closes 16 Dec 2026",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/24856-Residential-Worker-Bowling-Green-Approved-Premises-Carlisle-Annualised-Hours-Working-Pattern/24856"
+  },
+  {
+   "cat": "justice",
+   "jroles": [
+    "youth"
+   ],
+   "entry": "new",
+   "hours": "shift",
+   "region": "lon|mid|ne",
+   "pmin": 31150,
+   "pmax": 45446,
+   "title": "Youth Justice Worker Returners Scheme",
+   "org": "HM Prison & Probation Service",
+   "place": "HMP Feltham, HMP Werrington or HMP Wetherby",
+   "pay": "£31,150 – £45,446 depending on band and establishment (e.g. £36,150 at 37 hrs Werrington/Wetherby band 3; £40,199 Feltham band 3)",
+   "closes": "Closes 7 Jan 2027",
+   "url": "https://jobs.justice.gov.uk/careers/JobDetail/United-Kingdom-of-Great-Britain-and-Northern-Ireland-22976-Youth-Justice-Worker-Returners-Scheme/22976"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations"
+   ],
+   "region": "sco",
+   "title": "Equipment Support Operative",
+   "org": "Scottish Fire and Rescue Service",
+   "place": "West Asset Resource Centre, Cambuslang",
+   "pay": "£36,754 – £38,592",
+   "pmin": 36754,
+   "pmax": 38592,
+   "closes": "Closes 15 Dec 2026",
+   "url": "https://myjobscotland.gov.uk/emergency-services/scottish-fire-and-rescue-service/jobs/equipment-support-operative-497837"
   }
  ]
 }
