@@ -179,6 +179,21 @@
   .dod-box .row b{text-align:right}
   .verdict{color:#38D977}
 
+  /* ── In The Fridge partner promo (cross-promo, not a deal card) ── */
+  .itf-steps{list-style:none;margin:18px 0 0;padding:0}
+  .itf-steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.11);font-size:15px;font-weight:500}
+  .itf-steps li:last-child{border-bottom:0}
+  .itf-steps .n{background:var(--amber);color:#052A45;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0;margin-top:1px}
+  .itf-steps b{display:block;font-size:15.5px}
+  .itf-steps .step-txt{color:#C9DBF7;font-size:14px}
+  .itf-code{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px}
+  .itf-code-label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8FA9D4;margin-bottom:2px}
+  .itf-code code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;font-weight:800;letter-spacing:.06em;color:#fff}
+  .itf-copy{background:var(--amber);color:#052A45;border:0;border-radius:10px;padding:11px 15px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;min-height:44px}
+  .itf-cta{width:100%;justify-content:center;margin-top:12px}
+  .itf-fine{font-size:12.5px;color:#8FA9D4;margin:12px 2px 0;line-height:1.5;text-align:center}
+  @media(max-width:760px){.itf-code code{font-size:21px}}
+
   /* ── Compare ── */
   .compare{display:grid;grid-template-columns:1fr 1fr;gap:15px}
   @media(max-width:700px){.compare{grid-template-columns:1fr}}
@@ -457,6 +472,53 @@
       </div>
     </div>
   </section>
+
+  <!-- In The Fridge x Triple 9 — partner cross-promo (NOT a deal card) -->
+  <section id="itf-promo">
+    <div class="dod itf">
+      <div>
+        <span class="tag">★ Partner perk</span>
+        <h3>Exclusive for Triple 9: 10 free credits at In The Fridge</h3>
+        <p>In The Fridge turns what's in your fridge into proper recipes — and you already get 4 free searches a day. This one's on us: 10 extra credits, just for being Triple 9.</p>
+        <ol class="itf-steps">
+          <li><span class="n">1</span><div><b>Go to inthefridge.co.uk</b><span class="step-txt">Sign in with your email magic link.</span></div></li>
+          <li><span class="n">2</span><div><b>Tap your credit balance</b><span class="step-txt">It's at the top of the page — that opens the Top up panel.</span></div></li>
+          <li><span class="n">3</span><div><b>Enter the code and tap Claim</b><span class="step-txt">10 credits land straight on your account.</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <div class="itf-code" role="group" aria-label="Your exclusive code">
+          <div>
+            <span class="itf-code-label">Your code</span>
+            <code id="itfCode">T9C-FRIDGE</code>
+          </div>
+          <button class="itf-copy" type="button" id="itfCopyBtn">Copy code</button>
+        </div>
+        <a class="btn btn-primary itf-cta" href="https://inthefridge.co.uk" target="_blank" rel="noopener">Claim 10 free credits →</a>
+        <p class="itf-fine">One redemption per account. No card, no catch — just dinner sorted.</p>
+      </div>
+    </div>
+  </section>
+  <script>
+  /* In The Fridge code — tap to copy (self-contained, no other page code needed) */
+  (function(){
+    var b=document.getElementById('itfCopyBtn');
+    if(!b) return;
+    b.addEventListener('click',function(){
+      var code='T9C-FRIDGE';
+      function done(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent='Copy code'; },2000); }
+      function fallback(){
+        var t=document.createElement('textarea'); t.value=code;
+        document.body.appendChild(t); t.select();
+        try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(t);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(done,fallback);
+      } else { fallback(); }
+    });
+  })();
+  </script>
 
   <!-- Telegram alerts -->
   <section id="telegram">
