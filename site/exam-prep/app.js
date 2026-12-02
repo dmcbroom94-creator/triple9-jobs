@@ -255,6 +255,20 @@
   }
   function canAnswer() { return licenseStatus() === 'active' || state.freeUsed < FREE_LIMIT; }
   function freeRemaining() { return licenseStatus() === 'active' ? Infinity : Math.max(0, FREE_LIMIT - state.freeUsed); }
+  /* Free-sample session size (Dan, 2 Dec 2026): a free user gets at most
+     their remaining free questions in any one quiz / mock / review
+     session — the 5 free questions are a complete sample with full
+     results, then the licence prompt. Paid users are unaffected. */
+  function sessionLimit(n) { return Math.min(n, freeRemaining()); }
+  /* Effective mock setup for this user: the chosen setup, capped to the
+     free allowance for free users, with the time limit scaled in
+     proportion (5-minute floor) so a 5-question sample still feels like
+     a timed mock. Paid users get the setup exactly as chosen. */
+  function effectiveMockSetup(setup) {
+    var n = Math.min(setup.questions, freeRemaining());
+    var minutes = licenseStatus() === 'active' ? setup.minutes : Math.max(5, Math.round(setup.minutes * n / setup.questions));
+    return { questions: n, minutes: minutes };
+  }
 
   /* ---------- helpers ---------- */
   function $(id) { return document.getElementById(id); }
@@ -489,19 +503,51 @@
       '<p style="margin-top:8px">' + esc(q.explanation || 'No explanation was provided for this question.') + '</p>' +
       '<p class="source">Source: ' + esc(q.source || 'Triple 9 revision guides') + '</p>';
   }
+  /* Full results review list: every question in the finished session with
+     the user's answer, the correct answer (when they got it wrong or left
+     it blank) and the explanation. This is what a free user sees for
+     their 5 free questions — score, right/wrong, correct answers and
+     explanations — before the licence prompt. */
+  function resultsReviewHtml(items, pickedAt) {
+    var html = '<h3>Your answers</h3><div class="results-review">';
+    items.forEach(function (item, i) {
+      var picked = pickedAt(item, i);
+      var hasPick = picked !== null && picked !== undefined;
+      var correctOpt = item.options.filter(function (o) { return o.correct; })[0];
+      var isCorrect = hasPick && item.options[picked].correct;
+      var cls = !hasPick ? 'unanswered' : (isCorrect ? 'correct' : 'wrong');
+      html += '<div class="review-item ' + cls + '">' +
+        '<p class="review-q"><strong>Q' + (i + 1) + '.</strong> ' + esc(item.q.question) + '</p>' +
+        '<p class="review-a">Your answer: ' + (hasPick ? esc(item.options[picked].text) : 'Not answered') +
+        ' <span class="review-mark">' + (!hasPick ? 'Not answered' : isCorrect ? '✓ Correct' : '✗ Wrong') + '</span></p>';
+      if (!isCorrect) html += '<p class="review-correct">Correct answer: ' + esc(correctOpt.text) + '</p>';
+      html += '<p class="review-exp">' + esc(item.q.explanation || 'No explanation was provided for this question.') + '</p>' +
+        '<p class="source">Source: ' + esc(item.q.source || 'Triple 9 revision guides') + '</p></div>';
+    });
+    return html + '</div>';
+  }
 
   /* ---------- topic quiz ---------- */
   var quiz = null; /* {topic, items:[prepared], idx, score, finished} */
   function renderQuizPicker() {
     var grid = $('topic-grid');
     grid.innerHTML = '';
+    var perQuiz = sessionLimit(QUIZ_QUESTIONS);
+    $('quiz-picker-eyebrow').textContent = licenseStatus() === 'active'
+      ? 'Topic quiz · 10 questions'
+      : 'Topic quiz · ' + perQuiz + ' free question' + (perQuiz === 1 ? '' : 's');
+    $('quiz-picker-lede').textContent = licenseStatus() === 'active'
+      ? 'Pick a topic and work through 10 questions, one at a time. You get instant feedback with an explanation and a source after each answer.'
+      : canAnswer()
+        ? 'Pick a topic and work through ' + perQuiz + ' question' + (perQuiz === 1 ? '' : 's') + ' with instant feedback. Your first 5 questions are free — then a licence code unlocks everything.'
+        : 'You have used your 5 free questions. A licence code unlocks everything.';
     allTopics().forEach(function (topic) {
       var count = questionsForTopic(topic).length;
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'topic-btn';
       b.innerHTML = '<strong>' + esc(topic) + '</strong><span>' + count + ' question' + (count === 1 ? '' : 's') +
-        ' available for ' + esc(state.rank) + ' &middot; 10 per quiz</span>';
+        ' available for ' + esc(state.rank) + ' &middot; ' + perQuiz + ' per quiz</span>';
       b.disabled = count === 0;
       b.addEventListener('click', function () { startQuiz(topic); });
       grid.appendChild(b);
@@ -518,7 +564,7 @@
     if (!canAnswer()) { showPaywall(); return; }
     var pool = shuffle(questionsForTopic(topic));
     if (pool.length === 0) { window.alert('No questions are available for ' + topic + ' at ' + state.rank + ' yet.'); return; }
-    quiz = { topic: topic, items: pool.slice(0, QUIZ_QUESTIONS).map(prepareQuestion), idx: 0, score: 0 };
+    quiz = { topic: topic, items: pool.slice(0, sessionLimit(QUIZ_QUESTIONS)).map(prepareQuestion), idx: 0, score: 0 };
     $('quiz-picker').hidden = true;
     $('quiz-results').hidden = true;
     $('quiz-player').hidden = false;
@@ -533,6 +579,7 @@
     var fb = $('quiz-feedback'); fb.hidden = true; fb.className = 'feedback';
     $('quiz-next').hidden = true;
     renderOptions($('quiz-options'), item, function (pickedIdx) {
+      item.picked = pickedIdx;
       var correct = item.options[pickedIdx].correct;
       markOptions($('quiz-options'), item, pickedIdx);
       recordAnswer(item.q, correct);
@@ -560,10 +607,12 @@
     $('quiz-results-score').textContent = quiz.score + ' / ' + quiz.items.length;
     var pct = quiz.items.length ? Math.round(100 * quiz.score / quiz.items.length) : 0;
     $('quiz-results-text').textContent = quiz.topic + ' — ' + pct + '% correct. ' +
-      (pct >= 80 ? 'Excellent — this topic is in good shape.' : pct >= 60 ? 'Solid — above the 60% practice benchmark. Review the ones you missed.' : 'Keep working on this topic — review the ones you missed below.');
-    $('quiz-results-topics').innerHTML = '';
-    if (!canAnswer()) showPaywall();
+      (pct >= 80 ? 'Excellent — this topic is in good shape.' : pct >= 60 ? 'Solid — above the 60% practice benchmark. Review the ones you missed.' : 'Keep working on this topic — review the ones you missed below.') +
+      (!canAnswer() ? ' You have used your 5 free questions — a licence code unlocks everything.' : '');
+    $('quiz-results-topics').innerHTML = resultsReviewHtml(quiz.items, function (item) { return item.picked; });
+    $('quiz-unlock').hidden = canAnswer();
   }
+  $('quiz-unlock').addEventListener('click', function () { showPaywall(); });
   $('quiz-again').addEventListener('click', function () { renderQuizPicker(); });
   $('quiz-to-review').addEventListener('click', function () { showView('review'); });
   $('quiz-to-dash').addEventListener('click', function () { showView('dashboard'); });
@@ -577,23 +626,25 @@
     $('mock-results').hidden = true;
     var n = questionsForRank(state.rank).length;
     var setup = mockSetupForRank(state.rank);
-    var full = isFullMockSetup(state.rank, setup);
-    $('mock-eyebrow').textContent = 'Timed mock exam · ' + setup.questions + ' questions · ' + setup.minutes + ' minutes';
+    var eff = effectiveMockSetup(setup);
+    var full = isFullMockSetup(state.rank, eff);
+    $('mock-eyebrow').textContent = 'Timed mock exam · ' + eff.questions + ' question' + (eff.questions === 1 ? '' : 's') + ' · ' + eff.minutes + ' minutes';
     if (state.rank === 'NIE') {
       $('mock-lede').textContent = full
         ? 'Eighty questions across all four parts of Blackstone\u2019s Police Investigators\u2019 Manual 2027, under a 120-minute countdown — the same length as the real NIE. Questions are drawn in the exam\u2019s proportions: Part 1 Powers and Procedures 34, Part 2 Serious Crime 22, Part 3 Property Offences 13, Part 4 Sexual Offences 11. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go. One full 80-question mock uses under half of the 173-question bank, so a second mock repeats few questions.'
-        : setup.questions + ' questions across all four parts of Blackstone\u2019s Police Investigators\u2019 Manual 2027, under a ' + setup.minutes + '-minute countdown — drawn in the exam\u2019s proportions where the bank allows. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go.';
+        : eff.questions + (eff.questions === 1 ? ' question' : ' questions') + ' across all four parts of Blackstone\u2019s Police Investigators\u2019 Manual 2027, under a ' + eff.minutes + '-minute countdown — drawn in the exam\u2019s proportions where the bank allows. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go.';
     } else {
       $('mock-lede').textContent = full
         ? 'Fifty questions across all topics, under a 60-minute countdown. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go.'
-        : setup.questions + ' questions across all topics, under a ' + setup.minutes + '-minute countdown. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go.';
+        : eff.questions + (eff.questions === 1 ? ' question' : ' questions') + ' across all topics, under a ' + eff.minutes + '-minute countdown. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go.';
     }
     $('mock-bank-note').textContent = bankLoaded
-      ? (n >= setup.questions
-        ? setup.questions + ' questions will be drawn at random from ' + n + ' available for ' + state.rank + '.'
-        : 'Only ' + n + ' questions are available for ' + state.rank + ' right now, so this mock uses all ' + n + '. The full question bank will provide the full ' + setup.questions + '.')
+      ? (n >= eff.questions
+        ? eff.questions + ' questions will be drawn at random from ' + n + ' available for ' + state.rank + '.'
+        : 'Only ' + n + ' questions are available for ' + state.rank + ' right now, so this mock uses all ' + n + '. The full question bank will provide the full ' + eff.questions + '.')
       : 'Question bank is still loading.';
     renderMockSetup();
+    if (licenseStatus() !== 'active') $('mock-setup-note').textContent = 'Free sample — ' + eff.questions + (eff.questions === 1 ? ' question' : ' questions') + ' with full answers at the end. Pay once for full mock exams.';
   }
   function renderMockSetup() {
     var opts = mockSetupOptions(state.rank);
@@ -670,10 +721,11 @@
     if (!bankLoaded) { window.alert('Questions are still loading — please try again in a moment.'); return; }
     if (!canAnswer()) { showPaywall(); return; }
     var setup = mockSetupForRank(state.rank);
-    var pool = drawMockPool(state.rank, setup.questions);
+    var eff = effectiveMockSetup(setup);
+    var pool = drawMockPool(state.rank, eff.questions);
     if (pool.length === 0) { window.alert('No questions are available for ' + state.rank + ' yet.'); return; }
-    var items = pool.slice(0, setup.questions).map(prepareQuestion);
-    mock = { items: items, idx: 0, answers: items.map(function () { return null; }), flagged: {}, endsAt: Date.now() + setup.minutes * 60 * 1000, setup: setup };
+    var items = pool.slice(0, eff.questions).map(prepareQuestion);
+    mock = { items: items, idx: 0, answers: items.map(function () { return null; }), flagged: {}, endsAt: Date.now() + eff.minutes * 60 * 1000, setup: eff };
     $('mock-intro').hidden = true;
     $('mock-results').hidden = true;
     $('mock-player').hidden = false;
@@ -774,7 +826,7 @@
     $('mock-results-score').textContent = score + ' / ' + total + '  (' + Math.round(pct * 100) + '%)';
     var fs = (finishedMock && finishedMock.setup) || fullMockSetup(state.rank);
     var fsFull = isFullMockSetup(state.rank, fs);
-    $('mock-results-setup').textContent = (fsFull ? 'Full mock — ' : 'Custom mock — ') + total + ' questions, ' + fs.minutes + ' minutes' + (fsFull ? ' (same as the real exam)' : '') + '.';
+    $('mock-results-setup').textContent = (fsFull ? 'Full mock — ' : 'Custom mock — ') + total + ' question' + (total === 1 ? '' : 's') + ', ' + fs.minutes + ' minute' + (fs.minutes === 1 ? '' : 's') + (fsFull ? ' (same as the real exam)' : '') + '.';
     var pill = $('mock-pass-pill');
     if (state.rank === 'NIE') {
       if (pct >= NIE_PASS_MARK) { pill.textContent = 'Above the NIE pass mark (55.7%)'; pill.className = 'pass-pill pass'; }
@@ -785,6 +837,7 @@
       else { pill.textContent = 'Below the practice benchmark'; pill.className = 'pass-pill fail'; }
       $('mock-results-note').textContent = 'The benchmark is 60%. This is a practice benchmark for this app only — it is not an official College of Policing pass mark.';
     }
+    if (!canAnswer()) $('mock-results-note').textContent += ' You have used your 5 free questions — a licence code unlocks everything.';
     var html = '<h3>Breakdown by topic</h3>';
     Object.keys(perTopic).sort().forEach(function (topic) {
       var t = perTopic[topic];
@@ -792,9 +845,11 @@
       html += '<div class="topic-row"><div class="topic-head"><span>' + esc(topic) + '</span><span>' + t.correct + ' / ' + t.total + ' (' + p + '%)</span></div><div class="bar"><span style="width:' + p + '%"></span></div></div>';
     });
     $('mock-results-topics').innerHTML = html;
+    $('mock-results-review').innerHTML = resultsReviewHtml(finishedMock.items, function (item, i) { return finishedMock.answers[i]; });
+    $('mock-unlock').hidden = canAnswer();
     if (state.mockBest === null || score > state.mockBest) { state.mockBest = score; saveState(); }
-    if (!canAnswer()) showPaywall();
   }
+  $('mock-unlock').addEventListener('click', function () { showPaywall(); });
   $('mock-again').addEventListener('click', function () { renderMockIntro(); });
   $('mock-to-review').addEventListener('click', function () { showView('review'); });
   $('mock-to-dash').addEventListener('click', function () { showView('dashboard'); });
@@ -815,13 +870,15 @@
       ? 'Nothing is due for review right now. Questions you get wrong in a quiz or mock exam will appear here.'
       : due.length + ' question' + (due.length === 1 ? ' is' : 's are') + ' due for review.';
     $('review-start').disabled = due.length === 0;
-    $('review-start').textContent = due.length === 0 ? 'Nothing due for review' : 'Start review (' + due.length + ')';
+    $('review-start').textContent = due.length === 0 ? 'Nothing due for review'
+      : !canAnswer() ? 'Unlock to review'
+      : 'Start review (' + sessionLimit(due.length) + ')';
   }
   function startReview() {
     if (!canAnswer()) { showPaywall(); return; }
     var due = shuffle(dueQuestions());
     if (due.length === 0) { window.alert('Nothing is due for review right now.'); return; }
-    review = { items: due.map(prepareQuestion), idx: 0, correctThisSession: 0 };
+    review = { items: due.slice(0, sessionLimit(due.length)).map(prepareQuestion), idx: 0, correctThisSession: 0 };
     $('review-done').hidden = true;
     $('review-player').hidden = false;
     renderReviewQuestion();
@@ -863,9 +920,11 @@
     $('review-done').hidden = false;
     $('review-done-text').textContent = 'You answered ' + done.correctThisSession + ' of ' + done.items.length +
       ' correctly this session. ' + dueQuestions().length + ' question' + (dueQuestions().length === 1 ? ' is' : 's are') +
-      ' still due for review.';
-    if (!canAnswer()) showPaywall();
+      ' still due for review.' +
+      (!canAnswer() ? ' You have used your 5 free questions — a licence code unlocks everything.' : '');
+    $('review-unlock').hidden = canAnswer();
   }
+  $('review-unlock').addEventListener('click', function () { showPaywall(); });
   $('review-again').addEventListener('click', function () { renderReviewIntro(); startReview(); });
   $('review-to-dash').addEventListener('click', function () { showView('dashboard'); });
 

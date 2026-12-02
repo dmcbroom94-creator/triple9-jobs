@@ -233,3 +233,20 @@ main{flex:1 1 auto;min-height:0;max-width:1100px;width:100%;margin:0 auto;displa
 .site-footer img{height:36px;width:auto}
 .status{font-size:14px;color:var(--muted)}
 .error{background:var(--red-bg);border:2px solid var(--red);border-radius:12px;padding:16px;font-size:15px}
+
+/* Full results review — shown on the quiz / mock results screens so a
+   free user sees the score, their answers, the correct answers and the
+   explanations for their 5 free questions before the licence prompt. */
+.results-review{margin-top:18px;text-align:left}
+.results-review h3{font-size:19px;margin-bottom:10px}
+.review-item{border-top:2px solid var(--line);padding:14px 0}
+.review-item:first-of-type{border-top:none;padding-top:0}
+.review-q{font-size:16px;line-height:1.45;margin-bottom:6px}
+.review-a{font-size:15px;line-height:1.45;color:var(--muted)}
+.review-mark{font-weight:800}
+.review-item.correct .review-mark{color:var(--green)}
+.review-item.wrong .review-mark{color:var(--red)}
+.review-item.unanswered .review-mark{color:var(--faint)}
+.review-correct{font-size:15px;line-height:1.45;font-weight:700;color:var(--green);margin-top:4px}
+.review-exp{font-size:15px;line-height:1.5;color:var(--muted);margin-top:6px}
+.review-item .source{font-size:13px;color:var(--faint);margin-top:4px}

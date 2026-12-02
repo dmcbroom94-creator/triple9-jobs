@@ -196,9 +196,9 @@
   <!-- ============ TOPIC QUIZ ============ -->
   <section class="view" id="view-quiz" aria-labelledby="quiz-title" hidden>
     <div class="card" id="quiz-picker">
-      <p class="eyebrow">Topic quiz &middot; 10 questions</p>
+      <p class="eyebrow" id="quiz-picker-eyebrow">Topic quiz &middot; 10 questions</p>
       <h2 id="quiz-title">Pick a topic</h2>
-      <p class="lede">Ten questions, one at a time. You get instant feedback with an explanation and a source after each answer.</p>
+      <p class="lede" id="quiz-picker-lede">Ten questions, one at a time. You get instant feedback with an explanation and a source after each answer.</p>
       <div class="topic-grid" id="topic-grid"></div>
       <p class="small" style="margin-top:14px" id="quiz-bank-note"></p>
     </div>
@@ -222,6 +222,7 @@
       <p class="muted" style="text-align:center" id="quiz-results-text"></p>
       <div id="quiz-results-topics"></div>
       <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="quiz-unlock" hidden>Unlock everything</button>
         <button type="button" class="btn btn-primary" id="quiz-again">Try another topic</button>
         <button type="button" class="btn btn-outline" id="quiz-to-review">Review the ones I got wrong</button>
         <button type="button" class="btn btn-ghost" id="quiz-to-dash">Back to dashboard</button>
@@ -277,7 +278,9 @@
       <p style="text-align:center"><span class="pass-pill pass" id="mock-pass-pill">Above the practice benchmark</span></p>
       <p class="muted" style="text-align:center;margin-top:10px" id="mock-results-note">The benchmark is 60%. This is a practice benchmark for this app only — it is not an official College of Policing pass mark.</p>
       <div id="mock-results-topics" style="margin-top:14px"></div>
+      <div id="mock-results-review"></div>
       <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="mock-unlock" hidden>Unlock everything</button>
         <button type="button" class="btn btn-primary" id="mock-again">Take another mock exam</button>
         <button type="button" class="btn btn-outline" id="mock-to-review">Review the ones I got wrong</button>
         <button type="button" class="btn btn-ghost" id="mock-to-dash">Back to dashboard</button>
@@ -316,6 +319,7 @@
       <h2>Review session finished</h2>
       <p class="muted" id="review-done-text" style="margin-top:10px"></p>
       <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="review-unlock" hidden>Unlock everything</button>
         <button type="button" class="btn btn-primary" id="review-again">Review again</button>
         <button type="button" class="btn btn-ghost" id="review-to-dash">Back to dashboard</button>
       </div>
