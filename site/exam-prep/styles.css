@@ -218,6 +218,40 @@ main{flex:1 1 auto;min-height:0;max-width:1100px;width:100%;margin:0 auto;displa
 .footer-links{font-size:14px;line-height:1.9;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
 .license-status .btn{margin-top:10px}
+/* ---- Fixed exam players (2 Dec 2026, Dan: the exam must not move) ----
+   When a quiz / mock / review player is showing, the screen is a real app
+   screen: the view itself never scrolls, the player card fills the view as
+   a flex column, and only the answer list can slide internally — and only
+   if a question genuinely does not fit. Question, timer, progress and
+   buttons stay pinned. Dashboard / pricing / results keep scrolling. */
+.view:has(> .player:not([hidden])){overflow:hidden}
+.view:has(> .player:not([hidden])) > .disclaimer{display:none}
+.view:has(> .player:not([hidden])) > .player{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.player .quiz-meta{flex:0 0 auto}
+.player .progress-track{flex:0 0 auto}
+.player .question-text{flex:0 0 auto}
+.player .options{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+.player .feedback{flex:0 0 auto;max-height:38%;overflow-y:auto;overscroll-behavior:contain}
+.player .btn-row{flex:0 0 auto;flex-direction:row}
+.player .btn-row .btn{flex:1;min-width:0;width:auto}
+/* Mock navigator: shut while answering; when open it takes the answers'
+   space and scrolls inside itself, with Finish / Quit pinned at its foot. */
+.mock-nav-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.mock-nav-panel h3{flex:0 0 auto;margin-top:16px}
+.mock-nav-panel .navigator{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.mock-nav-panel .btn-row{flex:0 0 auto}
+.player.nav-open .options,.player.nav-open .feedback,.player.nav-open .question-text{display:none}
+/* Compact header while an exam is in progress: no countdown chip, no wrap. */
+body:has(.player:not([hidden])) .header-chip--count{display:none}
+body:has(.player:not([hidden])) .header-inner{flex-wrap:nowrap}
+/* Short screens: tighten the exam so it still fits on one screen. */
+@media(max-height:700px){
+  .player .question-text{font-size:19px}
+  .player .option{min-height:52px;padding:12px 14px}
+  .player .feedback{padding:12px}
+  .player .btn{min-height:52px}
+}
+
 [hidden]{display:none!important}
 
 /* Views */

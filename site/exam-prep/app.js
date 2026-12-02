@@ -621,6 +621,7 @@
   var mock = null; /* {items, idx, answers:[pickedIdx|null], flagged:Set, timerId, endsAt, setup:{questions,minutes}} */
   function renderMockIntro() {
     stopMockTimer();
+    closeMockNav();
     $('mock-intro').hidden = false;
     $('mock-player').hidden = true;
     $('mock-results').hidden = true;
@@ -729,6 +730,7 @@
     $('mock-intro').hidden = true;
     $('mock-results').hidden = true;
     $('mock-player').hidden = false;
+    closeMockNav();
     renderMockQuestion();
     startMockTimer();
   }
@@ -783,7 +785,7 @@
       b.className = 'nav-btn' + (mock.answers[i] !== null ? ' answered' : '') + (i === mock.idx ? ' current' : '') + (mock.flagged[i] ? ' flagged' : '');
       b.textContent = String(i + 1);
       b.setAttribute('aria-label', 'Go to question ' + (i + 1) + (mock.answers[i] !== null ? ', answered' : ', unanswered'));
-      b.addEventListener('click', function () { mock.idx = i; renderMockQuestion(); });
+      b.addEventListener('click', function () { mock.idx = i; closeMockNav(); renderMockQuestion(); });
       nav.appendChild(b);
     });
   }
@@ -803,6 +805,24 @@
     if (window.confirm('Quit the mock exam without finishing? Your answers so far will not be marked.')) {
       stopMockTimer(); mock = null; renderMockIntro();
     }
+  });
+  /* Navigator panel: shut while answering so the exam screen never moves;
+     it opens in place of the answers when the toggle is tapped. */
+  function closeMockNav() {
+    var panel = $('mock-nav-panel');
+    if (panel) panel.hidden = true;
+    var player = $('mock-player');
+    if (player) player.classList.remove('nav-open');
+    var t = $('mock-nav-toggle');
+    if (t) { t.textContent = 'View all questions'; t.setAttribute('aria-expanded', 'false'); }
+  }
+  $('mock-nav-toggle').addEventListener('click', function () {
+    var panel = $('mock-nav-panel');
+    var open = panel.hidden;
+    panel.hidden = !open;
+    $('mock-player').classList.toggle('nav-open', open);
+    this.textContent = open ? 'Back to question' : 'View all questions';
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   function finishMock() {
     if (!mock) return;
@@ -863,6 +883,7 @@
     return state.wrongIds.map(function (id) { return pool[id]; }).filter(Boolean);
   }
   function renderReviewIntro() {
+    $('review-intro').hidden = false;
     $('review-player').hidden = true;
     $('review-done').hidden = true;
     var due = dueQuestions();
@@ -879,6 +900,7 @@
     var due = shuffle(dueQuestions());
     if (due.length === 0) { window.alert('Nothing is due for review right now.'); return; }
     review = { items: due.slice(0, sessionLimit(due.length)).map(prepareQuestion), idx: 0, correctThisSession: 0 };
+    $('review-intro').hidden = true;
     $('review-done').hidden = true;
     $('review-player').hidden = false;
     renderReviewQuestion();
