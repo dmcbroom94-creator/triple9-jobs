@@ -194,6 +194,11 @@
   .itf-fine{font-size:12.5px;color:#8FA9D4;margin:12px 2px 0;line-height:1.5;text-align:center}
   @media(max-width:760px){.itf-code code{font-size:21px}}
 
+  /* ── Simbye partner promo (same pattern as ITF, green accent) ── */
+  .simbye .tag{background:#01B46F;color:#fff}
+  .simbye .itf-steps .n{background:#01B46F;color:#fff}
+  .simbye .itf-copy{background:#01B46F;color:#fff}
+
   /* ── Compare ── */
   .compare{display:grid;grid-template-columns:1fr 1fr;gap:15px}
   @media(max-width:700px){.compare{grid-template-columns:1fr}}
@@ -551,6 +556,53 @@
     if(!b) return;
     b.addEventListener('click',function(){
       var code='T9C-FRIDGE';
+      function done(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent='Copy code'; },2000); }
+      function fallback(){
+        var t=document.createElement('textarea'); t.value=code;
+        document.body.appendChild(t); t.select();
+        try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(t);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(done,fallback);
+      } else { fallback(); }
+    });
+  })();
+  </script>
+
+  <!-- Simbye x Triple 9 — partner perk (NOT a deal card) -->
+  <section id="simbye-promo">
+    <div class="dod itf simbye">
+      <div>
+        <span class="tag">★ Partner perk</span>
+        <h3>Exclusive for Triple 9: 15% off Simbye travel eSIMs</h3>
+        <p>Heading off somewhere? A Simbye travel eSIM keeps you connected in 190+ countries — no roaming fees, instant QR delivery, 4G/5G. No physical SIM to swap: just scan the code and you're online the moment you land.</p>
+        <ol class="itf-steps">
+          <li><span class="n">1</span><div><b>Go to simbye.com</b><span class="step-txt">Pick your destination and eSIM plan.</span></div></li>
+          <li><span class="n">2</span><div><b>Enter the code at checkout</b><span class="step-txt">TRIPLE915 takes 15% off all eSIMs.</span></div></li>
+          <li><span class="n">3</span><div><b>Scan the QR code</b><span class="step-txt">You're online the moment you land.</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <div class="itf-code" role="group" aria-label="Your exclusive code">
+          <div>
+            <span class="itf-code-label">Your code</span>
+            <code id="simbyeCode">TRIPLE915</code>
+          </div>
+          <button class="itf-copy" type="button" id="simbyeCopyBtn">Copy code</button>
+        </div>
+        <a class="btn btn-primary itf-cta" href="https://www.awin1.com/cread.php?awinmid=107814&amp;awinaffid=3157621" target="_blank" rel="noopener">Get 15% off at Simbye →</a>
+        <p class="itf-fine">Excludes phone numbers &amp; wallet top-ups. Sales with the code count for Triple 9 even without a click.</p>
+      </div>
+    </div>
+  </section>
+  <script>
+  /* Simbye code — tap to copy (self-contained, no other page code needed) */
+  (function(){
+    var b=document.getElementById('simbyeCopyBtn');
+    if(!b) return;
+    b.addEventListener('click',function(){
+      var code='TRIPLE915';
       function done(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent='Copy code'; },2000); }
       function fallback(){
         var t=document.createElement('textarea'); t.value=code;
