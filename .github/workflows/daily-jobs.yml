@@ -2,7 +2,7 @@ name: Triple 9 daily jobs
 
 on:
   schedule:
-    - cron: '10 5 * * *'
+    - cron: '10 1 * * *'
       timezone: 'Europe/London'
   workflow_dispatch:
     inputs:
