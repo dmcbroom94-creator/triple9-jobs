@@ -806,11 +806,15 @@
       stopMockTimer(); mock = null; renderMockIntro();
     }
   });
-  /* Navigator panel: shut while answering so the exam screen never moves;
-     it opens in place of the answers when the toggle is tapped. */
+  /* Navigator drawer: an overlay over the exam (redesigned 3 Dec 2026).
+     Opening it never hides or moves the question or answers underneath —
+     it slides over them, with a scrim behind it. Tapping a number jumps
+     to that question and closes the drawer. */
   function closeMockNav() {
     var panel = $('mock-nav-panel');
     if (panel) panel.hidden = true;
+    var scrim = $('mock-nav-scrim');
+    if (scrim) scrim.hidden = true;
     var player = $('mock-player');
     if (player) player.classList.remove('nav-open');
     var t = $('mock-nav-toggle');
@@ -820,10 +824,15 @@
     var panel = $('mock-nav-panel');
     var open = panel.hidden;
     panel.hidden = !open;
+    var scrim = $('mock-nav-scrim');
+    if (scrim) scrim.hidden = !open;
     $('mock-player').classList.toggle('nav-open', open);
     this.textContent = open ? 'Back to question' : 'View all questions';
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  $('mock-nav-scrim').addEventListener('click', closeMockNav);
+  $('mock-nav-close').addEventListener('click', closeMockNav);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMockNav(); });
   function finishMock() {
     if (!mock) return;
     stopMockTimer();

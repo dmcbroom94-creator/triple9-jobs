@@ -265,10 +265,15 @@
       <div class="btn-row">
         <button type="button" class="btn btn-ghost" id="mock-nav-toggle" aria-expanded="false" aria-controls="mock-nav-panel">View all questions</button>
       </div>
-      <!-- Question navigator: shut while answering so the exam screen never
-           moves; opens in place of the answers when the toggle is tapped. -->
-      <div class="mock-nav-panel" id="mock-nav-panel" hidden>
-        <h3>Question navigator</h3>
+      <!-- Question navigator: a drawer OVER the exam (redesigned 3 Dec 2026).
+           It slides over the player and never hides or moves the question,
+           the answers, the timer or the buttons underneath. -->
+      <div class="mock-nav-scrim" id="mock-nav-scrim" hidden></div>
+      <div class="mock-nav-panel" id="mock-nav-panel" hidden role="dialog" aria-modal="true" aria-labelledby="mock-nav-title">
+        <div class="mock-nav-head">
+          <h3 id="mock-nav-title">Question navigator</h3>
+          <button type="button" class="mock-nav-close" id="mock-nav-close" aria-label="Close question navigator">&times;</button>
+        </div>
         <div class="navigator" id="mock-nav" aria-label="Question navigator"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-navy" id="mock-finish">Finish mock exam</button>

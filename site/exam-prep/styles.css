@@ -180,7 +180,7 @@ main{flex:1 1 auto;min-height:0;max-width:1100px;width:100%;margin:0 auto;displa
 .nav-btn{min-height:48px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:15px;color:var(--navy)}
 .nav-btn.answered{background:var(--navy);color:#fff;border-color:var(--navy)}
 .nav-btn.current{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
-.nav-btn.flagged{border-color:var(--amber);background:var(--amber-bg)}
+.nav-btn.flagged{border-color:var(--amber);background:var(--amber-bg);color:var(--navy) /* flagged + answered was white text on pale yellow — unreadable */}
 .results-score{font-family:"Barlow Condensed",sans-serif;font-size:68px;font-weight:800;line-height:1;text-align:center;margin-top:10px}
 .pass-pill{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
 .pass-pill.pass{background:var(--green-bg);color:var(--green)}
@@ -231,16 +231,29 @@ main{flex:1 1 auto;min-height:0;max-width:1100px;width:100%;margin:0 auto;displa
 .player .progress-track{flex:0 0 auto}
 .player .question-text{flex:0 0 auto}
 .player .options{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+/* Answer buttons must never squash: a long option keeps its full height and
+   the list scrolls instead (3 Dec 2026 — the fixed player was shrinking
+   every option to its 60px minimum, slicing the second line of text through
+   the button border). Applies to quiz, mock and review alike. */
+.player .options .option{flex:0 0 auto}
 .player .feedback{flex:0 0 auto;max-height:38%;overflow-y:auto;overscroll-behavior:contain}
 .player .btn-row{flex:0 0 auto;flex-direction:row}
 .player .btn-row .btn{flex:1;min-width:0;width:auto}
-/* Mock navigator: shut while answering; when open it takes the answers'
-   space and scrolls inside itself, with Finish / Quit pinned at its foot. */
-.mock-nav-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.mock-nav-panel h3{flex:0 0 auto;margin-top:16px}
-.mock-nav-panel .navigator{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+/* Mock navigator: a drawer OVER the exam (redesigned 3 Dec 2026, Dan: you
+   must be able to read the question while the navigator is open). On phones
+   it slides up as a bottom sheet so the question stays visible above it; on
+   wider screens it slides in from the right. The question, answers, timer
+   and buttons underneath never move and are never hidden. */
+.mock-nav-scrim{position:fixed;inset:0;z-index:60;background:rgba(11,27,63,.55)}
+.mock-nav-panel{position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;flex-direction:column;max-height:72dvh;background:#fff;border-radius:20px 20px 0 0;border-top:6px solid var(--gold);box-shadow:0 -12px 40px rgba(11,27,63,.35);padding:18px 20px calc(20px + env(safe-area-inset-bottom));overflow:hidden}
+.mock-nav-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mock-nav-head h3{margin:0}
+.mock-nav-close{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:#fff;font-size:28px;line-height:1;font-weight:800;color:var(--navy)}
+.mock-nav-panel .navigator{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:14px}
 .mock-nav-panel .btn-row{flex:0 0 auto}
-.player.nav-open .options,.player.nav-open .feedback,.player.nav-open .question-text{display:none}
+@media(min-width:640px){
+  .mock-nav-panel{left:auto;top:0;bottom:0;right:0;width:400px;max-width:92vw;max-height:none;border-radius:0;border-top:0;border-left:6px solid var(--gold);padding:24px 20px}
+}
 /* Compact header while an exam is in progress: no countdown chip, no wrap. */
 body:has(.player:not([hidden])) .header-chip--count{display:none}
 body:has(.player:not([hidden])) .header-inner{flex-wrap:nowrap}
