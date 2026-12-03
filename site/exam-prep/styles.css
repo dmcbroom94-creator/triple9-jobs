@@ -175,12 +175,6 @@ main{flex:1 1 auto;min-height:0;max-width:1100px;width:100%;margin:0 auto;displa
 .setup-btn{min-height:52px;padding:10px 18px;border-radius:999px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:16px;color:var(--navy)}
 .setup-btn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .setup-btn small{display:block;font-weight:600;font-size:12px;opacity:.8}
-.navigator{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
-@media(min-width:640px){.navigator{grid-template-columns:repeat(10,1fr)}}
-.nav-btn{min-height:48px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:15px;color:var(--navy)}
-.nav-btn.answered{background:var(--navy);color:#fff;border-color:var(--navy)}
-.nav-btn.current{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
-.nav-btn.flagged{border-color:var(--amber);background:var(--amber-bg);color:var(--navy) /* flagged + answered was white text on pale yellow — unreadable */}
 .results-score{font-family:"Barlow Condensed",sans-serif;font-size:68px;font-weight:800;line-height:1;text-align:center;margin-top:10px}
 .pass-pill{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
 .pass-pill.pass{background:var(--green-bg);color:var(--green)}
@@ -239,21 +233,6 @@ main{flex:1 1 auto;min-height:0;max-width:1100px;width:100%;margin:0 auto;displa
 .player .feedback{flex:0 0 auto;max-height:38%;overflow-y:auto;overscroll-behavior:contain}
 .player .btn-row{flex:0 0 auto;flex-direction:row}
 .player .btn-row .btn{flex:1;min-width:0;width:auto}
-/* Mock navigator: a drawer OVER the exam (redesigned 3 Dec 2026, Dan: you
-   must be able to read the question while the navigator is open). On phones
-   it slides up as a bottom sheet so the question stays visible above it; on
-   wider screens it slides in from the right. The question, answers, timer
-   and buttons underneath never move and are never hidden. */
-.mock-nav-scrim{position:fixed;inset:0;z-index:60;background:rgba(11,27,63,.55)}
-.mock-nav-panel{position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;flex-direction:column;max-height:72dvh;background:#fff;border-radius:20px 20px 0 0;border-top:6px solid var(--gold);box-shadow:0 -12px 40px rgba(11,27,63,.35);padding:18px 20px calc(20px + env(safe-area-inset-bottom));overflow:hidden}
-.mock-nav-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mock-nav-head h3{margin:0}
-.mock-nav-close{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:#fff;font-size:28px;line-height:1;font-weight:800;color:var(--navy)}
-.mock-nav-panel .navigator{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:14px}
-.mock-nav-panel .btn-row{flex:0 0 auto}
-@media(min-width:640px){
-  .mock-nav-panel{left:auto;top:0;bottom:0;right:0;width:400px;max-width:92vw;max-height:none;border-radius:0;border-top:0;border-left:6px solid var(--gold);padding:24px 20px}
-}
 /* Compact header while an exam is in progress: no countdown chip, no wrap. */
 body:has(.player:not([hidden])) .header-chip--count{display:none}
 body:has(.player:not([hidden])) .header-inner{flex-wrap:nowrap}
@@ -297,3 +276,75 @@ body:has(.player:not([hidden])) .header-inner{flex-wrap:nowrap}
 .review-correct{font-size:15px;line-height:1.45;font-weight:700;color:var(--green);margin-top:4px}
 .review-exp{font-size:15px;line-height:1.5;color:var(--muted);margin-top:6px}
 .review-item .source{font-size:13px;color:var(--faint);margin-top:4px}
+
+/* ============================================================================
+   ONE-SCREEN MOCK PLAYER — redesign, Dec 2026 (live 3 Dec 21:26, Dan approved v2).
+   v1 (3 Dec ~20:25): drawer gone, numbered grid always visible inside the
+   player, Finish/Quit in the grid's header row.
+   v2 (3 Dec ~21:04, Dan: the question numbers don't matter to him — what
+   matters is the ANSWERS, all four fully readable on one page, no scroll,
+   like a phone app): the number grid is GONE entirely. No drawer, no grid.
+   Navigation is Previous / Next only, plus End Exam in a pinned bottom
+   bar. The freed vertical space goes to the answers.
+   SCOPE: everything in this block is scoped to #mock-player (and to
+   the shell *while the mock player is showing*). The topic-quiz and review
+   players keep their existing styles.
+   ----------------------------------------------------------------------------
+   Layout, phones (~390x844, also 360x800): compact header (logo only, no
+   brand text — this also fixes the SERGEANT chip being cut off at 390px),
+   no bottom tab bar while a mock is running (tapping a tab mid-mock
+   abandons the mock + timer anyway, so it was a mis-tap risk, not an exit),
+   compact meta row (small "12 / 50" progress text, flag chip, timer, and a
+   quiet Quit text button — Quit stays reachable, away from the bottom bar),
+   thin progress bar, question row (question text + small flag icon button),
+   answer boxes, then a pinned bottom bar: Previous | Next | End Exam.
+   No page scroll.
+   Auto-fit (see fitMockPlayer in app.js): if a question's content still
+   overflows, the player steps the type down twice (compact, then tight);
+   only if it STILL overflows does the answer list alone slide internally
+   — question and bottom bar stay pinned and reachable. That last fallback
+   exists because a handful of questions have 300+ character legal options
+   that cannot fit on one phone screen at any readable size (see
+   DESIGN-NOTES.md for the measured fit rate).
+   ========================================================================== */
+
+/* --- Shell while a mock is running: compact header, no tab bar --- */
+body:has(#mock-player:not([hidden])) .site-header{min-height:48px}
+body:has(#mock-player:not([hidden])) .header-inner{min-height:48px;padding:4px 16px}
+body:has(#mock-player:not([hidden])) .brand img{height:32px}
+body:has(#mock-player:not([hidden])) .brand span{display:none} /* logo stays; the text + rank chip no longer overflow at 390px */
+body:has(#mock-player:not([hidden])) .header-chip{min-height:32px;padding:3px 10px}
+body:has(#mock-player:not([hidden])) .tabbar{display:none}
+
+/* --- The player itself: a fixed-height column, nothing scrolls the page --- */
+.view:has(> #mock-player:not([hidden])){padding:8px 16px} /* the card already pads itself; the view's 20/24px gutters waste one-screen space */
+#mock-player{padding:10px 12px}
+#mock-player .quiz-meta{align-items:center;font-size:13px}
+#mock-player .timer{font-size:24px;line-height:1.1}
+#mock-player .mock-flag-chip{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border-radius:999px;background:var(--amber-bg);border:2px solid var(--amber);color:var(--navy);font-weight:800;font-size:12px;white-space:nowrap}
+/* Quiet Quit in the meta row: abandoning stays reachable, but it is a small
+   text button, not a big target next to Next. */
+#mock-player .mock-quit-link{flex:0 0 auto;background:none;border:none;padding:4px 2px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+#mock-player .progress-track{height:8px;margin-top:8px}
+/* Question row: text on the left, small flag icon button on the right. */
+#mock-player .question-row{flex:0 0 auto;display:flex;gap:8px;align-items:flex-start;margin-top:10px}
+#mock-player .question-text{flex:1 1 auto;min-width:0;font-size:18px;line-height:1.35;margin-top:0}
+#mock-player .flag-icon{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:19px;line-height:1;color:var(--muted);margin-top:2px}
+#mock-player .flag-icon.flagged{border-color:var(--amber);background:var(--amber-bg);color:var(--navy)}
+#mock-player .options{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:8px;gap:8px}
+/* Scroll hint: when only the answers slide, a small pill sticks to the bottom
+   of the list saying there's more below. It is pointer-events:none so it
+   never blocks an option tap, and JS removes it at the bottom of the list. */
+#mock-player .options.is-scrollable::after{content:"More answers below \2193";position:sticky;bottom:4px;width:max-content;max-width:100%;margin:-24px auto 0;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(11,27,63,.12);color:var(--muted);font-size:11px;font-weight:700;pointer-events:none;z-index:1}
+#mock-player .option{min-height:48px;padding:9px 12px;font-size:15px;line-height:1.35}
+/* Pinned bottom bar: three small thumb-friendly buttons. End Exam is navy
+   so it reads as the deliberate, terminal action — not a tap-next-to-Next. */
+#mock-player .mock-bottombar{flex:0 0 auto;display:flex;gap:8px;margin-top:10px}
+#mock-player .mock-bottombar .btn{flex:1;min-width:0;width:auto;min-height:48px;font-size:13px;white-space:nowrap;padding:12px 4px} /* 13px + nowrap: "END EXAM" stays on one line even at 360px, where 14px wrapped */
+
+/* --- Auto-fit steps (added by fitMockPlayer when content overflows) --- */
+#mock-player.fit-compact .question-text{font-size:17px}
+#mock-player.fit-compact .option{font-size:14px;padding:8px 12px}
+#mock-player.fit-tight{padding:8px 10px}
+#mock-player.fit-tight .question-text{font-size:16px}
+#mock-player.fit-tight .option{font-size:13px;padding:7px 10px}

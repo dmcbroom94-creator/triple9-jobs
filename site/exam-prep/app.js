@@ -621,7 +621,6 @@
   var mock = null; /* {items, idx, answers:[pickedIdx|null], flagged:Set, timerId, endsAt, setup:{questions,minutes}} */
   function renderMockIntro() {
     stopMockTimer();
-    closeMockNav();
     $('mock-intro').hidden = false;
     $('mock-player').hidden = true;
     $('mock-results').hidden = true;
@@ -632,12 +631,12 @@
     $('mock-eyebrow').textContent = 'Timed mock exam · ' + eff.questions + ' question' + (eff.questions === 1 ? '' : 's') + ' · ' + eff.minutes + ' minutes';
     if (state.rank === 'NIE') {
       $('mock-lede').textContent = full
-        ? 'Eighty questions across all four parts of Blackstone\u2019s Police Investigators\u2019 Manual 2027, under a 120-minute countdown — the same length as the real NIE. Questions are drawn in the exam\u2019s proportions: Part 1 Powers and Procedures 34, Part 2 Serious Crime 22, Part 3 Property Offences 13, Part 4 Sexual Offences 11. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go. One full 80-question mock uses under half of the 173-question bank, so a second mock repeats few questions.'
-        : eff.questions + (eff.questions === 1 ? ' question' : ' questions') + ' across all four parts of Blackstone\u2019s Police Investigators\u2019 Manual 2027, under a ' + eff.minutes + '-minute countdown — drawn in the exam\u2019s proportions where the bank allows. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go.';
+        ? 'Eighty questions across all four parts of Blackstone\u2019s Police Investigators\u2019 Manual 2027, under a 120-minute countdown — the same length as the real NIE. Questions are drawn in the exam\u2019s proportions: Part 1 Powers and Procedures 34, Part 2 Serious Crime 22, Part 3 Property Offences 13, Part 4 Sexual Offences 11. Move between questions with Previous and Next, and flag any you want to come back to. Your answers are saved as you go. One full 80-question mock uses under half of the 173-question bank, so a second mock repeats few questions.'
+        : eff.questions + (eff.questions === 1 ? ' question' : ' questions') + ' across all four parts of Blackstone\u2019s Police Investigators\u2019 Manual 2027, under a ' + eff.minutes + '-minute countdown — drawn in the exam\u2019s proportions where the bank allows. Move between questions with Previous and Next, and flag any you want to come back to. Your answers are saved as you go.';
     } else {
       $('mock-lede').textContent = full
-        ? 'Fifty questions across all topics, under a 60-minute countdown. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go.'
-        : eff.questions + (eff.questions === 1 ? ' question' : ' questions') + ' across all topics, under a ' + eff.minutes + '-minute countdown. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go.';
+        ? 'Fifty questions across all topics, under a 60-minute countdown. Move between questions with Previous and Next, and flag any you want to come back to. Your answers are saved as you go.'
+        : eff.questions + (eff.questions === 1 ? ' question' : ' questions') + ' across all topics, under a ' + eff.minutes + '-minute countdown. Move between questions with Previous and Next, and flag any you want to come back to. Your answers are saved as you go.';
     }
     $('mock-bank-note').textContent = bankLoaded
       ? (n >= eff.questions
@@ -730,9 +729,19 @@
     $('mock-intro').hidden = true;
     $('mock-results').hidden = true;
     $('mock-player').hidden = false;
-    closeMockNav();
     renderMockQuestion();
     startMockTimer();
+    /* Scroll-hint listener (bound once): when the answer list can slide,
+       the "More answers below" pill shows until the user reaches the
+       bottom of the list. */
+    var mockOptionsEl = $('mock-options');
+    if (mockOptionsEl && !mockOptionsEl.dataset.hintBound) {
+      mockOptionsEl.dataset.hintBound = '1';
+      mockOptionsEl.addEventListener('scroll', function () {
+        var atBottom = mockOptionsEl.scrollTop + mockOptionsEl.clientHeight >= mockOptionsEl.scrollHeight - 2;
+        mockOptionsEl.classList.toggle('is-scrollable', !atBottom && mockOptionsEl.scrollHeight > mockOptionsEl.clientHeight + 2);
+      }, { passive: true });
+    }
   }
   function startMockTimer() {
     stopMockTimer();
@@ -754,13 +763,44 @@
     mock.timerId = window.setInterval(tick, 1000);
   }
   function stopMockTimer() { if (mock && mock.timerId) { window.clearInterval(mock.timerId); mock.timerId = null; } }
+  /* One-screen auto-fit (Dec 2026 redesign): after every render, shrink the
+     question/options a step at a time (CSS .fit-compact, then .fit-tight)
+     until the answer list fits its space with no scroll. If it still
+     overflows at the tightest step, the list alone is allowed to slide
+     internally — question and bottom bar stay pinned and reachable.
+     The player records which step it needed in data-fit for measurement. */
+  function fitMockPlayer() {
+    var player = $('mock-player');
+    if (!player || player.hidden || !mock) return;
+    var opts = $('mock-options');
+    player.classList.remove('fit-compact', 'fit-tight');
+    player.setAttribute('data-fit', 'normal');
+    var steps = ['fit-compact', 'fit-tight'];
+    for (var i = 0; i < steps.length; i++) {
+      if (opts.scrollHeight <= opts.clientHeight + 2) break;
+      player.classList.add(steps[i]);
+      player.setAttribute('data-fit', steps[i]);
+    }
+    /* Scroll hint: when only the answers slide (a long question at the
+       tightest fit), a small pill at the bottom of the list says there's
+       more below. The scroll listener clears it at the bottom of the list. */
+    opts.classList.toggle('is-scrollable', opts.scrollHeight > opts.clientHeight + 2);
+  }
+  window.addEventListener('resize', function () { if (mock && !$('mock-player').hidden) fitMockPlayer(); });
   function renderMockQuestion() {
     var item = mock.items[mock.idx];
-    $('mock-progress-label').textContent = 'Question ' + (mock.idx + 1) + ' of ' + mock.items.length;
+    $('mock-progress-label').textContent = (mock.idx + 1) + ' / ' + mock.items.length;
     var answered = mock.answers.filter(function (a) { return a !== null; }).length;
     $('mock-progress-bar').style.width = Math.round(100 * answered / mock.items.length) + '%';
     $('mock-question').textContent = item.q.question;
-    $('mock-flag').textContent = mock.flagged[mock.idx] ? 'Unflag this question' : 'Flag for later';
+    /* Flag is a small icon button beside the question (v2): its state is the
+       .flagged class + aria-pressed; the "Flagged" chip in the meta row is
+       the visible label. */
+    var flagBtn = $('mock-flag');
+    flagBtn.classList.toggle('flagged', !!mock.flagged[mock.idx]);
+    flagBtn.setAttribute('aria-pressed', mock.flagged[mock.idx] ? 'true' : 'false');
+    var flagChip = $('mock-flag-chip');
+    if (flagChip) flagChip.hidden = !mock.flagged[mock.idx];
     var container = $('mock-options');
     container.innerHTML = '';
     item.options.forEach(function (opt, i) {
@@ -776,18 +816,7 @@
       });
       container.appendChild(b);
     });
-    /* Navigator */
-    var nav = $('mock-nav');
-    nav.innerHTML = '';
-    mock.items.forEach(function (_it, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'nav-btn' + (mock.answers[i] !== null ? ' answered' : '') + (i === mock.idx ? ' current' : '') + (mock.flagged[i] ? ' flagged' : '');
-      b.textContent = String(i + 1);
-      b.setAttribute('aria-label', 'Go to question ' + (i + 1) + (mock.answers[i] !== null ? ', answered' : ', unanswered'));
-      b.addEventListener('click', function () { mock.idx = i; closeMockNav(); renderMockQuestion(); });
-      nav.appendChild(b);
-    });
+    fitMockPlayer();
   }
   $('mock-start').addEventListener('click', startMock);
   $('mock-prev').addEventListener('click', function () { if (mock.idx > 0) { mock.idx -= 1; renderMockQuestion(); } });
@@ -806,33 +835,9 @@
       stopMockTimer(); mock = null; renderMockIntro();
     }
   });
-  /* Navigator drawer: an overlay over the exam (redesigned 3 Dec 2026).
-     Opening it never hides or moves the question or answers underneath —
-     it slides over them, with a scrim behind it. Tapping a number jumps
-     to that question and closes the drawer. */
-  function closeMockNav() {
-    var panel = $('mock-nav-panel');
-    if (panel) panel.hidden = true;
-    var scrim = $('mock-nav-scrim');
-    if (scrim) scrim.hidden = true;
-    var player = $('mock-player');
-    if (player) player.classList.remove('nav-open');
-    var t = $('mock-nav-toggle');
-    if (t) { t.textContent = 'View all questions'; t.setAttribute('aria-expanded', 'false'); }
-  }
-  $('mock-nav-toggle').addEventListener('click', function () {
-    var panel = $('mock-nav-panel');
-    var open = panel.hidden;
-    panel.hidden = !open;
-    var scrim = $('mock-nav-scrim');
-    if (scrim) scrim.hidden = !open;
-    $('mock-player').classList.toggle('nav-open', open);
-    this.textContent = open ? 'Back to question' : 'View all questions';
-    this.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  $('mock-nav-scrim').addEventListener('click', closeMockNav);
-  $('mock-nav-close').addEventListener('click', closeMockNav);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMockNav(); });
+  /* v2 (Dec 2026): there is no navigator any more — no drawer, no grid, no
+     jump. Navigation is Previous / Next only, so closeMockNav() and the
+     Escape-to-close handler are deleted, not stubbed. */
   function finishMock() {
     if (!mock) return;
     stopMockTimer();

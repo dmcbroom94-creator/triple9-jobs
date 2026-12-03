@@ -238,7 +238,7 @@
     <div class="card" id="mock-intro">
       <p class="eyebrow" id="mock-eyebrow">Timed mock exam &middot; 50 questions &middot; 60 minutes</p>
       <h2 id="mock-title">Mock exam</h2>
-      <p class="lede" id="mock-lede">Fifty questions across all topics, under a 60-minute countdown. Use the question navigator to jump between questions, and flag any you want to come back to. Your answers are saved as you go.</p>
+      <p class="lede" id="mock-lede">Fifty questions across all topics, under a 60-minute countdown. Move between questions with Previous and Next, and flag any you want to come back to. Your answers are saved as you go.</p>
       <div class="mock-setup" id="mock-setup">
         <h3>Set up your mock</h3>
         <p class="setup-label" id="mock-setup-q-label">Questions</p>
@@ -254,32 +254,19 @@
     </div>
 
     <div class="card player" id="mock-player" hidden>
-      <div class="quiz-meta"><span id="mock-progress-label">Question 1 of 50</span><span class="timer" id="mock-timer" aria-live="off">60:00</span></div>
+      <div class="quiz-meta"><span id="mock-progress-label">1 / 50</span><span class="mock-flag-chip" id="mock-flag-chip" hidden>&#9873; Flagged</span><span class="timer" id="mock-timer" aria-live="off">60:00</span><button type="button" class="mock-quit-link" id="mock-quit">Quit</button></div>
       <div class="progress-track"><span id="mock-progress-bar" style="width:0%"></span></div>
-      <p class="question-text" id="mock-question"></p>
+      <div class="question-row">
+        <p class="question-text" id="mock-question"></p>
+        <button type="button" class="flag-icon" id="mock-flag" aria-label="Flag this question for later" aria-pressed="false">&#9873;</button>
+      </div>
       <div class="options" id="mock-options" role="group" aria-label="Answer options"></div>
-      <div class="btn-row">
+      <!-- Bottom bar (Dec 2026 v2, Dan: no number grid — Previous / Next /
+           End Exam only). End Exam runs the existing finish flow. -->
+      <div class="mock-bottombar">
         <button type="button" class="btn btn-ghost" id="mock-prev">Previous</button>
-        <button type="button" class="btn btn-ghost" id="mock-flag">Flag for later</button>
         <button type="button" class="btn btn-primary" id="mock-next">Next</button>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-ghost" id="mock-nav-toggle" aria-expanded="false" aria-controls="mock-nav-panel">View all questions</button>
-      </div>
-      <!-- Question navigator: a drawer OVER the exam (redesigned 3 Dec 2026).
-           It slides over the player and never hides or moves the question,
-           the answers, the timer or the buttons underneath. -->
-      <div class="mock-nav-scrim" id="mock-nav-scrim" hidden></div>
-      <div class="mock-nav-panel" id="mock-nav-panel" hidden role="dialog" aria-modal="true" aria-labelledby="mock-nav-title">
-        <div class="mock-nav-head">
-          <h3 id="mock-nav-title">Question navigator</h3>
-          <button type="button" class="mock-nav-close" id="mock-nav-close" aria-label="Close question navigator">&times;</button>
-        </div>
-        <div class="navigator" id="mock-nav" aria-label="Question navigator"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-navy" id="mock-finish">Finish mock exam</button>
-          <button type="button" class="btn btn-ghost" id="mock-quit">Quit without finishing</button>
-        </div>
+        <button type="button" class="btn btn-navy" id="mock-finish">End Exam</button>
       </div>
     </div>
 
