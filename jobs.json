@@ -1,28 +1,6 @@
 {
-  "updated": "30 Nov 2026",
+  "updated": "03 Dec 2026",
   "jobs": [
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "sco"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "entry": "new",
-      "hours": "shift",
-      "region": "sco",
-      "title": "Police Officer - Edinburgh and Glasgow",
-      "org": "British Transport Police",
-      "place": "Edinburgh and Glasgow, United Kingdom",
-      "pay": "£33,609 - £52,014",
-      "closes": "Closes 30 November, 2026",
-      "url": "https://vacancies.btp.police.uk/jobs/job/Police-Officer-Edinburgh-and-Glasgow/1897",
-      "source": "btp",
-      "sourceJobId": "1897",
-      "lastCheckedAt": "2026-11-30T06:23:25.704232Z"
-    },
     {
       "cat": "police",
       "ptype": "officer",
@@ -43,73 +21,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/Police-Officer-Inner-London-No-Degree-Required/1871",
       "source": "btp",
       "sourceJobId": "1871",
-      "lastCheckedAt": "2026-11-30T06:23:55.653098Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "hours": "shift",
-      "region": "nw",
-      "title": "Police Constable Entry Programme (PCEP) – new recruits",
-      "org": "Greater Manchester Police",
-      "place": "Greater Manchester",
-      "pay": "£32,255 – £52,015 (Home Office police constable scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/339-Police-Constable-Entry-Programme-PCEP/en-GB",
-      "ranks": [
-        "pc"
-      ],
-      "entry": "new"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "hours": "shift",
-      "region": "nw",
-      "title": "Detective Constable Entry Programme (DCEP) – new recruits",
-      "org": "Greater Manchester Police",
-      "place": "Greater Manchester",
-      "pay": "£32,255 – £52,015 (Home Office police constable scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/340-Detective-Constable-Entry-Programme-DCEP/en-GB",
-      "ranks": [
-        "dc"
-      ],
-      "entry": "new"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "hours": "shift",
-      "region": "nw",
-      "title": "Transferee Authorised Firearms Officer – Constables and Sergeants",
-      "org": "Greater Manchester Police",
-      "place": "Greater Manchester",
-      "pay": "£32,255 – £58,175 (Home Office constable to sergeant scales from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 58175,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/930-Transferee-Authorised-Firearms-Officer-Police-Constable-AND-Sergeants/en-GB",
-      "ranks": [
-        "pc",
-        "ps"
-      ],
-      "routes": [
-        "transferee"
-      ]
+      "lastCheckedAt": "2026-12-03T07:31:08.526759Z"
     },
     {
       "cat": "police",
@@ -212,62 +124,6 @@
       "pay": "See advert",
       "closes": "Closes 20 Dec 2026",
       "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/199-Occupational-Health-Physician-OHP-Doctor-Part-time-Ref-199/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "nw",
-      "title": "Front Counter Assistant – Kirkham Police Station (LC4–LC5)",
-      "org": "Lancashire Constabulary",
-      "place": "Lancashire",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/candidate/so/pm/6/pl/1/opp/7878-S26-441-Front-Counter-Assistant-Kirkham-Police-Station-LC4-LC5/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "nw",
-      "title": "Digital Media Classifier & CAID Support Officer (LC5–LC6)",
-      "org": "Lancashire Constabulary",
-      "place": "Lancashire",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/candidate/so/pm/6/pl/1/opp/7873-S26-444-Digital-Media-Classifier-CAID-Support-Officer-LC5-LC6/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "nw",
-      "title": "Forensic Submissions and Intelligence Officer (LC5–LC7)",
-      "org": "Lancashire Constabulary",
-      "place": "Lancashire",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/candidate/so/pm/6/pl/1/opp/7874-S26-443-Forensic-Submissions-and-Intelligence-Officer-LC5-LC7/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "nw",
-      "title": "Crime Scene Investigation (CSI) Supervisor (LC10)",
-      "org": "Lancashire Constabulary",
-      "place": "Lancashire",
-      "pay": "See advert",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/candidate/so/pm/6/pl/1/opp/7882-S26-439-Crime-Scene-Investigation-CSI-Supervisor-LC10/en-GB"
     },
     {
       "cat": "police",
@@ -559,20 +415,6 @@
         "wal"
       ],
       "region": "wal",
-      "title": "Insights Unit Researcher",
-      "org": "South Wales Police",
-      "place": "South Wales",
-      "pay": "See advert",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-5/brand-3/wid-2/candidate/so/pm/6/pl/15/opp/10107-Insights-Unit-Researcher/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "wal"
-      ],
-      "region": "wal",
       "title": "Assistant Employment Solicitor",
       "org": "South Wales Police",
       "place": "South Wales",
@@ -710,20 +552,6 @@
         "wal"
       ],
       "region": "wal",
-      "title": "NPCC Personal Assistant to Assistant Chief Constable",
-      "org": "North Wales Police",
-      "place": "North Wales",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/10123-NPCC-Personal-Assistant-to-Assistant-Chief-Constable/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "wal"
-      ],
-      "region": "wal",
       "title": "Technical Manager – Forensic Collision Investigation Unit (FCIU)",
       "org": "North Wales Police",
       "place": "North Wales",
@@ -792,20 +620,6 @@
       "pay": "Volunteer – unpaid (expenses may be paid)",
       "closes": "Closes 31 Dec 2030",
       "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/8320-Unit-Cadet-Leader/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "wal"
-      ],
-      "region": "wal",
-      "title": "Police Staff Investigative Skills Trainer",
-      "org": "Dyfed-Powys Police",
-      "place": "Dyfed-Powys",
-      "pay": "See advert",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-3/wid-1/candidate/so/pm/6/pl/17/opp/10137-Police-Staff-Investigative-Skills-Trainer/en-GB"
     },
     {
       "cat": "police",
@@ -1772,45 +1586,12 @@
         "sco"
       ],
       "region": "sco",
-      "pmin": 31762,
-      "pmax": 33344,
-      "title": "Fire Ground Technician – Invergordon",
-      "org": "Scottish Fire and Rescue Service",
-      "place": "Invergordon",
-      "pay": "£31,762 – £33,344",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://myjobscotland.gov.uk/emergency-services/scottish-fire-and-rescue-service/jobs/fire-ground-technician-495922"
-    },
-    {
-      "cat": "fire",
-      "nations": [
-        "sco"
-      ],
-      "region": "sco",
       "title": "Assistant Chief Officer",
       "org": "Scottish Fire and Rescue Service",
       "place": "See advert",
       "pay": "See advert",
       "closes": "Closes 13 Dec 2026",
       "url": "https://myjobscotland.gov.uk/emergency-services/scottish-fire-and-rescue-service/jobs/assistant-chief-officer-497935"
-    },
-    {
-      "cat": "control",
-      "hours": "shift",
-      "entry": "new",
-      "nations": [
-        "sco"
-      ],
-      "region": "sco",
-      "pmin": 29962,
-      "pmax": 38340,
-      "title": "Firefighter Control (Operations Control)",
-      "org": "Scottish Fire and Rescue Service",
-      "place": "Johnstone, Dundee or Edinburgh",
-      "pay": "£29,962 – £38,340",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://myjobscotland.gov.uk/emergency-services/scottish-fire-and-rescue-service/jobs/firefighter-control-496971",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
     },
     {
       "cat": "fire",
@@ -1890,23 +1671,6 @@
       "url": "https://bucksfire.gov.uk/join-us/become-an-on-call-firefighter/",
       "pmin": 2365,
       "pmax": 6054
-    },
-    {
-      "cat": "fire",
-      "nations": [
-        "eng"
-      ],
-      "entry": "new",
-      "hours": "shift",
-      "region": "mid",
-      "pmin": 31539,
-      "pmax": 40358,
-      "title": "Wholetime Firefighter – new recruits",
-      "org": "Shropshire Fire and Rescue Service",
-      "place": "Shrewsbury, Telford or Wellington",
-      "pay": "£31,539 (development) – £40,358 (competent)",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://www.wmjobs.co.uk/job/282246/wholetime-firefighter/"
     },
     {
       "cat": "fire",
@@ -2071,7 +1835,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Bournemouth/1706",
       "source": "btp",
       "sourceJobId": "1706",
-      "lastCheckedAt": "2026-11-30T06:24:35.936773Z"
+      "lastCheckedAt": "2026-12-03T07:31:58.261682Z"
     },
     {
       "cat": "police",
@@ -2096,32 +1860,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Control-Room/1908",
       "source": "btp",
       "sourceJobId": "1908",
-      "lastCheckedAt": "2026-11-30T06:23:19.875883Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "routes": [
-        "transferee",
-        "rejoiner"
-      ],
-      "hours": "shift",
-      "region": "ne",
-      "title": "Transferee and Re-Joiner Police Constables - York",
-      "org": "British Transport Police",
-      "place": "York, United Kingdom",
-      "pay": "Constable Rank",
-      "closes": "Closes 30 November, 2026",
-      "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-York/1914",
-      "source": "btp",
-      "sourceJobId": "1914",
-      "lastCheckedAt": "2026-11-30T06:22:45.735014Z"
+      "lastCheckedAt": "2026-12-03T07:30:38.406141Z"
     },
     {
       "cat": "police",
@@ -2146,32 +1885,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Manchester-Piccadilly/1913",
       "source": "btp",
       "sourceJobId": "1913",
-      "lastCheckedAt": "2026-11-30T06:22:55.622477Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "routes": [
-        "transferee",
-        "rejoiner"
-      ],
-      "hours": "shift",
-      "region": "sw",
-      "title": "Transferee and Re-Joiner Police Constables - Bristol - Operational Support Unit (OSU)",
-      "org": "British Transport Police",
-      "place": "Bristol, United Kingdom",
-      "pay": "Constable Rank",
-      "closes": "Closes 30 November, 2026",
-      "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Bristol-Operational-Support-Unit-OSU/1911",
-      "source": "btp",
-      "sourceJobId": "1911",
-      "lastCheckedAt": "2026-11-30T06:23:05.330766Z"
+      "lastCheckedAt": "2026-12-03T07:30:28.499185Z"
     },
     {
       "cat": "police",
@@ -2212,7 +1926,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1873",
-      "lastCheckedAt": "2026-11-30T06:23:35.753040Z"
+      "lastCheckedAt": "2026-12-03T07:30:48.301248Z"
     },
     {
       "cat": "police",
@@ -2237,7 +1951,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1872",
-      "lastCheckedAt": "2026-11-30T06:23:45.680651Z"
+      "lastCheckedAt": "2026-12-03T07:30:58.348603Z"
     },
     {
       "cat": "police",
@@ -2262,7 +1976,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1934",
-      "lastCheckedAt": "2026-11-30T06:22:20.595015Z"
+      "lastCheckedAt": "2026-12-03T07:29:58.639650Z"
     },
     {
       "cat": "police",
@@ -2287,7 +2001,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1933",
-      "lastCheckedAt": "2026-11-30T06:22:25.874095Z"
+      "lastCheckedAt": "2026-12-03T07:30:08.263060Z"
     },
     {
       "cat": "police",
@@ -2413,7 +2127,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "793",
-      "lastCheckedAt": "2026-11-30T06:25:06.066031Z"
+      "lastCheckedAt": "2026-12-03T07:32:28.394072Z"
     },
     {
       "cat": "police",
@@ -2438,7 +2152,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1760",
-      "lastCheckedAt": "2026-11-30T06:24:16.145716Z"
+      "lastCheckedAt": "2026-12-03T07:31:28.157886Z"
     },
     {
       "cat": "police",
@@ -2464,24 +2178,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "991",
-      "lastCheckedAt": "2026-11-30T06:24:55.590746Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng",
-        "sco"
-      ],
-      "region": "uk",
-      "pmin": 45050,
-      "pmax": 45051,
-      "title": "Quality, Standards and Training Delivery Specialist (part-time, 18.5 hrs)",
-      "org": "British Transport Police",
-      "place": "London (Spring House), Manchester, Liverpool, Leeds or Glasgow",
-      "pay": "£45,050.98 a year pro rata (£22,525.49 for 18.5 hrs), plus London Allowance (pro rata) for London-based staff",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://vacancies.btp.police.uk/jobs/job/Quality-Standards-and-Training-Delivery-Specialist-PT-185hrs-per-week/1922"
+      "lastCheckedAt": "2026-12-03T07:32:19.174422Z"
     },
     {
       "cat": "police",
@@ -2506,7 +2203,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1762",
-      "lastCheckedAt": "2026-11-30T06:24:05.901943Z"
+      "lastCheckedAt": "2026-12-03T07:31:19.871826Z"
     },
     {
       "cat": "police",
@@ -2531,7 +2228,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1216",
-      "lastCheckedAt": "2026-11-30T06:24:45.783612Z"
+      "lastCheckedAt": "2026-12-03T07:32:08.289249Z"
     },
     {
       "cat": "police",
@@ -2612,7 +2309,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/First-Contact-Centre-Contact-Handler/1917",
       "source": "btp",
       "sourceJobId": "1917",
-      "lastCheckedAt": "2026-11-30T06:22:35.726800Z"
+      "lastCheckedAt": "2026-12-03T07:30:18.192556Z"
     },
     {
       "cat": "police",
@@ -2629,22 +2326,6 @@
       "pay": "Volunteer – unpaid (expenses may be paid)",
       "closes": "Open – see advert",
       "url": "https://vacancies.btp.police.uk/jobs/job/Volunteer-Police-Cadets/1202"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "entry": "volunteer",
-      "hours": "flex",
-      "region": "lon",
-      "title": "Volunteer Work Experience Guardian – Student Welfare Chaperone",
-      "org": "British Transport Police",
-      "place": "200 Buckingham Palace Road, London",
-      "pay": "Volunteer – unpaid (expenses may be paid)",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://vacancies.btp.police.uk/jobs/job/Volunteer-Work-Experience-Guardian-Student-Welfare-Chaperone/1869"
     },
     {
       "cat": "police",
@@ -2850,193 +2531,6 @@
       "routes": [
         "transferee"
       ]
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "region": "se",
-      "title": "Police Constable – new recruits (PCEP), Oxfordshire",
-      "org": "Thames Valley Police",
-      "place": "Oxfordshire",
-      "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14567-Police-Officer-Police-Constable-Entry-Programme-PCEP/en-GB",
-      "entry": "new"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "entry": "new",
-      "region": "se",
-      "title": "Police Constable – new recruits (PCEP), Berkshire",
-      "org": "Thames Valley Police",
-      "place": "Berkshire",
-      "pay": "£35,361 (which includes a £3,105 South East living allowance)",
-      "pmin": 35361,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/14566-Police-Officer-Police-Constable-Entry-Programme-PCEP/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "region": "se",
-      "title": "Police Constable – new recruits (PCEP), Buckinghamshire",
-      "org": "Thames Valley Police",
-      "place": "Buckinghamshire",
-      "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14565-Police-Officer-Police-Constable-Entry-Programme-PCEP/en-GB",
-      "entry": "new"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "region": "se",
-      "title": "Police Constable – new recruits (PCDA degree apprenticeship), Oxfordshire",
-      "org": "Thames Valley Police",
-      "place": "Oxfordshire",
-      "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14616-Police-Officer-Police-Constable-Degree-Apprenticeship-PCDA/en-GB",
-      "entry": "new"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "region": "se",
-      "title": "Police Constable – new recruits (PCDA degree apprenticeship), Berkshire",
-      "org": "Thames Valley Police",
-      "place": "Berkshire",
-      "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14615-Police-Officer-Police-Constable-Degree-Apprenticeship-PCDA/en-GB",
-      "entry": "new"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "region": "se",
-      "title": "Police Constable – new recruits (PCDA degree apprenticeship), Buckinghamshire",
-      "org": "Thames Valley Police",
-      "place": "Buckinghamshire",
-      "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14587-Police-Officer-Police-Constable-Degree-Apprenticeship-PCDA/en-GB",
-      "entry": "new"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "region": "se",
-      "title": "Police Constable – new recruits (Professional Policing Degree holders), Oxfordshire",
-      "org": "Thames Valley Police",
-      "place": "Oxfordshire",
-      "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14632-Police-Officer-Professional-Policing-Degree-PC-PPD/en-GB",
-      "entry": "new"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "region": "se",
-      "title": "Police Constable – new recruits (Professional Policing Degree holders), Berkshire",
-      "org": "Thames Valley Police",
-      "place": "Berkshire",
-      "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14630-Police-Officer-Professional-Policing-Degree-PC-PPD/en-GB",
-      "entry": "new"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "region": "se",
-      "title": "Police Constable – new recruits (Professional Policing Degree holders), Buckinghamshire",
-      "org": "Thames Valley Police",
-      "place": "Buckinghamshire",
-      "pay": "£32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "pmin": 32255,
-      "pmax": 52015,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14604-Police-Officer-Professional-Policing-Degree-PC-PPD/en-GB",
-      "entry": "new"
     },
     {
       "cat": "police",
@@ -4958,20 +4452,6 @@
       ]
     },
     {
-      "title": "Performance Insight and Project Officer",
-      "org": "Devon & Cornwall Police",
-      "place": "Devon, Cornwall & Dorset",
-      "pay": "See advert",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7802-Performance-Insight-and-Project-Officer/en-GB",
-      "region": "sw",
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ]
-    },
-    {
       "title": "Alliance Evidential Property Officer",
       "org": "Devon & Cornwall Police",
       "place": "Devon, Cornwall & Dorset",
@@ -5153,20 +4633,6 @@
       "pmax": 30738
     },
     {
-      "title": "Intelligence Researcher (12-month fixed term)",
-      "org": "Wiltshire Police",
-      "place": "Wiltshire",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://wiltshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1579-Intelligence-Researcher/en-GB",
-      "region": "sw",
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ]
-    },
-    {
       "title": "Data Forensic Compliance Officer",
       "org": "Wiltshire Police",
       "place": "Wiltshire",
@@ -5323,41 +4789,6 @@
       "routes": [
         "transferee"
       ]
-    },
-    {
-      "title": "ICT Test Analyst",
-      "org": "Gloucestershire Constabulary",
-      "place": "Gloucestershire",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://gloucestershireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/15/opp/1214-6508-ICT-Test-Analyst/en-GB",
-      "region": "sw",
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ]
-    },
-    {
-      "title": "Police Constable Degree Apprenticeship (PCDA)",
-      "org": "Avon and Somerset Police",
-      "place": "Avon and Somerset",
-      "pay": "Police Constable £32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/8301-Police-Constable-Degree-Apprenticeship/en-GB",
-      "region": "sw",
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "pmin": 32255,
-      "pmax": 52015,
-      "entry": "new"
     },
     {
       "title": "Professional Policing Degree (PPD) Programme",
@@ -5686,22 +5117,6 @@
       ]
     },
     {
-      "title": "VIPER Chaperone Volunteer",
-      "org": "Avon and Somerset Police",
-      "place": "See advert",
-      "pay": "Volunteer – unpaid (expenses may be paid)",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/8391-VIPER-chaperone-Volunteer-Various-locations/en-GB",
-      "region": "sw",
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "entry": "volunteer",
-      "hours": "flex"
-    },
-    {
       "title": "Police Chaplaincy Volunteer",
       "org": "Avon and Somerset Police",
       "place": "See advert",
@@ -5736,20 +5151,6 @@
       "source": "avon_oleeo",
       "sourceJobId": "8420",
       "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "title": "Financial Investigator (Designated)",
-      "org": "Avon and Somerset Police",
-      "place": "See advert",
-      "pay": "See advert",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/8357-Financial-Investigator-Designated/en-GB",
-      "region": "sw",
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ]
     },
     {
       "title": "Project Officer – Estates",
@@ -5935,29 +5336,6 @@
       ]
     },
     {
-      "title": "Roads Policing Team – NSIP (Police Constable, transferees considered)",
-      "org": "Suffolk Constabulary",
-      "place": "Suffolk",
-      "pay": "Police Constable £32,255 – £52,015 (Home Office scale from 1 Sept 2026)",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/spa-1/candidate/so/pm/6/pl/24/opp/1817-Roads-Policing-Team-NSIP-s-Roads-Policing-Team-Nationally-Significant-Infrastructure-Project/en-GB",
-      "region": "east",
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "hours": "shift",
-      "pmin": 32255,
-      "pmax": 52015,
-      "routes": [
-        "transferee"
-      ]
-    },
-    {
       "title": "Communications Officer (999 Call Handler)",
       "org": "Norfolk Constabulary",
       "place": "Wymondham (Norfolk OCC)",
@@ -5982,20 +5360,6 @@
       "pay": "See advert",
       "closes": "Closes 7 Dec 2026",
       "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2435-OMU-Public-Protection-Unit-Public-Protection-Officer-Police-Staff/en-GB",
-      "region": "east",
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ]
-    },
-    {
-      "title": "Forensic Analyst Supervisor – Digital Forensics Unit",
-      "org": "Norfolk Constabulary",
-      "place": "Norfolk",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2424-Forensic-Analyst-Supervisor-Digital-Forensics-Unit/en-GB",
       "region": "east",
       "cat": "police",
       "ptype": "staff",
@@ -6071,40 +5435,6 @@
     },
     {
       "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "lastCheckedAt": "2026-11-24T00:00:00Z",
-      "org": "Derbyshire Constabulary",
-      "title": "Drug Support Supervisor",
-      "place": "Wyatts Way, Derbyshire",
-      "pay": "£31,749 – £39,276",
-      "pmin": 31749,
-      "pmax": 39276,
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/9995-Drug-Support-Supervisor/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Safeguarding Co-ordination Hub Officer (18-month fixed term)",
-      "org": "Derbyshire Constabulary",
-      "place": "Force Headquarters, Derbyshire",
-      "pay": "£25,626 – £31,296",
-      "pmin": 25626,
-      "pmax": 31296,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/spa-1/candidate/so/pm/6/pl/1/opp/10162-Safeguarding-Co-Ordination-Hub-Officer/en-GB",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
       "ptype": "officer",
       "nations": [
         "eng"
@@ -6124,26 +5454,6 @@
       "pmax": 58176,
       "closes": "Closes 6 Dec 2026",
       "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/spa-1/candidate/so/pm/6/pl/1/opp/10278-Sergeant-External-Boards/en-GB",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Special Constable (volunteer police officer)",
-      "org": "Derbyshire Constabulary",
-      "place": "Derbyshire",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10261-Special-Constable-DP26D/en-GB",
-      "ptype": "officer",
-      "ranks": [
-        "pc"
-      ],
-      "entry": "volunteer",
-      "hours": "flex",
-      "pay": "Volunteer – unpaid (expenses may be paid)",
       "lastCheckedAt": "2026-11-24T00:00:00Z"
     },
     {
@@ -6323,123 +5633,6 @@
         "eng"
       ],
       "region": "mid",
-      "title": "Police Staff Investigator (PIP level 2) – permanent",
-      "org": "West Mercia Police",
-      "place": "West Mercia",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6131-Police-Staff-Investigator-PSI-PIP-level-2-Permanent-contract/en-GB",
-      "ptype": "staff",
-      "pay": "See advert",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Police Staff Investigator (PIP level 2) – 3-year fixed term",
-      "org": "West Mercia Police",
-      "place": "West Mercia",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6086-Police-Staff-Investigator-PSI-PIP-Level-2-FTC-3-years/en-GB",
-      "ptype": "staff",
-      "pay": "See advert",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Police Community Support Officer (PCSO)",
-      "org": "West Mercia Police",
-      "place": "West Mercia",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6159-Police-Community-Support-Officer-PCSO/en-GB",
-      "ptype": "staff",
-      "entry": "new",
-      "hours": "shift",
-      "pay": "See advert",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Transferee – PC – National Firearms Instructor",
-      "org": "West Mercia Police",
-      "place": "Hindlip",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6049-Transferee-PC-National-Firearms-Instructor-Hindlip/en-GB",
-      "ptype": "officer",
-      "ranks": [
-        "pc"
-      ],
-      "pmin": 32255,
-      "pmax": 52015,
-      "pay": "£32,255 – £52,015 (Home Office police constable scale from 1 Sept 2026)",
-      "hours": "shift",
-      "routes": [
-        "transferee"
-      ],
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Transferee – Sergeant / Detective Sergeant",
-      "org": "West Mercia Police",
-      "place": "West Mercia",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/5843-Transferee-Sergeant-Detective-Sergeant/en-GB",
-      "ptype": "officer",
-      "ranks": [
-        "ps"
-      ],
-      "pmin": 55443,
-      "pmax": 58175,
-      "pay": "£55,443 – £58,175 (Home Office sergeant scale from 1 Sept 2026)",
-      "hours": "shift",
-      "routes": [
-        "transferee"
-      ],
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Police Constable – new recruits (PCDA degree apprenticeship)",
-      "org": "West Mercia Police",
-      "place": "West Mercia",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6000-Police-Officer-PCDA-Police-Constable-Degree-Apprenticeship/en-GB",
-      "ptype": "officer",
-      "ranks": [
-        "pc"
-      ],
-      "pmin": 32255,
-      "pmax": 52015,
-      "pay": "£32,255 – £52,015 (Home Office police constable scale from 1 Sept 2026)",
-      "hours": "shift",
-      "entry": "new",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
       "title": "Caseworker – Road Safety Team",
       "org": "West Mercia Police",
       "place": "West Mercia",
@@ -6534,245 +5727,6 @@
       "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6147-OCC-Operations-Communications-Centre-Contact-Handler/en-GB",
       "pay": "See advert",
       "hours": "shift",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Rural, Wildlife & Heritage Volunteer (police support volunteer)",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/3223-Rural-Wildlife-and-Heritage-Volunteer/en-GB",
-      "ptype": "staff",
-      "entry": "volunteer",
-      "hours": "flex",
-      "pay": "Volunteer – unpaid (expenses may be paid)",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Transferee Opportunities – Sergeants / Detective Sergeants",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/3186-Transferee-Opportunities-Police-Sergeants-Detective-Sergeants/en-GB",
-      "ptype": "officer",
-      "ranks": [
-        "ps"
-      ],
-      "pmin": 55443,
-      "pmax": 58175,
-      "pay": "£55,443 – £58,175 (Home Office sergeant scale from 1 Sept 2026)",
-      "hours": "shift",
-      "routes": [
-        "transferee"
-      ],
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Community Engagement Support Volunteer",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/2573-Community-Engagement-Support-Volunteer/en-GB",
-      "ptype": "staff",
-      "entry": "volunteer",
-      "hours": "flex",
-      "pay": "Volunteer – unpaid (expenses may be paid)",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Transferee Opportunities – PC, Response only",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/2919-Transferee-Opportunities-PC-Response-Only/en-GB",
-      "ptype": "officer",
-      "ranks": [
-        "pc"
-      ],
-      "pmin": 32255,
-      "pmax": 52015,
-      "pay": "£32,255 – £52,015 (Home Office police constable scale from 1 Sept 2026)",
-      "hours": "shift",
-      "routes": [
-        "transferee"
-      ],
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Transferee Opportunities – Detective Constable",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/2920-Transferee-Opportunities-DC-Only/en-GB",
-      "ptype": "officer",
-      "ranks": [
-        "dc"
-      ],
-      "pmin": 32255,
-      "pmax": 52015,
-      "pay": "£32,255 – £52,015 (Home Office police constable scale from 1 Sept 2026)",
-      "hours": "shift",
-      "routes": [
-        "transferee"
-      ],
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Transferee Opportunities – PC, Neighbourhood only",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/2921-Transferee-Opportunities-PC-Neighbourhood-Only/en-GB",
-      "ptype": "officer",
-      "ranks": [
-        "pc"
-      ],
-      "pmin": 32255,
-      "pmax": 52015,
-      "pay": "£32,255 – £52,015 (Home Office police constable scale from 1 Sept 2026)",
-      "hours": "shift",
-      "routes": [
-        "transferee"
-      ],
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Multi-Faith Chaplain – Volunteer",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/2572-Multi-Faith-Chaplain-Volunteer/en-GB",
-      "ptype": "staff",
-      "entry": "volunteer",
-      "hours": "flex",
-      "pay": "Volunteer – unpaid (expenses may be paid)",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Independent Advisory Group Volunteer",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/2574-Independent-Advisory-Group-Volunteer/en-GB",
-      "ptype": "staff",
-      "entry": "volunteer",
-      "hours": "flex",
-      "pay": "Volunteer – unpaid (expenses may be paid)",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Vehicle Fleet Support Volunteer",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/1984-Vehicle-Fleet-Support-Volunteer/en-GB",
-      "ptype": "staff",
-      "entry": "volunteer",
-      "hours": "flex",
-      "pay": "Volunteer – unpaid (expenses may be paid)",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Force Archive Operative (part time 18.5 hrs)",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/3235-Force-Archive-Operative-Part-time-18-5hrs/en-GB",
-      "ptype": "staff",
-      "pay": "See advert"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Prosecution Caseworker",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/3190-Prosecution-Caseworker/en-GB",
-      "ptype": "staff",
-      "pay": "See advert",
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "HR Officer",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/3239-HR-Officer/en-GB",
-      "ptype": "staff",
-      "pay": "See advert"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Public and Personal Safety Trainer (PPST)",
-      "org": "Staffordshire Police",
-      "place": "Staffordshire",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/3230-Public-and-Personal-Safety-Trainer-PPST/en-GB",
-      "ptype": "staff",
-      "pay": "See advert",
       "lastCheckedAt": "2026-11-24T00:00:00Z"
     },
     {
@@ -6943,38 +5897,6 @@
       "routes": [
         "rejoiner"
       ],
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Case Investigator (police staff)",
-      "org": "Northamptonshire Police",
-      "place": "Northamptonshire",
-      "pay": "£38,094 (Staff SO1)",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/3327-Staff-Case-Investigator/en-GB",
-      "lastCheckedAt": "2026-11-24T00:00:00Z",
-      "pmin": 38094,
-      "pmax": 38094
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Neurodiversity Lead",
-      "org": "Northamptonshire Police",
-      "place": "Northamptonshire",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/3324-Staff-Neurodiversity-Lead/en-GB",
-      "ptype": "staff",
-      "pay": "See advert",
       "lastCheckedAt": "2026-11-24T00:00:00Z"
     },
     {
@@ -7227,75 +6149,6 @@
     },
     {
       "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "hours": "mf",
-      "title": "Digital Services Supplier Relationship Manager",
-      "org": "Warwickshire Police",
-      "place": "Leek Wootton",
-      "pay": "£58,431 – £62,195",
-      "pmin": 58431,
-      "pmax": 62195,
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1639-Digital-Services-Supplier-Relationship-Manager/en-GB",
-      "areas": [
-        "management"
-      ]
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "entry": "new",
-      "hours": "shift",
-      "region": "mid",
-      "pmin": 32256,
-      "pmax": 52015,
-      "title": "Police Constable – new recruits (PCEP)",
-      "org": "Warwickshire Police",
-      "place": "Warwickshire",
-      "pay": "£32,256 – £52,015",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1571-Police-Constable-Entry-Programme-PCEP/en-GB"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Intelligence Hub Officer (permanent)",
-      "org": "Warwickshire Police",
-      "place": "Warwickshire",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/1641-Intelligence-Hub-Officer-Staff/en-GB",
-      "ptype": "staff",
-      "pay": "See advert"
-    },
-    {
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Intelligence Hub Officer (12-month maternity cover)",
-      "org": "Warwickshire Police",
-      "place": "Warwickshire",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/1640-Intelligence-Hub-Officer-Staff/en-GB",
-      "ptype": "staff",
-      "pay": "See advert"
-    },
-    {
-      "cat": "police",
       "nations": [
         "eng"
       ],
@@ -7465,100 +6318,6 @@
       "pmax": 35772,
       "closes": "Closes 20 Dec 2026",
       "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/3258-DRIVE-Independent-Domestic-Violence-Advisor-VOICE-FTC-to-31-03-2028/en-GB"
-    },
-    {
-      "cat": "civilian",
-      "areas": [
-        "management"
-      ],
-      "region": "mid",
-      "title": "Team Manager – Youth Justice Service",
-      "org": "West Mercia Police",
-      "place": "Hereford",
-      "pay": "£43,668 – £49,716 (Grade G)",
-      "pmin": 43668,
-      "pmax": 49716,
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6167-Team-Manager-Youth-Justice-Service/en-GB"
-    },
-    {
-      "cat": "civilian",
-      "areas": [
-        "operations"
-      ],
-      "region": "mid",
-      "title": "Prevention and Diversion Youth Worker",
-      "org": "West Mercia Police",
-      "place": "Hereford",
-      "pay": "£33,603 – £39,276 (Grade E)",
-      "pmin": 33603,
-      "pmax": 39276,
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6166-Prevention-and-Diversion-Youth-Worker/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "sco"
-      ],
-      "region": "sco",
-      "title": "Public Enquiry & Support Assistant",
-      "org": "Police Scotland",
-      "place": "Aberdeen, Marischal College",
-      "pay": "£32,104",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5762-Public-Enquiry-Support-Assistant/en-GB",
-      "pmin": 32104,
-      "pmax": 32104
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "sco"
-      ],
-      "region": "sco",
-      "title": "Legal Document Administrator",
-      "org": "Police Scotland",
-      "place": "Glenrothes",
-      "pay": "£29,577",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5773-Legal-Document-Administrator/en-GB",
-      "pmin": 29577,
-      "pmax": 29577
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "sco"
-      ],
-      "region": "sco",
-      "title": "VIPER Operator",
-      "org": "Police Scotland",
-      "place": "Edinburgh, St Leonards",
-      "pay": "£29,577",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5782-VIPER-Operator/en-GB",
-      "pmin": 29577,
-      "pmax": 29577
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "sco"
-      ],
-      "region": "sco",
-      "title": "Research & Information Assessor (Risk & Concern Hub)",
-      "org": "Police Scotland",
-      "place": "Edinburgh, Fettes Avenue",
-      "pay": "£32,104",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5778-Research-Information-Assessor/en-GB",
-      "pmin": 32104,
-      "pmax": 32104
     },
     {
       "cat": "police",
@@ -7919,39 +6678,6 @@
         "eng"
       ],
       "region": "ne",
-      "title": "Investigative Support Officer – Entry (YHROCU)",
-      "org": "West Yorkshire Police",
-      "place": "Wakefield / Yorkshire & Humber region",
-      "pay": "£33,603 - £35,772",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8144-RC8144-Investigative-Support-Officer-Entry-External-4-Forces/en-GB",
-      "pmin": 33603,
-      "pmax": 35772,
-      "lastCheckedAt": "2026-11-24T15:45:33Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
-      "title": "Project Officer – Criminal Justice",
-      "org": "West Yorkshire Police",
-      "place": "Wakefield",
-      "pay": "£33,603 to £35,772",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8137-YP8137-Project-Officer-Criminal-Justice-External-4-Forces/en-GB",
-      "pmin": 33603,
-      "pmax": 35772
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
       "title": "NPAS Project Co-ordinator",
       "org": "West Yorkshire Police",
       "place": "National Police Air Service",
@@ -7960,22 +6686,6 @@
       "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8052-NPAS-XP352-Project-Co-ordinator-External/en-GB",
       "pmin": 40383,
       "pmax": 42612
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
-      "title": "YHROCU Head of RECU / Yorkshire & Humber Regional Cyber",
-      "org": "West Yorkshire Police",
-      "place": "Wakefield",
-      "pay": "£72,078 to £76,788",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8131-RC8131-YHROCU-Head-of-RECU-YH-Regional-Cyber-External-4-Forces/en-GB",
-      "pmin": 72078,
-      "pmax": 76788
     },
     {
       "cat": "police",
@@ -8041,22 +6751,6 @@
       "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8114-VB8114-CAD-Officer-External/en-GB",
       "pmin": 37020,
       "pmax": 39276
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
-      "title": "NPAS Head of Flight Operations",
-      "org": "West Yorkshire Police",
-      "place": "National Police Air Service",
-      "pay": "£105,561 to £112,629",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8097-NPAS-XP355-Head-of-Flight-Operations/en-GB",
-      "pmin": 105561,
-      "pmax": 112629
     },
     {
       "cat": "police",
@@ -8220,40 +6914,6 @@
         "eng"
       ],
       "region": "ne",
-      "title": "Business Services Administrator – MEL",
-      "org": "Northumbria Police",
-      "place": "Middle Engine Lane, Wallsend",
-      "pay": "£26,154",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://careers.northumbria.police.uk/jobs/business-services-administrator-mel/",
-      "pmin": 26154,
-      "pmax": 26154,
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
-      "title": "Stores Technician – Part Time",
-      "org": "Northumbria Police",
-      "place": "Ponteland, Northumberland",
-      "pay": "£26,154 full-time equivalent (£15,692 pro rata)",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://careers.northumbria.police.uk/jobs/stores-technician-part-time/",
-      "pmin": 26154,
-      "pmax": 26154,
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
       "title": "Police Staff Investigator (PIP2) – Op Olympos",
       "org": "Northumbria Police",
       "place": "Middle Engine Lane, North Tyneside",
@@ -8262,40 +6922,6 @@
       "url": "https://careers.northumbria.police.uk/jobs/psi-pip2-op-olympos/",
       "pmin": 36066,
       "pmax": 41028,
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
-      "title": "Vehicle Recovery Administrator",
-      "org": "Northumbria Police",
-      "place": "Ponteland, Northumberland",
-      "pay": "£28,689 - £29,859",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://careers.northumbria.police.uk/jobs/vehicle-recovery-administrator/",
-      "pmin": 28689,
-      "pmax": 29859,
-      "lastCheckedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
-      "title": "MASH Investigation Support Officer (12-month fixed term)",
-      "org": "Northumbria Police",
-      "place": "South Tyneside",
-      "pay": "£30,276 - £32,613 (pro rata £21,275 - £22,917)",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://careers.northumbria.police.uk/jobs/mash-investigation-support-officer/",
-      "pmin": 30276,
-      "pmax": 32613,
       "lastCheckedAt": "2026-11-24T00:00:00Z"
     },
     {
@@ -8472,7 +7098,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/20538",
       "source": "moj",
       "sourceJobId": "20538",
-      "lastCheckedAt": "2026-11-30T06:30:19Z"
+      "lastCheckedAt": "2026-12-03T07:37:41Z"
     },
     {
       "cat": "justice",
@@ -8490,23 +7116,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/20534",
       "source": "moj",
       "sourceJobId": "20534",
-      "lastCheckedAt": "2026-11-30T06:30:19Z"
-    },
-    {
-      "cat": "justice",
-      "jroles": [
-        "probation"
-      ],
-      "hours": "shift",
-      "region": "se",
-      "title": "Approved Premises Residential Worker – St Leonards AP, Reading",
-      "org": "HM Prison & Probation Service",
-      "place": "Reading",
-      "pay": "£28,064 – £33,549 plus premium pay for unsocial hours",
-      "pmin": 28064,
-      "pmax": 33549,
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24076-Approved-Premises-Residential-Worker/24076"
+      "lastCheckedAt": "2026-12-03T07:37:41Z"
     },
     {
       "cat": "justice",
@@ -8522,7 +7132,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/22510-Probation-Officer-Southampton/22510",
       "source": "moj",
       "sourceJobId": "22510",
-      "lastCheckedAt": "2026-11-30T06:29:11Z",
+      "lastCheckedAt": "2026-12-03T07:36:39Z",
       "pmin": 37238,
       "pmax": 44520
     },
@@ -8556,7 +7166,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/19858-Qualified-Probation-Officer/19858",
       "source": "moj",
       "sourceJobId": "19858",
-      "lastCheckedAt": "2026-11-30T06:30:29Z",
+      "lastCheckedAt": "2026-12-03T07:37:50Z",
       "pmin": 37238,
       "pmax": 44520
     },
@@ -8574,7 +7184,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24410-Community-Payback-Probation-Services-Officer-Derbyshire/24410",
       "source": "moj",
       "sourceJobId": "24410",
-      "lastCheckedAt": "2026-11-30T06:27:44Z",
+      "lastCheckedAt": "2026-12-03T07:35:39Z",
       "pmin": 28064,
       "pmax": 33549
     },
@@ -8592,7 +7202,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24408-Community-Payback-Probation-Services-Officer-Leicester/24408",
       "source": "moj",
       "sourceJobId": "24408",
-      "lastCheckedAt": "2026-11-30T06:27:46Z",
+      "lastCheckedAt": "2026-12-03T07:35:40Z",
       "pmin": 28064,
       "pmax": 33549
     },
@@ -8610,43 +7220,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24379-Probation-Services-Officer-Leicester/24379",
       "source": "moj",
       "sourceJobId": "24379",
-      "lastCheckedAt": "2026-11-30T06:27:54Z",
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "jroles": [
-        "probation"
-      ],
-      "region": "lon",
-      "title": "24336 - Probation Service Officer - Barking, Dagenham & Havering Probation Delivery Unit - London (Outcome in a Day)",
-      "org": "Ministry of Justice",
-      "place": "London",
-      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
-      "closes": "Closes 30-Nov-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24336-Probation-Service-Officer-Barking-Dagenham-Havering-Probation-Delivery-Unit-London-Outcome-in-a-Day/24336",
-      "source": "moj",
-      "sourceJobId": "24336",
-      "lastCheckedAt": "2026-11-30T06:28:00Z",
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "jroles": [
-        "probation"
-      ],
-      "region": "lon",
-      "title": "24333 - Probation Service Officer - Redbridge And Waltham Forest Probation Delivery Unit, London (Outcome in a Day)",
-      "org": "Ministry of Justice",
-      "place": "London",
-      "pay": "£28,064 - £33,549 (Pro-rata for Part-time roles)",
-      "closes": "Closes 30-Nov-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24333",
-      "source": "moj",
-      "sourceJobId": "24333",
-      "lastCheckedAt": "2026-11-30T06:28:02Z",
+      "lastCheckedAt": "2026-12-03T07:35:46Z",
       "pmin": 28064,
       "pmax": 33549
     },
@@ -8664,7 +7238,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24318",
       "source": "moj",
       "sourceJobId": "24318",
-      "lastCheckedAt": "2026-11-30T06:28:09Z",
+      "lastCheckedAt": "2026-12-03T07:35:57Z",
       "pmin": 28064,
       "pmax": 33549
     },
@@ -8695,7 +7269,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24486",
-      "lastCheckedAt": "2026-11-30T06:27:23Z",
+      "lastCheckedAt": "2026-12-03T07:35:18Z",
       "jroles": [
         "probation"
       ],
@@ -8713,7 +7287,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24427",
-      "lastCheckedAt": "2026-11-30T06:27:32Z",
+      "lastCheckedAt": "2026-12-03T07:35:27Z",
       "jroles": [
         "probation"
       ],
@@ -8731,7 +7305,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24424",
-      "lastCheckedAt": "2026-11-30T06:27:35Z",
+      "lastCheckedAt": "2026-12-03T07:35:30Z",
       "jroles": [
         "probation"
       ],
@@ -8749,7 +7323,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24421",
-      "lastCheckedAt": "2026-11-30T06:27:37Z",
+      "lastCheckedAt": "2026-12-03T07:35:32Z",
       "jroles": [
         "probation"
       ],
@@ -8767,7 +7341,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24419",
-      "lastCheckedAt": "2026-11-30T06:27:38Z",
+      "lastCheckedAt": "2026-12-03T07:35:33Z",
       "jroles": [
         "probation"
       ],
@@ -8785,7 +7359,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24416",
-      "lastCheckedAt": "2026-11-30T06:27:40Z",
+      "lastCheckedAt": "2026-12-03T07:35:34Z",
       "jroles": [
         "probation"
       ],
@@ -8803,7 +7377,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24414",
-      "lastCheckedAt": "2026-11-30T06:27:41Z",
+      "lastCheckedAt": "2026-12-03T07:35:36Z",
       "jroles": [
         "probation"
       ],
@@ -8821,7 +7395,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24378",
-      "lastCheckedAt": "2026-11-30T06:27:55Z",
+      "lastCheckedAt": "2026-12-03T07:35:48Z",
       "jroles": [
         "probation"
       ],
@@ -8839,48 +7413,12 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24363",
-      "lastCheckedAt": "2026-11-30T06:27:58Z",
+      "lastCheckedAt": "2026-12-03T07:35:52Z",
       "jroles": [
         "probation"
       ],
       "pmin": 46746,
       "pmax": 48760
-    },
-    {
-      "cat": "justice",
-      "title": "24332 - Probation Service Officer - Tower Hamlets Probation Delivery Unit - London (Outcome in a Day)",
-      "org": "Ministry of Justice",
-      "place": "London",
-      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
-      "closes": "Closes 30-Nov-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24332-Probation-Service-Officer-Tower-Hamlets-Probation-Delivery-Unit-London-Outcome-in-a-Day/24332",
-      "region": "lon",
-      "source": "moj",
-      "sourceJobId": "24332",
-      "lastCheckedAt": "2026-11-30T06:28:03Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24324 - Probation Service Officer - Hackney And City of London Probation Delivery Unit, London (Outcome in a Day)",
-      "org": "Ministry of Justice",
-      "place": "London",
-      "pay": "£28,064 - £33,549 (Pro-rata for Part-time roles)",
-      "closes": "Closes 30-Nov-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24324-Probation-Service-Officer-Hackney-And-City-of-London-Probation-Delivery-Unit-London-Outcome-in-a-Day/24324",
-      "region": "lon",
-      "source": "moj",
-      "sourceJobId": "24324",
-      "lastCheckedAt": "2026-11-30T06:28:06Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
     },
     {
       "cat": "justice",
@@ -8893,43 +7431,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24322",
-      "lastCheckedAt": "2026-11-30T06:28:08Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 46746,
-      "pmax": 48760
-    },
-    {
-      "cat": "justice",
-      "title": "24306 - Probation Officer - Halton & Warrington",
-      "org": "Ministry of Justice",
-      "place": "Halton Lea, Warrington",
-      "pay": "£37,238 - £44,520",
-      "closes": "Closes 01-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24306-Probation-Officer-Halton-Warrington/24306",
-      "region": "nw",
-      "source": "moj",
-      "sourceJobId": "24306",
-      "lastCheckedAt": "2026-11-30T06:28:14Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 37238,
-      "pmax": 44520
-    },
-    {
-      "cat": "justice",
-      "title": "24271 - Senior Probation Officer - HMP Winchester",
-      "org": "Ministry of Justice",
-      "place": "Winchester",
-      "pay": "£46,746 - £48,760",
-      "closes": "Closes 30-Nov-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24271-Senior-Probation-Officer-HMP-Winchester/24271",
-      "region": "uk",
-      "source": "moj",
-      "sourceJobId": "24271",
-      "lastCheckedAt": "2026-11-30T06:28:16Z",
+      "lastCheckedAt": "2026-12-03T07:35:55Z",
       "jroles": [
         "probation"
       ],
@@ -8947,30 +7449,12 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24262",
-      "lastCheckedAt": "2026-11-30T06:28:25Z",
+      "lastCheckedAt": "2026-12-03T07:36:05Z",
       "jroles": [
         "probation"
       ],
       "pmin": 37238,
       "pmax": 44520
-    },
-    {
-      "cat": "justice",
-      "title": "24248 - Approved Premises - Probation Services Officer - Luton",
-      "org": "Ministry of Justice",
-      "place": "Luton",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 30-Nov-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24248-Approved-Premises-Probation-Services-Officer-Luton/24248",
-      "region": "east",
-      "source": "moj",
-      "sourceJobId": "24248",
-      "lastCheckedAt": "2026-11-30T06:28:28Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
     },
     {
       "cat": "justice",
@@ -8983,48 +7467,12 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24231",
-      "lastCheckedAt": "2026-11-30T06:28:31Z",
+      "lastCheckedAt": "2026-12-03T07:36:07Z",
       "jroles": [
         "probation"
       ],
       "pmin": 28064,
       "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24204 - Probation Services Officer - Approved Premises (Bridgwater)",
-      "org": "Ministry of Justice",
-      "place": "Bridgwater",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 02-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24204-Probation-Services-Officer-Approved-Premises-Bridgwater/24204",
-      "region": "sw",
-      "source": "moj",
-      "sourceJobId": "24204",
-      "lastCheckedAt": "2026-11-30T06:28:40Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24150 - Qualified Probation Officer - Permanent - Full time/ Part time - Bournemouth, Poole",
-      "org": "Ministry of Justice",
-      "place": "Bournemouth, Poole",
-      "pay": "£37,238 - £44,520",
-      "closes": "Closes 01-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24150-Qualified-Probation-Officer-Permanent-Full-time-Part-time-Bournemouth-Poole/24150",
-      "region": "sw",
-      "source": "moj",
-      "sourceJobId": "24150",
-      "lastCheckedAt": "2026-11-30T06:28:45Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 37238,
-      "pmax": 44520
     },
     {
       "cat": "justice",
@@ -9037,7 +7485,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "23897",
-      "lastCheckedAt": "2026-11-30T06:28:55Z",
+      "lastCheckedAt": "2026-12-03T07:36:24Z",
       "jroles": [
         "probation"
       ],
@@ -9055,7 +7503,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "23759",
-      "lastCheckedAt": "2026-11-30T06:28:57Z",
+      "lastCheckedAt": "2026-12-03T07:36:25Z",
       "jroles": [
         "probation"
       ],
@@ -9073,7 +7521,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "21629",
-      "lastCheckedAt": "2026-11-30T06:29:26Z",
+      "lastCheckedAt": "2026-12-03T07:36:52Z",
       "jroles": [
         "probation"
       ],
@@ -9091,7 +7539,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "21393",
-      "lastCheckedAt": "2026-11-30T06:29:36Z",
+      "lastCheckedAt": "2026-12-03T07:37:02Z",
       "jroles": [
         "probation"
       ],
@@ -9109,25 +7557,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "20574",
-      "lastCheckedAt": "2026-11-30T06:30:12Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 37238,
-      "pmax": 44520
-    },
-    {
-      "cat": "justice",
-      "title": "18335 - Probation Officer - Flint , Wrexham & HMP Berwyn",
-      "org": "Ministry of Justice",
-      "place": "Flint, Wrexham",
-      "pay": "£37,238 - £44,520",
-      "closes": "Closes 01-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/18335-Probation-Officer-Flint-Wrexham-HMP-Berwyn/18335",
-      "region": "wal",
-      "source": "moj",
-      "sourceJobId": "18335",
-      "lastCheckedAt": "2026-11-30T06:30:31Z",
+      "lastCheckedAt": "2026-12-03T07:37:34Z",
       "jroles": [
         "probation"
       ],
@@ -9145,7 +7575,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21315",
-      "lastCheckedAt": "2026-11-30T06:29:38Z",
+      "lastCheckedAt": "2026-12-03T07:37:04Z",
       "jroles": [
         "prison"
       ]
@@ -9161,7 +7591,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20628",
-      "lastCheckedAt": "2026-11-30T06:29:57Z",
+      "lastCheckedAt": "2026-12-03T07:37:20Z",
       "jroles": [
         "prison"
       ]
@@ -9177,7 +7607,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20553",
-      "lastCheckedAt": "2026-11-30T06:30:18Z",
+      "lastCheckedAt": "2026-12-03T07:37:40Z",
       "jroles": [
         "prison"
       ]
@@ -9193,7 +7623,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "16570",
-      "lastCheckedAt": "2026-11-30T06:30:33Z",
+      "lastCheckedAt": "2026-12-03T07:37:53Z",
       "jroles": [
         "probation"
       ],
@@ -9211,7 +7641,7 @@
       "region": "wal",
       "source": "moj",
       "sourceJobId": "16569",
-      "lastCheckedAt": "2026-11-30T06:30:35Z",
+      "lastCheckedAt": "2026-12-03T07:37:54Z",
       "jroles": [
         "probation"
       ],
@@ -9229,7 +7659,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "16568",
-      "lastCheckedAt": "2026-11-30T06:30:36Z",
+      "lastCheckedAt": "2026-12-03T07:37:56Z",
       "jroles": [
         "probation"
       ],
@@ -9247,7 +7677,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16567",
-      "lastCheckedAt": "2026-11-30T06:30:38Z",
+      "lastCheckedAt": "2026-12-03T07:37:57Z",
       "jroles": [
         "probation"
       ],
@@ -9265,7 +7695,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "16566",
-      "lastCheckedAt": "2026-11-30T06:30:39Z",
+      "lastCheckedAt": "2026-12-03T07:37:59Z",
       "jroles": [
         "probation"
       ],
@@ -9283,7 +7713,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "16565",
-      "lastCheckedAt": "2026-11-30T06:30:41Z",
+      "lastCheckedAt": "2026-12-03T07:38:00Z",
       "jroles": [
         "probation"
       ],
@@ -9301,7 +7731,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "16564",
-      "lastCheckedAt": "2026-11-30T06:30:42Z",
+      "lastCheckedAt": "2026-12-03T07:38:01Z",
       "jroles": [
         "probation"
       ],
@@ -9319,7 +7749,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16563",
-      "lastCheckedAt": "2026-11-30T06:30:44Z",
+      "lastCheckedAt": "2026-12-03T07:38:03Z",
       "jroles": [
         "probation"
       ],
@@ -9337,7 +7767,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16562",
-      "lastCheckedAt": "2026-11-30T06:30:45Z",
+      "lastCheckedAt": "2026-12-03T07:38:04Z",
       "jroles": [
         "probation"
       ],
@@ -9355,7 +7785,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "16549",
-      "lastCheckedAt": "2026-11-30T06:30:47Z",
+      "lastCheckedAt": "2026-12-03T07:38:06Z",
       "jroles": [
         "probation"
       ],
@@ -9373,7 +7803,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "16431",
-      "lastCheckedAt": "2026-11-30T06:30:48Z",
+      "lastCheckedAt": "2026-12-03T07:38:07Z",
       "jroles": [
         "probation"
       ],
@@ -9391,7 +7821,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "16391",
-      "lastCheckedAt": "2026-11-30T06:30:50Z",
+      "lastCheckedAt": "2026-12-03T07:38:08Z",
       "jroles": [
         "probation"
       ],
@@ -9409,7 +7839,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "16390",
-      "lastCheckedAt": "2026-11-30T06:30:51Z",
+      "lastCheckedAt": "2026-12-03T07:38:10Z",
       "jroles": [
         "probation"
       ],
@@ -9427,7 +7857,7 @@
       "region": "wal",
       "source": "moj",
       "sourceJobId": "16388",
-      "lastCheckedAt": "2026-11-30T06:30:53Z",
+      "lastCheckedAt": "2026-12-03T07:38:11Z",
       "jroles": [
         "probation"
       ],
@@ -9445,7 +7875,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "16387",
-      "lastCheckedAt": "2026-11-30T06:30:54Z",
+      "lastCheckedAt": "2026-12-03T07:38:13Z",
       "jroles": [
         "probation"
       ],
@@ -9463,7 +7893,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16383",
-      "lastCheckedAt": "2026-11-30T06:30:55Z",
+      "lastCheckedAt": "2026-12-03T07:38:14Z",
       "jroles": [
         "probation"
       ],
@@ -9481,7 +7911,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "16379",
-      "lastCheckedAt": "2026-11-30T06:30:57Z",
+      "lastCheckedAt": "2026-12-03T07:38:16Z",
       "jroles": [
         "probation"
       ],
@@ -9499,7 +7929,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "16377",
-      "lastCheckedAt": "2026-11-30T06:30:58Z",
+      "lastCheckedAt": "2026-12-03T07:38:17Z",
       "jroles": [
         "probation"
       ],
@@ -9517,7 +7947,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16375",
-      "lastCheckedAt": "2026-11-30T06:31:00Z",
+      "lastCheckedAt": "2026-12-03T07:38:18Z",
       "jroles": [
         "probation"
       ],
@@ -9535,7 +7965,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "16373",
-      "lastCheckedAt": "2026-11-30T06:31:01Z",
+      "lastCheckedAt": "2026-12-03T07:38:20Z",
       "jroles": [
         "probation"
       ],
@@ -9553,7 +7983,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "16371",
-      "lastCheckedAt": "2026-11-30T06:31:03Z",
+      "lastCheckedAt": "2026-12-03T07:38:21Z",
       "jroles": [
         "probation"
       ],
@@ -9571,7 +8001,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16368",
-      "lastCheckedAt": "2026-11-30T06:31:04Z",
+      "lastCheckedAt": "2026-12-03T07:38:23Z",
       "jroles": [
         "probation"
       ],
@@ -9589,7 +8019,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "15708",
-      "lastCheckedAt": "2026-11-30T06:31:06Z",
+      "lastCheckedAt": "2026-12-03T07:38:24Z",
       "jroles": [
         "probation"
       ],
@@ -9607,7 +8037,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24439",
-      "lastCheckedAt": "2026-11-30T06:27:30Z",
+      "lastCheckedAt": "2026-12-03T07:35:26Z",
       "jroles": [
         "probation"
       ],
@@ -9625,7 +8055,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24173",
-      "lastCheckedAt": "2026-11-30T06:28:43Z",
+      "lastCheckedAt": "2026-12-03T07:36:14Z",
       "jroles": [
         "probation"
       ],
@@ -9643,7 +8073,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24583",
-      "lastCheckedAt": "2026-11-30T06:26:43Z",
+      "lastCheckedAt": "2026-12-03T07:34:41Z",
       "jroles": [
         "probation"
       ],
@@ -9661,7 +8091,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24582",
-      "lastCheckedAt": "2026-11-30T06:26:45Z",
+      "lastCheckedAt": "2026-12-03T07:34:43Z",
       "jroles": [
         "probation"
       ],
@@ -9679,7 +8109,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24581",
-      "lastCheckedAt": "2026-11-30T06:26:47Z",
+      "lastCheckedAt": "2026-12-03T07:34:44Z",
       "jroles": [
         "probation"
       ],
@@ -9697,7 +8127,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24580",
-      "lastCheckedAt": "2026-11-30T06:26:48Z",
+      "lastCheckedAt": "2026-12-03T07:34:46Z",
       "jroles": [
         "probation"
       ],
@@ -9715,7 +8145,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24579",
-      "lastCheckedAt": "2026-11-30T06:26:50Z",
+      "lastCheckedAt": "2026-12-03T07:34:47Z",
       "jroles": [
         "probation"
       ],
@@ -9733,7 +8163,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24578",
-      "lastCheckedAt": "2026-11-30T06:26:51Z",
+      "lastCheckedAt": "2026-12-03T07:34:49Z",
       "jroles": [
         "probation"
       ],
@@ -9751,7 +8181,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24575",
-      "lastCheckedAt": "2026-11-30T06:26:53Z",
+      "lastCheckedAt": "2026-12-03T07:34:50Z",
       "jroles": [
         "probation"
       ],
@@ -9769,7 +8199,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24573",
-      "lastCheckedAt": "2026-11-30T06:26:54Z",
+      "lastCheckedAt": "2026-12-03T07:34:52Z",
       "jroles": [
         "probation"
       ],
@@ -9787,7 +8217,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24572",
-      "lastCheckedAt": "2026-11-30T06:26:56Z",
+      "lastCheckedAt": "2026-12-03T07:34:53Z",
       "jroles": [
         "probation"
       ],
@@ -9805,7 +8235,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24570",
-      "lastCheckedAt": "2026-11-30T06:26:58Z",
+      "lastCheckedAt": "2026-12-03T07:34:55Z",
       "jroles": [
         "probation"
       ],
@@ -9823,7 +8253,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24568",
-      "lastCheckedAt": "2026-11-30T06:26:59Z",
+      "lastCheckedAt": "2026-12-03T07:34:56Z",
       "jroles": [
         "probation"
       ],
@@ -9841,7 +8271,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24565",
-      "lastCheckedAt": "2026-11-30T06:27:01Z",
+      "lastCheckedAt": "2026-12-03T07:34:57Z",
       "jroles": [
         "probation"
       ],
@@ -9859,7 +8289,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24561",
-      "lastCheckedAt": "2026-11-30T06:27:02Z",
+      "lastCheckedAt": "2026-12-03T07:34:59Z",
       "jroles": [
         "probation"
       ],
@@ -9877,7 +8307,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24557",
-      "lastCheckedAt": "2026-11-30T06:27:05Z",
+      "lastCheckedAt": "2026-12-03T07:35:02Z",
       "jroles": [
         "probation"
       ],
@@ -9895,7 +8325,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24556",
-      "lastCheckedAt": "2026-11-30T06:27:07Z",
+      "lastCheckedAt": "2026-12-03T07:35:03Z",
       "jroles": [
         "probation"
       ],
@@ -9913,7 +8343,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24555",
-      "lastCheckedAt": "2026-11-30T06:27:08Z",
+      "lastCheckedAt": "2026-12-03T07:35:05Z",
       "jroles": [
         "probation"
       ],
@@ -9931,7 +8361,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24551",
-      "lastCheckedAt": "2026-11-30T06:27:10Z",
+      "lastCheckedAt": "2026-12-03T07:35:06Z",
       "jroles": [
         "probation"
       ],
@@ -9986,7 +8416,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24591-Probation-Service-Officer-Cheshire-Court/24591",
       "source": "moj",
       "sourceJobId": "24591",
-      "lastCheckedAt": "2026-11-30T06:26:42Z"
+      "lastCheckedAt": "2026-12-03T07:34:40Z"
     },
     {
       "cat": "justice",
@@ -10002,7 +8432,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/23437-Probation-Officer-Kent-Surrey-and-Sussex/23437",
       "source": "moj",
       "sourceJobId": "23437",
-      "lastCheckedAt": "2026-11-30T06:29:00Z"
+      "lastCheckedAt": "2026-12-03T07:36:28Z"
     },
     {
       "cat": "justice",
@@ -10018,7 +8448,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/23443-Probation-Officer-Public-Protection-Kent-Surrey-and-Sussex/23443",
       "source": "moj",
       "sourceJobId": "23443",
-      "lastCheckedAt": "2026-11-30T06:28:58Z"
+      "lastCheckedAt": "2026-12-03T07:36:27Z"
     },
     {
       "cat": "justice",
@@ -10403,23 +8833,6 @@
     },
     {
       "cat": "ambulance",
-      "skills": [
-        "nurse",
-        "para"
-      ],
-      "hours": "flex",
-      "region": "se",
-      "pmin": 55926,
-      "pmax": 55926,
-      "title": "Clinical Practitioner / Prescriber (nurse or paramedic) – Lymington UTC, bank/weekends",
-      "org": "PHL Group",
-      "place": "Lymington Urgent Treatment Centre, Hampshire",
-      "pay": "£28.68 an hour (≈ £55,926 a year full-time)",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://phlgroup.co.uk/job/clinical-practitioner-prescriber/"
-    },
-    {
-      "cat": "ambulance",
       "org": "UK Event Medical Services",
       "hours": "shift",
       "entry": "new",
@@ -10600,51 +9013,6 @@
     {
       "cat": "civilian",
       "areas": [
-        "management",
-        "planning"
-      ],
-      "region": "mid",
-      "pmin": 57444,
-      "pmax": 60973,
-      "title": "Programme Manager (regeneration programmes)",
-      "org": "Sandwell Metropolitan Borough Council",
-      "place": "Oldbury",
-      "pay": "£57,444 – £60,973 (Band I)",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://www.wmjobs.co.uk/job/282437/programme-manager-/",
-      "hours": "mf"
-    },
-    {
-      "cat": "civilian",
-      "areas": [
-        "aviation",
-        "management"
-      ],
-      "region": "lon",
-      "title": "Flight Ops Support Manager (18-month FTC)",
-      "org": "British Airways",
-      "place": "Heathrow",
-      "pay": "See advert",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://careers.ba.com/job/heathrow/flight-ops-support-manager-18-month-ftc/22348/103459583376"
-    },
-    {
-      "cat": "civilian",
-      "areas": [
-        "aviation",
-        "training"
-      ],
-      "region": "lon",
-      "title": "Assessment Centre Executive",
-      "org": "British Airways",
-      "place": "Heathrow",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://careers.ba.com/job/heathrow/assessment-centre-executive/22348/103373046704"
-    },
-    {
-      "cat": "civilian",
-      "areas": [
         "aviation",
         "safety"
       ],
@@ -10655,72 +9023,6 @@
       "pay": "See advert",
       "closes": "Closes 8 Dec 2026",
       "url": "https://careers.ba.com/job/heathrow/safety-and-compliance-support-lead/22348/103730091440"
-    },
-    {
-      "cat": "civilian",
-      "areas": [
-        "aviation",
-        "security"
-      ],
-      "region": "sco",
-      "pmin": 36983,
-      "pmax": 36983,
-      "title": "Security Compliance Coordinator",
-      "org": "Edinburgh Airport",
-      "place": "Edinburgh Airport",
-      "pay": "£36,983",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://careers.edinburghairport.com/careers/854-security-compliance-coordinator/"
-    },
-    {
-      "cat": "control",
-      "nations": [
-        "eng"
-      ],
-      "hours": "shift",
-      "entry": "new",
-      "region": "mid",
-      "pmin": 25760,
-      "pmax": 25760,
-      "title": "Call Assessor – Stafford",
-      "org": "West Midlands Ambulance Service",
-      "place": "Stafford",
-      "pay": "£25,760",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9217-142-26-27"
-    },
-    {
-      "cat": "control",
-      "nations": [
-        "eng"
-      ],
-      "hours": "shift",
-      "entry": "new",
-      "region": "mid",
-      "pmin": 25760,
-      "pmax": 25760,
-      "title": "Call Assessor – Brierley Hill",
-      "org": "West Midlands Ambulance Service",
-      "place": "Brierley Hill",
-      "pay": "£25,760",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9217-141-26-27"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "hours": "mf",
-      "region": "lon",
-      "pmin": 55662,
-      "title": "ANPR Technical Supervisor",
-      "org": "Metropolitan Police Service",
-      "place": "London",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://policecareers.tal.net/vx/mobile-0/appcentre-External/brand-3/candidate/so/pm/6/pl/1/opp/23169-ANPR-Technical-Supervisor/en-GB"
     },
     {
       "cat": "police",
@@ -10736,38 +9038,6 @@
       "pay": "See advert",
       "closes": "Closes 3 Dec 2026",
       "url": "https://policecareers.tal.net/vx/mobile-0/appcentre-External/brand-3/candidate/so/pm/6/pl/1/opp/23213-Security-Assurance-Officer-Band-N-Compliance-Assurance-Counter-Terrorism-Policing-HQ/en-GB"
-    },
-    {
-      "title": "Core Desk Administrator – Band E – Prisons – Counter Terrorism Policing HQ",
-      "place": "London",
-      "pay": "£36,228 starting (incl. £3,009 allowances); basic £33,219 – £35,541",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://policecareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/23097-Core-Desk-Administrator-Band-E-Prisons-Counter-Terrorism-Policing-HQ/en-GB",
-      "ptype": "staff",
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "lon",
-      "org": "Metropolitan Police Service",
-      "pmin": 33219,
-      "pmax": 35541
-    },
-    {
-      "title": "Temporary Camera Deployment Engineer (Band I)",
-      "place": "London",
-      "pay": "£46,985 starting (incl. £3,009 allowances); basic £43,976 – £49,670",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://policecareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/23182-Band-I-Temporary-Camera-Deployment-Engineer/en-GB",
-      "ptype": "staff",
-      "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "lon",
-      "org": "Metropolitan Police Service",
-      "pmin": 43976,
-      "pmax": 49670
     },
     {
       "title": "Data Policy Officer – Band C – Data & Analysis – Counter Terrorism Policing HQ",
@@ -10800,25 +9070,6 @@
         "eng"
       ],
       "org": "Metropolitan Police Service"
-    },
-    {
-      "title": "Progression Hub – Internal Quality Assurer (police training)",
-      "place": "Peel House, Hendon",
-      "pay": "£40,519 starting incl. £3,009 allowances (basic £37,510 – £40,141)",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://policecareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/23136-Progression-Hub-Internal-Quality-Assurer/en-GB",
-      "pmin": 37510,
-      "ptype": "staff",
-      "cat": "civilian",
-      "nations": [
-        "eng"
-      ],
-      "region": "lon",
-      "org": "Metropolitan Police Service",
-      "areas": [
-        "training"
-      ],
-      "pmax": 40141
     },
     {
       "cat": "police",
@@ -10923,63 +9174,6 @@
         "eng"
       ],
       "ranks": [
-        "pc"
-      ],
-      "entry": "new",
-      "region": "east",
-      "title": "Police Constable – new recruits (PCEP)",
-      "org": "Bedfordshire Police",
-      "place": "Forcewide, Bedfordshire (training in Dunstable)",
-      "pay": "£31,164 plus £1,500 South Eastern Allowance",
-      "pmin": 31164,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/1/pl/14/opp/3991-Police-Constable-Entry-Programme-PCEP-Bedfordshire-Police/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "pc"
-      ],
-      "entry": "new",
-      "region": "east",
-      "title": "Police Constable – new recruits (Degree Apprenticeship, PCDA)",
-      "org": "Bedfordshire Police",
-      "place": "Forcewide, Bedfordshire",
-      "pay": "£31,164 (plus a £1,500 South Eastern Allowance)",
-      "pmin": 31164,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/1/pl/14/opp/3989-Police-Constable-Degree-Apprenticeship-Bedfordshire/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
-        "dc"
-      ],
-      "entry": "new",
-      "region": "east",
-      "title": "Accelerated Detective Programme (Detective Degree Holder Entry)",
-      "org": "Bedfordshire Police",
-      "place": "Forcewide, Bedfordshire",
-      "pay": "£31,164 plus £1,500 location allowance",
-      "pmin": 31164,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/1/pl/14/opp/4708-Bedfordshire-Accelerated-Detective-programme-Detective-Degree-Holder-Entry-Programme/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "officer",
-      "nations": [
-        "eng"
-      ],
-      "ranks": [
         "pc",
         "dc"
       ],
@@ -11019,24 +9213,6 @@
       "pay": "£32,255 – £52,015 (national PC pay scale) + £2,000 NFI payment",
       "closes": "Closes 31 Dec 2026",
       "url": "https://bch.tal.net/vx/mobile-0/appcentre-bed_ext/brand-7/candidate/so/pm/1/pl/14/opp/3839-Police-Constable-National-Firearms-Instructor-Bedfordshire-Transferee-process/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "entry": "new",
-      "hours": "shift",
-      "region": "east",
-      "title": "Police Community Support Officer (PCSO) – Luton",
-      "org": "Bedfordshire Police",
-      "place": "Luton, Bedfordshire",
-      "pay": "£27,204 (up to £34,413.62 with allowances)",
-      "pmin": 27204,
-      "pmax": 34413,
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/1/pl/14/opp/4425-Bedfordshire-Police-Community-Support-Officer-Luton/en-GB"
     },
     {
       "cat": "police",
@@ -11163,20 +9339,6 @@
       "areas": [
         "transport"
       ]
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "east",
-      "title": "BCH Payroll Officer",
-      "org": "Cambridgeshire Constabulary",
-      "place": "See advert",
-      "pay": "See advert",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-14/brand-5/candidate/so/pm/1/pl/26/opp/5015-BCH-Payroll-Officer/en-GB"
     },
     {
       "cat": "police",
@@ -11342,21 +9504,6 @@
       "nations": [
         "eng"
       ],
-      "region": "nw",
-      "title": "Fire Training Ground Technician",
-      "org": "Cheshire Fire & Rescue Service",
-      "place": "Winsford",
-      "pmin": 26427,
-      "pmax": 26847,
-      "pay": "£26,427 – £26,847",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://www.cheshirefire.gov.uk/jobs/current-vacancies/fire-training-ground-technician/"
-    },
-    {
-      "cat": "fire",
-      "nations": [
-        "eng"
-      ],
       "entry": "oncall",
       "hours": "oncall",
       "region": "se",
@@ -11446,7 +9593,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Wrexham-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Berwyn/20522",
       "source": "moj",
       "sourceJobId": "20522",
-      "lastCheckedAt": "2026-11-30T06:30:26Z"
+      "lastCheckedAt": "2026-12-03T07:37:48Z"
     },
     {
       "cat": "justice",
@@ -11464,7 +9611,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/20564",
       "source": "moj",
       "sourceJobId": "20564",
-      "lastCheckedAt": "2026-11-30T06:30:14Z"
+      "lastCheckedAt": "2026-12-03T07:37:36Z"
     },
     {
       "cat": "justice",
@@ -11482,7 +9629,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Bristol-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Bristol/21263",
       "source": "moj",
       "sourceJobId": "21263",
-      "lastCheckedAt": "2026-11-30T06:29:44Z"
+      "lastCheckedAt": "2026-12-03T07:37:09Z"
     },
     {
       "cat": "justice",
@@ -11500,7 +9647,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Reading-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Huntercombe/20656",
       "source": "moj",
       "sourceJobId": "20656",
-      "lastCheckedAt": "2026-11-30T06:29:54Z"
+      "lastCheckedAt": "2026-12-03T07:37:18Z"
     },
     {
       "cat": "justice",
@@ -11518,7 +9665,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Isle-of-Sheppey-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Swaleside/20614",
       "source": "moj",
       "sourceJobId": "20614",
-      "lastCheckedAt": "2026-11-30T06:30:02Z"
+      "lastCheckedAt": "2026-12-03T07:37:26Z"
     },
     {
       "cat": "justice",
@@ -11536,7 +9683,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Norwich-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Norwich/20590",
       "source": "moj",
       "sourceJobId": "20590",
-      "lastCheckedAt": "2026-11-30T06:30:07Z"
+      "lastCheckedAt": "2026-12-03T07:37:30Z"
     },
     {
       "cat": "police",
@@ -11606,24 +9753,6 @@
     },
     {
       "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
-      "pmin": 25242,
-      "pmax": 27204,
-      "title": "Business Support Assistant (HR and Learning, 12-month maternity cover)",
-      "org": "South Yorkshire Police",
-      "place": "Robert Dyson House, Rotherham",
-      "pay": "Band B, £25,242 – £27,204 pro rata (33 hours a week)",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11259",
-      "source": "oracle-cx",
-      "sourceJobId": "11259"
-    },
-    {
-      "cat": "police",
       "ptype": "officer",
       "nations": [
         "eng"
@@ -11651,38 +9780,6 @@
       "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/10754",
       "source": "oracle-cx",
       "sourceJobId": "10754"
-    },
-    {
-      "cat": "control",
-      "nations": [
-        "eng"
-      ],
-      "hours": "shift",
-      "region": "sw",
-      "pmin": 25760,
-      "pmax": 27476,
-      "title": "999 Call Handler (Emergency Medical Dispatcher) – Bristol",
-      "org": "South Western Ambulance Service",
-      "place": "Bristol",
-      "pay": "£25,760 – £27,476",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9202-26-0281"
-    },
-    {
-      "cat": "control",
-      "nations": [
-        "eng"
-      ],
-      "hours": "shift",
-      "region": "sw",
-      "pmin": 25760,
-      "pmax": 27476,
-      "title": "999 Call Handler (Emergency Medical Dispatcher) – Exeter",
-      "org": "South Western Ambulance Service",
-      "place": "Exeter",
-      "pay": "£25,760 – £27,476",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9202-26-0280"
     },
     {
       "cat": "control",
@@ -11721,21 +9818,6 @@
     {
       "cat": "ambulance",
       "skills": [
-        "nurse",
-        "para"
-      ],
-      "hours": "shift",
-      "region": "mid",
-      "title": "Custody Nurse or Paramedic (police custody)",
-      "org": "Mitie Care & Custody",
-      "place": "Birmingham",
-      "pay": "See advert",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://careers.mitie.com/jobs/vacancy/custody-nurse-or-paramedic--96480/96499/description/"
-    },
-    {
-      "cat": "ambulance",
-      "skills": [
         "hca"
       ],
       "hours": "shift",
@@ -11748,71 +9830,6 @@
       "pay": "£34,388 a year",
       "closes": "Closes 4 Dec 2026",
       "url": "https://www.jobs.nhs.uk/candidate/jobadvert/L0137-26-0060"
-    },
-    {
-      "cat": "ambulance",
-      "skills": [
-        "doctor"
-      ],
-      "region": "mid",
-      "pmin": 120000,
-      "pmax": 120000,
-      "title": "Clinical Lead GP – Sandwell & QEUH",
-      "org": "PHL Group",
-      "place": "Black Country",
-      "pay": "£120,000 a year",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://phlgroup.co.uk/job/general-practitioner-gp-lead-sandwell-qeuh/"
-    },
-    {
-      "cat": "ambulance",
-      "skills": [
-        "hca"
-      ],
-      "hours": "shift",
-      "region": "mid",
-      "pmax": 29723,
-      "title": "Healthcare Assistant – HMP Fosse Way (prison healthcare)",
-      "org": "Practice Plus Group – Health in Justice",
-      "place": "HMP Fosse Way, Leicester",
-      "pay": "Up to £29,723 a year",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://apply.practiceplushij.com/vacancies/15942/healthcare-assistant.html"
-    },
-    {
-      "cat": "ambulance",
-      "skills": [
-        "hca"
-      ],
-      "hours": "shift",
-      "region": "nw",
-      "pmin": 25557,
-      "pmax": 29723,
-      "title": "Healthcare Assistant – HMP Garth (prison healthcare)",
-      "org": "Practice Plus Group – Health in Justice",
-      "place": "HMP Garth, Leyland, Lancashire",
-      "pay": "£25,557 – £29,723 a year",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://apply.practiceplushij.com/vacancies/15934/healthcare-assistant.html"
-    },
-    {
-      "cat": "ambulance",
-      "title": "Custody Nurse or Paramedic",
-      "org": "Care & Custody - A Mitie Company",
-      "place": "Nottinghamshire, NG7 7EA",
-      "pay": "£41,500 a year",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/E0059-106076",
-      "region": "uk",
-      "source": "nhs_jobs_E0059",
-      "sourceJobId": "5684423",
-      "lastCheckedAt": "2026-11-30T06:20:54.091527Z",
-      "skills": [
-        "nurse",
-        "para"
-      ],
-      "pmin": 41500,
-      "pmax": 41500
     },
     {
       "cat": "ambulance",
@@ -11971,21 +9988,6 @@
     {
       "cat": "ambulance",
       "skills": [
-        "doctor"
-      ],
-      "hours": "shift",
-      "region": "mid",
-      "pmax": 110000,
-      "title": "General Practitioner – Queen Elizabeth University Hospital (urgent care)",
-      "org": "PHL Group",
-      "place": "Queen Elizabeth Hospital, Birmingham",
-      "pay": "Up to £110,000 a year FTE (full or part time)",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://phlgroup.co.uk/job/general-practitioner-3/"
-    },
-    {
-      "cat": "ambulance",
-      "skills": [
         "nurse",
         "para"
       ],
@@ -12128,7 +10130,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/March-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202611-Prison-Officer-HMP-Whitemoor/23948",
       "source": "moj",
       "sourceJobId": "23948",
-      "lastCheckedAt": "2026-11-30T06:28:50Z"
+      "lastCheckedAt": "2026-12-03T07:36:20Z"
     },
     {
       "cat": "justice",
@@ -12168,41 +10170,6 @@
     {
       "cat": "justice",
       "jroles": [
-        "probation"
-      ],
-      "region": "nw",
-      "title": "24391 - Community Payback Supervisor - Carlisle",
-      "org": "Ministry of Justice",
-      "place": "Carlisle",
-      "pay": "£28,064 - £33,549 (Pro-rata for Part-time roles)",
-      "closes": "Closes 01-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24391-Community-Payback-Supervisor-Carlisle/24391",
-      "source": "moj",
-      "sourceJobId": "24391",
-      "lastCheckedAt": "2026-11-30T06:27:52Z",
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "jroles": [
-        "probation"
-      ],
-      "hours": "shift",
-      "region": "sw",
-      "title": "Approved Premises Residential Worker",
-      "org": "Probation Service",
-      "place": "South West",
-      "pay": "£28,064 – £33,549",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24289",
-      "lastCheckedAt": "2026-11-24T12:00:00Z",
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "jroles": [
         "prison"
       ],
       "entry": "new",
@@ -12216,7 +10183,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/20528",
       "source": "moj",
       "sourceJobId": "20528",
-      "lastCheckedAt": "2026-11-30T06:30:23Z"
+      "lastCheckedAt": "2026-12-03T07:37:45Z"
     },
     {
       "cat": "justice",
@@ -12234,7 +10201,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Cambridge-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Highpoint/20587",
       "source": "moj",
       "sourceJobId": "20587",
-      "lastCheckedAt": "2026-11-30T06:30:10Z"
+      "lastCheckedAt": "2026-12-03T07:37:33Z"
     },
     {
       "cat": "justice",
@@ -12251,7 +10218,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Ipswich-United-Kingdom-of-Great-Britain-and-Northern-Ireland-24132-Operational-Support-Grade-HMP-Hollesley-Prison-Support-Role/24132",
       "source": "moj",
       "sourceJobId": "24132",
-      "lastCheckedAt": "2026-11-30T06:28:46Z"
+      "lastCheckedAt": "2026-12-03T07:36:15Z"
     },
     {
       "cat": "justice",
@@ -12264,7 +10231,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24483",
-      "lastCheckedAt": "2026-11-30T06:27:24Z",
+      "lastCheckedAt": "2026-12-03T07:35:20Z",
       "jroles": [
         "probation"
       ],
@@ -12282,7 +10249,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24393",
-      "lastCheckedAt": "2026-11-30T06:27:51Z",
+      "lastCheckedAt": "2026-12-03T07:35:45Z",
       "jroles": [
         "probation"
       ],
@@ -12300,7 +10267,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24369",
-      "lastCheckedAt": "2026-11-30T06:27:57Z",
+      "lastCheckedAt": "2026-12-03T07:35:49Z",
       "jroles": [
         "probation"
       ],
@@ -12318,27 +10285,12 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24328",
-      "lastCheckedAt": "2026-11-30T06:28:05Z",
+      "lastCheckedAt": "2026-12-03T07:35:54Z",
       "jroles": [
         "probation"
       ],
       "pmin": 24645,
       "pmax": 26723
-    },
-    {
-      "cat": "justice",
-      "title": "24312 - Approved Premises Residential Worker - Northampton",
-      "org": "Ministry of Justice",
-      "place": "Northampton",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 01-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24312-Approved-Premises-Residential-Worker-Northampton/24312",
-      "region": "east",
-      "source": "moj",
-      "sourceJobId": "24312",
-      "lastCheckedAt": "2026-11-30T06:28:12Z",
-      "pmin": 28064,
-      "pmax": 33549
     },
     {
       "cat": "justice",
@@ -12351,7 +10303,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24267",
-      "lastCheckedAt": "2026-11-30T06:28:19Z",
+      "lastCheckedAt": "2026-12-03T07:36:00Z",
       "jroles": [
         "probation"
       ],
@@ -12369,7 +10321,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24266",
-      "lastCheckedAt": "2026-11-30T06:28:20Z",
+      "lastCheckedAt": "2026-12-03T07:36:01Z",
       "jroles": [
         "probation"
       ],
@@ -12387,25 +10339,10 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24265",
-      "lastCheckedAt": "2026-11-30T06:28:22Z",
+      "lastCheckedAt": "2026-12-03T07:36:02Z",
       "jroles": [
         "probation"
       ],
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24241 - Approved Premises Residential Worker - Brighton",
-      "org": "Ministry of Justice",
-      "place": "Brighton and Hove",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 30-Nov-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24241-Approved-Premises-Residential-Worker-Brighton/24241",
-      "region": "uk",
-      "source": "moj",
-      "sourceJobId": "24241",
-      "lastCheckedAt": "2026-11-30T06:28:29Z",
       "pmin": 28064,
       "pmax": 33549
     },
@@ -12420,24 +10357,9 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24226",
-      "lastCheckedAt": "2026-11-30T06:28:32Z",
+      "lastCheckedAt": "2026-12-03T07:36:08Z",
       "pmin": 24645,
       "pmax": 26723
-    },
-    {
-      "cat": "justice",
-      "title": "24223 - Prison Employment Lead",
-      "org": "Ministry of Justice",
-      "place": "Woking",
-      "pay": "£41,197 - £45,316",
-      "closes": "Closes 30-Nov-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24223-Prison-Employment-Lead/24223",
-      "region": "uk",
-      "source": "moj",
-      "sourceJobId": "24223",
-      "lastCheckedAt": "2026-11-30T06:28:34Z",
-      "pmin": 41197,
-      "pmax": 45316
     },
     {
       "cat": "justice",
@@ -12450,7 +10372,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24210",
-      "lastCheckedAt": "2026-11-30T06:28:35Z",
+      "lastCheckedAt": "2026-12-03T07:36:10Z",
       "pmin": 34928,
       "pmax": 36778
     },
@@ -12465,27 +10387,9 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24209",
-      "lastCheckedAt": "2026-11-30T06:28:37Z",
+      "lastCheckedAt": "2026-12-03T07:36:11Z",
       "pmin": 34928,
       "pmax": 36778
-    },
-    {
-      "cat": "justice",
-      "title": "24206 - Unpaid Work Operations Manager - Yorkshire and the Humber Probation Service - Sheffield - Full Time",
-      "org": "Ministry of Justice",
-      "place": "Sheffield",
-      "pay": "£46,746 - £48,760",
-      "closes": "Closes 30-Nov-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24206-Unpaid-Work-Operations-Manager-Yorkshire-and-the-Humber-Probation-Service-Sheffield-Full-Time/24206",
-      "region": "ne",
-      "source": "moj",
-      "sourceJobId": "24206",
-      "lastCheckedAt": "2026-11-30T06:28:39Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 46746,
-      "pmax": 48760
     },
     {
       "cat": "justice",
@@ -12498,27 +10402,9 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24182",
-      "lastCheckedAt": "2026-11-30T06:28:42Z",
+      "lastCheckedAt": "2026-12-03T07:36:13Z",
       "pmin": 34440,
       "pmax": 34440
-    },
-    {
-      "cat": "justice",
-      "title": "24124 - Deputy Head of Service: Wandsworth, Merton and Sutton PDU - London Probation Service",
-      "org": "Ministry of Justice",
-      "place": "London",
-      "pay": "£51,203 - £56,111. In addition, this post attracts a London allowance payment which will be discussed at interview.",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24124-Deputy-Head-of-Service-Wandsworth-Merton-and-Sutton-PDU-London-Probation-Service/24124",
-      "region": "lon",
-      "source": "moj",
-      "sourceJobId": "24124",
-      "lastCheckedAt": "2026-11-20T06:17:20Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 51203,
-      "pmax": 56111
     },
     {
       "cat": "justice",
@@ -12531,7 +10417,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "23998",
-      "lastCheckedAt": "2026-11-30T06:28:47Z",
+      "lastCheckedAt": "2026-12-03T07:36:17Z",
       "pmin": 34928,
       "pmax": 36778
     },
@@ -12564,7 +10450,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "23062",
-      "lastCheckedAt": "2026-11-30T06:29:07Z",
+      "lastCheckedAt": "2026-12-03T07:36:35Z",
       "jroles": [
         "probation"
       ],
@@ -12582,7 +10468,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "23951",
-      "lastCheckedAt": "2026-11-30T06:28:49Z",
+      "lastCheckedAt": "2026-12-03T07:36:19Z",
       "jroles": [
         "prison"
       ]
@@ -12598,7 +10484,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "22917",
-      "lastCheckedAt": "2026-11-30T06:29:09Z"
+      "lastCheckedAt": "2026-12-03T07:36:37Z"
     },
     {
       "cat": "justice",
@@ -12611,7 +10497,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21986",
-      "lastCheckedAt": "2026-11-30T06:29:24Z",
+      "lastCheckedAt": "2026-12-03T07:36:51Z",
       "jroles": [
         "prison"
       ]
@@ -12627,7 +10513,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21432",
-      "lastCheckedAt": "2026-11-30T06:29:27Z",
+      "lastCheckedAt": "2026-12-03T07:36:53Z",
       "jroles": [
         "prison"
       ]
@@ -12643,7 +10529,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21431",
-      "lastCheckedAt": "2026-11-30T06:29:28Z",
+      "lastCheckedAt": "2026-12-03T07:36:54Z",
       "jroles": [
         "prison"
       ]
@@ -12659,7 +10545,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21427",
-      "lastCheckedAt": "2026-11-30T06:29:29Z",
+      "lastCheckedAt": "2026-12-03T07:36:55Z",
       "jroles": [
         "prison"
       ]
@@ -12675,7 +10561,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21426",
-      "lastCheckedAt": "2026-11-30T06:29:30Z",
+      "lastCheckedAt": "2026-12-03T07:36:56Z",
       "jroles": [
         "prison"
       ]
@@ -12691,7 +10577,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21424",
-      "lastCheckedAt": "2026-11-30T06:29:31Z",
+      "lastCheckedAt": "2026-12-03T07:36:57Z",
       "jroles": [
         "prison"
       ]
@@ -12707,7 +10593,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21421",
-      "lastCheckedAt": "2026-11-30T06:29:32Z",
+      "lastCheckedAt": "2026-12-03T07:36:58Z",
       "jroles": [
         "prison"
       ]
@@ -12723,7 +10609,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21417",
-      "lastCheckedAt": "2026-11-30T06:29:33Z",
+      "lastCheckedAt": "2026-12-03T07:36:59Z",
       "jroles": [
         "prison"
       ]
@@ -12739,7 +10625,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21415",
-      "lastCheckedAt": "2026-11-30T06:29:34Z",
+      "lastCheckedAt": "2026-12-03T07:37:00Z",
       "jroles": [
         "prison"
       ]
@@ -12755,7 +10641,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21412",
-      "lastCheckedAt": "2026-11-30T06:29:35Z",
+      "lastCheckedAt": "2026-12-03T07:37:01Z",
       "jroles": [
         "prison"
       ]
@@ -12771,7 +10657,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21318",
-      "lastCheckedAt": "2026-11-30T06:29:37Z",
+      "lastCheckedAt": "2026-12-03T07:37:03Z",
       "jroles": [
         "prison"
       ]
@@ -12787,7 +10673,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21312",
-      "lastCheckedAt": "2026-11-30T06:29:39Z",
+      "lastCheckedAt": "2026-12-03T07:37:05Z",
       "jroles": [
         "prison"
       ]
@@ -12803,7 +10689,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21309",
-      "lastCheckedAt": "2026-11-30T06:29:40Z",
+      "lastCheckedAt": "2026-12-03T07:37:06Z",
       "jroles": [
         "prison"
       ]
@@ -12819,7 +10705,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21306",
-      "lastCheckedAt": "2026-11-30T06:29:41Z",
+      "lastCheckedAt": "2026-12-03T07:37:06Z",
       "jroles": [
         "prison"
       ]
@@ -12835,7 +10721,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21273",
-      "lastCheckedAt": "2026-11-30T06:29:42Z",
+      "lastCheckedAt": "2026-12-03T07:37:07Z",
       "jroles": [
         "prison"
       ]
@@ -12851,7 +10737,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21268",
-      "lastCheckedAt": "2026-11-30T06:29:43Z",
+      "lastCheckedAt": "2026-12-03T07:37:08Z",
       "jroles": [
         "prison"
       ]
@@ -12867,7 +10753,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21259",
-      "lastCheckedAt": "2026-11-30T06:29:45Z",
+      "lastCheckedAt": "2026-12-03T07:37:10Z",
       "jroles": [
         "prison"
       ]
@@ -12883,7 +10769,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20662",
-      "lastCheckedAt": "2026-11-30T06:29:49Z",
+      "lastCheckedAt": "2026-12-03T07:37:13Z",
       "jroles": [
         "prison"
       ]
@@ -12899,7 +10785,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20660",
-      "lastCheckedAt": "2026-11-30T06:29:50Z",
+      "lastCheckedAt": "2026-12-03T07:37:14Z",
       "jroles": [
         "prison"
       ]
@@ -12915,7 +10801,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20659",
-      "lastCheckedAt": "2026-11-30T06:29:51Z",
+      "lastCheckedAt": "2026-12-03T07:37:15Z",
       "jroles": [
         "prison"
       ]
@@ -12931,7 +10817,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20658",
-      "lastCheckedAt": "2026-11-30T06:29:52Z",
+      "lastCheckedAt": "2026-12-03T07:37:16Z",
       "jroles": [
         "prison"
       ]
@@ -12947,7 +10833,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20657",
-      "lastCheckedAt": "2026-11-30T06:29:53Z",
+      "lastCheckedAt": "2026-12-03T07:37:17Z",
       "jroles": [
         "prison"
       ]
@@ -12963,7 +10849,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20638",
-      "lastCheckedAt": "2026-11-30T06:29:55Z",
+      "lastCheckedAt": "2026-12-03T07:37:18Z",
       "jroles": [
         "prison"
       ]
@@ -12979,7 +10865,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20636",
-      "lastCheckedAt": "2026-11-30T06:29:56Z",
+      "lastCheckedAt": "2026-12-03T07:37:19Z",
       "jroles": [
         "prison"
       ]
@@ -12995,7 +10881,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20627",
-      "lastCheckedAt": "2026-11-30T06:29:58Z",
+      "lastCheckedAt": "2026-12-03T07:37:21Z",
       "jroles": [
         "prison"
       ]
@@ -13011,7 +10897,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20622",
-      "lastCheckedAt": "2026-11-30T06:29:58Z",
+      "lastCheckedAt": "2026-12-03T07:37:22Z",
       "jroles": [
         "prison"
       ]
@@ -13027,7 +10913,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20620",
-      "lastCheckedAt": "2026-11-30T06:29:59Z",
+      "lastCheckedAt": "2026-12-03T07:37:23Z",
       "jroles": [
         "prison"
       ]
@@ -13043,7 +10929,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20618",
-      "lastCheckedAt": "2026-11-30T06:30:00Z",
+      "lastCheckedAt": "2026-12-03T07:37:24Z",
       "jroles": [
         "prison"
       ]
@@ -13059,7 +10945,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20617",
-      "lastCheckedAt": "2026-11-30T06:30:01Z",
+      "lastCheckedAt": "2026-12-03T07:37:25Z",
       "jroles": [
         "prison"
       ]
@@ -13075,7 +10961,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20607",
-      "lastCheckedAt": "2026-11-30T06:30:04Z",
+      "lastCheckedAt": "2026-12-03T07:37:26Z",
       "jroles": [
         "prison"
       ]
@@ -13091,7 +10977,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20599",
-      "lastCheckedAt": "2026-11-30T06:30:04Z",
+      "lastCheckedAt": "2026-12-03T07:37:27Z",
       "jroles": [
         "prison"
       ]
@@ -13107,7 +10993,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20598",
-      "lastCheckedAt": "2026-11-30T06:30:05Z",
+      "lastCheckedAt": "2026-12-03T07:37:28Z",
       "jroles": [
         "prison"
       ]
@@ -13123,7 +11009,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20591",
-      "lastCheckedAt": "2026-11-30T06:30:06Z",
+      "lastCheckedAt": "2026-12-03T07:37:29Z",
       "jroles": [
         "prison"
       ]
@@ -13139,7 +11025,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20589",
-      "lastCheckedAt": "2026-11-30T06:30:08Z",
+      "lastCheckedAt": "2026-12-03T07:37:31Z",
       "jroles": [
         "prison"
       ]
@@ -13155,7 +11041,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20588",
-      "lastCheckedAt": "2026-11-30T06:30:09Z",
+      "lastCheckedAt": "2026-12-03T07:37:32Z",
       "jroles": [
         "prison"
       ]
@@ -13171,7 +11057,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20567",
-      "lastCheckedAt": "2026-11-30T06:30:13Z",
+      "lastCheckedAt": "2026-12-03T07:37:35Z",
       "jroles": [
         "prison"
       ]
@@ -13187,7 +11073,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20562",
-      "lastCheckedAt": "2026-11-30T06:30:15Z",
+      "lastCheckedAt": "2026-12-03T07:37:37Z",
       "jroles": [
         "prison"
       ]
@@ -13203,7 +11089,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20557",
-      "lastCheckedAt": "2026-11-30T06:30:16Z",
+      "lastCheckedAt": "2026-12-03T07:37:38Z",
       "jroles": [
         "prison"
       ]
@@ -13219,7 +11105,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20555",
-      "lastCheckedAt": "2026-11-30T06:30:17Z",
+      "lastCheckedAt": "2026-12-03T07:37:39Z",
       "jroles": [
         "prison"
       ]
@@ -13235,7 +11121,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20533",
-      "lastCheckedAt": "2026-11-30T06:30:20Z",
+      "lastCheckedAt": "2026-12-03T07:37:42Z",
       "jroles": [
         "prison"
       ]
@@ -13251,7 +11137,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20532",
-      "lastCheckedAt": "2026-11-30T06:30:21Z",
+      "lastCheckedAt": "2026-12-03T07:37:43Z",
       "jroles": [
         "prison"
       ]
@@ -13267,7 +11153,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20530",
-      "lastCheckedAt": "2026-11-30T06:30:22Z",
+      "lastCheckedAt": "2026-12-03T07:37:44Z",
       "jroles": [
         "prison"
       ]
@@ -13283,7 +11169,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20526",
-      "lastCheckedAt": "2026-11-30T06:30:24Z",
+      "lastCheckedAt": "2026-12-03T07:37:46Z",
       "jroles": [
         "prison"
       ]
@@ -13299,7 +11185,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20523",
-      "lastCheckedAt": "2026-11-30T06:30:25Z",
+      "lastCheckedAt": "2026-12-03T07:37:47Z",
       "jroles": [
         "prison"
       ]
@@ -13315,7 +11201,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20272",
-      "lastCheckedAt": "2026-11-30T06:30:27Z",
+      "lastCheckedAt": "2026-12-03T07:37:49Z",
       "jroles": [
         "prison"
       ]
@@ -13331,7 +11217,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "16571",
-      "lastCheckedAt": "2026-11-30T06:30:32Z",
+      "lastCheckedAt": "2026-12-03T07:37:52Z",
       "jroles": [
         "probation"
       ],
@@ -13349,7 +11235,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24413",
-      "lastCheckedAt": "2026-11-30T06:27:43Z",
+      "lastCheckedAt": "2026-12-03T07:35:37Z",
       "pmin": 34928,
       "pmax": 36778
     },
@@ -13364,7 +11250,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24402",
-      "lastCheckedAt": "2026-11-30T06:27:49Z",
+      "lastCheckedAt": "2026-12-03T07:35:43Z",
       "pmin": 34928,
       "pmax": 36778
     },
@@ -13379,7 +11265,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24524",
-      "lastCheckedAt": "2026-11-30T06:27:15Z",
+      "lastCheckedAt": "2026-12-03T07:35:11Z",
       "pmin": 24645,
       "pmax": 26723
     },
@@ -13394,7 +11280,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24426",
-      "lastCheckedAt": "2026-11-30T06:27:33Z",
+      "lastCheckedAt": "2026-12-03T07:35:29Z",
       "jroles": [
         "probation"
       ],
@@ -13412,7 +11298,7 @@
       "region": "se",
       "source": "moj",
       "sourceJobId": "24406",
-      "lastCheckedAt": "2026-11-30T06:27:47Z",
+      "lastCheckedAt": "2026-12-03T07:35:42Z",
       "pmin": 29107,
       "pmax": 30648
     },
@@ -13427,7 +11313,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24475",
-      "lastCheckedAt": "2026-11-30T06:27:26Z",
+      "lastCheckedAt": "2026-12-03T07:35:21Z",
       "pmin": 54148,
       "pmax": 54148
     },
@@ -13442,7 +11328,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24453",
-      "lastCheckedAt": "2026-11-30T06:27:29Z",
+      "lastCheckedAt": "2026-12-03T07:35:24Z",
       "jroles": [
         "probation"
       ],
@@ -13481,22 +11367,6 @@
       "pay": "£28,064 – £33,549",
       "closes": "Closes 3 Dec 2026",
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24370-Approved-Premises-Residential-Support-Workers-Ty-Newydd-Approved-Premises-Bangor/24370"
-    },
-    {
-      "cat": "justice",
-      "jroles": [
-        "probation"
-      ],
-      "hours": "shift",
-      "region": "sw",
-      "pmin": 28064,
-      "pmax": 33549,
-      "title": "Approved Premises Residential Worker – Bristol",
-      "org": "HM Prison & Probation Service",
-      "place": "Bristol",
-      "pay": "£28,064 – £33,549",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/23966-Approved-Premises-Residential-Worker/23966"
     },
     {
       "cat": "justice",
@@ -13597,21 +11467,6 @@
     {
       "cat": "civilian",
       "areas": [
-        "training"
-      ],
-      "region": "uk",
-      "pmin": 37389,
-      "pmax": 46453,
-      "title": "BSR Training Technical Officer",
-      "org": "National Fire Chiefs Council",
-      "place": "Home-based, UK travel",
-      "pay": "£37,389 – £46,453",
-      "closes": "Closes 2 Dec 2026",
-      "url": "https://nfcc.org.uk/fire-sector-jobs/bsr-training-technical-officer-nfcc-2/"
-    },
-    {
-      "cat": "civilian",
-      "areas": [
         "retail",
         "management"
       ],
@@ -13667,23 +11522,6 @@
       "url": "https://policecareers.tal.net/vx/mobile-0/appcentre-External/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/23310-OSS-Distribution-Driver-HGV2-C1/en-GB",
       "pmin": 34863,
       "pmax": 36789
-    },
-    {
-      "cat": "civilian",
-      "areas": [
-        "security"
-      ],
-      "region": "east",
-      "title": "Library Security Officer (GG745)",
-      "org": "University of East Anglia",
-      "place": "Norwich campus",
-      "pay": "£29,254 rising to £30,231 a year pro rata (part time, 12-hr night shifts)",
-      "closes": "Closes 1 Dec 2026",
-      "url": "https://vacancies.uea.ac.uk/vacancies/2590/library-security-officer-gg745.html",
-      "manualReviewUntil": "2026-11-28",
-      "hours": "shift",
-      "pmin": 29254,
-      "pmax": 30231
     },
     {
       "cat": "civilian",
@@ -13837,24 +11675,7 @@
       "region": "uk",
       "source": "nhs_jobs_E0059",
       "sourceJobId": "5692478",
-      "lastCheckedAt": "2026-11-30T06:20:54.613382Z",
-      "skills": [
-        "nurse",
-        "para"
-      ]
-    },
-    {
-      "cat": "ambulance",
-      "title": "Custody Nurse or Paramedic",
-      "org": "Care & Custody - A Mitie Company",
-      "place": "Birmingham, B42 2TU",
-      "pay": "£41,500 a year",
-      "closes": "Closes 02 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/E0059-106410",
-      "region": "uk",
-      "source": "nhs_jobs_E0059",
-      "sourceJobId": "5684439",
-      "lastCheckedAt": "2026-11-30T06:20:57.151624Z",
+      "lastCheckedAt": "2026-12-03T07:28:56.749170Z",
       "skills": [
         "nurse",
         "para"
@@ -13871,7 +11692,7 @@
       "region": "uk",
       "source": "nhs_jobs_E0059",
       "sourceJobId": "5749550",
-      "lastCheckedAt": "2026-11-30T06:20:57.643314Z",
+      "lastCheckedAt": "2026-12-03T07:28:57.530084Z",
       "skills": [
         "nurse",
         "para"
@@ -13888,7 +11709,7 @@
       "region": "uk",
       "source": "nhs_jobs_E0059",
       "sourceJobId": "5749551",
-      "lastCheckedAt": "2026-11-30T06:20:56.178423Z",
+      "lastCheckedAt": "2026-12-03T07:28:57.082110Z",
       "skills": [
         "nurse",
         "para"
@@ -13905,7 +11726,7 @@
       "region": "uk",
       "source": "nhs_jobs_E0059",
       "sourceJobId": "5736998",
-      "lastCheckedAt": "2026-11-30T06:20:53.376123Z",
+      "lastCheckedAt": "2026-12-03T07:28:56.361730Z",
       "skills": [
         "nurse",
         "para"
@@ -13922,7 +11743,7 @@
       "region": "uk",
       "source": "btp",
       "sourceJobId": "1707",
-      "lastCheckedAt": "2026-11-30T06:24:25.640939Z",
+      "lastCheckedAt": "2026-12-03T07:31:48.170964Z",
       "ptype": "officer",
       "ranks": [
         "pc"
@@ -13944,7 +11765,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24675",
-      "lastCheckedAt": "2026-11-30T06:26:35Z",
+      "lastCheckedAt": "2026-12-03T07:34:27Z",
       "jroles": [
         "probation"
       ]
@@ -13960,7 +11781,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24542",
-      "lastCheckedAt": "2026-11-30T06:27:11Z"
+      "lastCheckedAt": "2026-12-03T07:35:08Z"
     },
     {
       "cat": "justice",
@@ -13973,7 +11794,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24528",
-      "lastCheckedAt": "2026-11-30T06:27:12Z",
+      "lastCheckedAt": "2026-12-03T07:35:09Z",
       "jroles": [
         "prison"
       ]
@@ -13989,7 +11810,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24525",
-      "lastCheckedAt": "2026-11-30T06:27:13Z",
+      "lastCheckedAt": "2026-12-03T07:35:10Z",
       "jroles": [
         "prison"
       ]
@@ -14005,7 +11826,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24523",
-      "lastCheckedAt": "2026-11-30T06:27:16Z",
+      "lastCheckedAt": "2026-12-03T07:35:12Z",
       "jroles": [
         "prison"
       ]
@@ -14021,7 +11842,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24522",
-      "lastCheckedAt": "2026-11-30T06:27:17Z",
+      "lastCheckedAt": "2026-12-03T07:35:13Z",
       "jroles": [
         "probation"
       ]
@@ -14037,7 +11858,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24521",
-      "lastCheckedAt": "2026-11-30T06:27:18Z",
+      "lastCheckedAt": "2026-12-03T07:35:14Z",
       "jroles": [
         "prison"
       ]
@@ -14053,26 +11874,9 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24509",
-      "lastCheckedAt": "2026-11-30T06:27:21Z",
+      "lastCheckedAt": "2026-12-03T07:35:17Z",
       "jroles": [
         "prison"
-      ]
-    },
-    {
-      "cat": "ambulance",
-      "title": "Custody Nurse or Paramedic",
-      "org": "Care & Custody - A Mitie Company",
-      "place": "Keynsham, Bristol, BS31 1SA",
-      "pay": "£41,500 a year",
-      "closes": "Closes 30 Nov 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/E0059-107429",
-      "region": "uk",
-      "source": "nhs_jobs_E0059",
-      "sourceJobId": "5689032",
-      "lastCheckedAt": "2026-11-30T06:20:55.178263Z",
-      "skills": [
-        "nurse",
-        "para"
       ]
     },
     {
@@ -14086,7 +11890,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24698",
-      "lastCheckedAt": "2026-11-30T06:26:33Z"
+      "lastCheckedAt": "2026-12-03T07:34:24Z"
     },
     {
       "cat": "justice",
@@ -14099,7 +11903,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24663",
-      "lastCheckedAt": "2026-11-30T06:26:36Z"
+      "lastCheckedAt": "2026-12-03T07:34:28Z"
     },
     {
       "cat": "justice",
@@ -14112,7 +11916,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24644",
-      "lastCheckedAt": "2026-11-30T06:26:37Z"
+      "lastCheckedAt": "2026-12-03T07:34:34Z"
     },
     {
       "cat": "justice",
@@ -14125,7 +11929,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24616",
-      "lastCheckedAt": "2026-11-30T06:26:39Z"
+      "lastCheckedAt": "2026-12-03T07:34:37Z"
     },
     {
       "cat": "justice",
@@ -14138,7 +11942,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24611",
-      "lastCheckedAt": "2026-11-30T06:26:40Z"
+      "lastCheckedAt": "2026-12-03T07:34:38Z"
     },
     {
       "cat": "justice",
@@ -14151,7 +11955,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24558",
-      "lastCheckedAt": "2026-11-30T06:27:04Z",
+      "lastCheckedAt": "2026-12-03T07:35:00Z",
       "jroles": [
         "probation"
       ]
@@ -14167,7 +11971,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24516",
-      "lastCheckedAt": "2026-11-30T06:27:20Z"
+      "lastCheckedAt": "2026-12-03T07:35:16Z"
     },
     {
       "cat": "justice",
@@ -14180,7 +11984,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24469",
-      "lastCheckedAt": "2026-11-30T06:27:27Z",
+      "lastCheckedAt": "2026-12-03T07:35:23Z",
       "jroles": [
         "probation"
       ]
@@ -14196,7 +12000,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24314",
-      "lastCheckedAt": "2026-11-30T06:28:11Z",
+      "lastCheckedAt": "2026-12-03T07:35:58Z",
       "jroles": [
         "probation"
       ]
@@ -14212,7 +12016,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24795",
-      "lastCheckedAt": "2026-11-30T06:26:30Z",
+      "lastCheckedAt": "2026-12-03T07:34:10Z",
       "jroles": [
         "probation"
       ]
@@ -14228,7 +12032,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24721",
-      "lastCheckedAt": "2026-11-30T06:26:32Z"
+      "lastCheckedAt": "2026-12-03T07:34:19Z"
     },
     {
       "cat": "justice",
@@ -14241,7 +12045,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "23940",
-      "lastCheckedAt": "2026-11-30T06:28:52Z",
+      "lastCheckedAt": "2026-12-03T07:36:21Z",
       "jroles": [
         "probation"
       ]
@@ -14257,15 +12061,406 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "23939",
-      "lastCheckedAt": "2026-11-30T06:28:53Z",
+      "lastCheckedAt": "2026-12-03T07:36:22Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "police",
+      "title": "Transferee and Re-Joiner Detective Constables - London",
+      "org": "British Transport Police",
+      "place": "London, United Kingdom",
+      "pay": "Constable Rank",
+      "closes": "Closes 13 December, 2026",
+      "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Detective-Constables-London/1732",
+      "region": "uk",
+      "source": "btp",
+      "sourceJobId": "1732",
+      "lastCheckedAt": "2026-12-03T07:31:38.167800Z",
+      "force": "special",
+      "ptype": "officer",
+      "ranks": [
+        "dc"
+      ],
+      "routes": [
+        "transferee",
+        "rejoiner"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24926 - Probation Services Officer - Mid Kent",
+      "org": "Ministry of Justice",
+      "place": "Maidstone, Royal Tunbridge Wells, Sheerness",
+      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
+      "closes": "Closes 29-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24926-Probation-Services-Officer-Mid-Kent/24926",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24926",
+      "lastCheckedAt": "2026-12-03T07:33:51Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24922 - Probation Services Officer - Surrey",
+      "org": "Ministry of Justice",
+      "place": "Ashford (Surrey), Guildford, Redhill, Staines",
+      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
+      "closes": "Closes 29-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24922-Probation-Services-Officer-Surrey/24922",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24922",
+      "lastCheckedAt": "2026-12-03T07:33:53Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24921 - Probation Services Officer - West Sussex",
+      "org": "Ministry of Justice",
+      "place": "Crawley, Worthing",
+      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
+      "closes": "Closes 29-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24921-Probation-Services-Officer-West-Sussex/24921",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24921",
+      "lastCheckedAt": "2026-12-03T07:33:54Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24919 - Probation Services Officer - North Kent",
+      "org": "Ministry of Justice",
+      "place": "Chatham, Rochester",
+      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
+      "closes": "Closes 29-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24919-Probation-Services-Officer-North-Kent/24919",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24919",
+      "lastCheckedAt": "2026-12-03T07:33:56Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24910 - Community Payback Supervisor - Lancaster",
+      "org": "Ministry of Justice",
+      "place": "Lancaster",
+      "pay": "£28,064 - £33,549 (Pro-rata for Part-time roles)",
+      "closes": "Closes 21-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24910-Community-Payback-Supervisor-Lancaster/24910",
+      "region": "nw",
+      "source": "moj",
+      "sourceJobId": "24910",
+      "lastCheckedAt": "2026-12-03T07:33:57Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24898 - Probation Service Officer - Cardiff and the Vale (Wales)",
+      "org": "Ministry of Justice",
+      "place": "Cardiff",
+      "pay": "£28,064 - £33,549",
+      "closes": "Closes 16-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24898-Probation-Service-Officer-Cardiff-and-the-Vale-Wales/24898",
+      "region": "wal",
+      "source": "moj",
+      "sourceJobId": "24898",
+      "lastCheckedAt": "2026-12-03T07:33:59Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24894 - Community Payback Supervisor - Nottingham City and Nottinghamshire",
+      "org": "Ministry of Justice",
+      "place": "Mansfield, Nottingham",
+      "pay": "£28,064 - £33,549",
+      "closes": "Closes 28-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24894-Community-Payback-Supervisor-Nottingham-City-and-Nottinghamshire/24894",
+      "region": "mid",
+      "source": "moj",
+      "sourceJobId": "24894",
+      "lastCheckedAt": "2026-12-03T07:34:00Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24853 - Probation Services Officer - Redcar, Cleveland and Middlesbrough",
+      "org": "Ministry of Justice",
+      "place": "Middlesbrough",
+      "pay": "£28,064 - £33,549",
+      "closes": "Closes 21-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24853-Probation-Services-Officer-Redcar-Cleveland-and-Middlesbrough/24853",
+      "region": "ne",
+      "source": "moj",
+      "sourceJobId": "24853",
+      "lastCheckedAt": "2026-12-03T07:34:02Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24830 - Probation Services Officer - Hertfordshire - East of England",
+      "org": "Ministry of Justice",
+      "place": "Cheshunt, St Albans, Stevenage, Watford",
+      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
+      "closes": "Closes 29-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24830-Probation-Services-Officer-Hertfordshire-East-of-England/24830",
+      "region": "east",
+      "source": "moj",
+      "sourceJobId": "24830",
+      "lastCheckedAt": "2026-12-03T07:34:03Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24828 - Case Administrator - Hertfordshire - East of England",
+      "org": "Ministry of Justice",
+      "place": "Cheshunt, St Albans, Stevenage, Watford",
+      "pay": "£24,645 - £26,723, Pro-Rata for Part-Time roles",
+      "closes": "Closes 29-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24828-Case-Administrator-Hertfordshire-East-of-England/24828",
+      "region": "east",
+      "source": "moj",
+      "sourceJobId": "24828",
+      "lastCheckedAt": "2026-12-03T07:34:05Z"
+    },
+    {
+      "cat": "justice",
+      "title": "24820 - Qualified Probation Officer",
+      "org": "Ministry of Justice",
+      "place": "Brecon, Llandrindod Wells",
+      "pay": "£37,238 - £44,520",
+      "closes": "Closes 16-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24820-Qualified-Probation-Officer/24820",
+      "region": "wal",
+      "source": "moj",
+      "sourceJobId": "24820",
+      "lastCheckedAt": "2026-12-03T07:34:06Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24801 - Probation Officer - HMP Fosse Way",
+      "org": "Ministry of Justice",
+      "place": "Leicester",
+      "pay": "£37,238 - £44,520",
+      "closes": "Closes 20-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24801-Probation-Officer-HMP-Fosse-Way/24801",
+      "region": "mid",
+      "source": "moj",
+      "sourceJobId": "24801",
+      "lastCheckedAt": "2026-12-03T07:34:08Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24799 - Senior Probation Officer - Victims Team - HMP Lowdham Grange",
+      "org": "Ministry of Justice",
+      "place": "Nottingham",
+      "pay": "£46,746 - £48,760",
+      "closes": "Closes 20-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24799-Senior-Probation-Officer-Victims-Team-HMP-Lowdham-Grange/24799",
+      "region": "mid",
+      "source": "moj",
+      "sourceJobId": "24799",
+      "lastCheckedAt": "2026-12-03T07:34:09Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24784 - Specialist Probation Practitioner - NSU West Midlands",
+      "org": "Ministry of Justice",
+      "place": "Birmingham, Burton-upon-Trent, Coventry, Dudley, Hereford, Leamington Spa, Nuneaton, Shrewsbury, Stafford, Stoke-on-Trent, Tamworth, Walsall, West Bromwich, Wolverhampton",
+      "pay": "£46,746 - £48,760",
+      "closes": "Closes 15-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24784-Specialist-Probation-Practitioner-NSU-West-Midlands/24784",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24784",
+      "lastCheckedAt": "2026-12-03T07:34:13Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24759 - Probation Officer",
+      "org": "Ministry of Justice",
+      "place": "Coventry, Leamington Spa, Nuneaton",
+      "pay": "£37,238 - £44,520",
+      "closes": "Closes 31-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24759-Probation-Officer/24759",
+      "region": "mid",
+      "source": "moj",
+      "sourceJobId": "24759",
+      "lastCheckedAt": "2026-12-03T07:34:15Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24740 - Approved Premises Manager - North East & Yorkshire and The Humber",
+      "org": "Ministry of Justice",
+      "place": "Cleckheaton, Dewsbury, Doncaster, Gateshead, Hull, Leeds, Middlesbrough, Rotherham, Scunthorpe, Sheffield, Sunderland, Wakefield, York",
+      "pay": "£46,746 - £48,760",
+      "closes": "Closes 16-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24740-Approved-Premises-Manager-North-East-Yorkshire-and-The-Humber/24740",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24740",
+      "lastCheckedAt": "2026-12-03T07:34:18Z"
+    },
+    {
+      "cat": "justice",
+      "title": "24716 - Probation Services Officer - Nottingham City",
+      "org": "Ministry of Justice",
+      "place": "Nottingham",
+      "pay": "£28,064 - £33,549",
+      "closes": "Closes 15-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24716-Probation-Services-Officer-Nottingham-City/24716",
+      "region": "mid",
+      "source": "moj",
+      "sourceJobId": "24716",
+      "lastCheckedAt": "2026-12-03T07:34:21Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24711 - Senior Probation Officer- Surrey - Kent, Surrey and Sussex",
+      "org": "Ministry of Justice",
+      "place": "Guildford, Redhill, Staines",
+      "pay": "£46,746 - £48,760",
+      "closes": "Closes 14-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24711-Senior-Probation-Officer-Surrey-Kent-Surrey-and-Sussex/24711",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24711",
+      "lastCheckedAt": "2026-12-03T07:34:22Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24692 - Receptionist - Yorkshire and the Humber Probation Service - Hull & East Riding - Full Time - Hull",
+      "org": "Ministry of Justice",
+      "place": "Hull",
+      "pay": "£24,645 - £26,723",
+      "closes": "Closes 24-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24692-Receptionist-Yorkshire-and-the-Humber-Probation-Service-Hull-East-Riding-Full-Time-Hull/24692",
+      "region": "ne",
+      "source": "moj",
+      "sourceJobId": "24692",
+      "lastCheckedAt": "2026-12-03T07:34:25Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24661 - Forensic Registered Psychologist - Psychology Services - Youth Custody Services - HMYOI Wetherby",
+      "org": "Ministry of Justice",
+      "place": "Wetherby",
+      "pay": "£54,148",
+      "closes": "Closes 14-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24661-Forensic-Registered-Psychologist-Psychology-Services-Youth-Custody-Services-HMYOI-Wetherby/24661",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24661",
+      "lastCheckedAt": "2026-12-03T07:34:30Z"
+    },
+    {
+      "cat": "justice",
+      "title": "24657 - Forensic Registered Psychologist - Psychology Services - Youth Custody Services - Forensic Interventions",
+      "org": "Ministry of Justice",
+      "place": "Feltham, Rochester, Stoke-on-Trent, Wetherby",
+      "pay": "The national salary is £54,148, London salary is £57,580. Your salary will be dependent on your base location",
+      "closes": "Closes 14-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24657-Forensic-Registered-Psychologist-Psychology-Services-Youth-Custody-Services-Forensic-Interventions/24657",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24657",
+      "lastCheckedAt": "2026-12-03T07:34:31Z"
+    },
+    {
+      "cat": "justice",
+      "title": "24654 - Forensic Registered Psychologist - Psychology Services - Youth Custody Services - HMYOI Feltham",
+      "org": "Ministry of Justice",
+      "place": "Feltham",
+      "pay": "£57,580",
+      "closes": "Closes 14-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24654-Forensic-Registered-Psychologist-Psychology-Services-Youth-Custody-Services-HMYOI-Feltham/24654",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "24654",
+      "lastCheckedAt": "2026-12-03T07:34:33Z"
+    },
+    {
+      "cat": "justice",
+      "title": "24630 - Senior Administration Officer - Yorkshire and the Humber Probation Service - Sheffield - Full Time",
+      "org": "Ministry of Justice",
+      "place": "Sheffield",
+      "pay": "£28,064 - £33,549",
+      "closes": "Closes 15-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24630-Senior-Administration-Officer-Yorkshire-and-the-Humber-Probation-Service-Sheffield-Full-Time/24630",
+      "region": "ne",
+      "source": "moj",
+      "sourceJobId": "24630",
+      "lastCheckedAt": "2026-12-03T07:34:35Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "24367 - Receptionist - Yorkshire and The Humber Probation Service - Kirklees - Full-Time",
+      "org": "Ministry of Justice",
+      "place": "Huddersfield",
+      "pay": "£24,645 - £26,723",
+      "closes": "Closes 14-Dec-2026",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24367-Receptionist-Yorkshire-and-The-Humber-Probation-Service-Kirklees-Full-Time/24367",
+      "region": "ne",
+      "source": "moj",
+      "sourceJobId": "24367",
+      "lastCheckedAt": "2026-12-03T07:35:51Z",
       "jroles": [
         "probation"
       ]
     }
   ],
-  "publishedAt": "2026-11-30T06:31:06Z",
+  "publishedAt": "2026-12-03T07:38:24Z",
   "sourceHealth": {
-    "attemptedAt": "2026-11-30T06:31:06Z",
+    "attemptedAt": "2026-12-03T07:38:24Z",
     "sources": [
       {
         "adapter": "tal",
@@ -14281,7 +12476,7 @@
         "id": "nhs_jobs_E0059",
         "status": "success",
         "success": true,
-        "verifiedJobs": 7,
+        "verifiedJobs": 4,
         "rejectedJobs": 0
       },
       {
@@ -14337,7 +12532,7 @@
         "id": "btp",
         "status": "success",
         "success": true,
-        "verifiedJobs": 18,
+        "verifiedJobs": 16,
         "rejectedJobs": 0
       },
       {
@@ -14345,7 +12540,7 @@
         "id": "moj",
         "status": "partial",
         "success": false,
-        "verifiedJobs": 187,
+        "verifiedJobs": 196,
         "rejectedJobs": 0,
         "reason": "source reported error or failure"
       }
