@@ -266,6 +266,70 @@
   .tabbar a svg{width:22px;height:22px}
   .tabbar a.active{background:rgba(0,174,239,.22);color:#fff}
   .tabbar a.active svg{color:var(--amber)}
+
+  /* ══════════════════════════════════════════════════════════════════
+     REDESIGN — 6 Dec 2026 (mobile-first)
+     Appended after the original stylesheet; these rules override the
+     ones above at equal specificity. Card markup, the #dealGrid anchor,
+     the Telegram bubbles, the Heads-up note and the expired-card CSS
+     are all untouched, so the hunt + price-check workers keep working.
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* ── Discount-codes link in the app bar ── */
+  .codes-btn{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:#052A45;text-decoration:none;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px;white-space:nowrap}
+  @media(max-width:640px){
+    .codes-btn{padding:8px 11px;font-size:13px}
+  }
+
+  /* ── Sticky category filter bar (tucks under the sticky app bar) ── */
+  .filterbar{position:sticky;top:67px;z-index:40;background:var(--bg);margin:0 -16px;padding:10px 16px 8px;border-bottom:1.5px solid var(--line)}
+  .filters{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex-shrink:0;white-space:nowrap}
+  .chip b{background:var(--surface2);border-radius:999px;padding:1px 7px;font-size:12.5px;margin-left:5px}
+  .chip.active b{background:var(--amber);color:#052A45}
+  .show-count{margin:8px 2px 0;font-size:13px;font-weight:700;color:var(--muted)}
+  @media(max-width:640px){
+    .filterbar{top:61px;margin:0 -12px;padding:10px 12px 8px}
+    .wrap{padding:0 12px}
+  }
+  /* Intro stacks vertically on phones instead of squeezing pill + text side by side */
+  @media(max-width:560px){
+    .intro{flex-direction:column;align-items:flex-start;gap:12px}
+    .intro p{min-width:0}
+  }
+
+  /* ── Category section headings inside the grid ── */
+  .cat-head{grid-column:1/-1;display:flex;align-items:center;gap:9px;font-family:"Barlow Condensed";font-weight:800;font-size:23px;text-transform:uppercase;line-height:1;margin:16px 0 2px;scroll-margin-top:132px}
+  .cat-head .cat-ico{font-size:20px}
+  .cat-head .cat-n{margin-left:auto;font-family:"Barlow",system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--green);background:var(--green-bg);padding:5px 10px;border-radius:999px;white-space:nowrap;text-transform:none;letter-spacing:0}
+  .cat-head:first-child{margin-top:2px}
+
+  /* ── Calmer grid: max 4 columns on desktop, 1-column list on phones ── */
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .card-visual{height:132px}
+  @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){
+    .grid{grid-template-columns:1fr;gap:12px}
+    /* One card = one thumb-friendly row: photo left, details right, big tap target below */
+    .card{display:grid;grid-template-columns:116px 1fr;grid-template-rows:auto auto}
+    .card-visual{grid-column:1;grid-row:1;height:100%;min-height:138px}
+    .card-body{grid-column:2;grid-row:1;padding:12px 12px 8px;gap:4px}
+    .card-cta{grid-column:1/-1;grid-row:2;margin:0 10px 10px}
+    .drop-tag{display:none}
+    .off-badge{bottom:8px;right:8px;width:38px;height:38px;font-size:13px}
+    .retailer{font-size:10.5px;padding:5px 8px}
+    .card-body h3{font-size:14.5px}
+    .why{-webkit-line-clamp:2}
+    .now{font-size:25px}
+    .card-top .save-btn{min-height:28px;padding:2px}
+    .cat-head{font-size:21px;margin:12px 0 0}
+  }
+
+  /* ── Bottom tab bar: 4 tabs now (Home / Deals / Alerts / Codes) ── */
+  .tabbar-in{grid-template-columns:repeat(4,1fr)}
+
 </style>
 </head>
 <body>
@@ -281,6 +345,7 @@
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       <span class="saved-label">Saved</span> <b id="savedCount">0</b>
     </button>
+    <a class="codes-btn" href="https://triple9careers.co.uk/discount-codes/">🎟 Codes</a>
     <a class="join-btn" href="#telegram">Join free</a>
   </div>
 </header>
@@ -296,24 +361,31 @@
 
   <p class="deal-note">⏰ <b>Heads up:</b> prices move fast and deals can end — we check every 30 minutes, but the price on the retailer's page is the live one. If a deal's gone, it's removed from here.</p>
 
-  <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,5vw,44px);line-height:1;text-transform:uppercase;margin:18px 0 0">Blue Light Deals — real deals for blue-light &amp; shift workers</h1>
+  <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,5vw,44px);line-height:1;text-transform:uppercase;margin:18px 0 0">Blue Light Deals</h1>
 
   <!-- Today's deals -->
   <section id="today">
     <div class="sec-head"><h2>Today's <span class="accent">picks</span></h2><span class="when">✓ Drops 10:00 &amp; 19:00</span></div>
-    <p class="sub">Every price checked against its history before it posts. Tap a category to filter; tap the bookmark to save a deal for later.</p>
+    <p class="sub">Every price checked against its history before it posts. Tap a category to jump straight to it, or the bookmark to save a deal for later.</p>
     <div class="filterbar">
-      <div class="filters" role="group" aria-label="Filter deals">
-        <button class="chip active" data-filter="all">All deals</button>
-        <button class="chip" data-filter="tech">Tech</button>
-        <button class="chip" data-filter="kitchen">Kitchen &amp; home</button>
-        <button class="chip" data-filter="beauty">Beauty &amp; wellbeing</button>
+      <div class="filters" role="group" aria-label="Filter deals by category">
+        <button class="chip active" data-filter="all">All deals <b>70</b></button>
+        <button class="chip" data-filter="tvs">📺 TVs &amp; Audio <b>4</b></button>
+        <button class="chip" data-filter="vacuums">🧹 Vacuums &amp; Cleaning <b>7</b></button>
+        <button class="chip" data-filter="toys">🧱 Toys &amp; Gaming <b>2</b></button>
+        <button class="chip" data-filter="laptops">💻 Laptops &amp; Wearables <b>2</b></button>
+        <button class="chip" data-filter="coffee">☕ Coffee Machines <b>7</b></button>
+        <button class="chip" data-filter="airfryers">🍳 Air Fryers &amp; Cooking <b>8</b></button>
+        <button class="chip" data-filter="fragrance">💄 Fragrance <b>28</b></button>
+        <button class="chip" data-filter="skincare">🧴 Skincare &amp; Gift Sets <b>6</b></button>
+        <button class="chip" data-filter="oral">🦷 Oral Care <b>6</b></button>
       </div>
+      <p class="show-count" id="showCount">Showing all 70 deals</p>
     </div>
     <div class="grid" id="dealGrid">
 
       <article class="card" data-cat="tech">
-        <div class="card-visual v-tech"><img class="photo" src="https://assets.sharkninja.com/image/upload/f_auto/q_auto/SharkNinja-EU/IA3241UKT_01.jpg" alt="Shark PowerDetect Speed Clean and Empty Pet Pro Cordless Vacuum - Ultramarine IA3241UKT" loading="lazy" onerror="this.style.display='none'"><span class="retailer ">Shark</span><span class="drop-tag">10:00 drop</span><span class="off-badge">−38%</span></div>
+        <div class="card-visual v-tech"><img class="photo" src="https://media.4rgos.it/i/Argos/4542409_R_Z001A?w=750&amp;h=440&amp;qlt=70" alt="Kenwood KMX751ABK kMix Stand Mixer - Black" loading="lazy" onerror="this.style.display='none'"><span class="retailer ">Shark</span><span class="drop-tag">10:00 drop</span><span class="off-badge">−38%</span></div>
         <div class="card-body">
           <div class="card-top"><button class="save-btn" type="button" aria-label="Save this deal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></div>
           <h3>Shark PowerDetect Speed Clean and Empty Pet Pro Cordless Vacuum - Ultramarine IA3241UKT</h3><p class="why">£200 off Shark's flagship auto-empty cordless with 5-year guarantee — the biggest £ saving in the drop.</p>
@@ -965,7 +1037,7 @@
         <span class="tag">★ Deal of the day</span>
         <h3>One best buy, properly checked</h3>
         <p>The Shark PowerDetect IA3241UKT auto-empty cordless vacuum at Shark: £319.99 today, down from £519.99 — a £200 saving, checked live on 6 December 2026. Shark’s flagship auto-empty pet cordless with a 5-year guarantee.</p>
-        <img class="dod-img" src="https://media.4rgos.it/i/Argos/4542409_R_Z001A?w=750&amp;h=440&amp;qlt=70" alt="Kenwood KMX751ABK kMix Stand Mixer - Black" loading="lazy" onerror="this.style.display='none'">
+        <img class="dod-img" src="https://assets.sharkninja.com/image/upload/f_auto/q_auto/SharkNinja-EU/IA3241UKT_01.jpg" alt="Shark PowerDetect Speed Clean and Empty Pet Pro Cordless Vacuum - Ultramarine IA3241UKT" loading="lazy" onerror="this.style.display='none'">
         <div class="dod-price"><span class="big">£319.99</span><span class="was2">£519.99</span></div>
       </div>
       <div class="dod-box">
@@ -1089,7 +1161,7 @@
 
 <footer><div class="wrap">
   <div class="foot-logo"><svg viewBox="0 0 298 64" aria-hidden="true"><text x="14" y="32" font-size="33" textLength="264" lengthAdjust="spacing" fill="#FFFFFF" font-family="Montserrat,Arial,sans-serif" font-weight="800">Blue Light <tspan fill="#38BDF8">Deals</tspan></text><rect x="14" y="42" width="264" height="3.5" rx="1.75" fill="#38BDF8"/><text x="15" y="59" font-size="9.5" letter-spacing="2.8" textLength="157" lengthAdjust="spacing" fill="#9FC2F5" font-family="Montserrat,Arial,sans-serif" font-weight="700">BY TRIPLE 9 CAREERS</text></svg></div>
-  Blue Light Deals is part of Triple 9 Careers — <a href="https://triple9careers.co.uk/">triple9careers.co.uk</a>. More from Triple 9: <a href="https://triple9careers.co.uk/">police &amp; emergency services jobs</a> · <a href="https://triple9careers.co.uk/exam-prep/">NPPF exam prep</a> · <a href="https://triple9careers.co.uk/cv-service/">CV service</a>. Some links on this page are affiliate links: if you buy through them, we may earn a small commission at no extra cost to you. Prices were checked on 6 December 2026 — retailers change prices, so check the price on the retailer's page before you buy.
+  Blue Light Deals is part of Triple 9 Careers — <a href="https://triple9careers.co.uk/">triple9careers.co.uk</a>. More from Triple 9: <a href="https://triple9careers.co.uk/">police &amp; emergency services jobs</a> · <a href="https://triple9careers.co.uk/exam-prep/">NPPF exam prep</a> · <a href="https://triple9careers.co.uk/cv-service/">CV service</a> · <a href="https://triple9careers.co.uk/discount-codes/">discount codes</a>. Some links on this page are affiliate links: if you buy through them, we may earn a small commission at no extra cost to you. Prices were checked on 6 December 2026 — retailers change prices, so check the price on the retailer's page before you buy.
 </div></footer>
 
 <!-- Telegram alerts sign-up -->
@@ -1115,79 +1187,182 @@
     <a href="#top" data-tab="top" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a>
     <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41L11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg>Deals</a>
     <a href="#telegram" data-tab="telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Alerts</a>
+    <a href="https://triple9careers.co.uk/discount-codes/" data-tab="codes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41L11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg>Codes</a>
   </div>
 </nav>
 
 <script>
 (function(){
-  /* Category filter */
-  var chips=document.querySelectorAll('.chip');
-  var cards=document.querySelectorAll('#dealGrid .card');
-  var none=document.getElementById('noDeals');
+  /* ── Category model ─────────────────────────────────────────────
+     Sub-categories are derived from each card's title, so the counts
+     can never go stale as hunts add/remove cards. A card may carry an
+     explicit data-sub="key" instead; the classifier is the fallback.
+     Keep this in step with build_redesign.py's classifier. ─────── */
+  var SUBS = [
+    {key:'tvs',        parent:'tech',    label:'TVs & Audio',          icon:'📺'},
+    {key:'vacuums',    parent:'tech',    label:'Vacuums & Cleaning',   icon:'🧹'},
+    {key:'toys',       parent:'tech',    label:'Toys & Gaming',        icon:'🧱'},
+    {key:'laptops',    parent:'tech',    label:'Laptops & Wearables',  icon:'💻'},
+    {key:'coffee',     parent:'kitchen', label:'Coffee Machines',      icon:'☕'},
+    {key:'airfryers',  parent:'kitchen', label:'Air Fryers & Cooking', icon:'🍳'},
+    {key:'fragrance',  parent:'beauty',  label:'Fragrance',            icon:'💄'},
+    {key:'skincare',   parent:'beauty',  label:'Skincare & Gift Sets', icon:'🧴'},
+    {key:'oral',       parent:'beauty',  label:'Oral Care',            icon:'🦷'}
+  ];
+  function subByKey(k){ for(var i=0;i<SUBS.length;i++) if(SUBS[i].key===k) return SUBS[i]; return null; }
+  function subcatOf(card){
+    var cat = (card.getAttribute('data-cat') || '');
+    var h = card.querySelector('h3');
+    var t = h ? h.textContent.toLowerCase() : '';
+    if (cat.indexOf('beauty') > -1) {
+      if (t.indexOf('toothbrush') > -1 || t.indexOf('sonicare') > -1 || t.indexOf('oral-b') > -1) return 'oral';
+      if (t.indexOf('no7') > -1 || t.indexOf('gift set') > -1 || t.indexOf('collection') > -1 || t.indexOf('mirror') > -1 || t.indexOf('lash clash') > -1) return 'skincare';
+      return 'fragrance';
+    }
+    if (cat.indexOf('tech') > -1) {
+      if (t.indexOf('lego') > -1) return 'toys';
+      if (t.indexOf(' tv') > -1 || t.indexOf('headphone') > -1 || t.indexOf('earbud') > -1) return 'tvs';
+      if (t.indexOf('laptop') > -1 || t.indexOf('fitbit') > -1 || t.indexOf('tracker') > -1) return 'laptops';
+      return 'vacuums';
+    }
+    if (cat.indexOf('kitchen') > -1) {
+      if (t.indexOf('bean to cup') > -1 || t.indexOf('barista') > -1 || t.indexOf('coffee machine') > -1) return 'coffee';
+      return 'airfryers';
+    }
+    return 'other';
+  }
+  function subOf(card){ return card.getAttribute('data-sub') || subcatOf(card); }
+
+  /* ── Group the cards under category headings, in SUBS order ── */
+  var grid = document.getElementById('dealGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var groups = {};
+  SUBS.forEach(function(s){ groups[s.key] = []; });
+  var extras = [];
+  cards.forEach(function(c){
+    var k = subOf(c);
+    if (groups[k]) groups[k].push(c); else extras.push(c);
+  });
+  SUBS.forEach(function(s){
+    var list = groups[s.key];
+    if (!list.length) return;
+    var h = document.createElement('h3');
+    h.className = 'cat-head';
+    h.setAttribute('data-sub', s.key);
+    h.innerHTML = '<span class="cat-ico">' + s.icon + '</span> ' + s.label +
+      ' <span class="cat-n">' + list.length + ' deal' + (list.length === 1 ? '' : 's') + '</span>';
+    grid.appendChild(h);
+    list.forEach(function(c){ grid.appendChild(c); });
+  });
+  if (extras.length) {
+    var h = document.createElement('h3');
+    h.className = 'cat-head';
+    h.setAttribute('data-sub', 'other');
+    h.innerHTML = '<span class="cat-ico">✦</span> More deals <span class="cat-n">' + extras.length + ' deal' + (extras.length === 1 ? '' : 's') + '</span>';
+    grid.appendChild(h);
+    extras.forEach(function(c){ grid.appendChild(c); });
+  }
+
+  /* ── Category filter (chips carry live counts, updated here) ── */
+  var chips = document.querySelectorAll('.chip');
+  var none = document.getElementById('noDeals');
+  var showCount = document.getElementById('showCount');
+  var counts = {all: cards.length};
+  SUBS.forEach(function(s){ counts[s.key] = groups[s.key].length; });
+  if (extras.length) counts.other = extras.length;
   chips.forEach(function(chip){
-    chip.addEventListener('click',function(){
-      chips.forEach(function(c){c.classList.remove('active')});
-      chip.classList.add('active');
-      var f=chip.getAttribute('data-filter'), visible=0;
-      cards.forEach(function(card){
-        var show = f==='all' || (card.getAttribute('data-cat')||'').split(' ').indexOf(f)>-1;
-        card.classList.toggle('hidden',!show);
-        if(show) visible++;
-      });
-      none.classList.toggle('hidden',visible>0);
+    var f = chip.getAttribute('data-filter');
+    var b = chip.querySelector('b');
+    if (b) b.textContent = (counts[f] != null ? counts[f] : 0);
+    if (f !== 'all' && !counts[f]) chip.classList.add('hidden');
+  });
+  function applyFilter(f, scroll){
+    var visible = 0;
+    document.querySelectorAll('.cat-head').forEach(function(h){
+      h.classList.toggle('hidden', !(f === 'all' || h.getAttribute('data-sub') === f));
     });
+    cards.forEach(function(card){
+      var show = f === 'all' || subOf(card) === f;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    none.classList.toggle('hidden', visible > 0);
+    var sub = subByKey(f);
+    showCount.textContent = f === 'all'
+      ? 'Showing all ' + visible + ' deals'
+      : 'Showing ' + visible + ' deal' + (visible === 1 ? '' : 's') + ' in ' + (sub ? sub.label : 'More deals');
+    chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-filter') === f); });
+    try {
+      if (f === 'all') history.replaceState(null, '', location.pathname + location.search);
+      else history.replaceState(null, '', '#' + f);
+    } catch (e) {}
+    if (scroll) {
+      var first = document.querySelector('.cat-head:not(.hidden)');
+      if (first) first.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){ applyFilter(chip.getAttribute('data-filter'), true); });
+  });
+  /* Deep link: /deals/#coffee jumps straight to Coffee Machines */
+  var start = (location.hash || '').replace('#', '');
+  if (start && (subByKey(start) || start === 'other')) applyFilter(start, false);
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '').replace('#', '');
+    if (h && (subByKey(h) || h === 'other')) applyFilter(h, false);
+    else if (!h) applyFilter('all', false);
   });
 
   /* Save / bookmark (in-session only) */
-  var savedCount=document.getElementById('savedCount');
-  var saved=0;
+  var savedCount = document.getElementById('savedCount');
+  var saved = 0;
   document.querySelectorAll('.save-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var on=btn.classList.toggle('saved');
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
       btn.querySelector('svg').setAttribute('fill', on ? 'currentColor' : 'none');
       btn.setAttribute('aria-label', on ? 'Remove saved deal' : 'Save this deal');
       saved += on ? 1 : -1;
-      savedCount.textContent=saved;
+      savedCount.textContent = saved;
     });
   });
-  document.getElementById('savedPill').addEventListener('click',function(){
+  document.getElementById('savedPill').addEventListener('click', function(){
     document.getElementById('today').scrollIntoView({behavior:'smooth'});
   });
 
   /* Telegram alerts sign-up dialog */
-  var tgModal=document.getElementById('tgModal');
+  var tgModal = document.getElementById('tgModal');
   function tgSet(open){
-    tgModal.hidden=!open;
-    document.body.style.overflow=open?'hidden':'';
-    if(open){ var c=tgModal.querySelector('.tg-close'); if(c) c.focus(); }
+    tgModal.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { var c = tgModal.querySelector('.tg-close'); if (c) c.focus(); }
   }
   document.querySelectorAll('[data-tg-open]').forEach(function(b){
-    b.addEventListener('click',function(){ tgSet(true); });
+    b.addEventListener('click', function(){ tgSet(true); });
   });
   tgModal.querySelectorAll('[data-tg-close]').forEach(function(el){
-    el.addEventListener('click',function(){ tgSet(false); });
+    el.addEventListener('click', function(){ tgSet(false); });
   });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape' && !tgModal.hidden) tgSet(false);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !tgModal.hidden) tgSet(false);
   });
 
   /* Bottom tab bar: active state + scroll-spy */
-  var tabs=document.querySelectorAll('.tabbar a');
+  var tabs = document.querySelectorAll('.tabbar a');
   function setActive(id){
-    tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-tab')===id); });
+    tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-tab') === id); });
   }
   tabs.forEach(function(t){
-    t.addEventListener('click',function(){ setActive(t.getAttribute('data-tab')); });
+    t.addEventListener('click', function(){ setActive(t.getAttribute('data-tab')); });
   });
-  var spy=[['telegram','telegram'],['today','today']];
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY+140, current='top';
+  var spy = [['telegram','telegram'],['today','today']];
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY + 140, current = 'top';
     spy.forEach(function(pair){
-      var el=document.getElementById(pair[0]);
-      if(el && el.getBoundingClientRect().top+window.scrollY<=y) current=pair[1];
+      var el = document.getElementById(pair[0]);
+      if (el && el.getBoundingClientRect().top + window.scrollY <= y) current = pair[1];
     });
     setActive(current);
-  },{passive:true});
+  }, {passive:true});
 })();
 </script>
 </body>
