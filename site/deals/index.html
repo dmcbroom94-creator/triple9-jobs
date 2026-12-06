@@ -138,7 +138,7 @@
   @media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
   .card{background:var(--surface);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(6,26,58,.10)}
   .card-visual{height:118px;position:relative;display:flex;align-items:flex-start;justify-content:space-between;padding:8px;color:#fff;background:#fff}
-  .card-visual img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card-visual img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
   .card-visual .retailer{position:relative;z-index:2}
   .drop-tag{position:relative;z-index:2;font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:#fff;padding:5px 9px;border-radius:999px;box-shadow:0 4px 10px rgba(6,26,58,.3)}
   .v-tech{background:linear-gradient(130deg,#0B2A6B,#0066FF)} .v-home{background:linear-gradient(130deg,#4A1D96,#8B4FC0)} .v-well{background:linear-gradient(130deg,#065F46,#12A36A)} .v-kit{background:linear-gradient(130deg,#26364F,#5A6B84)} .v-food{background:linear-gradient(130deg,#7C2D12,#EA7A08)} .v-family{background:linear-gradient(130deg,#7A1020,#E02434)}
@@ -189,7 +189,7 @@
   .dod-price{display:flex;align-items:baseline;gap:12px;margin-top:16px}
   .dod-price .big{font-family:"Barlow Condensed";font-weight:800;font-size:56px;line-height:1;color:var(--amber)}
   .dod-price .was2{color:#8FA9D4;text-decoration:line-through;font-weight:700;font-size:19px}
-  .dod-img{width:100%;height:190px;object-fit:cover;border-radius:16px;margin-top:20px;border:1.5px solid rgba(255,255,255,.2);display:block}
+  .dod-img{width:100%;height:240px;object-fit:contain;background:#fff;border-radius:16px;margin-top:20px;border:1.5px solid rgba(255,255,255,.2);display:block}
   .dod-box{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:8px 16px}
   .dod-box .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.11);font-size:14.5px;font-weight:600}
   .dod-box .row:last-child{border:0}
@@ -1489,6 +1489,7 @@
   /* Deep link: /deals/#coffee jumps straight to Coffee Machines */
   var start = (location.hash || '').replace('#', '');
   if (start && (subByKey(start) || start === 'other')) applyFilter(start, false);
+  else applyFilter('all', false);
   window.addEventListener('hashchange', function(){
     var h = (location.hash || '').replace('#', '');
     if (h && (subByKey(h) || h === 'other')) applyFilter(h, false);
