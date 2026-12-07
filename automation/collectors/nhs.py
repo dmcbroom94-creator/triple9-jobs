@@ -1,7 +1,11 @@
-"""Read-only, conservative NHS Jobs adapter. See notes/nhs.md before use.
+"""Read-only, conservative NHS Jobs adapter. See automation/README.md before use.
 
 No third-party Python packages, credentials, persistence, or publication. The
 operator must confirm applicable NHSBSA/employer permission before normal use.
+That confirmation was given for the original six employers; the eleven
+hospital trusts added in December 2026 (Phase 2) extend the same
+republication, so the owner should confirm the permission covers them before
+the first publish that includes their roles.
 """
 from __future__ import annotations
 
@@ -26,7 +30,24 @@ EMPLOYERS = {
     "C9242": "North West Ambulance Service NHS Trust",
     "C9247": "East of England Ambulance Service",
     "C9308": "London Ambulance Service NHS Trust",
+    # Hospital trusts added December 2026 (Phase 2). Employer names are the
+    # exact strings the NHS Jobs API returns; C9382 is Blackpool Teaching
+    # Hospitals, NOT Bradford (Bradford is C9389).
+    "C9298": "Leeds Teaching Hospitals",
+    "C9419": "York and Scarborough Teaching Hospitals NHS Foundation Trust",
+    "C9356": "Hull University Teaching Hospitals NHS Trust",
+    "C9190": "Sheffield Teaching Hospitals NHS Foundation Trust",
+    "C9389": "Bradford Teaching Hospitals NHS Foundation Trust",
+    "C9377": "The Mid Yorkshire Teaching NHS Trust",
+    "C9272": "Doncaster & Bassetlaw Teaching Hospitals NHS FT",
+    "C9421": "Harrogate and District NHS Foundation Trust",
+    "C9423": "Airedale NHS Foundation Trust",
+    "C9349": "Manchester University NHS Foundation Trust",
+    "C9196": "Guy's and St Thomas' NHS Foundation Trust",
 }
+AMBULANCE_CODES = frozenset(("C9335", "C9202", "C9242", "C9247", "C9308"))
+HOSPITAL_CODES = frozenset(("C9298", "C9419", "C9356", "C9190", "C9389", "C9377",
+                             "C9272", "C9421", "C9423", "C9349", "C9196"))
 HOSTS = {"www.jobs.nhs.uk", "beta.jobs.nhs.uk"}
 PAGE_SIZE = 100
 MAX_PAGES = 20
@@ -256,24 +277,70 @@ def _detail(body, url):
             "checked": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")}
 
 
-def _title_candidate(title):
+# Titles worth fetching a detail page for. The first-pass filter is deliberately
+# narrow: every candidate costs a detail request, and MAX_CANDIDATES caps how
+# many one employer may produce. The category function below makes the final
+# per-employer decision; this filter only decides what is worth checking.
+_POOL = re.compile(r"\b(?:holding pool|talent pool|expression of interest|register (?:your )?interest)\b")
+_AMBULANCE_TITLES = re.compile(
+    r"\b(?:paramedic|emergency care assistant|ambulance care assistant|care assistant|"
+    r"emergency (?:medical|ambulance) technician|ambulance technician|custody|prison|"
+    r"call handler|dispatcher|support centre advisor|vehicle technician|"
+    r"motor vehicle technician|fleet supervisor|workshop supervisor|"
+    r"telephony engineer|clinical educator|incident manager|"
+    r"crime (?:and|&) violence reduction officer|driver)\b")
+_HOSPITAL_TITLES = re.compile(
+    r"\b(?:ward clerk|clerical officer|appointment co-ordinator|receptionist|"
+    r"healthcare support worker|clinical support worker|healthcare assistant|"
+    r"maternity support worker|support worker|care assistant|porter|"
+    r"call handler|dispatcher)\b")
+
+
+def _title_candidate(title, code=None):
     t = title.casefold()
-    if re.search(r"\b(holding pool|talent pool|expression of interest|register (?:your )?interest)\b", t):
+    if _POOL.search(t):
         return False
-    return bool(re.search(r"\b(paramedic|emergency care assistant|emergency (?:medical|ambulance) technician|ambulance technician|custody|prison)\b", t))
+    if code in HOSPITAL_CODES:
+        return bool(_HOSPITAL_TITLES.search(t))
+    return bool(_AMBULANCE_TITLES.search(t))
+
+
+# Ambulance-service support roles relevant to ex-emergency-services people
+# even though they are not frontline clinical posts. Checked before the
+# generic rejections in _category, because several contain words ("advisor",
+# "support", "manager") that are otherwise rejected.
+_AMBULANCE_SUPPORT = re.compile(
+    r"\b(?:call handler|dispatcher|emergency medical dispatcher|"
+    r"ambulance care assistant|care assistant|support centre advisor|"
+    r"vehicle technician|motor vehicle technician|fleet supervisor|"
+    r"workshop supervisor|telephony engineer|clinical educator|"
+    r"incident manager|crime (?:and|&) violence reduction officer|driver)\b")
+# Hospital roles an ex-emergency-services person can step into without a
+# clinical degree. Deliberately narrow: a broad allowlist (for example all
+# nurse titles) would blow the MAX_CANDIDATES cap on large trusts.
+_HOSPITAL_ALLOW = _HOSPITAL_TITLES
 
 
 def _category(title, text, code):
     t, body = title.casefold(), text.casefold()
     if re.search(r"\b(?:internal (?:only|applicants)|existing (?:staff|employees) only)\b", t + " " + body):
         return None
+    if code in HOSPITAL_CODES:
+        # Hospital admin/support roles surface as civilian jobs with the
+        # site's "medical" area, which is how the Ambulance & medical tab
+        # and the Civilian tab's medical filter both find them.
+        if _HOSPITAL_ALLOW.search(t):
+            return "civilian"
+        return None
+    if code != "E0059" and _AMBULANCE_SUPPORT.search(t):
+        return "ambulance"
     if re.search(r"\b(?:manager|administrator|secretary|recruiter)\b", t):
         return None
     medical = r"\b(?:nurse|nursing|paramedic|clinician|doctor|healthcare professional|healthcare practitioner|medical practitioner)\b"
     if (re.search(r"\b(?:custody|prison)\b", t) and re.search(medical, t)
             and re.search(r"\b(?:police custody|custody suite|detainee|prison healthcare|prisoner)\b", body)):
         return "justice"
-    if code == "E0059" or re.search(r"\b(?:nurse|advisor|adviser|111|manager|research|lecturer|instructor|educator|administrator|call handler|dispatch|custody|prison|primary care|gp practice|support)\b", t):
+    if re.search(r"\b(?:nurse|advisor|adviser|111|research|lecturer|instructor|educator|primary care|gp practice|support)\b", t):
         return None
     role = r"\b(?:paramedic|emergency care assistant|emergency (?:medical|ambulance) technician|ambulance technician)\b"
     operational = r"\b(?:frontline|front line|operational crew|ambulance station|solo response|responding to (?:incidents|emergencies|999)|respond to (?:incidents|emergencies|999)|attending incidents|999 (?:calls|response))\b"
@@ -284,9 +351,17 @@ def _category(title, text, code):
 
 def _validate_job(job, source_id):
     required = ("cat", "title", "org", "place", "pay", "closes", "url", "region", "source", "sourceJobId", "lastCheckedAt")
-    if set(job) != set(required) or any(not isinstance(job[k], str) or not job[k].strip() for k in required):
+    allowed = set(required) | {"areas"}
+    if set(job) - allowed or any(k not in job for k in required):
         raise SourceError("constructed job is missing required text fields")
-    if (job["cat"] not in ("ambulance", "justice") or job["region"] != "uk"
+    if any(not isinstance(job[k], str) or not job[k].strip() for k in required):
+        raise SourceError("constructed job is missing required text fields")
+    if "areas" in job:
+        areas = job["areas"]
+        if (not isinstance(areas, list) or not areas or len(areas) > 50
+                or any(not isinstance(a, str) or not a.strip() or len(a) > 100 for a in areas)):
+            raise SourceError("constructed job has invalid areas")
+    if (job["cat"] not in ("ambulance", "justice", "civilian") or job["region"] != "uk"
             or job["source"] != source_id or not job["sourceJobId"].isdigit()
             or not _official_advert(job["url"])):
         raise SourceError("constructed job has invalid category, source, id, region, or URL")
@@ -318,7 +393,7 @@ def _scan(code, fetch, *, max_pages=MAX_PAGES, max_candidates=MAX_CANDIDATES):
             rows.extend(more)
         if len(rows) != total or len({x["id"] for x in rows}) != total or len({x["reference"].casefold() for x in rows}) != total:
             raise SourceError("duplicate/missing records in pagination")
-        candidates = [x for x in rows if _title_candidate(x["title"])]
+        candidates = [x for x in rows if _title_candidate(x["title"], code)]
         if len(candidates) > max_candidates:
             raise SourceError("relevant detail limit exceeded")
         problems = []
@@ -331,7 +406,7 @@ def _scan(code, fetch, *, max_pages=MAX_PAGES, max_candidates=MAX_CANDIDATES):
                 if detail["org"].casefold() != row["employer"].casefold():
                     raise SourceError("detail employer disagrees with API")
                 # Require both representations to be eligible; never infer from employer alone.
-                if not _title_candidate(detail["title"]):
+                if not _title_candidate(detail["title"], code):
                     continue
                 cat = _category(detail["title"], detail["text"], code)
                 if cat is None:
@@ -345,6 +420,10 @@ def _scan(code, fetch, *, max_pages=MAX_PAGES, max_candidates=MAX_CANDIDATES):
                     "url": row["url"], "region": "uk", "source": source_id,
                     "sourceJobId": row["id"], "lastCheckedAt": detail["checked"],
                 }
+                if code in HOSPITAL_CODES and cat == "civilian":
+                    # The site's Ambulance & medical tab and the Civilian
+                    # tab's medical area filter both read this value.
+                    job["areas"] = ["medical"]
                 _validate_job(job, source_id)
                 source["jobs"].append(job)
             except (SourceError, ValueError) as exc:
@@ -369,7 +448,7 @@ def run(existing_urls=(), employer_codes=None, *, fetch=None, permission_confirm
     if permission_confirmed is None:
         permission_confirmed = os.environ.get("NHS_JOBS_PERMISSION_CONFIRMED") == "1"
     if not permission_confirmed:
-        msg = "NHSBSA/employer permission not confirmed; see notes/nhs.md"
+        msg = "NHSBSA/employer permission not confirmed; see automation/README.md"
         denied = [{"id": sid, "success": False, "jobs": [], "error": msg} for sid in ids]
         if existing_urls:
             denied.append({"id": "nhs_jobs_revalidation", "success": False, "jobs": [], "error": msg})

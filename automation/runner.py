@@ -20,7 +20,7 @@ from taxonomy import annotate_job
 
 sys.dont_write_bytecode = True
 
-ADAPTERS = ("tal", "nhs", "btp", "moj")
+ADAPTERS = ("tal", "nhs", "btp", "moj", "adzuna")
 CATEGORIES = frozenset(("police", "justice", "ambulance", "control", "fire", "civilian"))
 REGIONS = frozenset(("lon", "se", "sw", "east", "mid", "nw", "ne", "wal", "sco", "uk"))
 # Explicit recruitment tenants already represented in the curated feed. Adding a
@@ -36,9 +36,12 @@ HOSTS = {
     "nhs": frozenset(("www.jobs.nhs.uk", "beta.jobs.nhs.uk")),
     "btp": frozenset(("vacancies.btp.police.uk",)),
     "moj": frozenset(("jobs.justice.gov.uk",)),
+    "adzuna": frozenset(("www.adzuna.co.uk", "adzuna.co.uk")),
 }
 # These are the explicitly enumerated employer scans in collectors/nhs.py.
-NHS_EMPLOYER_CODES = frozenset(("e0059", "c9335", "c9202", "c9242", "c9247", "c9308"))
+NHS_EMPLOYER_CODES = frozenset(("e0059", "c9335", "c9202", "c9242", "c9247", "c9308",
+                                 "c9298", "c9419", "c9356", "c9190", "c9389", "c9377",
+                                 "c9272", "c9421", "c9423", "c9349", "c9196"))
 REQUIRED_TEXT = ("cat", "title", "org", "place", "pay", "closes", "url", "region")
 ARRAY_FILTERS = frozenset(("nations", "ranks", "routes", "skills", "jroles", "areas"))
 STRING_FILTERS = frozenset(("ptype", "entry", "hours", "force"))
@@ -141,6 +144,11 @@ def canonical_url(value, expected=None):
     elif owner == "btp":
         match = re.fullmatch(r"/jobs/job/(?:[^/]+/)?(\d+)/?", path, re.I)
         tenant = "btp"
+    elif owner == "adzuna":
+        # Adzuna's own landing page is the advert URL its API returns; the
+        # full description lives with the advertiser behind it.
+        match = re.fullmatch(r"/jobs/land/ad/(\d+)/?", path, re.I)
+        tenant = "adzuna"
     else:
         match = re.fullmatch(r"/careers/JobDetail/(?:[^/]+/)?(\d+)/?", path, re.I)
         tenant = "moj"
@@ -162,12 +170,15 @@ def source_scope(adapter, source_id):
         "nhs": {"nhs", "nhs jobs", "nhs-jobs", "nhs_jobs", "jobs.nhs.uk", "nhs_jobs_revalidation"},
         "btp": {"btp", "british transport police", "btp jobs"},
         "moj": {"moj", "justice", "ministry of justice", "hmpps", "moj jobs"},
+        "adzuna": {"adzuna", "adzuna jobs", "jobs by adzuna", "adzuna.co.uk"},
     }
     if text in aliases[adapter]:
         return HOSTS[adapter]
     if adapter == "tal" and text == "avon_oleeo":
         return frozenset(("asp.tal.net",))
     if adapter == "nhs" and text.startswith("nhs_jobs_") and text.removeprefix("nhs_jobs_") in NHS_EMPLOYER_CODES:
+        return HOSTS[adapter]
+    if adapter == "adzuna" and text.startswith("adzuna_"):
         return HOSTS[adapter]
     for host in HOSTS[adapter]:
         labels = {host, f"{adapter}:{host}", f"{adapter}/{host}", f"{adapter}-{host}"}

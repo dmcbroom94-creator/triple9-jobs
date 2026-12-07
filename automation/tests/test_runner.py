@@ -418,7 +418,7 @@ class AtomicTests(unittest.TestCase):
             return types.SimpleNamespace(run=lambda: calls.append(name) or {"sources": [], "closed_urls": []})
         with patch.object(Path, "is_file", return_value=True), patch.object(runner.importlib, "import_module", side_effect=fake_import):
             result_data = runner.collect_adapters([legacy()])
-        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(calls), 5)  # tal, nhs, btp, moj, adzuna
         self.assertTrue(all(isinstance(x, dict) for x in result_data.values()))
 
     def test_successful_cli_writes_only_stage_and_prechecks_input(self):

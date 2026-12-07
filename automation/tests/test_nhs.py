@@ -265,6 +265,85 @@ class NHSAdapterTest(unittest.TestCase):
         self.assertIn("detail limit", src["error"])
         self.assertEqual(len(f.calls), 1)
 
+    # --- December 2026 expansion: widened ambulance filter + hospital trusts ---
+
+    def test_call_handler_and_care_assistant_are_ambulance(self):
+        for title, desc in (
+            ("999 Call Handler (Emergency Medical Dispatcher)",
+             "Answer 999 calls and dispatch ambulances to emergencies."),
+            ("Ambulance Care Assistant",
+             "Transport patients to hospital appointments in an ambulance."),
+            ("Support Centre Advisor",
+             "Take calls in the ambulance service support centre."),
+            ("Motor Vehicle Technician",
+             "Maintain the ambulance fleet in the workshop."),
+            ("Incident Manager",
+             "Coordinate the ambulance service response to major incidents."),
+        ):
+            with self.subTest(title=title):
+                row = vacancy(1, title=title)
+                f = FakeHTTP({(CODE, 1): xml([row])},
+                             {row["url"]: detail(row, description=desc)})
+                src = run_fake(f)["sources"][0]
+                self.assertTrue(src["success"], src["error"])
+                self.assertEqual([j["cat"] for j in src["jobs"]], ["ambulance"])
+
+    def test_widened_filter_still_rejects_clinical_advisors_and_gp_roles(self):
+        self.assertIsNone(nhs._category("Nurse/Paramedic Clinical Advisor",
+                                         "ambulance service and emergency care", CODE))
+        self.assertIsNone(nhs._category("Paramedic", "A GP practice job", CODE))
+        self.assertIsNone(nhs._category("Paramedic", "NHS 111 call centre", CODE))
+        self.assertFalse(nhs._title_candidate("Domestic Cleaner - Ambulance Station"))
+        self.assertFalse(nhs._title_candidate("Consultant in Stroke Medicine", "C9298"))
+        self.assertFalse(nhs._title_candidate("Staff Nurse, Immunology", "C9298"))
+
+    def test_hospital_trust_roles_are_civilian_with_medical_area(self):
+        leeds = "C9298"
+        for title in ("Ward Clerk", "Emergency Department Receptionist",
+                      "Bank Porter", "Healthcare Support Worker",
+                      "Clerical Officer"):
+            with self.subTest(title=title):
+                row = vacancy(1, code=leeds, title=title)
+                f = FakeHTTP({(leeds, 1): xml([row])},
+                             {row["url"]: detail(row, description="Ward based support role.")})
+                src = run_fake(f, [leeds])["sources"][0]
+                self.assertTrue(src["success"], src["error"])
+                self.assertEqual(len(src["jobs"]), 1)
+                self.assertEqual(src["jobs"][0]["cat"], "civilian")
+                self.assertEqual(src["jobs"][0].get("areas"), ["medical"])
+
+    def test_hospital_trust_rejects_clinical_and_admin_titles(self):
+        leeds = "C9298"
+        for title in ("Staff Nurse, Immunology & Allergy Department",
+                      "Consultant in Stroke Medicine",
+                      "Clinical Educator BMTU/Ward 79",
+                      "Cardio Respiratory Administrator",
+                      "Capital Accountant"):
+            with self.subTest(title=title):
+                row = vacancy(1, code=leeds, title=title)
+                f = FakeHTTP({(leeds, 1): xml([row])},
+                             {row["url"]: detail(row, description="Hospital role.")})
+                src = run_fake(f, [leeds])["sources"][0]
+                self.assertTrue(src["success"], src["error"])
+                self.assertEqual(src["jobs"], [])
+
+    def test_all_eleven_hospital_trust_codes_are_registered(self):
+        self.assertEqual(len(nhs.HOSPITAL_CODES), 11)
+        self.assertNotIn("C9382", nhs.HOSPITAL_CODES)  # Blackpool, not Bradford
+        self.assertIn("C9389", nhs.HOSPITAL_CODES)     # Bradford
+        for code in nhs.HOSPITAL_CODES:
+            self.assertIn(code, nhs.EMPLOYERS)
+
+    def test_validate_job_accepts_civilian_with_medical_area(self):
+        row = vacancy(1, code="C9298", title="Ward Clerk")
+        f = FakeHTTP({("C9298", 1): xml([row])},
+                     {row["url"]: detail(row, description="Ward based support role.")})
+        job = run_fake(f, ["C9298"])["sources"][0]["jobs"][0]
+        nhs._validate_job(job, "nhs_jobs_C9298")  # must not raise
+        bad = dict(job, areas=["medical", ""])
+        with self.assertRaises(nhs.SourceError):
+            nhs._validate_job(bad, "nhs_jobs_C9298")
+
 
 if __name__ == "__main__":
     unittest.main()
