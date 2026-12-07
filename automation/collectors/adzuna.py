@@ -34,12 +34,12 @@ API = "https://api.adzuna.com/v1/api/jobs/gb/search"
 HOSTS = {"www.adzuna.co.uk", "adzuna.co.uk"}
 PAGE_SIZE = 50
 MAX_AGE_DAYS = 14
-MAX_SEARCHES = 10
+MAX_SEARCHES = 11
 MAX_RESULTS = 300
 TIMEOUT = 15
 MAX_BYTES = 3_000_000
 MIN_INTERVAL = 2.5  # Adzuna allows 25 calls/minute; stay well inside it.
-MAX_CALLS = 10
+MAX_CALLS = 11
 
 # Pilot keyword searches: (source slug, API query, title filter, site areas).
 # Areas use the site's canonical area values (see site/index.html AREAS).
@@ -56,10 +56,26 @@ SEARCHES = (
      re.compile(r"\bfacilities\b"), ["operations"]),
     ("health-safety", "health and safety officer",
      re.compile(r"\bhealth (?:and|&) safety\b"), ["safety"]),
+    ("paramedic", "paramedic",
+     re.compile(r"\bparamedic\b"), ["medical"]),
+    ("event-paramedic", "event paramedic",
+     re.compile(r"\bevent paramedic\b"), ["medical"]),
+    ("student-paramedic", "student paramedic",
+     re.compile(r"\b(?:student|trainee) paramedic\b|\bparamedic apprentice\b"), ["medical"]),
+    ("ambulance-care-assistant", "ambulance care assistant",
+     re.compile(r"\bambulance care assistant\b"), ["medical"]),
+    ("emergency-care-assistant", "emergency care assistant",
+     re.compile(r"\bemergency care assistant\b"), ["medical"]),
 )
 _EXCLUDE = re.compile(
     r"\b(?:volunteer|intern(?:ship)?|apprentice(?:ship)?|manager|director|"
     r"administrator|secretary|recruiter|head of)\b")
+# Trainee paramedics are real posts (owner decision 7 Dec 2026): the shared
+# "apprentice" exclusion in _EXCLUDE must not drop them. Narrow to titles
+# that are paramedic posts with a training word, in either order.
+_PARAMEDIC_TRAINEE = re.compile(
+    r"\bparamedic\b.*\b(?:student|trainee|apprentice)\b|"
+    r"\b(?:student|trainee|apprentice)\b.*\bparamedic\b")
 _POOL = re.compile(
     r"\b(?:holding pool|talent pool|expression of interest|"
     r"register (?:your )?interest)\b")
@@ -201,7 +217,11 @@ def _scan_search(http, slug, query, title_filter, areas, now, seen):
                 continue
             try:
                 title = _clean(result.get("title"))
-                if not title or _POOL.search(title.casefold()) or _EXCLUDE.search(title.casefold()):
+                if not title or _POOL.search(title.casefold()):
+                    continue
+                # Trainee paramedics are real posts (owner decision 7 Dec
+                # 2026): the shared "apprentice" exclusion must not drop them.
+                if _EXCLUDE.search(title.casefold()) and not _PARAMEDIC_TRAINEE.search(title.casefold()):
                     continue
                 if not title_filter.search(title.casefold()):
                     continue

@@ -322,6 +322,25 @@ class NHSAdapterTest(unittest.TestCase):
         # A nurse post that merely mentions a department is unaffected.
         self.assertTrue(nhs._title_candidate("Staff Nurse, Physiotherapy", "C9298"))
 
+    def test_student_and_apprentice_paramedics_are_admitted(self):
+        # Dan asked for student paramedics (7 Dec 2026): the training-word
+        # exclusion must not throw out trainee paramedic posts.
+        self.assertTrue(nhs._title_candidate("Student Paramedic", CODE))
+        self.assertTrue(nhs._title_candidate("Trainee Paramedic", CODE))
+        self.assertTrue(nhs._title_candidate("Paramedic Apprentice", CODE))
+        # They categorise as ambulance jobs at an ambulance trust.
+        self.assertEqual(
+            nhs._category("Student Paramedic", "frontline emergency care", CODE),
+            "ambulance")
+        # But other student/apprentice roles stay out.
+        self.assertFalse(nhs._title_candidate("Student Nurse", "C9298"))
+        self.assertFalse(nhs._title_candidate("Student Nurse Placement", "C9298"))
+        self.assertFalse(nhs._title_candidate("Student Midwife", "C9298"))
+        self.assertFalse(nhs._title_candidate("Business Administration Apprentice", "C9298"))
+        self.assertFalse(nhs._title_candidate("Apprentice Chef", CODE))
+        # And a paramedic teaching post is still not a frontline post.
+        self.assertFalse(nhs._title_candidate("Paramedic Lecturer", "C9298"))
+
     def test_hospital_trust_roles_are_civilian_with_medical_area(self):
         leeds = "C9298"
         for title in ("Ward Clerk", "Emergency Department Receptionist",

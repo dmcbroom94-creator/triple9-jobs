@@ -57,7 +57,7 @@ class AdzunaAdapterTest(unittest.TestCase):
         self.assertEqual(result["closed_urls"], [])
 
     def test_security_officer_maps_to_civilian_security(self):
-        result = self.run_fake([payload(ad(1), ad(2, title="HGV Driver"))] + [payload()] * 5)
+        result = self.run_fake([payload(ad(1), ad(2, title="HGV Driver"))] + [payload()] * 10)
         sources = {s["id"]: s for s in result["sources"]}
         self.assertTrue(sources["adzuna_security-officer"]["success"])
         jobs = sources["adzuna_security-officer"]["jobs"]
@@ -76,18 +76,18 @@ class AdzunaAdapterTest(unittest.TestCase):
         self.assertEqual(sources["adzuna_hgv-driver"]["jobs"], [])
 
     def test_predicted_salary_is_never_published_as_pay(self):
-        result = self.run_fake([payload(ad(1, predicted="1"))] + [payload()] * 5)
+        result = self.run_fake([payload(ad(1, predicted="1"))] + [payload()] * 10)
         job = result["sources"][0]["jobs"][0]
         self.assertEqual(job["pay"], "See advert")
 
     def test_old_adverts_are_excluded(self):
-        result = self.run_fake([payload(ad(1, created="2026-11-01T09:00:00Z"))] + [payload()] * 5)
+        result = self.run_fake([payload(ad(1, created="2026-11-01T09:00:00Z"))] + [payload()] * 10)
         self.assertEqual(result["sources"][0]["jobs"], [])
 
     def test_bad_redirect_host_fails_the_source_but_keeps_good_jobs(self):
         good = ad(1)
         bad = ad(2, url="https://evil.example/jobs/land/ad/2")
-        result = self.run_fake([payload(good, bad)] + [payload()] * 5)
+        result = self.run_fake([payload(good, bad)] + [payload()] * 10)
         src = result["sources"][0]
         self.assertFalse(src["success"])
         self.assertIn("2", src["error"])
@@ -101,13 +101,42 @@ class AdzunaAdapterTest(unittest.TestCase):
 
     def test_excluded_titles_never_match(self):
         for title in ("Security Manager", "Security Officer - Talent Pool",
-                      "Volunteer Security Officer", "HGV Driver Manager"):
+                      "Volunteer Security Officer", "HGV Driver Manager",
+                      "Apprentice Security Officer"):
             with self.subTest(title=title):
-                result = self.run_fake([payload(ad(1, title=title))] + [payload()] * 5)
+                result = self.run_fake([payload(ad(1, title=title))] + [payload()] * 10)
                 self.assertEqual(result["sources"][0]["jobs"], [])
 
+    def test_paramedic_searches_map_to_civilian_medical(self):
+        # The five paramedic searches added 7 Dec 2026 (owner-approved).
+        result = self.run_fake([payload()] * 6 + [
+            payload(ad(1, title="Paramedic")),
+            payload(ad(2, title="Event Paramedic")),
+            payload(ad(3, title="Student Paramedic")),
+            payload(ad(4, title="Ambulance Care Assistant")),
+            payload(ad(5, title="Emergency Care Assistant")),
+        ])
+        sources = {s["id"]: s for s in result["sources"]}
+        for slug in ("paramedic", "event-paramedic", "student-paramedic",
+                     "ambulance-care-assistant", "emergency-care-assistant"):
+            self.assertTrue(sources["adzuna_" + slug]["success"])
+        jobs = [j for s in result["sources"] for j in s["jobs"]]
+        self.assertEqual(len(jobs), 5)
+        self.assertTrue(all(j["cat"] == "civilian"
+                            and j["areas"] == ["medical"] for j in jobs))
+
+    def test_paramedic_apprentice_is_not_excluded(self):
+        # Depends on the _EXCLUDE carve-out: the shared "apprentice"
+        # exclusion must not drop trainee paramedic posts.
+        result = self.run_fake(
+            [payload()] * 8
+            + [payload(ad(1, title="Paramedic Apprentice"))]
+            + [payload()] * 2)
+        jobs = [j for s in result["sources"] for j in s["jobs"]]
+        self.assertEqual([j["title"] for j in jobs], ["Paramedic Apprentice"])
+
     def test_malformed_response_fails_closed(self):
-        result = self.run_fake([b"not json"] + [payload()] * 5)
+        result = self.run_fake([b"not json"] + [payload()] * 10)
         src = result["sources"][0]
         self.assertFalse(src["success"])
         self.assertEqual(src["jobs"], [])

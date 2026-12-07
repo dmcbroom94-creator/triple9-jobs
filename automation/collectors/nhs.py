@@ -304,6 +304,10 @@ _CLINICAL = re.compile(
     r"ambulance technician)\b")
 # Titles that look clinical but are not clinical posts: training, teaching,
 # research and recruitment roles. Checked before the clinical allowlist.
+# Exception (owner decision 7 Dec 2026): student/trainee/apprentice
+# PARAMEDICS are real frontline posts — _clinical_title admits them before
+# this exclusion fires. "Student Nurse" placements and generic apprentice
+# roles stay rejected.
 _CLINICAL_EXCLUDE = re.compile(
     r"\b(?:lecturer|educator|instructor|research|student|apprentice|volunteer|recruitment)\b")
 # "IT Consultant" / "Technical Consultant" are not medical posts.
@@ -331,6 +335,12 @@ _NON_FRONTLINE_SETTING = re.compile(
 def _clinical_title(title):
     """True when a title is a clinical nurse/doctor/paramedic post."""
     t = title.casefold()
+    # Student/trainee/apprentice paramedics are real frontline posts
+    # (owner decision 7 Dec 2026): admit them before the training-word
+    # exclusion below. Narrow to paramedic only — "Student Nurse"
+    # placements and generic apprentice roles stay rejected.
+    if "paramedic" in t and re.search(r"\b(?:student|trainee|apprentice)\b", t):
+        return True
     if _CLINICAL_EXCLUDE.search(t) or _NON_CLINICAL_CONSULTANT.search(t):
         return False
     if "consultant" in t and _CONSULTANT_NON_DOCTOR.search(t):
