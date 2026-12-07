@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+Disallow: /moderate.html
+Disallow: /forum-api.php
+Disallow: /{{
+
+Sitemap: https://triple9careers.co.uk/sitemap.xml
