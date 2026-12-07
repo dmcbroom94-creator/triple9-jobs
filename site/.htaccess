@@ -6,6 +6,17 @@ RewriteRule ^ https://triple9careers.co.uk%{REQUEST_URI} [L,R=301]
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \s/index\.html [NC]
 RewriteRule ^index\.html$ / [L,R=301]
+# /<dir>/index.html -> /<dir>/
+RewriteCond %{THE_REQUEST} \s/(.+)/index\.html[\s?] [NC]
+RewriteRule ^(.+)/index\.html$ /$1/ [L,R=301]
+# Legacy Blue Light Deals stub -> /deals/
+RewriteCond %{THE_REQUEST} \s/blue-light-deals\.html[\s?] [NC]
+RewriteRule ^blue-light-deals\.html$ /deals/ [L,R=301]
+# Any other .html URL -> clean URL (301), except the 404 page and the Bing verification file.
+# Keyed on THE_REQUEST so it cannot loop with the internal pretty rewrite below.
+RewriteCond %{THE_REQUEST} \s/[^\s?]*\.html(\?|\s) [NC]
+RewriteCond %{REQUEST_URI} !^/(404|7e6ed52482c55420cdc0d5f5081cb685)\.html$ [NC]
+RewriteRule ^(.+?)\.html$ /$1/ [L,R=301]
 # Pretty addresses: /community -> community.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
