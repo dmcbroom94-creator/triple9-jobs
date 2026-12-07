@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="International police, fire, ambulance and nursing jobs open for recruitment and accepting UK applicants — verified from each employer's own recruitment page.">
+<title>International Jobs — work abroad | Triple 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#E9EEF6; --surface:#ffffff; --surface2:#E3EAF4; --ink:#081A36; --muted:#4A5E7E; --line:#CBD7E8;
+    --navy:#061A3A; --navy2:#0B2A6B; --blue:#0066FF; --cyan:#00AEEF; --sky:#E1F0FF;
+    --gold:#FFD21F; --amber:#38BDF8; --amber-soft:#D9F1FE; --green:#087A44; --green-bg:#DDF3E6; --red:#D61F2C;
+    --shadow:0 10px 28px rgba(6,26,58,.14); --shadow-lg:0 18px 44px rgba(6,26,58,.22);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#050D1D; --surface:#101E38; --surface2:#18294B; --ink:#F2F6FF; --muted:#A9BCDD; --line:#263A61; --sky:#16294E; --green-bg:#0F3524; --amber-soft:#123650; --shadow:0 10px 28px rgba(0,0,0,.4); --shadow-lg:0 18px 44px rgba(0,0,0,.5); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Barlow",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:40px}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+  /* ── App bar ── */
+  .appbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 4px 18px rgba(6,26,58,.3)}
+  .appbar-in{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .logo-lock{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+  .logo-mark{font-family:"Barlow Condensed";font-weight:800;font-size:26px;line-height:.9;text-transform:uppercase;letter-spacing:.02em}
+  .logo-mark span{color:var(--gold)}
+  .logo-mark small{display:block;font-family:"Barlow";font-weight:700;font-size:10px;letter-spacing:.32em;color:#8FA9D4}
+  .appbar-spacer{flex:1}
+  .join-btn{background:var(--amber);color:#052A45;text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 18px;border-radius:12px;white-space:nowrap}
+  @media(max-width:640px){.join-btn{display:none}.logo-mark{font-size:22px}}
+
+
+  /* ── Hero ── */
+  .hero{margin-top:16px;background:var(--navy);color:#fff;border-radius:20px;padding:26px 24px;box-shadow:var(--shadow-lg)}
+  .hero h1{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(36px,6vw,54px);line-height:.95;text-transform:uppercase;margin:0 0 10px}
+  .hero h1 span{color:var(--gold)}
+  .hero p{margin:0;font-size:17px;color:#C9DBF7;max-width:760px}
+  .hero p b{color:#fff}
+  .hero .fine{margin-top:14px;font-size:13.5px;color:#8FA9D4}
+  .hero .fine a{color:#6DB3FF;font-weight:700}
+
+  /* ── Sections ── */
+  section{padding:26px 0 4px;scroll-margin-top:76px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  h2{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(30px,4.4vw,38px);line-height:.95;text-transform:uppercase;margin:0}
+  h2 .accent{color:var(--blue)}
+  .count{font-weight:800;font-size:14px;color:var(--muted);background:var(--surface2);border-radius:999px;padding:6px 12px}
+  .sec-intro{color:var(--muted);font-size:15.5px;margin:0 0 14px;max-width:820px}
+
+  /* ── Service cards ── */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--blue)}
+  .card.fire{border-top-color:#D61F2C}
+  .card.amb{border-top-color:var(--green)}
+  .card.med{border-top-color:#7C3AED}
+  .card.sec{border-top-color:var(--gold)}
+  .card .country{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .card h3{font-family:"Barlow Condensed";font-weight:800;font-size:26px;line-height:1;text-transform:uppercase;margin:0}
+  .card .role{font-size:16px;font-weight:700;color:var(--blue);margin:0}
+  .card p{margin:0;font-size:15px}
+  .card .elig{background:var(--green-bg);border-radius:12px;padding:10px 12px;font-size:14.5px}
+  .card .elig b{color:var(--green)}
+  .card .detail{color:var(--muted);font-size:14.5px}
+  .card .cta{margin-top:auto;padding-top:8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:14px;font-size:15.5px;min-height:50px;background:var(--amber);color:#052A45;box-shadow:0 8px 20px rgba(56,189,248,.4)}
+  .status{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--green-bg);color:var(--green);border-radius:999px;padding:5px 11px}
+  .status.partial{background:#FFF3CD;color:#7A5A00}
+
+  /* ── Info strips ── */
+  .note{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px;font-size:15px;box-shadow:var(--shadow)}
+  .note b{font-family:"Barlow Condensed";font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+  .note p{margin:4px 0 0;color:var(--muted)}
+  .note p b{font-family:"Barlow";font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}
+
+  footer{padding:28px 0 10px;color:var(--muted);font-size:13px;font-weight:500}
+  footer a{font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <a class="logo-lock" href="https://triple9careers.co.uk/">
+      <span class="logo-mark">Triple 9 <span>Careers</span><small>POLICE &middot; FIRE &middot; AMBULANCE</small></span>
+    </a>
+    <span class="appbar-spacer"></span>
+    <a class="join-btn" href="https://triple9careers.co.uk/deals/">Today's deals &rarr;</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Work abroad.<br><span>Same job, new sky.</span></h1>
+    <p><b>Police, fire, ambulance and nursing employers around the world are actively recruiting UK people.</b> Every employer below was checked on its own recruitment page — only employers that are currently open <i>and</i> accept UK applicants are listed. No guesswork, no dead links.</p>
+    <p class="fine">These are direct links to the services themselves — not affiliate links, we earn nothing from them. Always check the service&rsquo;s own page before you apply: requirements and intake dates change. Last checked 7 December 2026.</p>
+  </div>
+
+  <!-- ══════════ POLICE ══════════ -->
+  <section id="police">
+    <div class="sec-head"><h2>Police <span class="accent">&mdash; 7 open</span></h2><span class="count">Australia &middot; Gibraltar &middot; Canada &middot; New Zealand &middot; Cayman Islands</span></div>
+    <p class="sec-intro">Three Australian state forces will sponsor your visa. Gibraltar and the Caymans take British officers directly. Calgary takes experienced UK officers. New Zealand takes you through the full recruit course.</p>
+    <div class="grid">
+
+      <article class="card">
+        <span class="country">Western Australia &middot; Australia</span>
+        <h3>Western Australia Police Force</h3>
+        <p class="role">Transitional Officer programme</p>
+        <span class="status">Applications now open</span>
+        <div class="elig"><b>UK eligible:</b> &ldquo;The Western Australia Police Force is accepting applications from current Police Officers in the United Kingdom, Ireland, New Zealand and interstate Australia.&rdquo;</div>
+        <p class="detail">13-week paid training at the WA Police Academy, Joondalup. Sponsored Employer Nominated Scheme (subclass 186) visa, and the visa fee is reimbursed. You need 2 years 8 months&rsquo; service and to be under 55 at visa nomination.</p>
+        <div class="cta"><a class="btn" href="https://letsjoinforces.wa.gov.au/join-the-team/police-officer/international-transition">See the WA Police page &rarr;</a></div>
+      </article>
+
+      <article class="card">
+        <span class="country">South Australia &middot; Australia</span>
+        <h3>South Australia Police</h3>
+        <p class="role">Transition Program for experienced officers</p>
+        <span class="status">Open</span>
+        <div class="elig"><b>UK eligible:</b> experienced officers from the UK — including British Transport Police — plus Guernsey, Republic of Ireland, New Zealand and Canada.</div>
+        <p class="detail">15-week Transition Program, sponsored ENS (subclass 186) permanent visa, and up to $10,000 relocation reimbursement. You need 3 years&rsquo; continuous service in the last 5 years and to be under 45 at visa application.</p>
+        <div class="cta"><a class="btn" href="https://www.police.sa.gov.au/join-us/achievemore/police-officer-careers/international-applicants">See the SAPOL page &rarr;</a></div>
+      </article>
+
+      <article class="card">
+        <span class="country">Queensland &middot; Australia</span>
+        <h3>Queensland Police Service</h3>
+        <p class="role">International Recruitment &mdash; PACE programme</p>
+        <span class="status">Open &mdash; expressions of interest</span>
+        <div class="elig"><b>UK eligible:</b> &ldquo;Foreign national with recent and relevant international policing experience may be eligible to apply.&rdquo; A UK passport counts as proof of English. No Australian citizenship or permanent residency needed first.</div>
+        <p class="detail">Up to 500 international recruits a year for five years from 2023. PACE course of 18&ndash;20 weeks, a $20,000 incentive, and the visa application cost reimbursed. You need 3 years&rsquo; policing experience including 24 months operational, and to be under 55 at visa application.</p>
+        <div class="cta"><a class="btn" href="https://www.policerecruit.qld.gov.au/international-police-recruitment">See the QPS page &rarr;</a></div>
+      </article>
+
+      <article class="card">
+        <span class="country">Gibraltar</span>
+        <h3>Royal Gibraltar Police</h3>
+        <p class="role">Constable &amp; experienced ARV / AFO officers</p>
+        <span class="status">Open &mdash; ARV/AFO recruiting now</span>
+        <div class="elig"><b>UK eligible:</b> constable roles are open to British nationals with no minimum Gibraltar residence. ARV/AFO roles: &ldquo;Applicants must be currently serving within United Kingdom and Crown Dependencies police forces.&rdquo;</div>
+        <p class="detail">No transfer scheme from UK forces — it&rsquo;s a standard application. One pay point per 3 completed years of UK service, plus ARV &pound;1,500 / AFO &pound;500 annual priority payment. New constable from &pound;36,967 rising to &pound;41,109 after training. Next constable campaign dates TBC.</p>
+        <div class="cta"><a class="btn" href="https://www.police.gi/police-officer-roles">See the RGP page &rarr;</a></div>
+      </article>
+
+      <article class="card">
+        <span class="country">Calgary, Alberta &middot; Canada</span>
+        <h3>Calgary Police Service</h3>
+        <p class="role">Experienced International Officers programme</p>
+        <span class="status">Open</span>
+        <div class="elig"><b>UK eligible:</b> &ldquo;Welcomes applications from currently serving sworn police officers from Australia, New Zealand, Republic of Ireland, United Kingdom, United States of America.&rdquo;</div>
+        <p class="detail">You need 2 years&rsquo; continuous service (UK applicants must be post-probationary) and permanent resident status before joining a recruit class. Up to 4 years of prior policing experience may be recognised. Direct entry detectives, special constables, MOD police and civil nuclear constabulary don&rsquo;t qualify for lateral recognition.</p>
+        <div class="cta"><a class="btn" href="https://join.calgarypolice.ca/experienced-international-officers/">See the Calgary page &rarr;</a></div>
+      </article>
+
+      <article class="card">
+        <span class="country">New Zealand</span>
+        <h3>New Zealand Police</h3>
+        <p class="role">Overseas Recruitment</p>
+        <span class="status partial">Partially open &mdash; full course</span>
+        <div class="elig"><b>UK eligible:</b> officers from other countries can register interest or apply for the full 20-week recruit training. Policing is on NZ&rsquo;s Green List for streamlined residence.</div>
+        <p class="detail">The accelerated 10-week course (next begins 8 Feb 2027) is currently for experienced Australian officers only — the full 20-week course is the UK route. An Accredited Employer Work Visa needs IELTS 6.5 overall, 6.0 in each band.</p>
+        <div class="cta"><a class="btn" href="https://www.newcops.govt.nz/overseas-recruitment">See the NZ Police page &rarr;</a></div>
+      </article>
+
+      <article class="card">
+        <span class="country">Cayman Islands</span>
+        <h3>Royal Cayman Islands Police Service</h3>
+        <p class="role">Experienced officers &mdash; frontline teams</p>
+        <span class="status">Open &mdash; live vacancy</span>
+        <div class="elig"><b>UK eligible:</b> open to experienced officers from established police services — minimum 3 years&rsquo; continuous full-time police experience, currently employed. Officers who left within the last 5 years are welcome too.</div>
+        <p class="detail">Priority skills include CID, safeguarding, firearms, public order, CBRN, digital forensics, surveillance and financial crime. You&rsquo;ll mentor new Caymanian recruits.</p>
+        <div class="cta"><a class="btn" href="https://www.rcips.ky/experienced-officers">See the RCIPS page &rarr;</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ══════════ FIRE ══════════ -->
+  <section id="fire">
+    <div class="sec-head"><h2>Fire <span class="accent">&mdash; 1 open</span></h2><span class="count">New Zealand</span></div>
+    <p class="sec-intro">Honest answer first: no Australian state fire service sponsors UK firefighters — they all need citizenship or permanent residency before you can apply. The open door for a serving UK firefighter is New Zealand&rsquo;s exchange programme.</p>
+    <div class="grid">
+
+      <article class="card fire">
+        <span class="country">New Zealand</span>
+        <h3>Fire and Emergency New Zealand</h3>
+        <p class="role">International Firefighter Exchange Programme</p>
+        <span class="status">Open &mdash; register interest</span>
+        <div class="elig"><b>UK eligible:</b> experienced qualified firefighters with a minimum of 4 years&rsquo; full-time service and fluent English. Your home service must support the exchange.</div>
+        <p class="detail">A 12-month exchange. Officers may apply but serve as firefighters. Register interest by email to International.FFexchange@fireandemergency.nz.</p>
+        <div class="cta"><a class="btn" href="https://www.fireandemergency.nz/work-or-volunteer-for-us/international-exchange/">See the FENZ page &rarr;</a></div>
+      </article>
+
+    </div>
+
+    <div class="note">
+      <b>Why only one fire service?</b>
+      <p>Fire and Rescue NSW, DFES WA, Queensland Fire Department and Fire Rescue Victoria all require <b>Australian or New Zealand citizenship, or permanent residency</b> — none of them sponsor overseas firefighters. Fire and Emergency New Zealand career roles are the same: they do not sponsor overseas applicants and don&rsquo;t recognise prior learning. So if you want to fight fires abroad, the exchange above is the real route — or move first, then apply once you have residency.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ AMBULANCE ══════════ -->
+  <section id="ambulance">
+    <div class="sec-head"><h2>Ambulance <span class="accent">&mdash; 4 open</span></h2><span class="count">Australia &middot; New Zealand</span></div>
+    <p class="sec-intro">Paramedics are in demand in Australia and New Zealand. One service will even take you without Australian working rights — the others need Ahpra registration and a visa sorted first.</p>
+    <div class="grid">
+
+      <article class="card amb">
+        <span class="country">New South Wales &middot; Australia</span>
+        <h3>NSW Ambulance</h3>
+        <p class="role">Qualified Paramedic</p>
+        <span class="status">Open</span>
+        <div class="elig"><b>UK eligible:</b> NSW Ambulance takes overseas paramedics — 16 qualified paramedics from the UK, Canada, USA and NZ joined in September 2026, with more in a later intake. Around 150 have joined from other states and countries since March 2023.</div>
+        <p class="detail">You need Ahpra (Paramedicine Board) registration — HCPC registration counts as evidence for UK paramedics — and work rights / a visa (482 and 190 nominations supported). The live campaign page asks for evidence of residency, so read the advert carefully.</p>
+        <div class="cta"><a class="btn" href="https://jobs.health.nsw.gov.au/amb-ex/jobs/qualified-paramedic-323880">See the NSW Ambulance page &rarr;</a></div>
+      </article>
+
+      <article class="card amb">
+        <span class="country">Western Australia &middot; Australia</span>
+        <h3>St John WA</h3>
+        <p class="role">Qualified Ambulance Paramedic</p>
+        <span class="status">Open</span>
+        <div class="elig"><b>UK eligible:</b> explicitly accepts applicants <b>without Australian working rights</b> — visa application support, one-way economy flights to Perth, accommodation on arrival and extra relocation help.</div>
+        <p class="detail">You need Paramedicine Board registration (or be willing to obtain it) and 24 months&rsquo; recent experience in a jurisdictional ambulance service.</p>
+        <div class="cta"><a class="btn" href="https://careers.stjohnwa.com.au/jobs/search/qualified-ambulance-paramedic">See the St John WA page &rarr;</a></div>
+      </article>
+
+      <article class="card amb">
+        <span class="country">Queensland &middot; Australia</span>
+        <h3>Queensland Ambulance Service</h3>
+        <p class="role">Qualified Paramedic &mdash; expression of interest</p>
+        <span class="status partial">Open &mdash; EOI, no visa sponsorship</span>
+        <div class="elig"><b>UK eligible, with a catch:</b> international paramedics can apply, but &ldquo;we don&rsquo;t sponsor overseas workers&rdquo; — you need Ahpra registration and work rights first.</div>
+        <p class="detail">The Qualified Paramedic campaign needs 2+ years&rsquo; experience at Advanced Care Paramedic II level and a manual licence. Campaigns open periodically — submit an expression of interest and they&rsquo;ll contact you when roles open.</p>
+        <div class="cta"><a class="btn" href="https://www.ambulance.qld.gov.au/careers/paramedics">See the QAS page &rarr;</a></div>
+      </article>
+
+      <article class="card amb">
+        <span class="country">New Zealand</span>
+        <h3>Hato Hone St John New Zealand</h3>
+        <p class="role">UK paramedic recruitment</p>
+        <span class="status">Open &mdash; register interest</span>
+        <div class="elig"><b>UK eligible:</b> actively recruiting UK paramedics — a dedicated UK page offering a relocation package and a pathway to NZ paramedic registration.</div>
+        <p class="detail">Register your interest through their UK recruitment page. Clinical roles need NZ citizenship, permanent residency or a work visa — the relocation and registration pathway is built for UK applicants.</p>
+        <div class="cta"><a class="btn" href="https://pardot.stjohn.org.nz/recruitmentuk">See the St John NZ page &rarr;</a></div>
+      </article>
+
+    </div>
+
+    <div class="note">
+      <b>Medical &mdash; nurses and other roles</b>
+      <p>UK <b>nurses</b> have their own section below — <a href="#medical">Medical &mdash; Nursing</a> — with five verified routes in Australia, New Zealand, Canada, Ireland and Qatar.</p>
+    </div>
+
+    <div class="note">
+      <b>Not listed &mdash; and why</b>
+      <p><b>Ambulance Victoria</b> hires only Australian/NZ citizens or Australian permanent residents. <b>SA Ambulance Service</b> does not sponsor overseas workers. <b>Victoria Police</b> and <b>NSW Police</b> need citizenship or permanent residency. The <b>RCMP</b> needs Canadian citizenship or PR. The <b>AFP</b> needs Australian citizenship. <b>Dubai and Abu Dhabi Police</b> uniformed roles are for UAE nationals only. <b>Bermuda Police</b> recruits overseas officers but has no live vacancy right now — it&rsquo;s building a pool. Full reasons are in our research notes.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ MEDICAL — NURSING ══════════ -->
+  <section id="medical">
+    <div class="sec-head"><h2>Medical &mdash; Nursing <span class="accent">&mdash; 5 open</span></h2><span class="count">Australia &middot; New Zealand &middot; Canada &middot; Ireland &middot; Qatar</span></div>
+    <p class="sec-intro">Nurses are on shortage lists almost everywhere on this page. The pattern is the same in every country: register with the local regulator first (AHPRA in Australia, the Nursing Council in New Zealand, BCCNM in British Columbia, NMBI in Ireland), then the employer can sponsor your visa. Start the registration before you need it — it takes weeks, not days.</p>
+    <div class="grid">
+
+      <article class="card med">
+        <span class="country">New South Wales &middot; Australia</span>
+        <h3>NSW Health</h3>
+        <p class="role">Registered Nurses &amp; Midwives &mdash; overseas recruitment</p>
+        <span class="status">Open</span>
+        <div class="elig"><b>UK eligible:</b> NSW Health recruits experienced overseas registered nurses and midwives, mainly in rural and remote locations and in mental health. You&rsquo;ll usually need at least 24 months&rsquo; experience.</div>
+        <p class="detail">You need registration with the Nursing and Midwifery Board of Australia (AHPRA) and a visa that permits work — visa sponsorship is available for eligible roles. Apply directly through NSW Health Careers or via their international candidate pages.</p>
+        <div class="cta"><a class="btn" href="https://www.health.nsw.gov.au/nursing/careers/Pages/overseas-recruitment.aspx">See the NSW Health page &rarr;</a></div>
+      </article>
+
+      <article class="card med">
+        <span class="country">New Zealand</span>
+        <h3>Health New Zealand | Te Whatu Ora</h3>
+        <p class="role">International Mental Health Nurses &mdash; nationwide</p>
+        <span class="status">Open &mdash; closes 1 Feb 2027</span>
+        <div class="elig"><b>UK eligible:</b> welcoming registered nurses with mental health experience of ideally 2 or more years. Mental health nurses are on Tier 1 of New Zealand&rsquo;s Green List — eligible for the Straight to Residence Visa.</div>
+        <p class="detail">Permanent full-time roles nationwide, base salary NZ$75,700&ndash;$106,700 for registered nurses. You need Nursing Council of New Zealand registration with a mental-health scope of practice. Their Health Immigration Service gives free immigration and relocation support to you and your family.</p>
+        <div class="cta"><a class="btn" href="https://jobs.govt.nz/jobs/All-Locations/MHNU">See the Health NZ listing &rarr;</a></div>
+      </article>
+
+      <article class="card med">
+        <span class="country">British Columbia &middot; Canada</span>
+        <h3>Health Match BC &mdash; PHSA</h3>
+        <p class="role">International nurses &mdash; RN, RPN, NP &amp; LPN</p>
+        <span class="status">Open</span>
+        <div class="elig"><b>UK eligible:</b> a free, government-funded recruitment service that has helped thousands of internationally educated nurses into BC health authority jobs. Their London recruitment event at the Canadian High Commission is 10 December 2026.</div>
+        <p class="detail">Health Match BC gives free credentialing guidance, bursaries towards registration costs and job matching with BC&rsquo;s public health employers. PHSA hires international nurses directly and has an in-house immigration team, with the BC Provincial Nominee Program Health Authority stream as the route to permanent residence.</p>
+        <div class="cta"><a class="btn" href="https://jobs.phsa.ca/careers/nursing/international-nursing-applicants">See the PHSA page &rarr;</a></div>
+      </article>
+
+      <article class="card med">
+        <span class="country">Ireland</span>
+        <h3>Health Service Executive (HSE)</h3>
+        <p class="role">Staff Nurses &mdash; all specialties, nationwide</p>
+        <span class="status">Open</span>
+        <div class="elig"><b>UK eligible:</b> British citizens need no employment permit or visa to work in Ireland. Registered nurses are on Ireland&rsquo;s Critical Skills Occupations List, and the HSE offers a relocation package of up to &euro;4,160 from the UK.</div>
+        <p class="detail">You need registration with the Nursing and Midwifery Board of Ireland (NMBI) before you can practise. HSE jobs are advertised as &ldquo;Open to all&rdquo; — search the HSE job portal and apply the way the advert says. Staff nurse pay starts at &euro;38,166.</p>
+        <div class="cta"><a class="btn" href="https://about.hse.ie/jobs/job-search">Search HSE jobs &rarr;</a></div>
+      </article>
+
+      <article class="card med">
+        <span class="country">Qatar</span>
+        <h3>Hamad Medical Corporation</h3>
+        <p class="role">Staff Nurses &amp; nursing roles</p>
+        <span class="status">Open &mdash; apply online</span>
+        <div class="elig"><b>UK eligible:</b> Qatar&rsquo;s largest public healthcare provider, with staff from over 90 countries. Nursing roles are open to all nationalities — apply through HMC&rsquo;s own Join Us portal.</div>
+        <p class="detail">Tax-free salary and benefits package. You&rsquo;ll need a Qatar healthcare licence from the Department of Healthcare Professions — check the licensing steps on the portal before you apply, as you&rsquo;ll need primary source verification (DataFlow) and a qualifying exam.</p>
+        <div class="cta"><a class="btn" href="https://www.hamad.qa/EN/Join-Us/HR/Pages/default.aspx">See the HMC Join Us page &rarr;</a></div>
+      </article>
+
+    </div>
+
+    <div class="note">
+      <b>Registration first, job second</b>
+      <p>Every country above needs you registered with its nursing regulator before you can work — <b>AHPRA</b> in Australia, the <b>Nursing Council of New Zealand</b>, the <b>BC College of Nurses &amp; Midwives</b> in British Columbia, <b>NMBI</b> in Ireland, and the <b>Department of Healthcare Professions</b> in Qatar. Registration and the visa are separate decisions by separate bodies: a job offer alone doesn&rsquo;t register you, and registration alone doesn&rsquo;t give you a visa. Start both early.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ SECONDMENTS ══════════ -->
+  <section id="secondments">
+    <div class="sec-head"><h2>Secondments <span class="accent">&mdash; no public apply route</span></h2><span class="count">Temporary deployments, not permanent moves</span></div>
+    <p class="sec-intro">Want to work abroad without leaving your force? Secondments are temporary deployments — you go, you come back. There is no public page to apply through: every route below is force-nominated, so the way in is through your own force, not a vacancy board.</p>
+    <div class="grid">
+
+      <article class="card sec">
+        <span class="country">Worldwide &middot; via your force</span>
+        <h3>UN Police Deployments</h3>
+        <p class="role">NPCC Joint International Policing Hub</p>
+        <div class="elig"><b>How it works:</b> requests for international police assistance are triaged through a single point — the NPCC Joint International Policing Hub, which joins up policing nationally with the Home Office and the FCDO.</div>
+        <p class="detail">Decisions on who deploys lie with Chief Constables, in conjunction with their Police and Crime Commissioners. UK officers have served on UN missions including Kosovo, South Sudan, Liberia and Libya. There is no application form — your force puts you forward.</p>
+        <p class="detail"><b>How to get there:</b> speak to your force&rsquo;s international liaison or chief officer team and ask about the Joint International Policing Hub.</p>
+      </article>
+
+      <article class="card sec">
+        <span class="country">Worldwide &middot; via the College</span>
+        <h3>College of Policing &mdash; International Academy</h3>
+        <p class="role">Training &amp; advisory secondments overseas</p>
+        <div class="elig"><b>How it works:</b> officers seconded to the College of Policing deliver training in operational policing and police leadership overseas through the International Academy, working with the Home Office and the FCDO.</div>
+        <p class="detail">Placements are ad hoc and force-nominated — seven seconded officers work in the Academy and travel overseas as part of their duties, and others deploy for individual courses (for example, leadership training for the Royal Bahamas Police Force).</p>
+        <div class="cta"><a class="btn" href="https://www.college.police.uk/about/partners">See the College&rsquo;s work with partners &rarr;</a></div>
+      </article>
+
+      <article class="card sec">
+        <span class="country">Worldwide &middot; ad hoc</span>
+        <h3>FCDO &amp; Stabilisation Roles</h3>
+        <p class="role">Advisory, training &amp; capability-building missions</p>
+        <div class="elig"><b>How it works:</b> the Foreign, Commonwealth and Development Office and other departments ask for UK police expertise on stabilisation, training and advisory missions — building capability, tackling organised crime and terrorism, and supporting other forces.</div>
+        <p class="detail">These roles are arranged through the NPCC hub and the College of Policing, not advertised as vacancies. They suit experienced officers and staff with specialist skills — investigations, leadership, public protection, intelligence and digital.</p>
+        <p class="detail"><b>How to get there:</b> via your force and the NPCC Joint International Policing Hub — there is no public vacancy list.</p>
+      </article>
+
+    </div>
+
+    <div class="note">
+      <b>Read the official guidance</b>
+      <p>The Police Advisory Board&rsquo;s <b>Guidance on Police Officer and Staff Secondments</b> covers overseas deployments, including Section 26 deployments and peacekeeping missions, plus tax, welfare and returning to force. <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/273565/Guidance_on_Police_Officer_and_Staff_Secondments.pdf">Read the guidance (PDF, GOV.UK)</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    International Jobs is part of Triple 9 Careers — <a href="https://triple9careers.co.uk/">triple9careers.co.uk</a>. More from Triple 9: <a href="https://triple9careers.co.uk/">police &amp; emergency services jobs</a> &middot; <a href="https://triple9careers.co.uk/exam-prep/">NPPF exam prep</a> &middot; <a href="https://triple9careers.co.uk/discount-codes/">discount codes</a> &middot; <a href="https://triple9careers.co.uk/deals/">Blue Light Deals</a>. Links on this page go directly to the services themselves — they are not affiliate links and we earn nothing from them. Information was checked on 7 December 2026 — requirements, intake dates and eligibility change, so always check the service&rsquo;s own page before you apply.
+  </div>
+</footer>
+
+</body>
+</html>
