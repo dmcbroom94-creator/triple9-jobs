@@ -58,7 +58,7 @@ function render(list, box, kind, reasons) {
     if (p.reports > 0) top.appendChild(el('span', 'tag', p.reports + ' report' + (p.reports == 1 ? '' : 's')));
     top.appendChild(el('strong', null, kind === 'thread' ? p.title : 'Reply in: ' + p.title));
     it.appendChild(top);
-    it.appendChild(el('div', 'meta', (p.name || '') + ' · ' + when(p.created) + (kind === 'thread' ? ' · /community.html#t-' + p.id : ' · /community.html#t-' + p.thread_id)));
+    it.appendChild(el('div', 'meta', (p.name || '') + ' · ' + when(p.created) + (kind === 'thread' ? ' · /community/#t-' + p.id : ' · /community/#t-' + p.thread_id)));
     if (p.body) it.appendChild(el('div', 'body', p.body));
     const rs = reasons.filter((r) => r.kind === kind && r.item_id == p.id).map((r) => '“' + r.reason + '”');
     if (rs.length) it.appendChild(el('div', 'reasons', 'Reasons: ' + rs.join('  ·  ')));
