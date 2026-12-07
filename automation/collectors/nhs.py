@@ -5,7 +5,10 @@ operator must confirm applicable NHSBSA/employer permission before normal use.
 That confirmation was given for the original six employers; the eleven
 hospital trusts added in December 2026 (Phase 2) extend the same
 republication, so the owner should confirm the permission covers them before
-the first publish that includes their roles.
+the first publish that includes their roles. The December 2026 clinical
+widening (nurses, doctors, paramedics) covers the same seventeen employers,
+so it raises no new permission question — it only widens which of their
+adverts are republished.
 """
 from __future__ import annotations
 
@@ -282,6 +285,57 @@ def _detail(body, url):
 # many one employer may produce. The category function below makes the final
 # per-employer decision; this filter only decides what is worth checking.
 _POOL = re.compile(r"\b(?:holding pool|talent pool|expression of interest|register (?:your )?interest)\b")
+# Clinical roles (December 2026 widening, owner-approved): nurses, doctors
+# and paramedics. "consultant" is a medical grade in NHS trusts; "sister"
+# and "matron" are senior nursing grades. Midwives and allied health
+# professionals (physio, OT, radiographer, pharmacist, etc.) are NOT in this
+# list — a possible future widening, not this one. Consultant-grade AHP
+# titles ("Consultant Physiotherapist") are caught by _CONSULTANT_NON_DOCTOR
+# in _clinical_title, so "consultant" admits doctor roles only.
+_CLINICAL = re.compile(
+    r"\b(?:staff nurse|registered nurse|senior staff nurse|nurse practitioner|"
+    r"specialist nurse|practice nurse|community nurse|district nurse|"
+    r"mental health nurse|paediatric nurse|children'?s nurse|nurse associate|"
+    r"nursing (?:assistant|associate)|nurse|sister|matron|consultant|registrar|"
+    r"junior doctor|foundation doctor|specialty doctor|staff grade doctor|"
+    r"associate specialist|general practitioner|salaried gp|doctor|physician|"
+    r"surgeon|anaesthetist|medical officer|paramedic|"
+    r"emergency care assistant|emergency (?:medical|ambulance) technician|"
+    r"ambulance technician)\b")
+# Titles that look clinical but are not clinical posts: training, teaching,
+# research and recruitment roles. Checked before the clinical allowlist.
+_CLINICAL_EXCLUDE = re.compile(
+    r"\b(?:lecturer|educator|instructor|research|student|apprentice|volunteer|recruitment)\b")
+# "IT Consultant" / "Technical Consultant" are not medical posts.
+_NON_CLINICAL_CONSULTANT = re.compile(r"\b(?:it|technical)\s+consultant\b")
+# Consultant-grade posts that are NOT doctors: consultant-grade allied health
+# professionals and midwives ("Consultant Physiotherapist", "Consultant
+# Genetic Counsellor", "Consultant Midwife"). Dan wants those out (publish
+# decision 7 Dec 2026) — "consultant" admits doctor roles only. The guard
+# fires only when "consultant" is in the title, so a nurse/doctor post that
+# merely mentions a department ("Staff Nurse, Physiotherapy") is unaffected.
+# Bare "therapist" is deliberately NOT in this list: a Consultant
+# Psychotherapist is a medically qualified doctor post and stays in.
+_CONSULTANT_NON_DOCTOR = re.compile(
+    r"\b(?:physiotherapist|physiotherapy|genetic counsellor|"
+    r"occupational therapist|radiographer|pharmacist|dietitian|dietetics|"
+    r"podiatrist|speech and language therapist|orthoptist|prosthetist|"
+    r"orthotist|operating department practitioner|clinical scientist|"
+    r"psychologist|counsellor|midwife|midwifery)\b")
+# Settings that make a clinical title a non-frontline post: GP-practice and
+# 111 paramedics are community/remote roles, not ambulance jobs.
+_NON_FRONTLINE_SETTING = re.compile(
+    r"\b(?:gp practice|nhs 111|111 call centre|111 service|111 clinical)\b")
+
+
+def _clinical_title(title):
+    """True when a title is a clinical nurse/doctor/paramedic post."""
+    t = title.casefold()
+    if _CLINICAL_EXCLUDE.search(t) or _NON_CLINICAL_CONSULTANT.search(t):
+        return False
+    if "consultant" in t and _CONSULTANT_NON_DOCTOR.search(t):
+        return False
+    return bool(_CLINICAL.search(t))
 _AMBULANCE_TITLES = re.compile(
     r"\b(?:paramedic|emergency care assistant|ambulance care assistant|care assistant|"
     r"emergency (?:medical|ambulance) technician|ambulance technician|custody|prison|"
@@ -300,6 +354,8 @@ def _title_candidate(title, code=None):
     t = title.casefold()
     if _POOL.search(t):
         return False
+    if _clinical_title(title):
+        return True
     if code in HOSPITAL_CODES:
         return bool(_HOSPITAL_TITLES.search(t))
     return bool(_AMBULANCE_TITLES.search(t))
@@ -316,8 +372,9 @@ _AMBULANCE_SUPPORT = re.compile(
     r"workshop supervisor|telephony engineer|clinical educator|"
     r"incident manager|crime (?:and|&) violence reduction officer|driver)\b")
 # Hospital roles an ex-emergency-services person can step into without a
-# clinical degree. Deliberately narrow: a broad allowlist (for example all
-# nurse titles) would blow the MAX_CANDIDATES cap on large trusts.
+# clinical degree. Deliberately narrow: the support allowlist stays small so
+# the MAX_CANDIDATES cap is not spent on admin titles alone. Clinical roles
+# use the separate _CLINICAL allowlist in _category below.
 _HOSPITAL_ALLOW = _HOSPITAL_TITLES
 
 
@@ -328,8 +385,11 @@ def _category(title, text, code):
     if code in HOSPITAL_CODES:
         # Hospital admin/support roles surface as civilian jobs with the
         # site's "medical" area, which is how the Ambulance & medical tab
-        # and the Civilian tab's medical filter both find them.
+        # and the Civilian tab's medical filter both find them. Clinical
+        # roles (December 2026 widening) map the same way.
         if _HOSPITAL_ALLOW.search(t):
+            return "civilian"
+        if _clinical_title(t):
             return "civilian"
         return None
     if code != "E0059" and _AMBULANCE_SUPPORT.search(t):
@@ -340,11 +400,25 @@ def _category(title, text, code):
     if (re.search(r"\b(?:custody|prison)\b", t) and re.search(medical, t)
             and re.search(r"\b(?:police custody|custody suite|detainee|prison healthcare|prisoner)\b", body)):
         return "justice"
-    if re.search(r"\b(?:nurse|advisor|adviser|111|research|lecturer|instructor|educator|primary care|gp practice|support)\b", t):
+    # Non-frontline clinical settings are not ambulance jobs, even when the
+    # title is clinical: GP-practice and 111 paramedics, clinical advisors
+    # and primary-care roles are community/remote posts.
+    if re.search(r"\b(?:advisor|adviser|111|research|lecturer|instructor|educator|primary care|gp practice)\b", t):
         return None
-    role = r"\b(?:paramedic|emergency care assistant|emergency (?:medical|ambulance) technician|ambulance technician)\b"
-    operational = r"\b(?:frontline|front line|operational crew|ambulance station|solo response|responding to (?:incidents|emergencies|999)|respond to (?:incidents|emergencies|999)|attending incidents|999 (?:calls|response))\b"
-    if re.search(role, t) and re.search(operational, body):
+    if _NON_FRONTLINE_SETTING.search(t + " " + body):
+        return None
+    if code == "E0059":
+        # Care & Custody only provides custody healthcare, so any clinical
+        # role there is justice work.
+        if _clinical_title(t):
+            return "justice"
+        return None
+    # Clinical nurse/doctor roles at an ambulance trust are ambulance jobs.
+    # Frontline paramedic/ECA/technician roles no longer need operational
+    # body text: the owner explicitly wants paramedics, and the
+    # advisor/111/lecturer rejections above already keep out the
+    # non-frontline posts the old operational gate was guarding.
+    if _clinical_title(t):
         return "ambulance"
     return None
 

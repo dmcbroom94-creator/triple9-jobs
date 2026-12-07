@@ -294,8 +294,33 @@ class NHSAdapterTest(unittest.TestCase):
         self.assertIsNone(nhs._category("Paramedic", "A GP practice job", CODE))
         self.assertIsNone(nhs._category("Paramedic", "NHS 111 call centre", CODE))
         self.assertFalse(nhs._title_candidate("Domestic Cleaner - Ambulance Station"))
-        self.assertFalse(nhs._title_candidate("Consultant in Stroke Medicine", "C9298"))
-        self.assertFalse(nhs._title_candidate("Staff Nurse, Immunology", "C9298"))
+        self.assertFalse(nhs._title_candidate("Nurse Lecturer", "C9298"))
+        self.assertFalse(nhs._title_candidate("Student Nurse", "C9298"))
+        self.assertFalse(nhs._title_candidate("Recruitment Consultant", "C9298"))
+        self.assertFalse(nhs._title_candidate("IT Consultant", "C9298"))
+        self.assertFalse(nhs._title_candidate("Research Nurse", "C9298"))
+
+    def test_clinical_nurse_and_doctor_titles_are_candidates_for_hospitals(self):
+        self.assertTrue(nhs._title_candidate("Consultant in Stroke Medicine", "C9298"))
+        self.assertTrue(nhs._title_candidate("Staff Nurse, Immunology", "C9298"))
+        self.assertTrue(nhs._title_candidate("Junior Doctor - Emergency Medicine", "C9298"))
+        self.assertTrue(nhs._title_candidate("Registered Nurse - Ward 12", "C9349"))
+
+    def test_consultant_grade_ahp_posts_are_rejected_but_doctor_consultants_stay(self):
+        # The two posts flagged in the 7 Dec dry run (Dan: drop them).
+        self.assertFalse(nhs._title_candidate("Consultant Physiotherapist (Spinal)", "C9298"))
+        self.assertFalse(nhs._title_candidate("Consultant Genetic Counsellor - Prenatal", "C9196"))
+        # Other consultant-grade AHP / midwife titles stay out too.
+        self.assertFalse(nhs._title_candidate("Consultant Occupational Therapist", "C9298"))
+        self.assertFalse(nhs._title_candidate("Consultant Radiographer", "C9356"))
+        self.assertFalse(nhs._title_candidate("Consultant Midwife", "C9419"))
+        # Medical consultant posts and consultant nurses still admit.
+        self.assertTrue(nhs._title_candidate("Consultant Anaesthetist", "C9298"))
+        self.assertTrue(nhs._title_candidate("Consultant Surgeon - Colorectal", "C9356"))
+        self.assertTrue(nhs._title_candidate("Consultant Nurse - Critical Care", "C9298"))
+        self.assertTrue(nhs._title_candidate("Consultant Psychotherapist", "C9190"))
+        # A nurse post that merely mentions a department is unaffected.
+        self.assertTrue(nhs._title_candidate("Staff Nurse, Physiotherapy", "C9298"))
 
     def test_hospital_trust_roles_are_civilian_with_medical_area(self):
         leeds = "C9298"
@@ -312,13 +337,12 @@ class NHSAdapterTest(unittest.TestCase):
                 self.assertEqual(src["jobs"][0]["cat"], "civilian")
                 self.assertEqual(src["jobs"][0].get("areas"), ["medical"])
 
-    def test_hospital_trust_rejects_clinical_and_admin_titles(self):
+    def test_hospital_trust_rejects_non_clinical_and_admin_titles(self):
         leeds = "C9298"
-        for title in ("Staff Nurse, Immunology & Allergy Department",
-                      "Consultant in Stroke Medicine",
-                      "Clinical Educator BMTU/Ward 79",
+        for title in ("Clinical Educator BMTU/Ward 79",
                       "Cardio Respiratory Administrator",
-                      "Capital Accountant"):
+                      "Capital Accountant",
+                      "Domestic Assistant"):
             with self.subTest(title=title):
                 row = vacancy(1, code=leeds, title=title)
                 f = FakeHTTP({(leeds, 1): xml([row])},
@@ -326,6 +350,47 @@ class NHSAdapterTest(unittest.TestCase):
                 src = run_fake(f, [leeds])["sources"][0]
                 self.assertTrue(src["success"], src["error"])
                 self.assertEqual(src["jobs"], [])
+
+    def test_hospital_clinical_roles_are_civilian_with_medical_area(self):
+        leeds = "C9298"
+        for title in ("Staff Nurse, Immunology & Allergy Department",
+                      "Consultant in Stroke Medicine",
+                      "Junior Doctor - Emergency Medicine",
+                      "Registered Nurse - Ward 12"):
+            with self.subTest(title=title):
+                row = vacancy(1, code=leeds, title=title)
+                f = FakeHTTP({(leeds, 1): xml([row])},
+                             {row["url"]: detail(row, description="Hospital clinical role.")})
+                src = run_fake(f, [leeds])["sources"][0]
+                self.assertTrue(src["success"], src["error"])
+                self.assertEqual(len(src["jobs"]), 1)
+                self.assertEqual(src["jobs"][0]["cat"], "civilian")
+                self.assertEqual(src["jobs"][0].get("areas"), ["medical"])
+
+    def test_paramedic_without_operational_body_text_is_ambulance(self):
+        # The December 2026 clinical widening drops the operational-body-text
+        # gate: the owner explicitly wants paramedics, and the advisor/111/
+        # lecturer rejections already keep out non-frontline posts.
+        row = vacancy(1, title="Paramedic")
+        f = FakeHTTP({(CODE, 1): xml([row])},
+                     {row["url"]: detail(row, description="Provide patient care and transport.")})
+        src = run_fake(f)["sources"][0]
+        self.assertTrue(src["success"], src["error"])
+        self.assertEqual([j["cat"] for j in src["jobs"]], ["ambulance"])
+
+    def test_ambulance_trust_nurse_is_ambulance_and_custody_clinical_is_justice(self):
+        row = vacancy(1, title="Registered Nurse - Clinical Assessment Service")
+        f = FakeHTTP({(CODE, 1): xml([row])},
+                     {row["url"]: detail(row, description="Triage patients by telephone.")})
+        src = run_fake(f)["sources"][0]
+        self.assertTrue(src["success"], src["error"])
+        self.assertEqual([j["cat"] for j in src["jobs"]], ["ambulance"])
+        row = vacancy(2, code=MITIE, title="Custody Doctor")
+        f = FakeHTTP({(MITIE, 1): xml([row])},
+                     {row["url"]: detail(row, description="Provide healthcare in custody.")})
+        src = run_fake(f, [MITIE])["sources"][0]
+        self.assertTrue(src["success"], src["error"])
+        self.assertEqual([j["cat"] for j in src["jobs"]], ["justice"])
 
     def test_all_eleven_hospital_trust_codes_are_registered(self):
         self.assertEqual(len(nhs.HOSPITAL_CODES), 11)
