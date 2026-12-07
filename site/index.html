@@ -1311,6 +1311,7 @@ section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 </sc-for>
 <sc-if value="{{job.closingSoon}}"><span style="padding: 3px 9px; border-radius: 6px; background: #F59E0B; color: #231303; font-size: 12px; font-weight: 800">Closing soon</span></sc-if>
 </div>
+<sc-if value="{{job.isAdzuna}}"><p style="margin: 0; font-size: 12px; color: #4A5368"><a href="https://www.adzuna.co.uk" target="_blank" rel="noopener" style="color: #1450D2; text-decoration: underline">Jobs by Adzuna</a></p></sc-if>
 </div>
 <div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
 <span style="font-size: 14px; font-weight: 700; color: #3B4458">{{job.closes}}</span>
@@ -1780,6 +1781,7 @@ class Component extends DCLogic {
     const all = ((this.state.remote && this.state.remote.jobs) || listed).filter(withinReview).filter((j) => { const d = closesDate(j); return d === null || d >= TODAY0; }).map((j) => { const id = this.jid(j.url); const closing = closesDate(j); const closingSoon = closing !== null && closing >= TODAY0 && closing <= IN7D; return {
       payLabel: /^£/.test(j.pay) ? j.pay : 'Pay: ' + j.pay,
       ...j,
+      isAdzuna: typeof j.source === 'string' && j.source.indexOf('adzuna_') === 0,
       crest: this.crestOf(j.org), hasCrest: !!this.crestOf(j.org), hasHours: !!j.hours, hoursLabel: ({ mf: 'Mon–Fri', shift: 'Shifts', oncall: 'On-call', flex: 'Flexible' })[j.hours] || '',
       id, closingSoon, share: () => this.shareJob(j, id), shareLabel: this.state.copied === id ? 'Link copied' : 'Share', shared: id === this.sharedId,
       badge: badge[j.ptype === 'staff' ? 'staff' : j.cat].t,
