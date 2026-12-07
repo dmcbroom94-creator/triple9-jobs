@@ -98,6 +98,8 @@ jobs:
         env:
           # Permission was confirmed by the user; this is an assertion, not a secret.
           NHS_JOBS_PERMISSION_CONFIRMED: '1'
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
         run: |
           set -euo pipefail
           rm -f /tmp/triple9-staged.json
