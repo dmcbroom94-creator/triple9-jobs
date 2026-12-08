@@ -2,16 +2,16 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Police Pension Calculator (2015 Scheme) | Triple 9 Careers</title>
+<title>Police Pension Calculator | Triple 9 Careers</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free police pension calculator: estimate your 2015 CARE scheme pension, lump sum and retirement age. Police, fire, NHS and prison staff.">
+<meta name="description" content="Free pension calculator: estimate your 1987, 2006 and 2015 scheme pension, lump sum and retirement age. Police, fire, NHS, Civil Service and LGPS.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://triple9careers.co.uk/pension-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Triple 9 Careers">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Police Pension Calculator (2015 Scheme) | Triple 9 Careers">
-<meta property="og:description" content="Free police pension calculator: estimate your 2015 CARE scheme pension, lump sum and retirement age. Police, fire, NHS and prison staff.">
+<meta property="og:title" content="Police Pension Calculator | Triple 9 Careers">
+<meta property="og:description" content="Free pension calculator: estimate your 1987, 2006 and 2015 scheme pension, lump sum and retirement age. Police, fire, NHS, Civil Service and LGPS.">
 <meta property="og:url" content="https://triple9careers.co.uk/pension-calculator/">
 <meta property="og:image" content="https://triple9careers.co.uk/assets/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -85,6 +85,44 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 .t9-foot a{display:inline-block;padding:10px 8px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="t9-menu-tiles">
+/* Menu tiles — coloured like the homepage mobile menu (8 Dec 2026, Dan: keep the category section coloured).
+   Per-link colours + icons copied exactly from index.html mobile-menu rules;
+   positions re-mapped because the slim-header menu has 13 links (no Exam prep / Door supervisor / Blue Light Deals).
+   Current page keeps its colour and gets a white ring instead of turning white. */
+.t9-dd>nav{background:#E9EDF4!important;padding:16px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;border-top:1px solid #D5DBE8!important}
+.t9-dd>nav a{flex-direction:column!important;gap:12px!important;min-height:136px!important;padding:22px 12px 18px!important;border:0!important;border-radius:16px!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 10px 22px rgba(11,27,63,.22)!important;color:#FFFFFF!important;font-family:'Barlow Condensed',Inter,sans-serif!important;font-size:21px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.02em!important;line-height:1.1!important;box-sizing:border-box!important}
+.t9-dd>nav a:active{transform:scale(.97)!important}
+.t9-dd>nav a::before{content:""!important;width:60px!important;height:60px!important;flex:0 0 auto!important;border-radius:50%!important;background-color:rgba(255,255,255,.22)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:30px 30px!important}
+@media (min-width:600px) and (max-width:700px){.t9-dd>nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.t9-dd>nav a:nth-child(1){background:#1450D2!important} /* Find jobs — homepage rule 1 */
+.t9-dd>nav a:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx=%2211%22%20cy=%2211%22%20r=%227%22/%3E%3Cpath%20d=%22M21%2021l-4.35-4.35%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(2){background:#00873E!important} /* CV builder — homepage rule 2 */
+.t9-dd>nav a:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8z%22/%3E%3Cpath%20d=%22M14%202v6h6%22/%3E%3Cpath%20d=%22M9%2013h6%22/%3E%3Cpath%20d=%22M9%2017h6%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(3){background:#C8201A!important} /* Pay calculator — homepage rule 3 */
+.t9-dd>nav a:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22M21%2011.5a8.38%208.38%200%200%201-.9%203.8%208.5%208.5%200%200%201-7.6%204.7%208.38%208.38%200%200%201-3.8-.9L3%2021l1.9-5.7a8.38%208.38%200%200%201-.9-3.8%208.5%208.5%200%200%201%204.7-7.6%208.38%208.38%200%200%201%203.8-.9h.5a8.48%208.48%200%200%201%208%208v.5z%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(4){background:#6B3FD0!important} /* Pension calculator — homepage rule 4 */
+.t9-dd>nav a:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x=%224%22%20y=%222%22%20width=%2216%22%20height=%2220%22%20rx=%222%22/%3E%3Cpath%20d=%22M8%206h8%22/%3E%3Cpath%20d=%22M8%2011h.01M12%2011h.01M16%2011h.01M8%2015h.01M12%2015h.01M16%2015h.01M8%2019h.01M12%2019h.01M16%2019h.01%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(5){background:#0F766E!important} /* Pay scales — homepage rule 5 */
+.t9-dd>nav a:nth-child(5)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%2210%22/%3E%3Cpath%20d=%22M12%206v6l4%202%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(6){background:#0B1B3F!important} /* Promotion — homepage rule 6 */
+.t9-dd>nav a:nth-child(6)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22M12%2020V10%22/%3E%3Cpath%20d=%22M18%2020V4%22/%3E%3Cpath%20d=%22M6%2020v-4%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(7){background:#0085DB!important} /* Courses — homepage rule 9 */
+.t9-dd>nav a:nth-child(7)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpolyline%20points=%229%2011%2012%2014%2022%204%22/%3E%3Cpath%20d=%22M21%2012v7a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h11%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(8){background:#1450D2!important} /* Discounts — homepage rule 10 */
+.t9-dd>nav a:nth-child(8)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%2210%22/%3E%3Cpolygon%20points=%2216.24%207.76%2014.12%2014.12%207.76%2016.24%209.88%209.88%2016.24%207.76%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(9){background:#C8201A!important} /* Community — homepage rule 12 */
+.t9-dd>nav a:nth-child(9)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22M20.59%2013.41l-7.17%207.17a2%202%200%200%201-2.83%200L2%2012V2h10l8.59%208.59a2%202%200%200%201%200%202.82z%22/%3E%3Cpath%20d=%22M7%207h.01%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(10){background:#6B3FD0!important} /* Support — homepage rule 13 */
+.t9-dd>nav a:nth-child(10)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22M17%2021v-2a4%204%200%200%200-4-4H5a4%204%200%200%200-4%204v2%22/%3E%3Ccircle%20cx=%229%22%20cy=%227%22%20r=%224%22/%3E%3Cpath%20d=%22M23%2021v-2a4%204%200%200%200-3-3.87%22/%3E%3Cpath%20d=%22M16%203.13a4%204%200%200%201%200%207.75%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(11){background:#0F766E!important} /* Advertise — homepage rule 14 */
+.t9-dd>nav a:nth-child(11)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22M20.84%204.61a5.5%205.5%200%200%200-7.78%200L12%205.67l-1.06-1.06a5.5%205.5%200%200%200-7.78%207.78l1.06%201.06L12%2021.23l7.78-7.78%201.06-1.06a5.5%205.5%200%200%200%200-7.78z%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(12){background:#0B1B3F!important} /* About & contact — homepage rule 15 */
+.t9-dd>nav a:nth-child(12)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22m3%2011%2018-5v12L3%2014v-3z%22/%3E%3Cpath%20d=%22M11.6%2016.8a3%203%200%201%201-5.8-1.6%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a:nth-child(13){background:#0085DB!important} /* Save as an app — homepage rule 16 */
+.t9-dd>nav a:nth-child(13)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%2210%22/%3E%3Cpath%20d=%22M12%2016v-4%22/%3E%3Cpath%20d=%22M12%208h.01%22/%3E%3C/svg%3E")!important}
+.t9-dd>nav a[aria-current="page"]{box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 -5px 0 rgba(0,0,0,.18),0 10px 22px rgba(11,27,63,.22)!important}
+</style>
 </head>
 <body>
 <div id="t9-app">
@@ -94,11 +132,9 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 
 <header style="background: #0B1B3F; color: #FFFFFF; position: relative">
 <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="./" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
-<span style="display: inline-flex; align-items: center; gap: 12px; line-height: 1"><span aria-hidden="true" style="width: 3px; height: 40px; background: #FFFFFF; border-radius: 2px"></span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Montserrat, Inter, sans-serif; font-weight: 900; font-size: 25px; letter-spacing: 0.01em; color: #FFFFFF">TRIPLE <span style="color: #0099FE">9</span></span><span style="font-family: Montserrat, Inter, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.62em; color: #FFFFFF">CAREERS</span></span></span>
-</a>
+<a href="/" aria-label="Triple 9 Careers — home" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none"><img src="data:image/png;base64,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" alt="Triple 9 Careers" width="198" height="63" style="display:block;height:40px;width:auto"></a>
 <nav aria-label="Main" class="t9-subnav">
-<a href="./#feed">Find jobs</a>
+<a href="/#feed">Find jobs</a>
 <a href="/cv-builder/">CV builder</a>
 
 <a href="/pay-calculator/">Pay calculator</a>
@@ -111,7 +147,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <a href="/support/" class="t9-sup">Support</a>
 <a href="/advertise/">Advertise</a>
 </nav>
-<details class="t9-dd"><summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20"></path><path d="M4 12 H20"></path><path d="M4 17 H20"></path></svg>Menu</summary><nav aria-label="Mobile"><a href="./#feed">Find jobs</a><a href="/cv-builder/">CV builder</a><a href="/pay-calculator/">Pay calculator</a><a href="/pension-calculator/" aria-current="page">Pension calculator</a><a href="/police-pay-scales/">Pay scales</a><a href="/police-promotion/">Promotion</a><a href="/courses-and-franchises/">Courses</a><a href="/discounts/">Discounts</a><a href="/community/">Community</a><a href="/support/">Support</a><a href="/advertise/">Advertise</a><a href="/about/">About &amp; contact</a><a href="/about/#app">Save as an app</a></nav></details>
+<details class="t9-dd"><summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20"></path><path d="M4 12 H20"></path><path d="M4 17 H20"></path></svg>Menu</summary><nav aria-label="Mobile"><a href="/#feed">Find jobs</a><a href="/cv-builder/">CV builder</a><a href="/pay-calculator/">Pay calculator</a><a href="/pension-calculator/" aria-current="page">Pension calculator</a><a href="/police-pay-scales/">Pay scales</a><a href="/police-promotion/">Promotion</a><a href="/courses-and-franchises/">Courses</a><a href="/discounts/">Discounts</a><a href="/community/">Community</a><a href="/support/">Support</a><a href="/advertise/">Advertise</a><a href="/about/">About &amp; contact</a><a href="/about/#app">Save as an app</a></nav></details>
 </div>
 </header>
 
@@ -149,34 +185,58 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
 <div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 6px 18px rgba(11,27,63,0.08)">
 <h2 style="margin: 0; font-size: 32px; font-weight: 800">1. Pick your pension scheme</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4458">Your scheme depends on your job, not just your service. Police officers and police staff are in different schemes.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4458">Your scheme depends on your job, not just your service. Police officers and police staff are in different schemes — and on when you joined. Tell us your join year in step 2 and we split your pension into the right parts.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px">
 
-<button type="button" aria-pressed="true" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #0B1B3F; color: #FFFFFF; border: 2px solid #0B1B3F"><span style="font-size: 17px; font-weight: 800">Police officers (England &amp; Wales)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">Police Pension Scheme 2015 – all ranks, Home Office forces and BTP.</span></button>
+<button type="button" aria-pressed="true" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #0B1B3F; color: #FFFFFF; border: 2px solid #0B1B3F"><span style="font-size: 17px; font-weight: 800">Police officers (England &amp; Wales)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">1987, 2006 and 2015 schemes — your scheme depends on when you joined.</span></button>
 
-<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Police officers (Scotland)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">Police Pension Scheme 2015 (Scotland) – Police Scotland officers.</span></button>
+<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Police officers (Scotland)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">1987, 2006 and 2015 schemes (Scotland) — by when you joined.</span></button>
 
-<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Firefighters (England &amp; Wales)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">Firefighters' Pension Scheme 2015 – wholetime and on-call firefighters.</span></button>
+<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Firefighters (England &amp; Wales)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">1992, 2006 and 2015 schemes — by when you joined.</span></button>
 
-<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Firefighters (Scotland)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">Firefighters' Pension Scheme 2015 (Scotland).</span></button>
+<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Firefighters (Scotland)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">1992, 2006 and 2015 schemes (Scotland) — by when you joined.</span></button>
 
 <button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Police &amp; fire staff (LGPS)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">Local Government Pension Scheme – police staff, PCSOs, detention officers, fire control, most probation staff.</span></button>
 
-<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">NHS – ambulance, nurses, HCAs</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">NHS Pension Scheme 2015 – paramedics, ECAs, call handlers, nurses, healthcare assistants.</span></button>
+<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">NHS – ambulance, nurses, HCAs</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">1995, 2008 and 2015 sections — by when you joined.</span></button>
 
-<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Civil Service (alpha)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">Prison officers (HMPPS &amp; SPS), Border Force, Home Office, HM Coastguard.</span></button>
+<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Civil Service (alpha)</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">classic, premium, nuvos and alpha — by when you joined.</span></button>
+
+<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE"><span style="font-size: 17px; font-weight: 800">Retained firefighters — Modified Scheme</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">Modified Scheme 2014 — retained firefighters with service 1 Jul 2000–5 Apr 2006.</span></button>
 
 </div>
 </div>
 <div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 6px 18px rgba(11,27,63,0.08)">
-<h2 style="margin: 0; font-size: 32px; font-weight: 800">2. Your details</h2>
+<h2 style="margin: 0; font-size: 32px; font-weight: 800">2. When did you join?</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4458">Your pension is split into parts by when you joined. Police officers who joined before 6 April 2006 are in the 1987 scheme; 6 April 2006 to 31 March 2015 in the 2006 scheme; from 1 April 2015 in the 2015 scheme. The same idea applies to fire, NHS and Civil Service.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Year you joined<input type="number" inputmode="numeric" min="1950" max="2026" step="1" value="2026" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></label>
+</div>
+<div style="display: none; flex-direction: column; gap: 6px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Your rank (1987 scheme)
+<select style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><option value="const">Constable or sergeant</option><option value="insp">Inspector or above</option></select>
+<span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">Your voluntary retirement age is 55 as a constable or sergeant, 60 as an inspector or above.</span></label>
+</div>
+<div style="display: none; flex-direction: column; gap: 6px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Special Class Status (NHS 1995)
+<select style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><option value="no">No</option><option value="yes">Yes — nurse, midwife, health visitor or physio with Special Class Status</option></select>
+<span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">Special Class Status (held before 6 March 1995) gives a normal pension age of 55 instead of 60.</span></label>
+</div>
+<div style="display: none; flex-direction: column; gap: 6px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Did you switch from classic to premium in October 2002?
+<select style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><option value="no">No — I stayed in classic</option><option value="yes">Yes — classic plus</option></select>
+<span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">Classic plus members get classic terms to 30 September 2002 and premium terms after that.</span></label>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 6px 18px rgba(11,27,63,0.08)">
+<h2 style="margin: 0; font-size: 32px; font-weight: 800">3. Your details</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Your age now<input type="number" inputmode="decimal" min="0" step="1" value="40" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></label>
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Age you plan to leave<input type="number" inputmode="decimal" min="0" step="1" value="60" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></label>
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Yearly pensionable pay (£)<input type="number" inputmode="decimal" min="0" step="500" value="45000" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></label>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
-<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Pension built up so far (£ a year)<input type="number" inputmode="decimal" min="0" step="100" value="0" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">From your latest annual benefit statement. Leave at 0 if unsure.</span></label>
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Pension built up so far (£ a year)<input type="number" inputmode="decimal" min="0" step="100" value="0" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">From your latest annual benefit statement. Only used if you joined this year — otherwise we work your pension out from your join year and pay. Leave at 0 if unsure.</span></label>
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Your State Pension age
 <select value="67" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><option value="67">67</option><option value="66">66</option><option value="68">68</option></select>
 <span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">Check yours at <a href="https://www.gov.uk/state-pension-age" target="_blank" rel="noopener">gov.uk/state-pension-age</a>.</span></label>
@@ -190,27 +250,41 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 
 <div style="background: #1A2C5A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #B9C6E4">Monthly</span><span style="font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums">£1,356</span><span style="font-size: 14px; line-height: 1.4; color: #D5DBE8">Before tax</span></div>
 
-<div style="background: #1A2C5A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #B9C6E4">Built up from now</span><span style="font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums">£16,275</span><span style="font-size: 14px; line-height: 1.4; color: #D5DBE8">20 more years at 1/55.3 of pay a year</span></div>
+<div style="background: #1A2C5A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #B9C6E4">Lump sum</span><span style="font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums">£69,749</span><span style="font-size: 14px; line-height: 1.4; color: #D5DBE8">Maximum tax-free lump sum</span></div>
 
-<div style="background: #1A2C5A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #B9C6E4">Or take a lump sum</span><span style="font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums">£69,749</span><span style="font-size: 14px; line-height: 1.4; color: #D5DBE8">Roughly the most you can take tax-free, leaving £10,462 a year</span></div>
+<div style="background: #1A2C5A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #B9C6E4">Pension after lump sum</span><span style="font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums">£10,462</span><span style="font-size: 14px; line-height: 1.4; color: #D5DBE8">A year, if you take the maximum lump sum</span></div>
 
 </div>
+<div style="background: #12244F; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #FFFFFF">How your figure is built up</h3>
+<div style="border-top: 1px solid #22355E; padding-top: 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 15px; font-weight: 800; color: #FFFFFF">Police Pension Scheme 2015</div>
+<div style="font-size: 14px; line-height: 1.5; color: #E3EBFF">20 years · £16,275 a year · from age 60 · lump sum £69,749</div>
+<div style="font-size: 13px; line-height: 1.5; color: #B9C6E4">CARE, 1/55.3 of pay a year.</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #B9C6E4">Final salary parts are estimated on your pay at retirement. CARE parts assume your pay stays level in real terms — your administrator uses each year’s actual pay.</p>
+</div>
+<div style="display: none; background: #FFF6DA; border-radius: 12px; padding: 18px; color: #3D2E00">
+<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 800">McCloud remedy — you have a choice</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">You were in a final salary scheme and in service between 1 April 2015 and 31 March 2022, so at retirement you can choose whether that period counts under your old scheme or the 2015 scheme. The headline figure uses the better option for you.</p>
+</div>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #E3EBFF">You can take the full amount from age 60, when you plan to leave. Your scheme's normal pension age is 60.</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #B9C6E4">Police 2015 scheme: 1/55.3 of pay each year, normal pension age 60, can retire from 55 with a reduction. Officers pay about 12–14% of pay in.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #B9C6E4">Police 2015 scheme: 1/55.3 of pay each year, normal pension age 60, can retire from 55 with a reduction (GAD factors from 1 Aug 2026). Officers pay 12.88%–14.22% of pay from 1 Apr 2026.</p>
 </div>
 <div style="background: #FFF6DA; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; color: #3D2E00">
 <h2 style="margin: 0; font-size: 24px; font-weight: 800">How this works, and what it leaves out</h2>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.55">
 <li>It's a rough guide, in today's money. Each year you build up a slice of pension (your pay divided by the scheme's rate), and we assume your pay rises in line with inflation.</li>
-<li>It uses the career average schemes that started in 2014 or 2015. If you have service in an older final salary scheme (the McCloud remedy), that part works differently. Put the figure from your annual benefit statement in "pension built up so far".</li>
-<li>Leaving before your scheme's normal pension age usually means a deferred pension, paid later. You can often take it earlier with a reduction.</li>
-<li>It doesn't include ill-health pensions, part-time hours, extra pension you've bought, or the State Pension.</li>
+<li>If you joined before 2015, your pension is split into parts — the older final salary part and the newer career average part — and we show each part separately, with the age each part is paid from. Final salary parts are worked out on your pay at retirement; career average parts assume your pay stays level in real terms.</li>
+<li>If you were in a final salary scheme (1987, 2006, 1992, 1995 or classic) and in service between 1 April 2015 and 31 March 2022, the McCloud remedy gives you a choice at retirement: take that period under the old scheme or the new one. We show both figures and use the better one for the headline.</li>
+<li>Leaving before your scheme's normal pension age usually means a deferred pension, paid later, or a reduced pension if you take it early. Where the current GAD reduction factors are published (police 2015, from 1 Aug 2026), we apply them. Where they aren't, we show the unreduced figure and say so — we never guess a reduction.</li>
+<li>It doesn't include ill-health pensions, part-time hours, extra pension you've bought, or the State Pension. It doesn't model the LGPS Rule of 85 or the NHS 1995 Mental Health Officer doubling — ask your administrator if those apply to you.</li>
 <li>For a proper figure, ask your scheme's pension administrator for a quote, or use your scheme's own online tools. This isn't financial advice.</li>
 </ul>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
 <a href="/pay-calculator/" style="padding: 15px 22px; background: #0099FE; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Compare take-home pay</a>
-<a href="./#feed" style="padding: 13px 20px; border: 2px solid #0B1B3F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">See live jobs</a>
+<a href="/#feed" style="padding: 13px 20px; border: 2px solid #0B1B3F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">See live jobs</a>
 <a href="/retiring-soon/" style="padding: 13px 20px; border: 2px solid #0B1B3F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Retiring soon? Second careers</a>
 <a href="/myth-busters/" style="padding: 13px 20px; border: 2px solid #0B1B3F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Myth busters</a>
 </div>
@@ -223,7 +297,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <a href="/jobs-by-force-and-role/" style="color: #FFFFFF">Jobs by force &amp; role</a>
 <a href="/pension-calculator/" style="color: #FFFFFF">Pension calculator</a>
 <a href="/about/#app" style="color: #FFFFFF">Save as an app</a>
-<a href="./#feed" style="color: #FFFFFF">Find jobs</a>
+<a href="/#feed" style="color: #FFFFFF">Find jobs</a>
 <a href="/discounts/" style="color: #FFFFFF">Discounts</a>
 <a href="/community/" style="color: #FFFFFF">Community</a>
 <a href="/spotlight/" style="color: #FFFFFF">Spotlight</a>
@@ -246,11 +320,9 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 
 <header style="background: #0B1B3F; color: #FFFFFF; position: relative">
 <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="./" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
-<span style="display: inline-flex; align-items: center; gap: 12px; line-height: 1"><span aria-hidden="true" style="width: 3px; height: 40px; background: #FFFFFF; border-radius: 2px"></span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Montserrat, Inter, sans-serif; font-weight: 900; font-size: 25px; letter-spacing: 0.01em; color: #FFFFFF">TRIPLE <span style="color: #0099FE">9</span></span><span style="font-family: Montserrat, Inter, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.62em; color: #FFFFFF">CAREERS</span></span></span>
-</a>
+<a href="/" aria-label="Triple 9 Careers — home" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none"><img src="data:image/png;base64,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" alt="Triple 9 Careers" width="198" height="63" style="display:block;height:40px;width:auto"></a>
 <nav aria-label="Main" class="t9-subnav">
-<a href="./#feed">Find jobs</a>
+<a href="/#feed">Find jobs</a>
 <a href="/cv-builder/">CV builder</a>
 
 <a href="/pay-calculator/">Pay calculator</a>
@@ -263,7 +335,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <a href="/support/" class="t9-sup">Support</a>
 <a href="/advertise/">Advertise</a>
 </nav>
-<details class="t9-dd"><summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20"></path><path d="M4 12 H20"></path><path d="M4 17 H20"></path></svg>Menu</summary><nav aria-label="Mobile"><a href="./#feed">Find jobs</a><a href="/cv-builder/">CV builder</a><a href="/pay-calculator/">Pay calculator</a><a href="/pension-calculator/" aria-current="page">Pension calculator</a><a href="/police-pay-scales/">Pay scales</a><a href="/police-promotion/">Promotion</a><a href="/courses-and-franchises/">Courses</a><a href="/discounts/">Discounts</a><a href="/community/">Community</a><a href="/support/">Support</a><a href="/advertise/">Advertise</a><a href="/about/">About &amp; contact</a><a href="/about/#app">Save as an app</a></nav></details>
+<details class="t9-dd"><summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20"></path><path d="M4 12 H20"></path><path d="M4 17 H20"></path></svg>Menu</summary><nav aria-label="Mobile"><a href="/#feed">Find jobs</a><a href="/cv-builder/">CV builder</a><a href="/pay-calculator/">Pay calculator</a><a href="/pension-calculator/" aria-current="page">Pension calculator</a><a href="/police-pay-scales/">Pay scales</a><a href="/police-promotion/">Promotion</a><a href="/courses-and-franchises/">Courses</a><a href="/discounts/">Discounts</a><a href="/community/">Community</a><a href="/support/">Support</a><a href="/advertise/">Advertise</a><a href="/about/">About &amp; contact</a><a href="/about/#app">Save as an app</a></nav></details>
 </div>
 </header>
 
@@ -303,20 +375,42 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <h2 style="margin: 0; font-size: 32px; font-weight: 800">1. Pick your pension scheme</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4458">Your scheme depends on your job, not just your service. Police officers and police staff are in different schemes.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px">
-<sc-for list="{{schemes}}" as="sc" hint-placeholder-count="7">
+<sc-for list="{{schemes}}" as="sc" hint-placeholder-count="8">
 <button type="button" onClick="{{sc.pick}}" aria-pressed="{{sc.on}}" style="{{sc.style}}"><span style="font-size: 17px; font-weight: 800">{{sc.name}}</span><span style="font-size: 14px; line-height: 1.4; opacity: 0.85">{{sc.who}}</span></button>
 </sc-for>
 </div>
 </div>
 <div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 6px 18px rgba(11,27,63,0.08)">
-<h2 style="margin: 0; font-size: 32px; font-weight: 800">2. Your details</h2>
+<h2 style="margin: 0; font-size: 32px; font-weight: 800">2. When did you join?</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4458">Your pension is split into parts by when you joined. Police officers who joined before 6 April 2006 are in the 1987 scheme; 6 April 2006 to 31 March 2015 in the 2006 scheme; from 1 April 2015 in the 2015 scheme. The same idea applies to fire, NHS and Civil Service.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Year you joined<input type="number" inputmode="numeric" min="1950" max="2026" step="1" value="{{joinYear}}" onChange="{{on_joinYear}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></input></label>
+</div>
+<div style="{{rankWrapStyle}} flex-direction: column; gap: 6px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Your rank (1987 scheme)
+<select value="{{rank}}" onChange="{{on_rank}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><option value="const">Constable or sergeant</option><option value="insp">Inspector or above</option></select>
+<span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">Your voluntary retirement age is 55 as a constable or sergeant, 60 as an inspector or above.</span></label>
+</div>
+<div style="{{scsWrapStyle}} flex-direction: column; gap: 6px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Special Class Status (NHS 1995)
+<select value="{{scs}}" onChange="{{on_scs}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><option value="no">No</option><option value="yes">Yes — nurse, midwife, health visitor or physio with Special Class Status</option></select>
+<span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">Special Class Status (held before 6 March 1995) gives a normal pension age of 55 instead of 60.</span></label>
+</div>
+<div style="{{csPlusWrapStyle}} flex-direction: column; gap: 6px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Did you switch from classic to premium in October 2002?
+<select value="{{csPlus}}" onChange="{{on_csPlus}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><option value="no">No — I stayed in classic</option><option value="yes">Yes — classic plus</option></select>
+<span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">Classic plus members get classic terms to 30 September 2002 and premium terms after that.</span></label>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 6px 18px rgba(11,27,63,0.08)">
+<h2 style="margin: 0; font-size: 32px; font-weight: 800">3. Your details</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Your age now<input type="number" inputmode="decimal" min="0" step="1" value="{{age}}" onChange="{{on_age}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></input></label>
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Age you plan to leave<input type="number" inputmode="decimal" min="0" step="1" value="{{leave}}" onChange="{{on_leave}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></input></label>
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Yearly pensionable pay (£)<input type="number" inputmode="decimal" min="0" step="500" value="{{pay}}" onChange="{{on_pay}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></input></label>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
-<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Pension built up so far (£ a year)<input type="number" inputmode="decimal" min="0" step="100" value="{{built}}" onChange="{{on_built}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></input><span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">From your latest annual benefit statement. Leave at 0 if unsure.</span></label>
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Pension built up so far (£ a year)<input type="number" inputmode="decimal" min="0" step="100" value="{{built}}" onChange="{{on_built}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"></input><span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">From your latest annual benefit statement. Only used if you joined this year — otherwise we work your pension out from your join year and pay. Leave at 0 if unsure.</span></label>
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #3B4458">Your State Pension age
 <select value="{{spa}}" onChange="{{on_spa}}" style="min-height: 52px; padding: 0 14px; border: 2px solid #C9D0DE; border-radius: 8px; font-size: 18px; font-weight: 700; color: #0B1B3F; background: #FFFFFF; width: 100%; box-sizing: border-box"><option value="67">67</option><option value="66">66</option><option value="68">68</option></select>
 <span style="font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #4A5368; line-height: 1.4">Check yours at <a href="https://www.gov.uk/state-pension-age" target="_blank" rel="noopener">gov.uk/state-pension-age</a>.</span></label>
@@ -329,6 +423,29 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <div style="background: #1A2C5A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #B9C6E4">{{r.label}}</span><span style="font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums">{{r.value}}</span><span style="font-size: 14px; line-height: 1.4; color: #D5DBE8">{{r.note}}</span></div>
 </sc-for>
 </div>
+<div style="background: #12244F; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #FFFFFF">How your figure is built up</h3>
+<sc-for list="{{slices}}" as="s" hint-placeholder-count="1">
+<div style="border-top: 1px solid #22355E; padding-top: 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 15px; font-weight: 800; color: #FFFFFF">{{s.label}}</div>
+<div style="font-size: 14px; line-height: 1.5; color: #E3EBFF">{{s.years}} years · {{s.pension}} a year · from age {{s.from}} · lump sum {{s.lump}}</div>
+<div style="font-size: 13px; line-height: 1.5; color: #B9C6E4">{{s.detail}}</div>
+</div>
+</sc-for>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #B9C6E4">Final salary parts are estimated on your pay at retirement. CARE parts assume your pay stays level in real terms — your administrator uses each year’s actual pay.</p>
+</div>
+<div style="{{mccloudStyle}} background: #FFF6DA; border-radius: 12px; padding: 18px; color: #3D2E00">
+<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 800">McCloud remedy — you have a choice</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">You were in a final salary scheme and in service between 1 April 2015 and 31 March 2022, so at retirement you can choose whether that period counts under your old scheme or the 2015 scheme. The headline figure uses the better option for you.</p>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55"><strong>Total if 2015–2022 counts under the old scheme:</strong> {{mccloudLegacy}}<br><strong>Total if 2015–2022 counts under the 2015 scheme:</strong> {{mccloudCare}}</p>
+</div>
+<div style="{{warnStyle}} background: #FDE8E8; border-radius: 12px; padding: 18px; color: #5B1111">
+<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 800">Please check this</h3>
+<sc-for list="{{warnings}}" as="w" hint-placeholder-count="1">
+<p style="margin: 0 0 6px; font-size: 15px; line-height: 1.55">{{w.text}}</p>
+</sc-for>
+</div>
+<p style="{{builtNoteStyle}} margin: 0; font-size: 14px; line-height: 1.55; color: #B9C6E4">{{builtNote}}</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #E3EBFF">{{whenText}}</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #B9C6E4">{{schemeNote}}</p>
 </div>
@@ -336,15 +453,16 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <h2 style="margin: 0; font-size: 24px; font-weight: 800">How this works, and what it leaves out</h2>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.55">
 <li>It's a rough guide, in today's money. Each year you build up a slice of pension (your pay divided by the scheme's rate), and we assume your pay rises in line with inflation.</li>
-<li>It uses the career average schemes that started in 2014 or 2015. If you have service in an older final salary scheme (the McCloud remedy), that part works differently. Put the figure from your annual benefit statement in "pension built up so far".</li>
-<li>Leaving before your scheme's normal pension age usually means a deferred pension, paid later. You can often take it earlier with a reduction.</li>
-<li>It doesn't include ill-health pensions, part-time hours, extra pension you've bought, or the State Pension.</li>
+<li>If you joined before 2015, your pension is split into parts — the older final salary part and the newer career average part — and we show each part separately, with the age each part is paid from. Final salary parts are worked out on your pay at retirement; career average parts assume your pay stays level in real terms.</li>
+<li>If you were in a final salary scheme (1987, 2006, 1992, 1995 or classic) and in service between 1 April 2015 and 31 March 2022, the McCloud remedy gives you a choice at retirement: take that period under the old scheme or the new one. We show both figures and use the better one for the headline.</li>
+<li>Leaving before your scheme's normal pension age usually means a deferred pension, paid later, or a reduced pension if you take it early. Where the current GAD reduction factors are published (police 2015, from 1 Aug 2026), we apply them. Where they aren't, we show the unreduced figure and say so — we never guess a reduction.</li>
+<li>It doesn't include ill-health pensions, part-time hours, extra pension you've bought, or the State Pension. It doesn't model the LGPS Rule of 85 or the NHS 1995 Mental Health Officer doubling — ask your administrator if those apply to you.</li>
 <li>For a proper figure, ask your scheme's pension administrator for a quote, or use your scheme's own online tools. This isn't financial advice.</li>
 </ul>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
 <a href="/pay-calculator/" style="padding: 15px 22px; background: #0099FE; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Compare take-home pay</a>
-<a href="./#feed" style="padding: 13px 20px; border: 2px solid #0B1B3F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">See live jobs</a>
+<a href="/#feed" style="padding: 13px 20px; border: 2px solid #0B1B3F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">See live jobs</a>
 <a href="/retiring-soon/" style="padding: 13px 20px; border: 2px solid #0B1B3F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Retiring soon? Second careers</a>
 <a href="/myth-busters/" style="padding: 13px 20px; border: 2px solid #0B1B3F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Myth busters</a>
 </div>
@@ -357,7 +475,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <a href="/jobs-by-force-and-role/" style="color: #FFFFFF">Jobs by force &amp; role</a>
 <a href="/pension-calculator/" style="color: #FFFFFF">Pension calculator</a>
 <a href="/about/#app" style="color: #FFFFFF">Save as an app</a>
-<a href="./#feed" style="color: #FFFFFF">Find jobs</a>
+<a href="/#feed" style="color: #FFFFFF">Find jobs</a>
 <a href="/discounts/" style="color: #FFFFFF">Discounts</a>
 <a href="/community/" style="color: #FFFFFF">Community</a>
 <a href="/spotlight/" style="color: #FFFFFF">Spotlight</a>
@@ -373,59 +491,555 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </footer>
 </div>
 </template>
+<script>
+// Triple 9 Careers — pension calculator engine (rebuilt 8 Dec 2026)
+// Pure functions, no DOM. Test with: node pension-engine.js
+// Sources for every rate/rule are listed in RATES.md / the verification log.
+// Whole-year service, today's money, pay assumed level in real terms.
+// NEVER invent a factor: where a factor table could not be verified from an
+// official/administrator source, the figure is shown UNREDUCED with a warning.
+
+'use strict';
+
+// ---------- Factor tables (whole-year, 0 months) ----------
+const COMM_1987 = { 48: 26.30, 49: 25.94, 50: 25.55, 51: 25.13, 52: 24.69, 53: 24.22, 54: 23.73, 55: 23.22, 56: 22.70, 57: 22.17, 58: 21.63, 59: 21.09, 60: 20.61, 61: 20.05, 62: 19.49, 63: 18.92, 64: 18.34, 65: 17.76, 66: 17.17, 67: 16.57, 68: 15.97, 69: 15.37, 70: 14.76, 71: 14.14, 72: 13.52, 73: 12.91, 74: 12.29, 75: 11.68 };
+// GAD letter 21 May 2026 via Police Federation (1987 commutation factors).
+const COMM_1992 = { 50: 24.9, 51: 24.5, 52: 24.0, 53: 23.6, 54: 23.1, 55: 22.6, 56: 22.0, 57: 21.5, 58: 21.0, 59: 20.4, 60: 19.9, 61: 19.3, 62: 18.8, 63: 18.2, 64: 17.6, 65: 17.1, 66: 16.5, 67: 15.9, 68: 15.3, 69: 14.7, 70: 14.1, 71: 13.5, 72: 12.9, 73: 12.3, 74: 11.7, 75: 11.2 };
+// GAD letter 21 May 2026, FPS (England) 1992 Scheme, Appendix A Table 1.
+// Below 50 the factor is 24.9 (same as age 50).
+const ER_2015_A = { 55: 0.798, 56: 0.833, 57: 0.870, 58: 0.910, 59: 0.953, 60: 1.000 };
+// NPCC Police Pension Scheme 2015 active early-retirement factors, in use from 1 Aug 2026 (E&W only).
+const ER_2006_P = { 55: 0.608, 56: 0.635, 57: 0.665, 58: 0.696, 59: 0.730, 60: 0.766, 61: 0.805, 62: 0.848, 63: 0.894, 64: 0.945, 65: 1.000 };
+const ER_2006_L = { 55: 0.789, 56: 0.808, 57: 0.827, 58: 0.847, 59: 0.867, 60: 0.888, 61: 0.909, 62: 0.931, 63: 0.954, 64: 0.977, 65: 1.000 };
+// GAD guidance 10 Dec 2020, 2006 Scheme early retirement (deferred), Tables A/B.
+
+// 1987 weighted accrual: 1987 years count as 1/D of pay, D by TOTAL service.
+// PolFed 1987 page / SI 2015/445 Sch 4. Total <=20 -> 1/60, total >=30 -> 1/45.
+const W1987 = { 21: 57.273, 22: 55, 23: 53.077, 24: 51.429, 25: 50, 26: 48.75, 27: 47.647, 28: 46.667, 29: 45.789, 30: 45 };
+function w1987Denom(totalService) {
+  if (totalService <= 20) return 60;
+  if (totalService >= 30) return 45;
+  return W1987[totalService];
+}
+
+function clampAge(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+function factorAt(table, age, fallback) {
+  const keys = Object.keys(table).map(Number).sort((a, b) => a - b);
+  if (age <= keys[0]) return table[keys[0]];
+  if (age >= keys[keys.length - 1]) return table[keys[keys.length - 1]];
+  if (table[age] !== undefined) return table[age];
+  return fallback !== undefined ? fallback : table[keys[keys.length - 1]];
+}
+// Max tax-free lump for a slice whose pension P can be commuted at factor F:
+// L <= 25% of capital value, value = 20*(P - L/F) + L  =>  L = 5P / (0.75 + 5/F)
+function taxFreeMaxLump(pension, factor) {
+  return 5 * pension / (0.75 + 5 / factor);
+}
+// Max tax-free lump at 12:1 commutation: P * 60/14 (same formula with F=12).
+function lump121(pension) { return pension * 60 / 14; }
+
+// ---------- Scheme metadata ----------
+const GROUPS = {
+  police: { name: 'Police officers (England & Wales)', who: 'Police Pension Scheme — 1987, 2006 and 2015, by when you joined.', rate2015: 55.3, npa2015: 60, care: 'police2015', scotland: false },
+  policescot: { name: 'Police officers (Scotland)', who: 'Police Pension Scheme (Scotland) — 1987, 2006 and 2015, by when you joined.', rate2015: 56.1, npa2015: 60, care: 'police2015', scotland: true },
+  fire: { name: 'Firefighters (England & Wales)', who: 'Firefighters\u2019 Pension Schemes — 1992, 2006 and 2015, by when you joined.', rate2015: 59.7, npa2015: 60, care: 'fire2015', scotland: false },
+  firescot: { name: 'Firefighters (Scotland)', who: 'Firefighters\u2019 Pension Scheme (Scotland) — 1992, 2006 and 2015, by when you joined.', rate2015: 61.6, npa2015: 60, care: 'fire2015', scotland: true },
+  firemod: { name: 'Retained firefighters — Modified Scheme', who: 'Modified Firefighters\u2019 Pension Scheme 2014 — retained firefighters with service 1 Jul 2000–5 Apr 2006 (Matthews).', rate2015: 59.7, npa2015: 60, care: 'fire2015', scotland: false },
+  lgps: { name: 'Police & fire staff (LGPS)', who: 'Local Government Pension Scheme — final salary before Apr 2014, CARE 1/49 after.', rate2015: 49, npa2015: 'spa', care: 'lgps', scotland: false },
+  nhs: { name: 'NHS — ambulance, nurses, HCAs', who: 'NHS Pension Scheme — 1995, 2008 and 2015 sections, by when you joined.', rate2015: 54, npa2015: 'spa', care: 'nhs2015', scotland: false },
+  alpha: { name: 'Civil Service', who: 'Civil Service pensions — classic, premium, classic plus, nuvos and alpha, by when you joined.', rate2015: 100 / 2.32, npa2015: 'spa', care: 'alpha', scotland: false },
+};
+
+// Legacy scheme by join year (whole-year boundaries; see notes in verification log).
+function legacySchemeFor(group, joinYear) {
+  if (group === 'police' || group === 'policescot') {
+    if (joinYear <= 2005) return 'police1987';
+    if (joinYear <= 2014) return 'police2006';
+    return null;
+  }
+  if (group === 'fire' || group === 'firescot') {
+    if (joinYear <= 2005) return 'fire1992';
+    if (joinYear <= 2014) return 'fire2006';
+    return null;
+  }
+  if (group === 'firemod') return 'firemod';
+  if (group === 'nhs') {
+    if (joinYear <= 2007) return 'nhs1995';
+    if (joinYear <= 2014) return 'nhs2008';
+    return null;
+  }
+  if (group === 'alpha') {
+    if (joinYear <= 2001) return 'csclassic';
+    if (joinYear <= 2006) return 'cspremium';
+    if (joinYear <= 2014) return 'csnuvos';
+    return null;
+  }
+  return null; // lgps handled by date slices
+}
+
+// ---------- Slice builders ----------
+// Each slice: { id, label, years, pension, payableFrom, takenAtLeave, reduced,
+//   lump, givenUp, autoLump, warn, detail }
+// pension = annual pension at its normal payable age (unreduced, unless reduced applies).
+// reduced = pension actually payable if taken at leaveAge (after early reduction).
+// lump = max tax-free lump sum available on this slice. givenUp = pension given up for it.
+// autoLump = automatic lump sum included in `lump` (does not reduce pension).
+
+// 1987 / 1992 commutation lump: max tax-free, with the 2.25x cap for 25-<30y service taken before 55.
+function sliceFinalSalary(label, years, pension, payableFrom, opts) {
+  opts = opts || {};
+  return { id: opts.id, label, years, pension, payableFrom,
+    takenAtLeave: opts.leaveAge >= payableFrom || !!opts.earlyTaken,
+    reduced: opts.reduced !== undefined ? opts.reduced : pension,
+    lump: opts.lump || 0, givenUp: opts.givenUp || 0, autoLump: opts.autoLump || 0,
+    warn: opts.warn || null, detail: opts.detail || '' };
+}
+
+// 1987 / 1992 commutation lump: max tax-free, with the 2.25x cap for 25-<30y service taken before 55.
+function legacyCommutation(pension, legacyYears, leaveAge, factorTable) {
+  const factor = factorAt(factorTable, leaveAge);
+  const schemeMax = 0.25 * pension * factor;
+  const taxFreeMax = taxFreeMaxLump(pension, factor);
+  let lump = Math.min(schemeMax, taxFreeMax);
+  let capped = false;
+  if (legacyYears >= 25 && legacyYears < 30 && leaveAge < 55) {
+    const cap = 2.25 * pension;
+    if (lump > cap) { lump = cap; capped = true; }
+  }
+  return { lump, givenUp: lump / factor, factor, capped };
+}
+
+function calc(inp, nowYear) {
+  const CY = nowYear || new Date().getFullYear();
+  const g = GROUPS[inp.group] || GROUPS.police;
+  const age = num(inp.age, 40);
+  const leaveAge = Math.max(age, num(inp.leaveAge, 60));
+  const pay = Math.max(0, num(inp.pay, 0));
+  const built = Math.max(0, num(inp.built, 0));
+  const spa = num(inp.spa, 67);
+  const joinYear = Math.floor(num(inp.joinYear, CY));
+  const rank = inp.rank || 'const';
+  const scs = !!inp.scs;
+  const csPlus = !!inp.csPlus;
+  const leaveYear = CY + (leaveAge - age);
+  const totalService = Math.max(0, leaveYear - joinYear);
+  const joinAge = age - (CY - joinYear);
+  const errors = [];
+  if (joinYear > CY) errors.push('Year you joined is in the future.');
+  if (joinAge < 16) errors.push('Year you joined would mean joining before age 16 — check the year.');
+  if (pay <= 0) errors.push('Enter your yearly pensionable pay.');
+  if (errors.length) return { errors, group: g };
+
+  const legacy = legacySchemeFor(inp.group, joinYear);
+  const legacyYears = legacy ? Math.max(0, Math.min(leaveYear, 2015) - joinYear) : 0;
+  const mcCloudEligible = !!legacy && joinYear <= 2012 && leaveYear > 2015;
+  // Remedy-period service (1 Apr 2015–31 Mar 2022) only counts if the member
+  // was actually in service then: joined before 2022 and still in at 2015.
+  const remedyYears = legacy ? Math.min(7, Math.max(0, Math.min(leaveYear, 2022) - Math.max(joinYear, 2015))) : 0;
+  const post2022 = legacy || inp.group === 'lgps' || joinYear < 2015
+    ? Math.max(0, leaveYear - Math.max(2022, joinYear))
+    : Math.max(0, leaveYear - joinYear);
+
+  function build(choice) {
+    // choice: 'legacy' | 'care' — which scheme the remedy-period service counts under.
+    let slices = [];
+    const warnings = [];
+    const npaCare = g.npa2015 === 'spa' ? spa : g.npa2015;
+
+    // ---- Legacy slices ----
+    if (legacy === 'police1987' || legacy === 'police2006') {
+      const legYears = legacyYears + (choice === 'legacy' ? remedyYears : 0);
+      const careRemedy = choice === 'care' ? remedyYears : 0;
+      if (legacy === 'police1987') {
+        const denom = w1987Denom(totalService);
+        let pen = legYears / denom * pay;
+        pen = Math.min(pen, 40 / 60 * pay);
+        const vra = rank === 'insp' ? 60 : 55;
+        const entitled = totalService >= 30 || (totalService >= 25 && leaveAge >= 50) || leaveAge >= vra;
+        const payableFrom = entitled ? leaveAge : (totalService >= 25 ? 50 : 60);
+        const comm = legacyCommutation(pen, legYears, entitled ? leaveAge : payableFrom, COMM_1987);
+        slices.push(sliceFinalSalary('Police Pension Scheme 1987', legYears, pen, payableFrom, {
+          id: 'p1987', leaveAge, lump: comm.lump, givenUp: comm.givenUp,
+          detail: 'Final salary, ' + legYears + ' years at 1/' + denom + ' of pay' + (comm.capped ? '; lump sum capped at 2.25× pension (25–30 years’ service before 55)' : '') + '.',
+          warn: comm.factor > 20 && !comm.capped ? 'Taking the scheme maximum lump sum can trigger a tax charge when the commutation factor is above 20 — the figure shown is the tax-free maximum.' : null,
+        }));
+        void careRemedy;
+      } else {
+        const pen = Math.min(legYears / 70 * pay, 35 / 70 * pay);
+        const autoLump = 4 * pen;
+        const entitled = leaveAge >= 55;
+        const payableFrom = entitled ? leaveAge : 65;
+        let detail = 'Final salary, 1/70th a year, max 35/70ths. Automatic lump sum 4× pension.';
+        let early55 = null;
+        if (!entitled && leaveAge < 55) {
+          early55 = { pension: pen * ER_2006_P[55], lump: autoLump * ER_2006_L[55] };
+          detail += ' If taken at 55: about ' + fmt(early55.pension) + ' a year and ' + fmt(early55.lump) + ' lump sum (GAD Dec 2020 factors).';
+        }
+        slices.push(sliceFinalSalary('New Police Pension Scheme 2006', legYears, pen, payableFrom, {
+          id: 'p2006', leaveAge, lump: autoLump, givenUp: 0, autoLump,
+          detail, warn: null,
+        }));
+      }
+      // CARE slice (2015): remedy years if choice=care + post-2022 years
+      const careYears = careRemedy + post2022;
+      if (careYears > 0 || choice === 'care' || true) {
+        slices.push(careSlice2015('Police Pension Scheme 2015', careYears, g, leaveAge, spa, pay));
+      }
+    } else if (legacy === 'fire1992' || legacy === 'fire2006' || legacy === 'firemod') {
+      const legYears = legacyYears + (choice === 'legacy' ? remedyYears : 0);
+      const careRemedy = choice === 'care' ? remedyYears : 0;
+      if (legacy === 'fire1992') {
+        const y1 = Math.min(legYears, 20), y2 = Math.max(0, Math.min(legYears, 30) - 20);
+        const pen = Math.min((y1 / 60 + y2 * 2 / 60) * pay, 40 / 60 * pay);
+        const entitled = totalService >= 30 || (totalService >= 25 && leaveAge >= 50) || leaveAge >= 55;
+        const payableFrom = entitled ? leaveAge : (totalService >= 25 ? 50 : 60);
+        const comm = legacyCommutation(pen, legYears, entitled ? leaveAge : payableFrom, COMM_1992);
+        slices.push(sliceFinalSalary('Firefighters’ Pension Scheme 1992', legYears, pen, payableFrom, {
+          id: 'f1992', leaveAge, lump: comm.lump, givenUp: comm.givenUp,
+          detail: 'Final salary, 1/60th a year (double accrual after 20 years), max 40/60ths' + (comm.capped ? '; lump sum capped at 2.25× pension (25–30 years’ service before 55)' : '') + '.',
+          warn: comm.factor > 20 && !comm.capped ? 'Taking the scheme maximum lump sum can trigger a tax charge when the commutation factor is above 20 — the figure shown is the tax-free maximum.' : null,
+        }));
+      } else if (legacy === 'fire2006') {
+        const pen = Math.min(legYears / 60 * pay, 45 / 60 * pay);
+        const entitled = leaveAge >= 60;
+        const payableFrom = entitled ? leaveAge : 65;
+        slices.push(sliceFinalSalary('Firefighters’ Pension Scheme 2006', legYears, pen, payableFrom, {
+          id: 'f2006', leaveAge,
+          lump: lump121(pen), givenUp: lump121(pen) / 12,
+          detail: 'Final salary, 1/60th a year, max 45/60ths. Lump sum at £12 per £1.',
+          warn: (!entitled && leaveAge >= 55) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask your administrator for the exact figure.' : null,
+        }));
+      } else {
+        const pen = Math.min(legYears / 45 * pay, 30 / 45 * pay);
+        const entitled = leaveAge >= 55;
+        const payableFrom = entitled ? leaveAge : 60;
+        slices.push(sliceFinalSalary('Modified Firefighters’ Scheme 2014', legYears, pen, payableFrom, {
+          id: 'fmod', leaveAge, lump: 0, givenUp: 0,
+          detail: 'Final salary, 1/45th a year, max 30/45ths. Lump sum uses fixed GAD factors — ask your administrator for the figure; it is not included here.',
+          warn: 'Lump sum for the Modified slice is not included — its commutation factors could not be verified.',
+        }));
+      }
+      const careYears = careRemedy + post2022;
+      slices.push(careSlice2015('Firefighters’ Pension Scheme 2015', careYears, g, leaveAge, spa, pay, { earlyUnverified: true }));
+    } else if (legacy === 'nhs1995' || legacy === 'nhs2008') {
+      const legYears = legacyYears + (choice === 'legacy' ? remedyYears : 0);
+      const careRemedy = choice === 'care' ? remedyYears : 0;
+      if (legacy === 'nhs1995') {
+        const pen = legYears / 80 * pay;
+        const autoLump = 3 * pen;
+        const npa = scs ? 55 : 60;
+        const entitled = leaveAge >= npa;
+        const payableFrom = entitled ? leaveAge : 60;
+        // Max total lump: auto 3x + extra commutation at 12:1 within the 25% limit = 5.357x pension.
+        const extra = 2.357 * pen;
+        const lump = autoLump + extra;
+        slices.push(sliceFinalSalary('NHS Pension Scheme 1995 Section', legYears, pen, payableFrom, {
+          id: 'n1995', leaveAge, lump, givenUp: extra / 12, autoLump,
+          detail: 'Final salary, 1/80th a year, plus automatic lump sum 3× pension.' + (scs ? ' Special Class Status: normal pension age 55.' : ''),
+          warn: (!entitled && leaveAge >= 55) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask NHS Pensions for the exact figure.' : null,
+        }));
+      } else {
+        const pen = legYears / 60 * pay;
+        const entitled = leaveAge >= 65;
+        const payableFrom = entitled ? leaveAge : 65;
+        slices.push(sliceFinalSalary('NHS Pension Scheme 2008 Section', legYears, pen, payableFrom, {
+          id: 'n2008', leaveAge, lump: lump121(pen), givenUp: lump121(pen) / 12,
+          detail: 'Final salary, 1/60th a year. Lump sum at £12 per £1.',
+          warn: (!entitled && leaveAge >= 55) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask NHS Pensions for the exact figure.' : null,
+        }));
+      }
+      const careYears = careRemedy + post2022;
+      slices.push(careSlice2015('NHS Pension Scheme 2015', careYears, g, leaveAge, spa, pay, { earlyUnverified: true }));
+    } else if (legacy === 'csclassic' || legacy === 'cspremium' || legacy === 'csnuvos') {
+      const legYears = legacyYears + (choice === 'legacy' ? remedyYears : 0);
+      const careRemedy = choice === 'care' ? remedyYears : 0;
+      if (legacy === 'csclassic' && csPlus) {
+        // Classic plus: service to 30 Sep 2002 on classic terms, from 1 Oct 2002 on premium terms.
+        const preYears = Math.max(0, Math.min(legYears, 2002 - joinYear));
+        const postYearsCP = legYears - preYears;
+        const penPre = Math.min(preYears, 45) / 80 * pay;
+        const penPost = Math.min(postYearsCP, 45 - Math.min(preYears, 45)) / 60 * pay;
+        const pen = penPre + penPost;
+        const autoLump = 3 * penPre;
+        const entitled = leaveAge >= 60;
+        const payableFrom = entitled ? leaveAge : 60;
+        const extra = 2.357 * penPre; // extra commutation on the classic part, within the 25% limit
+        const lump = autoLump + extra + lump121(penPost);
+        slices.push(sliceFinalSalary('Civil Service — classic plus', legYears, pen, payableFrom, {
+          id: 'csplus', leaveAge, lump, givenUp: extra / 12 + lump121(penPost) / 12, autoLump,
+          detail: 'Service to 30 Sep 2002 on classic terms (1/80th + 3× lump sum), from 1 Oct 2002 on premium terms (1/60th).',
+          warn: (!entitled && leaveAge >= 55) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask Civil Service Pensions for the exact figure.' : null,
+        }));
+      } else if (legacy === 'csclassic') {
+        const pen = Math.min(legYears, 45) / 80 * pay;
+        const autoLump = 3 * pen;
+        const entitled = leaveAge >= 60;
+        const payableFrom = entitled ? leaveAge : 60;
+        const extra = 2.357 * pen;
+        slices.push(sliceFinalSalary('Civil Service — classic', legYears, pen, payableFrom, {
+          id: 'csclassic', leaveAge, lump: autoLump + extra, givenUp: extra / 12, autoLump,
+          detail: 'Final salary, 1/80th a year, plus automatic lump sum 3× pension. Max 45 years.',
+          warn: (!entitled && leaveAge >= 55) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask Civil Service Pensions for the exact figure.' : null,
+        }));
+      } else if (legacy === 'cspremium') {
+        const pen = Math.min(legYears, 45) / 60 * pay;
+        const entitled = leaveAge >= 60;
+        const payableFrom = entitled ? leaveAge : 60;
+        slices.push(sliceFinalSalary('Civil Service — premium', legYears, pen, payableFrom, {
+          id: 'cspremium', leaveAge, lump: lump121(pen), givenUp: lump121(pen) / 12,
+          detail: 'Final salary, 1/60th a year. Lump sum at £12 per £1. Max 45 years.',
+          warn: (!entitled && leaveAge >= 55) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask Civil Service Pensions for the exact figure.' : null,
+        }));
+      } else {
+        // nuvos CARE 2.3% — needs annual pay per year; flat-pay estimate, labelled.
+        const pen = legYears * 0.023 * pay;
+        const entitled = leaveAge >= 65;
+        const payableFrom = entitled ? leaveAge : 65;
+        slices.push(sliceFinalSalary('Civil Service — nuvos', legYears, pen, payableFrom, {
+          id: 'csnuvos', leaveAge, lump: lump121(pen), givenUp: lump121(pen) / 12,
+          detail: 'CARE, 2.3% of each year’s pay. Estimated here as if your pay stayed level in real terms — your administrator uses each year’s actual pay.',
+          warn: (!entitled && leaveAge >= 55) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask Civil Service Pensions for the exact figure.' : null,
+        }));
+      }
+      const careYears = careRemedy + post2022;
+      slices.push(careSlice2015('Civil Service — alpha', careYears, g, leaveAge, spa, pay, { earlyUnverified: true }));
+    } else if (inp.group === 'lgps') {
+      // Date slices: to 31 Mar 2008 (1/80 + 3x), 2008–2014 (1/60), from 1 Apr 2014 (CARE 1/49).
+      const yPre08 = Math.max(0, Math.min(leaveYear, 2008) - joinYear);
+      const y0814 = Math.max(0, Math.min(leaveYear, 2014) - Math.max(joinYear, 2008));
+      const yPost14 = Math.max(0, leaveYear - Math.max(joinYear, 2014));
+      if (yPre08 > 0) {
+        const pen = yPre08 / 80 * pay;
+        const autoLump = 3 * pen;
+        const extra = 2.357 * pen;
+        slices.push(sliceFinalSalary('LGPS — service to Mar 2008', yPre08, pen, 65, {
+          id: 'lgpspre', leaveAge, lump: autoLump + extra, givenUp: extra / 12, autoLump,
+          detail: 'Final salary, 1/80th a year, plus automatic lump sum 3× pension.',
+          warn: (leaveAge >= 55 && leaveAge < 65) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask your LGPS fund for the exact figure.' : null,
+        }));
+      }
+      if (y0814 > 0) {
+        const pen = y0814 / 60 * pay;
+        slices.push(sliceFinalSalary('LGPS — service Apr 2008–Mar 2014', y0814, pen, 65, {
+          id: 'lgps08', leaveAge, lump: lump121(pen), givenUp: lump121(pen) / 12,
+          detail: 'Final salary, 1/60th a year. Lump sum at £12 per £1.',
+          warn: (leaveAge >= 55 && leaveAge < 65) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask your LGPS fund for the exact figure.' : null,
+        }));
+      }
+      if (yPost14 > 0) {
+        const pen = yPost14 / 49 * pay;
+        slices.push(sliceFinalSalary('LGPS — CARE from Apr 2014', yPost14, pen, spa, {
+          id: 'lgpscare', leaveAge, lump: lump121(pen), givenUp: lump121(pen) / 12,
+          detail: 'CARE, 1/49th of each year’s pay. Estimated here as if your pay stayed level in real terms — your fund uses each year’s actual pay, revalued by CPI.',
+          warn: (leaveAge >= 55 && leaveAge < spa) ? 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask your LGPS fund for the exact figure.' : null,
+        }));
+      }
+    } else {
+      // No legacy scheme: all service in the 2015/CARE scheme.
+      const years = Math.max(0, leaveYear - joinYear);
+      slices.push(careSlice2015(careLabel(inp.group, g), years, g, leaveAge, spa, pay, {
+        earlyUnverified: g.scotland || inp.group === 'nhs' || inp.group === 'alpha',
+      }));
+    }
+
+    // Drop zero-year slices (e.g. a legacy part with no service in it).
+    slices = slices.filter((s) => s.years > 0);
+
+    // Totals
+    let pension = 0, lump = 0, givenUp = 0, autoLump = 0;
+    for (const s of slices) {
+      pension += s.takenAtLeave ? s.reduced : s.pension;
+      lump += s.lump; givenUp += s.givenUp; autoLump += s.autoLump || 0;
+    }
+    // 'Built up so far' fallback: only used when no past service is computed (joined this year).
+    let builtNote = null;
+    if (built > 0 && joinYear >= CY) {
+      pension += built;
+      builtNote = 'Includes £' + Math.round(built).toLocaleString('en-GB') + ' a year from your annual benefit statement.';
+    } else if (built > 0) {
+      builtNote = 'Your statement says £' + Math.round(built).toLocaleString('en-GB') + ' a year built up so far — the estimate below is worked out from your join year and pay instead, so it may differ. If your statement is recent, trust it.';
+    }
+    return { slices, pension, lump, givenUp, autoLump, builtNote, warnings };
+  }
+
+  function careSlice2015(label, years, g, leaveAge, spa, pay, opts) {
+    opts = opts || {};
+    const npa = g.npa2015 === 'spa' ? spa : g.npa2015;
+    const pension = years * pay / g.rate2015;
+    let reduced = pension, warn = null, factor = null;
+    const isEWPolice = g.care === 'police2015' && !g.scotland;
+    if (leaveAge >= 55 && leaveAge < npa && isEWPolice) {
+      factor = ER_2015_A[leaveAge];
+      reduced = pension * factor;
+    } else if (leaveAge >= 55 && leaveAge < npa && opts.earlyUnverified) {
+      warn = 'Shown before any early-retirement reduction — the reduced figure will be lower. Ask your administrator for the exact figure.';
+    }
+    const takenAtLeave = leaveAge >= npa || (leaveAge >= 55 && leaveAge < npa);
+    const lumpBase = takenAtLeave ? reduced : pension;
+    const lump = lump121(lumpBase);
+    return { id: 'care2015', label, years, pension, payableFrom: npa, takenAtLeave, reduced,
+      lump, givenUp: lump / 12, autoLump: 0, warn,
+      detail: 'CARE, 1/' + (Math.round(g.rate2015 * 10) / 10) + ' of pay a year' + (factor ? '; reduced by ' + Math.round((1 - factor) * 1000) / 10 + '% for taking it at ' + leaveAge + ' (GAD factors from 1 Aug 2026)' : '') + '.' };
+  }
+
+  function careLabel(group, g) {
+    return {
+      police: 'Police Pension Scheme 2015', policescot: 'Police Pension Scheme 2015 (Scotland)',
+      fire: 'Firefighters’ Pension Scheme 2015', firescot: 'Firefighters’ Pension Scheme 2015 (Scotland)',
+      firemod: 'Firefighters’ Pension Scheme 2015', lgps: 'LGPS — CARE from Apr 2014',
+      nhs: 'NHS Pension Scheme 2015', alpha: 'Civil Service — alpha',
+    }[group] || 'Pension Scheme 2015';
+  }
+
+  const main = build(mcCloudEligible ? 'legacy' : 'care');
+  let mccloud = null;
+  if (mcCloudEligible) {
+    const alt = build('care');
+    mccloud = {
+      legacy: { pension: main.pension, lump: main.lump, after: main.pension - main.givenUp },
+      care: { pension: alt.pension, lump: alt.lump, after: alt.pension - alt.givenUp },
+      better: main.pension >= alt.pension ? 'legacy' : 'care',
+    };
+    if (mccloud.better === 'care') {
+      // Headline uses the better option.
+      return finish(alt, mccloud);
+    }
+  }
+  return finish(main, mccloud);
+
+  function finish(res, mccloud) {
+    const after = res.pension - res.givenUp;
+    return {
+      group: g, errors: [], age, leaveAge, pay, built, spa, joinYear, rank, scs, csPlus,
+      leaveYear, totalService, legacy, mcCloudEligible, remedyYears,
+      slices: res.slices, pension: res.pension, monthly: res.pension / 12,
+      lump: res.lump, after, autoLump: res.autoLump, builtNote: res.builtNote,
+      mccloud, warnings: res.warnings,
+    };
+  }
+}
+
+function num(v, d) { const x = parseFloat(v); return isFinite(x) ? x : d; }
+function fmt(x) { return '£' + Math.round(x).toLocaleString('en-GB'); }
+
+if (typeof module !== 'undefined') module.exports = { calc, fmt, COMM_1987, COMM_1992, ER_2015_A, ER_2006_P, ER_2006_L, w1987Denom };
+window.T9Pension = { calc: calc, fmt: fmt };
+</script>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { scheme: 'police', age: '40', leave: '60', pay: '45000', built: '0', spa: '67' };
+    this.state = { scheme: 'police', age: '40', leave: '60', pay: '45000', built: '0', spa: '67', joinYear: '2026', rank: 'const', scs: 'no', csPlus: 'no' };
   }
   renderVals() {
     const S = [
-      { id: 'police', name: 'Police officers (England & Wales)', who: 'Police Pension Scheme 2015 – all ranks, Home Office forces and BTP.', rate: 55.3, npa: 60, early: 55, uniformed: true },
-      { id: 'policescot', name: 'Police officers (Scotland)', who: 'Police Pension Scheme 2015 (Scotland) – Police Scotland officers.', rate: 56.1, npa: 60, early: 55, uniformed: true },
-      { id: 'fire', name: 'Firefighters (England & Wales)', who: 'Firefighters\' Pension Scheme 2015 – wholetime and on-call firefighters.', rate: 59.7, npa: 60, early: 55, uniformed: true },
-      { id: 'firescot', name: 'Firefighters (Scotland)', who: 'Firefighters\' Pension Scheme 2015 (Scotland).', rate: 61.6, npa: 60, early: 55, uniformed: true },
+      { id: 'police', name: 'Police officers (England & Wales)', who: '1987, 2006 and 2015 schemes — your scheme depends on when you joined.', rate: 55.3, npa: 60, early: 55, uniformed: true },
+      { id: 'policescot', name: 'Police officers (Scotland)', who: '1987, 2006 and 2015 schemes (Scotland) — by when you joined.', rate: 56.1, npa: 60, early: 55, uniformed: true },
+      { id: 'fire', name: 'Firefighters (England & Wales)', who: '1992, 2006 and 2015 schemes — by when you joined.', rate: 59.7, npa: 60, early: 55, uniformed: true },
+      { id: 'firescot', name: 'Firefighters (Scotland)', who: '1992, 2006 and 2015 schemes (Scotland) — by when you joined.', rate: 61.6, npa: 60, early: 55, uniformed: true },
+      { id: 'firemod', name: 'Retained firefighters — Modified Scheme', who: 'Modified Scheme 2014 — retained firefighters with service 1 Jul 2000–5 Apr 2006.', rate: 59.7, npa: 60, early: 55, uniformed: true },
       { id: 'lgps', name: 'Police & fire staff (LGPS)', who: 'Local Government Pension Scheme – police staff, PCSOs, detention officers, fire control, most probation staff.', rate: 49, npa: 'spa' },
-      { id: 'nhs', name: 'NHS – ambulance, nurses, HCAs', who: 'NHS Pension Scheme 2015 – paramedics, ECAs, call handlers, nurses, healthcare assistants.', rate: 54, npa: 'spa' },
-      { id: 'alpha', name: 'Civil Service (alpha)', who: 'Prison officers (HMPPS & SPS), Border Force, Home Office, HM Coastguard.', rate: 100 / 2.32, npa: 'spa' }
+      { id: 'nhs', name: 'NHS – ambulance, nurses, HCAs', who: '1995, 2008 and 2015 sections — by when you joined.', rate: 54, npa: 'spa' },
+      { id: 'alpha', name: 'Civil Service (alpha)', who: 'classic, premium, nuvos and alpha — by when you joined.', rate: 100 / 2.32, npa: 'spa' }
     ];
     const st = this.state;
     const sc = S.find((x) => x.id === st.scheme) || S[0];
-    const n = (v, d) => { const x = parseFloat(v); return isFinite(x) && x >= 0 ? x : d; };
-    const age = n(st.age, 40), leave = Math.max(age, n(st.leave, 60)), pay = n(st.pay, 0), built = n(st.built, 0), spa = n(st.spa, 67);
-    const npa = sc.npa === 'spa' ? spa : sc.npa;
-    const years = Math.max(0, leave - age);
-    const pension = built + pay * years / sc.rate;
-    const f = (x) => '£' + Math.round(x).toLocaleString('en-GB');
-    const lump = pension * 60 / 14; // max commutation at £12 per £1 within the 25% tax-free limit
-    const left = pension - lump / 12;
-    const results = [
-      { label: 'Yearly pension', value: f(pension), note: 'Before tax, in today\'s money' },
-      { label: 'Monthly', value: f(pension / 12), note: 'Before tax' },
-      { label: 'Built up from now', value: f(pay * years / sc.rate), note: years + ' more year' + (years === 1 ? '' : 's') + ' at 1/' + (Math.round(sc.rate * 10) / 10) + ' of pay a year' },
-      { label: 'Or take a lump sum', value: f(lump), note: 'Roughly the most you can take tax-free, leaving ' + f(left) + ' a year' }
-    ];
-    let whenText;
-    if (leave >= npa) whenText = 'You can take the full amount from age ' + Math.round(leave) + ', when you plan to leave. Your scheme\'s normal pension age is ' + npa + '.';
-    else if (sc.uniformed && leave >= sc.early) whenText = 'Leaving at ' + Math.round(leave) + ' means you can take it straight away with a reduction for early payment, or wait until ' + npa + ' for the full amount.';
-    else if (sc.uniformed) whenText = 'Leaving before 55 means a deferred pension. It is normally paid from your State Pension age (' + spa + '), or earlier with a reduction.';
-    else whenText = 'Leaving at ' + Math.round(leave) + ' means a deferred pension, paid in full from your State Pension age (' + spa + '). You can usually take it earlier with a reduction.';
     const notes = {
-      police: 'Police 2015 scheme: 1/55.3 of pay each year, normal pension age 60, can retire from 55 with a reduction. Officers pay about 12–14% of pay in.',
-      policescot: 'Scottish police 2015 scheme: 1/56.1 of pay each year, normal pension age 60. Run by the Scottish Public Pensions Agency.',
-      fire: 'Firefighters 2015 scheme: 1/59.7 of pay each year, normal pension age 60, can retire from 55 with a reduction.',
-      firescot: 'Scottish firefighters 2015 scheme: 1/61.6 of pay each year, normal pension age 60.',
-      lgps: 'LGPS: 1/49 of pay each year, normal pension age is your State Pension age. Most police staff and fire control staff are in this scheme.',
-      nhs: 'NHS 2015 scheme: 1/54 of pay each year, normal pension age is your State Pension age.',
-      alpha: 'Civil Service alpha: 2.32% of pay each year, normal pension age is your State Pension age.'
+      police: 'Police schemes: 1987 (final salary, double accrual after 20 years), 2006 (1/70th, automatic lump sum 4× pension) and 2015 (1/55.3 of pay a year). Normal pension age 60 for 2015. Officers pay 12.88%–14.22% of pay from 1 Apr 2026.',
+      policescot: 'Scottish police schemes: 1987, 2006 and 2015 (1/56.1 of pay a year), normal pension age 60 for 2015. Officers pay a flat 13.7%. Run by the Scottish Public Pensions Agency.',
+      fire: 'Firefighters schemes: 1992 (final salary, double accrual after 20 years), 2006 (1/60th) and 2015 (1/59.7 of pay a year). Normal pension age 60 for 2015.',
+      firescot: 'Scottish firefighters schemes: 1992, 2006 and 2015 (1/61.6 of pay a year), normal pension age 60 for 2015.',
+      firemod: 'Modified Scheme: 1/45th a year for retained firefighters with service 1 Jul 2000–5 Apr 2006 who opted in under Matthews. Normal pension age 55. The lump sum for the Modified part uses fixed GAD factors — ask your administrator for the figure.',
+      lgps: 'LGPS: 1/80th a year to Mar 2008 (plus 3× lump sum), 1/60th Apr 2008–Mar 2014, then 1/49th CARE. Normal pension age is 65 for the final salary parts and your State Pension age for the CARE part.',
+      nhs: 'NHS schemes: 1995 (1/80th + 3× lump sum), 2008 (1/60th) and 2015 (1/54 of pay a year). Normal pension age is your State Pension age for 2015.',
+      alpha: 'Civil Service schemes: classic (1/80th + 3× lump sum), premium (1/60th), nuvos (2.3% CARE) and alpha (2.32% CARE). Normal pension age is your State Pension age for alpha.'
     };
+    const CY = new Date().getFullYear();
+    const res = window.T9Pension.calc({
+      group: st.scheme, age: st.age, leaveAge: st.leave, pay: st.pay, built: st.built,
+      spa: st.spa, joinYear: st.joinYear, rank: st.rank, scs: st.scs === 'yes', csPlus: st.csPlus === 'yes'
+    }, CY);
+    const f = window.T9Pension.fmt;
     const set = (k) => (e) => this.setState({ [k]: (e && e.target && e.target.value) || '' });
+    const joinYear = parseInt(st.joinYear, 10);
+    const showRank = (st.scheme === 'police' || st.scheme === 'policescot') && isFinite(joinYear) && joinYear <= 2005;
+    const showScs = st.scheme === 'nhs' && isFinite(joinYear) && joinYear <= 2007;
+    const showCsPlus = st.scheme === 'alpha' && isFinite(joinYear) && joinYear <= 2001;
+    if (res.errors && res.errors.length) {
+      return {
+        schemes: S.map((x) => ({ name: x.name, who: x.who, on: x.id === sc.id ? 'true' : 'false', pick: () => this.setState({ scheme: x.id }),
+          style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; ' + (x.id === sc.id ? 'background: #0B1B3F; color: #FFFFFF; border: 2px solid #0B1B3F' : 'background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE') })),
+        age: st.age, leave: st.leave, pay: st.pay, built: st.built, spa: st.spa,
+        joinYear: st.joinYear, rank: st.rank, scs: st.scs, csPlus: st.csPlus,
+        on_age: set('age'), on_leave: set('leave'), on_pay: set('pay'), on_built: set('built'), on_spa: set('spa'),
+        on_joinYear: set('joinYear'), on_rank: set('rank'), on_scs: set('scs'), on_csPlus: set('csPlus'),
+        rankWrapStyle: showRank ? 'display: flex;' : 'display: none;',
+        scsWrapStyle: showScs ? 'display: flex;' : 'display: none;',
+        csPlusWrapStyle: showCsPlus ? 'display: flex;' : 'display: none;',
+        results: [
+          { label: 'Yearly pension', value: '£0', note: 'Before tax, in today\'s money' },
+          { label: 'Monthly', value: '£0', note: 'Before tax' },
+          { label: 'Lump sum', value: '£0', note: 'Maximum tax-free lump sum' },
+          { label: 'Pension after lump sum', value: '£0', note: 'A year, if you take the maximum lump sum' }
+        ],
+        slices: [], warnings: [], builtNote: '', builtNoteStyle: 'display: none;',
+        mccloudStyle: 'display: none;', mccloudLegacy: '', mccloudCare: '',
+        warnStyle: 'display: none;',
+        whenText: res.errors.join(' '), schemeNote: notes[sc.id]
+      };
+    }
+    const results = [
+      { label: 'Yearly pension', value: f(res.pension), note: 'Before tax, in today\'s money' },
+      { label: 'Monthly', value: f(res.monthly), note: 'Before tax' },
+      { label: 'Lump sum', value: f(res.lump), note: 'Maximum tax-free lump sum' },
+      { label: 'Pension after lump sum', value: f(res.after), note: 'A year, if you take the maximum lump sum' }
+    ];
+    // When text: which parts are payable now, which are deferred, which are reduced.
+    const nowParts = res.slices.filter((s) => s.takenAtLeave);
+    const defParts = res.slices.filter((s) => !s.takenAtLeave);
+    const reducedParts = res.slices.filter((s) => s.takenAtLeave && s.reduced < s.pension - 0.5);
+    let whenText;
+    if (defParts.length === 0) {
+      whenText = 'You can take the full amount from age ' + Math.round(res.leaveAge) + ', when you plan to leave.';
+    } else {
+      const nowTotal = nowParts.reduce((a, s) => a + s.reduced, 0);
+      const defText = defParts.map((s) => 'the ' + s.label + ' part (' + f(s.pension) + ' a year) is deferred until age ' + s.payableFrom).join('; ');
+      whenText = f(nowTotal) + ' a year is payable from age ' + Math.round(res.leaveAge) + ' — ' + defText + '.';
+    }
+    if (reducedParts.length) {
+      const r = reducedParts[0];
+      whenText += ' The ' + r.label + ' part is reduced for taking it at ' + Math.round(res.leaveAge) + ' — it would be ' + f(r.pension) + ' a year at its normal pension age.';
+    }
+    const seenWarn = [];
+    for (const s of res.slices) if (s.warn && seenWarn.indexOf(s.warn) < 0) seenWarn.push(s.warn);
+    const mc = res.mccloud;
     return {
       schemes: S.map((x) => ({ name: x.name, who: x.who, on: x.id === sc.id ? 'true' : 'false', pick: () => this.setState({ scheme: x.id }),
         style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; ' + (x.id === sc.id ? 'background: #0B1B3F; color: #FFFFFF; border: 2px solid #0B1B3F' : 'background: #FFFFFF; color: #0B1B3F; border: 2px solid #C9D0DE') })),
       age: st.age, leave: st.leave, pay: st.pay, built: st.built, spa: st.spa,
+      joinYear: st.joinYear, rank: st.rank, scs: st.scs, csPlus: st.csPlus,
       on_age: set('age'), on_leave: set('leave'), on_pay: set('pay'), on_built: set('built'), on_spa: set('spa'),
-      results, whenText, schemeNote: notes[sc.id]
+      on_joinYear: set('joinYear'), on_rank: set('rank'), on_scs: set('scs'), on_csPlus: set('csPlus'),
+      rankWrapStyle: showRank ? 'display: flex;' : 'display: none;',
+      scsWrapStyle: showScs ? 'display: flex;' : 'display: none;',
+      csPlusWrapStyle: showCsPlus ? 'display: flex;' : 'display: none;',
+      results,
+      slices: res.slices.map((s) => ({
+        label: s.label,
+        years: String(s.years),
+        pension: f(s.takenAtLeave ? s.reduced : s.pension),
+        from: String(s.payableFrom) + (s.takenAtLeave ? '' : ' (deferred)'),
+        lump: f(s.lump),
+        detail: s.detail
+      })),
+      warnings: seenWarn.map((t) => ({ text: t })),
+      warnStyle: seenWarn.length ? 'display: block;' : 'display: none;',
+      builtNote: res.builtNote || '',
+      builtNoteStyle: res.builtNote ? 'display: block;' : 'display: none;',
+      mccloudStyle: mc ? 'display: block;' : 'display: none;',
+      mccloudLegacy: mc ? f(mc.legacy.pension) + ' a year, lump sum ' + f(mc.legacy.lump) : '',
+      mccloudCare: mc ? f(mc.care.pension) + ' a year, lump sum ' + f(mc.care.lump) : '',
+      whenText, schemeNote: notes[sc.id]
     };
   }
 }
