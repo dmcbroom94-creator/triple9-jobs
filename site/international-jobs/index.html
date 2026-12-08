@@ -46,22 +46,37 @@
   .hero .fine{margin-top:14px;font-size:13.5px;color:#8FA9D4}
   .hero .fine a{color:#6DB3FF;font-weight:700}
 
-  /* ── Sections ── */
-  section{padding:26px 0 4px;scroll-margin-top:76px}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:4px}
-  h2{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(30px,4.4vw,38px);line-height:.95;text-transform:uppercase;margin:0}
-  h2 .accent{color:var(--blue)}
-  .count{font-weight:800;font-size:14px;color:var(--muted);background:var(--surface2);border-radius:999px;padding:6px 12px}
-  .sec-intro{color:var(--muted);font-size:15.5px;margin:0 0 14px;max-width:820px}
+  /* ── Sections (collapsible — all closed by default, tap to expand) ── */
+  details.sec{margin-top:16px;scroll-margin-top:76px}
+  details.sec>summary{list-style:none;cursor:pointer;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;display:flex;align-items:center;gap:14px}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec[open ]>summary{margin-bottom:2px}
+  .sum-text{flex:1;min-width:0}
+  .sum-title{display:block;font-family:"Barlow Condensed";font-weight:800;font-size:clamp(24px,5.6vw,30px);line-height:1;text-transform:uppercase}
+  .sum-count{display:inline-block;vertical-align:middle;font-family:"Barlow";font-weight:800;font-size:13px;letter-spacing:.02em;color:#052A45;background:var(--gold);border-radius:999px;padding:4px 10px;margin-left:6px;text-transform:none}
+  .sum-sub{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:5px}
+  .chev{flex:none;width:13px;height:13px;border-right:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(45deg);transition:transform .2s;margin:0 4px}
+  details.sec[open ] .chev{transform:rotate(225deg)}
+  .sec-intro{color:var(--muted);font-size:15.5px;margin:14px 0;max-width:820px}
 
   /* ── Service cards ── */
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  @media(max-width:760px){
+    .hero{padding:20px 18px}
+    .hero p{font-size:16px}
+    details.sec>summary{padding:14px 16px}
+    .sec-intro{font-size:14.5px}
+    .card{padding:16px;gap:6px;border-radius:14px}
+    .card h3{font-size:22px}
+    .card .role{font-size:15px}
+    .card p{font-size:14.5px}
+    .card .detail{font-size:14px}
+    .card .elig{font-size:14px;padding:9px 11px}
+    .btn{width:100%;justify-content:center}
+    .note{padding:14px 16px}
+  }
   .card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--blue)}
-  .card.fire{border-top-color:#D61F2C}
-  .card.amb{border-top-color:var(--green)}
-  .card.med{border-top-color:#7C3AED}
-  .card.sec{border-top-color:var(--gold)}
   .card .country{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .card h3{font-family:"Barlow Condensed";font-weight:800;font-size:26px;line-height:1;text-transform:uppercase;margin:0}
   .card .role{font-size:16px;font-weight:700;color:var(--blue);margin:0}
@@ -105,8 +120,14 @@
   </div>
 
   <!-- ══════════ POLICE ══════════ -->
-  <section id="police">
-    <div class="sec-head"><h2>Police <span class="accent">&mdash; 7 open</span></h2><span class="count">Australia &middot; Gibraltar &middot; Canada &middot; New Zealand &middot; Cayman Islands</span></div>
+  <details id="police" class="sec">
+    <summary>
+      <span class="sum-text">
+        <span class="sum-title">Police <span class="sum-count">7 opportunities</span></span>
+        <span class="sum-sub">Australia &middot; Gibraltar &middot; Canada &middot; New Zealand &middot; Cayman Islands</span>
+      </span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
     <p class="sec-intro">Three Australian state forces will sponsor your visa. Gibraltar and the Caymans take British officers directly. Calgary takes experienced UK officers. New Zealand takes you through the full recruit course.</p>
     <div class="grid">
 
@@ -181,11 +202,17 @@
       </article>
 
     </div>
-  </section>
+  </details>
 
   <!-- ══════════ FIRE ══════════ -->
-  <section id="fire">
-    <div class="sec-head"><h2>Fire <span class="accent">&mdash; 1 open</span></h2><span class="count">New Zealand</span></div>
+  <details id="fire" class="sec">
+    <summary>
+      <span class="sum-text">
+        <span class="sum-title">Fire <span class="sum-count">1 opportunity</span></span>
+        <span class="sum-sub">New Zealand</span>
+      </span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
     <p class="sec-intro">Honest answer first: no Australian state fire service sponsors UK firefighters — they all need citizenship or permanent residency before you can apply. The open door for a serving UK firefighter is New Zealand&rsquo;s exchange programme.</p>
     <div class="grid">
 
@@ -205,11 +232,17 @@
       <b>Why only one fire service?</b>
       <p>Fire and Rescue NSW, DFES WA, Queensland Fire Department and Fire Rescue Victoria all require <b>Australian or New Zealand citizenship, or permanent residency</b> — none of them sponsor overseas firefighters. Fire and Emergency New Zealand career roles are the same: they do not sponsor overseas applicants and don&rsquo;t recognise prior learning. So if you want to fight fires abroad, the exchange above is the real route — or move first, then apply once you have residency.</p>
     </div>
-  </section>
+  </details>
 
   <!-- ══════════ AMBULANCE ══════════ -->
-  <section id="ambulance">
-    <div class="sec-head"><h2>Ambulance <span class="accent">&mdash; 4 open</span></h2><span class="count">Australia &middot; New Zealand</span></div>
+  <details id="ambulance" class="sec">
+    <summary>
+      <span class="sum-text">
+        <span class="sum-title">Ambulance <span class="sum-count">4 opportunities</span></span>
+        <span class="sum-sub">Australia &middot; New Zealand</span>
+      </span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
     <p class="sec-intro">Paramedics are in demand in Australia and New Zealand. One service will even take you without Australian working rights — the others need Ahpra registration and a visa sorted first.</p>
     <div class="grid">
 
@@ -249,7 +282,7 @@
         <p class="role">UK paramedic recruitment</p>
         <span class="status">Open &mdash; register interest</span>
         <div class="elig"><b>UK eligible:</b> actively recruiting UK paramedics — a dedicated UK page offering a relocation package and a pathway to NZ paramedic registration.</div>
-        <p class="detail">Register your interest through their UK recruitment page. Clinical roles need NZ citizenship, permanent residency or a work visa — the relocation and registration pathway is built for UK applicants.</p>
+        <p class="detail">Clinical roles need NZ citizenship, permanent residency or a work visa — the relocation and registration pathway is built for UK applicants.</p>
         <div class="cta"><a class="btn" href="https://pardot.stjohn.org.nz/recruitmentuk">See the St John NZ page &rarr;</a></div>
       </article>
 
@@ -264,12 +297,18 @@
       <b>Not listed &mdash; and why</b>
       <p><b>Ambulance Victoria</b> hires only Australian/NZ citizens or Australian permanent residents. <b>SA Ambulance Service</b> does not sponsor overseas workers. <b>Victoria Police</b> and <b>NSW Police</b> need citizenship or permanent residency. The <b>RCMP</b> needs Canadian citizenship or PR. The <b>AFP</b> needs Australian citizenship. <b>Dubai and Abu Dhabi Police</b> uniformed roles are for UAE nationals only. <b>Bermuda Police</b> recruits overseas officers but has no live vacancy right now — it&rsquo;s building a pool. Full reasons are in our research notes.</p>
     </div>
-  </section>
+  </details>
 
   <!-- ══════════ MEDICAL — NURSING ══════════ -->
-  <section id="medical">
-    <div class="sec-head"><h2>Medical &mdash; Nursing <span class="accent">&mdash; 5 open</span></h2><span class="count">Australia &middot; New Zealand &middot; Canada &middot; Ireland &middot; Qatar</span></div>
-    <p class="sec-intro">Nurses are on shortage lists almost everywhere on this page. The pattern is the same in every country: register with the local regulator first (AHPRA in Australia, the Nursing Council in New Zealand, BCCNM in British Columbia, NMBI in Ireland), then the employer can sponsor your visa. Start the registration before you need it — it takes weeks, not days.</p>
+  <details id="medical" class="sec">
+    <summary>
+      <span class="sum-text">
+        <span class="sum-title">Medical &mdash; Nursing <span class="sum-count">5 opportunities</span></span>
+        <span class="sum-sub">Australia &middot; New Zealand &middot; Canada &middot; Ireland &middot; Qatar</span>
+      </span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <p class="sec-intro">Nurses are on shortage lists almost everywhere on this page. The pattern is the same in every country: register with the local regulator first, then the employer can sponsor your visa. Start the registration before you need it — it takes weeks, not days.</p>
     <div class="grid">
 
       <article class="card med">
@@ -328,11 +367,17 @@
       <b>Registration first, job second</b>
       <p>Every country above needs you registered with its nursing regulator before you can work — <b>AHPRA</b> in Australia, the <b>Nursing Council of New Zealand</b>, the <b>BC College of Nurses &amp; Midwives</b> in British Columbia, <b>NMBI</b> in Ireland, and the <b>Department of Healthcare Professions</b> in Qatar. Registration and the visa are separate decisions by separate bodies: a job offer alone doesn&rsquo;t register you, and registration alone doesn&rsquo;t give you a visa. Start both early.</p>
     </div>
-  </section>
+  </details>
 
   <!-- ══════════ SECONDMENTS ══════════ -->
-  <section id="secondments">
-    <div class="sec-head"><h2>Secondments <span class="accent">&mdash; no public apply route</span></h2><span class="count">Temporary deployments, not permanent moves</span></div>
+  <details id="secondments" class="sec">
+    <summary>
+      <span class="sum-text">
+        <span class="sum-title">Secondments <span class="sum-count">3 routes</span></span>
+        <span class="sum-sub">Temporary deployments, not permanent moves</span>
+      </span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
     <p class="sec-intro">Want to work abroad without leaving your force? Secondments are temporary deployments — you go, you come back. There is no public page to apply through: every route below is force-nominated, so the way in is through your own force, not a vacancy board.</p>
     <div class="grid">
 
@@ -369,7 +414,7 @@
       <b>Read the official guidance</b>
       <p>The Police Advisory Board&rsquo;s <b>Guidance on Police Officer and Staff Secondments</b> covers overseas deployments, including Section 26 deployments and peacekeeping missions, plus tax, welfare and returning to force. <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/273565/Guidance_on_Police_Officer_and_Staff_Secondments.pdf">Read the guidance (PDF, GOV.UK)</a>.</p>
     </div>
-  </section>
+  </details>
 
 </main>
 
@@ -378,6 +423,27 @@
     International Jobs is part of Triple 9 Careers — <a href="https://triple9careers.co.uk/">triple9careers.co.uk</a>. More from Triple 9: <a href="https://triple9careers.co.uk/">police &amp; emergency services jobs</a> &middot; <a href="https://triple9careers.co.uk/exam-prep/">NPPF exam prep</a> &middot; <a href="https://triple9careers.co.uk/discount-codes/">discount codes</a> &middot; <a href="https://triple9careers.co.uk/deals/">Blue Light Deals</a> &middot; <a href="https://triple9careers.co.uk/faq/">FAQ</a>. Links on this page go directly to the services themselves — they are not affiliate links and we earn nothing from them. Information was checked on 7 December 2026 — requirements, intake dates and eligibility change, so always check the service&rsquo;s own page before you apply.
   </div>
 </footer>
+
+<script>
+// Progressive enhancement only: the sections work fully without JS.
+// This just opens a section when an on-page link (or a shared URL)
+// points at it, e.g. the "Medical — Nursing" link in the Ambulance notes.
+(function(){
+  function openHash(){
+    var h = location.hash; if(!h) return;
+    var d = document.querySelector(h);
+    if(d && d.tagName === 'DETAILS') d.open = true;
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var d = document.querySelector(a.getAttribute('href'));
+    if(d && d.tagName === 'DETAILS') d.open = true;
+  });
+})();
+</script>
 
 </body>
 </html>
