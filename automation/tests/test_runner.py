@@ -410,7 +410,8 @@ class AtomicTests(unittest.TestCase):
             return types.SimpleNamespace(run=modules[name.rsplit(".", 1)[-1]])
         with patch.object(Path, "is_file", return_value=True), patch.object(runner.importlib, "import_module", side_effect=fake_import):
             runner.collect_adapters(jobs)
-        self.assertEqual(received, {"tal": [tal_url], "nhs": [nhs_url], "btp": True, "moj": True})
+        self.assertEqual(received, {"tal": [tal_url, "https://bch.tal.net/vx/opp/123-other/en-GB"],
+                                    "nhs": [nhs_url], "btp": True, "moj": True})
 
     def test_optional_url_arguments_not_assumed_supported(self):
         calls = []

@@ -184,7 +184,7 @@ def source_scope(adapter, source_id):
         labels = {host, f"{adapter}:{host}", f"{adapter}/{host}", f"{adapter}-{host}"}
         if adapter == "tal":
             short = host.removesuffix(".tal.net")
-            labels |= {short, f"tal:{short}", f"tal/{short}", f"tal-{short}", f"oleeo:{short}"}
+            labels |= {short, f"tal:{short}", f"tal/{short}", f"tal-{short}", f"oleeo:{short}", f"{short}_oleeo"}
         if text in labels:
             return frozenset((host,))
     return frozenset()
@@ -522,11 +522,10 @@ def collect_adapters(base_jobs):
             url = job["url"]
             adapter, _, _ = canonical_url(url)
             parsed, host = safe_url(url)
-            # These collectors accept HTTPS only. TAL currently implements Avon
-            # only; its tenant validator will further filter unsupported paths.
+            # These collectors accept HTTPS only. TAL scans one tenant at a
+            # time; its tenant table decides which hosts are collected, and
+            # old URLs for other tenants are ignored by the collector.
             if parsed.scheme.lower() != "https" or adapter not in old_urls:
-                continue
-            if adapter == "tal" and host != "asp.tal.net":
                 continue
             if adapter == "nhs" and (parsed.path.endswith("/") or parsed.query):
                 # NHS's direct revalidator accepts no trailing slash. Drop a
@@ -550,6 +549,33 @@ def collect_adapters(base_jobs):
             run = getattr(module, "run", None)
             if not callable(run):
                 raise ValueError("missing run")
+            if name == "tal":
+                # TAL scans one tenant at a time. Pass the tenant table when
+                # the adapter declares it (the real collector does), and pass
+                # existing jobs only when the adapter declares that argument,
+                # following the same discipline as the generic path below:
+                # optional arguments are never assumed supported.
+                try:
+                    params = inspect.signature(run).parameters
+                except (TypeError, ValueError):
+                    params = {}
+
+                def _supports(key):
+                    parameter = params.get(key)
+                    if parameter is not None and parameter.kind in (
+                            inspect.Parameter.POSITIONAL_OR_KEYWORD,
+                            inspect.Parameter.KEYWORD_ONLY):
+                        return True
+                    return any(p.kind == inspect.Parameter.VAR_KEYWORD
+                               for p in params.values())
+
+                kwargs = {}
+                if _supports("existing_jobs"):
+                    kwargs["existing_jobs"] = old_urls["tal"]
+                if _supports("tenants") and hasattr(module, "TENANTS"):
+                    kwargs["tenants"] = list(module.TENANTS)
+                result[name] = run(**kwargs)
+                continue
             keyword = {"tal": "existing_jobs", "nhs": "existing_urls"}.get(name)
             if keyword:
                 try:

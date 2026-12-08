@@ -73,7 +73,7 @@ class TalTests(unittest.TestCase):
         self.assertEqual(job['pay'], '£32,256 - £52,014')
         self.assertEqual(job['closes'], 'Closes 31 Dec 2099')
         self.assertEqual((job['cat'], job['ptype'], job['sourceJobId']), ('police', 'officer', '111'))
-        self.assertEqual(job['region'], 'uk')
+        self.assertEqual(job['region'], 'sw')  # staged: collector now emits the tenant region, matching the curated feed
         self.assertTrue(job['lastCheckedAt'].endswith('Z'))
         self.assertFalse({'ranks', 'hours', 'pmin', 'pmax'} & set(job))
         self.assertEqual(r['closed_urls'], [])
@@ -147,6 +147,30 @@ class TalTests(unittest.TestCase):
         r, _ = scan(f, [OLD, OLD, 'https://evil.invalid/opp/999'])
         self.assertTrue(r['sources'][0]['success'], r)
         self.assertEqual(r['closed_urls'], [OLD])
+
+    def test_oleeo_closed_wording_marks_closed(self):
+        # Regression 8 Dec 2026: Oleeo's real closed pages say "This vacancy
+        # has now closed to new applicants, ..." and "This vacancy is closed
+        # to applications." -- the old patterns missed both, so re-checking a
+        # closed legacy advert failed the whole Avon scan.
+        for wording in ('<html><div id="vac_desc"><h1>Police Constable Transferee</h1><p>This vacancy has now closed to new applicants, if you like to be kept informed of other opportunities we have then why not register for our Talent Banks:</p><p>This vacancy is closed to applications.</p></div></html>',
+                        '<html><div id="vac_desc"><h1>Police Constable Transferee</h1><p>This vacancy is closed to applications.</p></div></html>'):
+            f = fixtures(); f[OLD] = wording
+            r, _ = scan(f, [OLD])
+            self.assertTrue(r['sources'][0]['success'], r)
+            self.assertEqual(r['closed_urls'], [OLD])
+
+    def test_excluded_title_without_apply_control_marks_closed(self):
+        # Regression 8 Dec 2026 (Staffordshire): legacy entries 2896 Special
+        # Constable and 2977 On-Call Firefighter expression of interest have
+        # no Apply control. Re-checking them raised "no explicit open
+        # application control" and failed the whole tenant; they must leave
+        # the feed as closed instead.
+        for title in ('Special Constable', 'On-Call Firefighter - Expression of Interest'):
+            f = fixtures(); f[OLD] = detail(title=title, apply=False)
+            r, _ = scan(f, [OLD])
+            self.assertTrue(r['sources'][0]['success'], r)
+            self.assertEqual(r['closed_urls'], [OLD])
 
     def test_timeout_or_404_never_closes(self):
         for failure in (Response('not found', 404), Response('forbidden', 403), TimeoutError('timeout')):
