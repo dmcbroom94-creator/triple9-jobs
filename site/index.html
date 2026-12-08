@@ -100,7 +100,7 @@ details>summary{list-style-position:inside!important}
 #paths .t9-path:nth-child(6){border-top-color:#0B1B3F!important}#paths .t9-path:nth-child(6)>span:nth-child(1){background:#0B1B3F!important}
 #paths .t9-path:nth-child(7){border-top-color:#D9AE39!important;grid-column:1/-1!important}#paths .t9-path:nth-child(7)>span:nth-child(1){background:#D9AE39!important}
 @media (max-width:900px){#paths .t9-paths-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media (max-width:600px){#paths .t9-paths-grid{grid-template-columns:1fr!important;gap:16px!important}#paths{padding:44px 16px!important}#paths .t9-path{padding:20px!important}#paths .t9-path>span:nth-child(2){font-size:24px!important}}
+@media (max-width:600px){#paths .t9-paths-grid{grid-template-columns:1fr!important;gap:14px!important}#paths{padding:44px 16px!important}#paths .t9-path{padding:16px!important;gap:8px!important}#paths .t9-path>span:nth-child(1){width:44px!important;height:44px!important}#paths .t9-path>span:nth-child(2){font-size:22px!important}#paths .t9-path>span:nth-child(3){font-size:14px!important}#paths .t9-path>span:nth-child(5){min-height:44px!important}.t9-hero{padding:28px 16px 48px!important}.t9-hero h1{font-size:34px!important}.t9-hero p{font-size:17px!important}}
 /* Mobile menu tiles — bold colour-blocked tiles (redesigned 3 Dec 2026, Dan: make them stand out). Full-bleed saturated colour per tile, big white icon in a glass circle, bold white Barlow Condensed label. No more pale pastels. */
 header nav[aria-label="Mobile"]{background:#E9EDF4!important;padding:16px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;border-top:1px solid #D5DBE8!important}
 header nav[aria-label="Mobile"] a{flex-direction:column!important;gap:12px!important;min-height:136px!important;padding:22px 12px 18px!important;background:#1450D2!important;border:0!important;border-radius:16px!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 10px 22px rgba(11,27,63,.22)!important;color:#FFFFFF!important;font-family:'Barlow Condensed',Inter,sans-serif!important;font-size:21px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.02em!important;line-height:1.1!important;box-sizing:border-box!important}
@@ -162,6 +162,7 @@ header nav[aria-label="Mobile"] a:nth-child(19)::before{background-image:url("da
 .blnav a:hover{background:rgba(255,255,255,0.1)}
 .blcta{display:none !important}@media (max-width: 700px){.blnav,.blcta{display:none !important}.blmenu{display:inline-flex !important}}
 @media (max-width: 900px){.bltabs{flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto;padding-bottom:6px}.bltabs button{flex:0 0 auto}}
+@media (max-width:600px){.bltabs{flex-wrap:wrap!important;overflow-x:visible!important;justify-content:center!important;padding-bottom:0}.bltabs button{min-height:40px!important;padding:0 12px!important;font-size:13px!important}}
 /* Homepage Spotlight noticeboard */
 .t9-spotlight{box-sizing:border-box;background:#07152F;color:#FFFFFF;padding:56px 24px 60px;overflow:hidden}
 .t9-spotlight-wrap{max-width:1120px;margin:0 auto}
@@ -247,14 +248,6 @@ section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 
 </header>
 
-<a href="exam-prep/" class="t9-strip" style="display: block; background: #FFD23F; color: #0B1B3F; text-decoration: none; padding: 12px 24px">
-<span style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; text-align: center; font-size: 15px; line-height: 1.4">
-<strong>NEW: NPPF Exam Prep app</strong>
-<span>878 practice questions for the Sergeant, Inspector &amp; NIE exams &mdash; try 5 free.</span>
-<span style="padding: 6px 12px; background: #0B1B3F; color: #FFFFFF; border-radius: 6px; font-weight: 800; white-space: nowrap">Open the app &rarr;</span>
-</span>
-</a>
-
 <section class="t9-hero" style="background: radial-gradient(ellipse at 15% 0%, rgba(0,120,255,0.35), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(0,120,255,0.28), transparent 50%), #020F26; color: #FFFFFF; padding: 40px 24px 72px; position: relative; overflow: hidden">
 <svg aria-hidden="true" viewBox="0 0 800 280" style="position: absolute; right: -60px; bottom: 0; width: min(920px, 78%); height: auto; opacity: 0.13; pointer-events: none">
 <defs><pattern id="blcChq" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#0B1B3F"></rect><rect x="20" y="12" width="20" height="12" fill="#0B1B3F"></rect></pattern></defs>
@@ -280,7 +273,7 @@ section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 <div class="t9-logo" style="margin: 0; width: 100%; max-width: 860px"><img fetchpriority="high" src="assets/triple9-logo.jpg" alt="Triple 9 Careers – Connect, Progress, Transition" width="1600" height="533" style="display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(0,153,254,0.35), 0 28px 70px rgba(0,0,0,0.5)"></div>
 <span class="t9-in t9-d2" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 6px; background: #1A2C5A; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em"><span style="width: 10px; height: 10px; border-radius: 50%; background: #0099FE; animation: blpulse 1.6s infinite"></span>Jobs feed updated 17 Nov 2026</span>
 <h1 class="t9-in t9-d3" style="margin: 0; font-family: 'Barlow Condensed', Inter, sans-serif; text-transform: uppercase; font-size: clamp(40px, 6vw, 76px); line-height: 0.95; font-weight: 800; max-width: 1000px">Your next shift <span style="color: #0099FE">starts here.</span><span style="display: block; margin-top: 10px; font-family: Inter, sans-serif; text-transform: none; font-size: clamp(17px, 2.2vw, 22px); line-height: 1.35; font-weight: 700; color: #D5DBE8">The one-stop careers hub for the emergency services</span></h1>
-<p class="t9-in t9-d4" style="margin: 0; font-size: 20px; line-height: 1.5; color: #D5DBE8; max-width: 640px">Your UK emergency services careers hub: jobs, transfers, promotion advice, a pension calculator and support for life after the job. Find resources for police, ambulance, nursing, fire, control room, prison and border staff.</p>
+<p class="t9-in t9-d4" style="margin: 0; font-size: 20px; line-height: 1.5; color: #D5DBE8; max-width: 640px">Jobs, transfers, promotion advice, a pension calculator and support for life after the job.</p>
 <form class="t9-in t9-d5" role="search" style="display: flex; flex-wrap: wrap; gap: 0; background: #FFFFFF; border-radius: 10px; overflow: hidden; width: 100%; max-width: 900px; border: 4px solid #0099FE; text-align: left">
 <label style="flex: 2 1 260px; display: flex; flex-direction: column; gap: 2px; padding: 12px 18px; color: #3B4458; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">What job?
 <input type="search" name="q" aria-label="What job?" placeholder="Detective transferee, investigator…" style="border: 0; outline: none; font-size: 18px; color: #0B1B3F; font-family: Inter, sans-serif; padding: 4px 0">
@@ -291,38 +284,11 @@ section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 <button type="submit" style="flex: 1 0 180px; min-height: 68px; padding: 0 28px; background: #1450D2; color: #FFFFFF; border: 0; font-size: 18px; font-weight: 800; font-family: Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer">Search jobs</button>
 </form>
 <a href="#feed" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Browse jobs &darr;</a>
-<a href="exam-prep/" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; background: #0099FE; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Exam Prep App &mdash; 1,000+ Practice Questions, 5 Free &rarr;</a>
 <a href="/career-change-guides/" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; background: #FFFFFF; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Career Change Guides &mdash; Life after the service &rarr;</a>
 </div>
 </section>
 
-<section style="background: #052A45; padding: 36px 24px; border-top: 4px solid #38BDF8">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; color: #FFFFFF">
-<span style="padding: 6px 14px; border-radius: 999px; background: #38BDF8; color: #052A45; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">Live now &mdash; Blue Light Deals</span>
-<h2 style="margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800">Real deals, price-checked twice a day</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9DBF7; max-width: 720px">Hand-picked bargains for blue-light &amp; shift workers &mdash; tech, home, kitchen and everyday essentials. New drops at 10:00 and 19:00, every day. No card, no sign-up.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
-<a href="deals/" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">See today&rsquo;s deals &rarr;</a>
-<a href="https://t.me/BlueLightDealsUK" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #229ED9; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Join on Telegram for daily alerts</a>
-</div>
-</div>
-</section>
 
-<section style="background: #0B1B3F; padding: 36px 24px; border-top: 4px solid #FFD23F">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; color: #FFFFFF">
-<span style="padding: 6px 14px; border-radius: 999px; background: #FFD23F; color: #0B1B3F; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">New &mdash; NPPF Exam Prep app</span>
-<h2 style="margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800">Practise the promotion exams like the real thing</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D5DBE8; max-width: 720px">878 practice questions for the <strong style="color: #FFFFFF">Sergeant</strong>, <strong style="color: #FFFFFF">Inspector</strong> and <strong style="color: #FFFFFF">NIE</strong> exams &mdash; timed mocks in the real exam format, topic quizzes with explanations, and a spaced-repetition review queue. Try 5 questions free, then unlock the full app.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
-<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">Sergeant &middot; 16&ndash;18 Mar 2027 &middot; <span data-cd="2027-03-16" style="color: #7CC8FF">106 days to go</span></span>
-<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">Inspector &middot; 11&ndash;13 May 2027 &middot; <span data-cd="2027-05-11" style="color: #7CC8FF">162 days to go</span></span>
-<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">NIE &middot; Tue 2 Mar 2027 &middot; <span data-cd="2027-03-02" style="color: #7CC8FF">92 days to go</span></span>
-</div>
-<p style="margin: 0; font-size: 16px; color: #FFFFFF"><strong>3 months &pound;19.99</strong> &middot; <strong>6 months &pound;27.99</strong> &middot; <strong>12 months &pound;39.99</strong> &mdash; one-time payment, no subscription</p>
-<a href="exam-prep/" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Open the Exam Prep app &rarr;</a>
-</div>
-</section>
-<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('[data-cd]').forEach(function(el){var d=new Date(el.getAttribute('data-cd')+'T00:00:00');var n=Math.round((d-t)/86400000);if(n>0){el.textContent=n+' day'+(n===1?'':'s')+' to go';}else if(n===0){el.textContent='Today!';}else{el.textContent='Exam over';}});})();</script>
 
 <div class="t9-band" aria-hidden="true" style="overflow: hidden">
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #FFFFFF 0 24px, #000000 24px 48px)"></div>
@@ -762,6 +728,34 @@ section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 </div>
 </section>
 
+<section style="background: #052A45; padding: 36px 24px; border-top: 4px solid #38BDF8">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; color: #FFFFFF">
+<span style="padding: 6px 14px; border-radius: 999px; background: #38BDF8; color: #052A45; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">Live now &mdash; Blue Light Deals</span>
+<h2 style="margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800">Real deals, price-checked twice a day</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9DBF7; max-width: 720px">Hand-picked bargains for blue-light &amp; shift workers &mdash; tech, home, kitchen and everyday essentials. New drops at 10:00 and 19:00, every day. No card, no sign-up.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<a href="deals/" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">See today&rsquo;s deals &rarr;</a>
+<a href="https://t.me/BlueLightDealsUK" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #229ED9; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Join on Telegram for daily alerts</a>
+</div>
+</div>
+</section>
+
+<section style="background: #0B1B3F; padding: 36px 24px; border-top: 4px solid #FFD23F">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; color: #FFFFFF">
+<span style="padding: 6px 14px; border-radius: 999px; background: #FFD23F; color: #0B1B3F; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">New &mdash; NPPF Exam Prep app</span>
+<h2 style="margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800">Practise the promotion exams like the real thing</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D5DBE8; max-width: 720px">878 practice questions for the <strong style="color: #FFFFFF">Sergeant</strong>, <strong style="color: #FFFFFF">Inspector</strong> and <strong style="color: #FFFFFF">NIE</strong> exams &mdash; timed mocks in the real exam format, topic quizzes with explanations, and a spaced-repetition review queue. Try 5 questions free, then unlock the full app.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">Sergeant &middot; 16&ndash;18 Mar 2027 &middot; <span data-cd="2027-03-16" style="color: #7CC8FF">106 days to go</span></span>
+<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">Inspector &middot; 11&ndash;13 May 2027 &middot; <span data-cd="2027-05-11" style="color: #7CC8FF">162 days to go</span></span>
+<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">NIE &middot; Tue 2 Mar 2027 &middot; <span data-cd="2027-03-02" style="color: #7CC8FF">92 days to go</span></span>
+</div>
+<p style="margin: 0; font-size: 16px; color: #FFFFFF"><strong>3 months &pound;19.99</strong> &middot; <strong>6 months &pound;27.99</strong> &middot; <strong>12 months &pound;39.99</strong> &mdash; one-time payment, no subscription</p>
+<a href="exam-prep/" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Open the Exam Prep app &rarr;</a>
+</div>
+</section>
+<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('[data-cd]').forEach(function(el){var d=new Date(el.getAttribute('data-cd')+'T00:00:00');var n=Math.round((d-t)/86400000);if(n>0){el.textContent=n+' day'+(n===1?'':'s')+' to go';}else if(n===0){el.textContent='Today!';}else{el.textContent='Exam over';}});})();</script>
+
 <section id="community" style="background: radial-gradient(ellipse at 90% 0%, rgba(0,153,254,0.35), transparent 55%), #0B1B3F; color: #FFFFFF; padding: 36px 24px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px">
 <div style="flex: 999 1 460px; display: flex; flex-direction: column; gap: 8px">
@@ -990,14 +984,6 @@ section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 </sc-if>
 </header>
 
-<a href="exam-prep/" class="t9-strip" style="display: block; background: #FFD23F; color: #0B1B3F; text-decoration: none; padding: 12px 24px">
-<span style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; text-align: center; font-size: 15px; line-height: 1.4">
-<strong>NEW: NPPF Exam Prep app</strong>
-<span>878 practice questions for the Sergeant, Inspector &amp; NIE exams &mdash; try 5 free.</span>
-<span style="padding: 6px 12px; background: #0B1B3F; color: #FFFFFF; border-radius: 6px; font-weight: 800; white-space: nowrap">Open the app &rarr;</span>
-</span>
-</a>
-
 <section class="t9-hero" style="background: radial-gradient(ellipse at 15% 0%, rgba(0,120,255,0.35), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(0,120,255,0.28), transparent 50%), #020F26; color: #FFFFFF; padding: 40px 24px 72px; position: relative; overflow: hidden">
 <svg aria-hidden="true" viewBox="0 0 800 280" style="position: absolute; right: -60px; bottom: 0; width: min(920px, 78%); height: auto; opacity: 0.13; pointer-events: none">
 <defs><pattern id="blcChq" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#0B1B3F"></rect><rect x="20" y="12" width="20" height="12" fill="#0B1B3F"></rect></pattern></defs>
@@ -1023,7 +1009,7 @@ section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 <div class="t9-logo" style="margin: 0; width: 100%; max-width: 860px"><img fetchpriority="high" src="assets/triple9-logo.jpg" alt="Triple 9 Careers – Connect, Progress, Transition" width="1600" height="533" style="display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(0,153,254,0.35), 0 28px 70px rgba(0,0,0,0.5)"></div>
 <span class="t9-in t9-d2" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 6px; background: #1A2C5A; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em"><span style="width: 10px; height: 10px; border-radius: 50%; background: #0099FE; animation: blpulse 1.6s infinite"></span>{{feedDateLabel}}</span>
 <h1 class="t9-in t9-d3" style="margin: 0; font-family: 'Barlow Condensed', Inter, sans-serif; text-transform: uppercase; font-size: clamp(40px, 6vw, 76px); line-height: 0.95; font-weight: 800; max-width: 1000px">Your next shift <span style="color: #0099FE">starts here.</span><span style="display: block; margin-top: 10px; font-family: Inter, sans-serif; text-transform: none; font-size: clamp(17px, 2.2vw, 22px); line-height: 1.35; font-weight: 700; color: #D5DBE8">The one-stop careers hub for the emergency services</span></h1>
-<p class="t9-in t9-d4" style="margin: 0; font-size: 20px; line-height: 1.5; color: #D5DBE8; max-width: 640px">Your UK emergency services careers hub: jobs, transfers, promotion advice, a pension calculator and support for life after the job. Find resources for police, ambulance, nursing, fire, control room, prison and border staff.</p>
+<p class="t9-in t9-d4" style="margin: 0; font-size: 20px; line-height: 1.5; color: #D5DBE8; max-width: 640px">Jobs, transfers, promotion advice, a pension calculator and support for life after the job.</p>
 <form class="t9-in t9-d5" onSubmit="{{doSearch}}" role="search" style="display: flex; flex-wrap: wrap; gap: 0; background: #FFFFFF; border-radius: 10px; overflow: hidden; width: 100%; max-width: 900px; border: 4px solid #0099FE; text-align: left">
 <label style="flex: 2 1 260px; display: flex; flex-direction: column; gap: 2px; padding: 12px 18px; color: #3B4458; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">What job?
 <input type="search" name="q" aria-label="What job?" onInput="{{typeQ}}" placeholder="Detective transferee, investigator…" style="border: 0; outline: none; font-size: 18px; color: #0B1B3F; font-family: Inter, sans-serif; padding: 4px 0"></input>
@@ -1034,38 +1020,11 @@ section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 <button type="submit" style="flex: 1 0 180px; min-height: 68px; padding: 0 28px; background: #1450D2; color: #FFFFFF; border: 0; font-size: 18px; font-weight: 800; font-family: Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer">Search jobs</button>
 </form>
 <a href="#feed" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Browse jobs &darr;</a>
-<a href="exam-prep/" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; background: #0099FE; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Exam Prep App &mdash; 1,000+ Practice Questions, 5 Free &rarr;</a>
 <a href="/career-change-guides/" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; background: #FFFFFF; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Career Change Guides &mdash; Life after the service &rarr;</a>
 </div>
 </section>
 
-<section style="background: #052A45; padding: 36px 24px; border-top: 4px solid #38BDF8">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; color: #FFFFFF">
-<span style="padding: 6px 14px; border-radius: 999px; background: #38BDF8; color: #052A45; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">Live now &mdash; Blue Light Deals</span>
-<h2 style="margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800">Real deals, price-checked twice a day</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9DBF7; max-width: 720px">Hand-picked bargains for blue-light &amp; shift workers &mdash; tech, home, kitchen and everyday essentials. New drops at 10:00 and 19:00, every day. No card, no sign-up.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
-<a href="deals/" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">See today&rsquo;s deals &rarr;</a>
-<a href="https://t.me/BlueLightDealsUK" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #229ED9; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Join on Telegram for daily alerts</a>
-</div>
-</div>
-</section>
 
-<section style="background: #0B1B3F; padding: 36px 24px; border-top: 4px solid #FFD23F">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; color: #FFFFFF">
-<span style="padding: 6px 14px; border-radius: 999px; background: #FFD23F; color: #0B1B3F; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">New &mdash; NPPF Exam Prep app</span>
-<h2 style="margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800">Practise the promotion exams like the real thing</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D5DBE8; max-width: 720px">878 practice questions for the <strong style="color: #FFFFFF">Sergeant</strong>, <strong style="color: #FFFFFF">Inspector</strong> and <strong style="color: #FFFFFF">NIE</strong> exams &mdash; timed mocks in the real exam format, topic quizzes with explanations, and a spaced-repetition review queue. Try 5 questions free, then unlock the full app.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
-<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">Sergeant &middot; 16&ndash;18 Mar 2027 &middot; <span data-cd="2027-03-16" style="color: #7CC8FF">106 days to go</span></span>
-<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">Inspector &middot; 11&ndash;13 May 2027 &middot; <span data-cd="2027-05-11" style="color: #7CC8FF">162 days to go</span></span>
-<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">NIE &middot; Tue 2 Mar 2027 &middot; <span data-cd="2027-03-02" style="color: #7CC8FF">92 days to go</span></span>
-</div>
-<p style="margin: 0; font-size: 16px; color: #FFFFFF"><strong>3 months &pound;19.99</strong> &middot; <strong>6 months &pound;27.99</strong> &middot; <strong>12 months &pound;39.99</strong> &mdash; one-time payment, no subscription</p>
-<a href="exam-prep/" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Open the Exam Prep app &rarr;</a>
-</div>
-</section>
-<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('[data-cd]').forEach(function(el){var d=new Date(el.getAttribute('data-cd')+'T00:00:00');var n=Math.round((d-t)/86400000);if(n>0){el.textContent=n+' day'+(n===1?'':'s')+' to go';}else if(n===0){el.textContent='Today!';}else{el.textContent='Exam over';}});})();</script>
 
 <div class="t9-band" aria-hidden="true" style="overflow: hidden">
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #FFFFFF 0 24px, #000000 24px 48px)"></div>
@@ -1360,6 +1319,34 @@ section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 <p style="margin: 0; font-size: 13px; color: #4A5368; text-align: center">Selected listings are manually checked and hidden after their review date, but are not automatically refreshed. Vacancies can close or change early; check the official advert.</p>
 </div>
 </section>
+
+<section style="background: #052A45; padding: 36px 24px; border-top: 4px solid #38BDF8">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; color: #FFFFFF">
+<span style="padding: 6px 14px; border-radius: 999px; background: #38BDF8; color: #052A45; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">Live now &mdash; Blue Light Deals</span>
+<h2 style="margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800">Real deals, price-checked twice a day</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9DBF7; max-width: 720px">Hand-picked bargains for blue-light &amp; shift workers &mdash; tech, home, kitchen and everyday essentials. New drops at 10:00 and 19:00, every day. No card, no sign-up.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<a href="deals/" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">See today&rsquo;s deals &rarr;</a>
+<a href="https://t.me/BlueLightDealsUK" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #229ED9; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Join on Telegram for daily alerts</a>
+</div>
+</div>
+</section>
+
+<section style="background: #0B1B3F; padding: 36px 24px; border-top: 4px solid #FFD23F">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; color: #FFFFFF">
+<span style="padding: 6px 14px; border-radius: 999px; background: #FFD23F; color: #0B1B3F; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em">New &mdash; NPPF Exam Prep app</span>
+<h2 style="margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800">Practise the promotion exams like the real thing</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D5DBE8; max-width: 720px">878 practice questions for the <strong style="color: #FFFFFF">Sergeant</strong>, <strong style="color: #FFFFFF">Inspector</strong> and <strong style="color: #FFFFFF">NIE</strong> exams &mdash; timed mocks in the real exam format, topic quizzes with explanations, and a spaced-repetition review queue. Try 5 questions free, then unlock the full app.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">Sergeant &middot; 16&ndash;18 Mar 2027 &middot; <span data-cd="2027-03-16" style="color: #7CC8FF">106 days to go</span></span>
+<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">Inspector &middot; 11&ndash;13 May 2027 &middot; <span data-cd="2027-05-11" style="color: #7CC8FF">162 days to go</span></span>
+<span style="padding: 10px 16px; border: 1.5px solid #0099FE; border-radius: 10px; background: #16295A; font-size: 15px; font-weight: 700">NIE &middot; Tue 2 Mar 2027 &middot; <span data-cd="2027-03-02" style="color: #7CC8FF">92 days to go</span></span>
+</div>
+<p style="margin: 0; font-size: 16px; color: #FFFFFF"><strong>3 months &pound;19.99</strong> &middot; <strong>6 months &pound;27.99</strong> &middot; <strong>12 months &pound;39.99</strong> &mdash; one-time payment, no subscription</p>
+<a href="exam-prep/" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 30px; background: #FFD23F; color: #0B1B3F; border-radius: 8px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px">Open the Exam Prep app &rarr;</a>
+</div>
+</section>
+<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('[data-cd]').forEach(function(el){var d=new Date(el.getAttribute('data-cd')+'T00:00:00');var n=Math.round((d-t)/86400000);if(n>0){el.textContent=n+' day'+(n===1?'':'s')+' to go';}else if(n===0){el.textContent='Today!';}else{el.textContent='Exam over';}});})();</script>
 
 <section id="community" style="background: radial-gradient(ellipse at 90% 0%, rgba(0,153,254,0.35), transparent 55%), #0B1B3F; color: #FFFFFF; padding: 36px 24px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px">
