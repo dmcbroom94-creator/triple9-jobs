@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 2026",
+  "updated": "08 Dec 2026",
   "jobs": [
     {
       "cat": "police",
@@ -21,7 +21,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/Police-Officer-Inner-London-No-Degree-Required/1871",
       "source": "btp",
       "sourceJobId": "1871",
-      "lastCheckedAt": "2026-12-07T10:49:36.401380Z"
+      "lastCheckedAt": "2026-12-08T02:30:32.402916Z"
     },
     {
       "cat": "police",
@@ -429,20 +429,6 @@
       "pay": "Volunteer – unpaid (expenses may be paid)",
       "closes": "Closes 31 Dec 2030",
       "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/8320-Unit-Cadet-Leader/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "wal"
-      ],
-      "region": "wal",
-      "title": "Exchequer Services and Financial Systems Manager",
-      "org": "Dyfed-Powys Police",
-      "place": "Dyfed-Powys",
-      "pay": "See advert",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-3/wid-1/candidate/so/pm/6/pl/17/opp/10151-Exchequer-Services-and-Financial-Systems-Manager/en-GB"
     },
     {
       "cat": "police",
@@ -1580,22 +1566,6 @@
     {
       "cat": "civilian",
       "areas": [
-        "operations",
-        "safety"
-      ],
-      "region": "nw",
-      "pmin": 32247,
-      "pmax": 34501,
-      "title": "Workplace Operations Officer (Manchester Government Hub)",
-      "org": "HM Revenue & Customs",
-      "place": "Manchester",
-      "pay": "£32,247 – £34,501",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://careers.hmrc.gov.uk/jobs/workplace-operations-officer-united-kingdom"
-    },
-    {
-      "cat": "civilian",
-      "areas": [
         "finance"
       ],
       "region": "ne",
@@ -1631,7 +1601,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Bournemouth/1706",
       "source": "btp",
       "sourceJobId": "1706",
-      "lastCheckedAt": "2026-12-07T10:50:26.345145Z"
+      "lastCheckedAt": "2026-12-08T02:31:22.776470Z"
     },
     {
       "cat": "police",
@@ -1656,7 +1626,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Control-Room/1908",
       "source": "btp",
       "sourceJobId": "1908",
-      "lastCheckedAt": "2026-12-07T10:49:17.048063Z"
+      "lastCheckedAt": "2026-12-08T02:30:14.290548Z"
     },
     {
       "cat": "police",
@@ -1681,7 +1651,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Manchester-Piccadilly/1913",
       "source": "btp",
       "sourceJobId": "1913",
-      "lastCheckedAt": "2026-12-07T10:49:06.530592Z"
+      "lastCheckedAt": "2026-12-08T02:30:02.452757Z"
     },
     {
       "cat": "police",
@@ -1722,7 +1692,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1872",
-      "lastCheckedAt": "2026-12-07T10:49:26.409181Z"
+      "lastCheckedAt": "2026-12-08T02:30:22.722157Z"
     },
     {
       "cat": "police",
@@ -1747,7 +1717,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1934",
-      "lastCheckedAt": "2026-12-07T10:48:36.629723Z"
+      "lastCheckedAt": "2026-12-08T02:29:32.192814Z"
     },
     {
       "cat": "police",
@@ -1772,7 +1742,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1933",
-      "lastCheckedAt": "2026-12-07T10:48:47.161907Z"
+      "lastCheckedAt": "2026-12-08T02:29:42.131468Z"
     },
     {
       "cat": "police",
@@ -1879,7 +1849,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "793",
-      "lastCheckedAt": "2026-12-07T10:50:56.634691Z"
+      "lastCheckedAt": "2026-12-08T02:31:52.529317Z"
     },
     {
       "cat": "police",
@@ -1904,7 +1874,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1760",
-      "lastCheckedAt": "2026-12-07T10:49:57.273897Z"
+      "lastCheckedAt": "2026-12-08T02:30:52.449368Z"
     },
     {
       "cat": "police",
@@ -1930,7 +1900,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "991",
-      "lastCheckedAt": "2026-12-07T10:50:46.120340Z"
+      "lastCheckedAt": "2026-12-08T02:31:42.412053Z"
     },
     {
       "cat": "police",
@@ -1955,7 +1925,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1762",
-      "lastCheckedAt": "2026-12-07T10:49:45.836330Z"
+      "lastCheckedAt": "2026-12-08T02:30:42.223635Z"
     },
     {
       "cat": "police",
@@ -1980,7 +1950,7 @@
       "hours": "shift",
       "source": "btp",
       "sourceJobId": "1216",
-      "lastCheckedAt": "2026-12-07T10:50:36.292090Z"
+      "lastCheckedAt": "2026-12-08T02:31:32.230290Z"
     },
     {
       "cat": "police",
@@ -2044,7 +2014,7 @@
       "url": "https://vacancies.btp.police.uk/jobs/job/First-Contact-Centre-Contact-Handler/1917",
       "source": "btp",
       "sourceJobId": "1917",
-      "lastCheckedAt": "2026-12-07T10:48:57.170205Z"
+      "lastCheckedAt": "2026-12-08T02:29:52.616022Z"
     },
     {
       "cat": "police",
@@ -2996,20 +2966,6 @@
         "eng"
       ],
       "region": "se",
-      "title": "ACRO Intelligence Researcher",
-      "org": "Hampshire & Isle of Wight Constabulary",
-      "place": "See advert",
-      "pay": "See advert",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/596-ACRO-Intelligence-Researcher-596/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "se",
       "title": "Volunteer Citizens in Policing Co-ordinator Administrative Assistant",
       "org": "Hampshire & Isle of Wight Constabulary",
       "place": "See advert",
@@ -3836,23 +3792,6 @@
       "pmax": 29859
     },
     {
-      "title": "Detention Officer",
-      "org": "Dorset Police",
-      "place": "Bournemouth and Weymouth",
-      "pay": "£27,204 – £29,859 (Scale D) plus 20% shift allowance",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7851-Detention-Officer/en-GB",
-      "region": "sw",
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "hours": "shift",
-      "pmin": 27204,
-      "pmax": 29859
-    },
-    {
       "title": "Dispatch & Contact Officer",
       "org": "Dorset Police",
       "place": "Police HQ, Winfrith",
@@ -3877,21 +3816,6 @@
       "pay": "See advert",
       "closes": "Closes 8 Jan 2027",
       "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7916-DCM-Contact-Officer/en-GB",
-      "region": "sw",
-      "cat": "control",
-      "nations": [
-        "eng"
-      ],
-      "hours": "shift",
-      "entry": "new"
-    },
-    {
-      "title": "Contact Officer",
-      "org": "Devon & Cornwall Police",
-      "place": "Plymouth / Exeter",
-      "pay": "See advert",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7911-Contact-Officer/en-GB",
       "region": "sw",
       "cat": "control",
       "nations": [
@@ -4830,34 +4754,6 @@
       "lastCheckedAt": "2026-11-24T00:00:00Z"
     },
     {
-      "title": "Public Protection Officer (Police Staff) – Public Protection Unit",
-      "org": "Suffolk Constabulary",
-      "place": "Suffolk",
-      "pay": "See advert",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2435-OMU-Public-Protection-Unit-Public-Protection-Officer-Police-Staff/en-GB",
-      "region": "east",
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ]
-    },
-    {
-      "title": "HR Advisor (Joint Norfolk & Suffolk People Directorate)",
-      "org": "Norfolk Constabulary",
-      "place": "Norfolk / Suffolk",
-      "pay": "See advert",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/spa-1/candidate/so/pm/6/pl/24/opp/2472-HR-Advisor/en-GB",
-      "region": "east",
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ]
-    },
-    {
       "title": "Head of Digital Investigations",
       "org": "Norfolk Constabulary",
       "place": "Norfolk",
@@ -5480,20 +5376,6 @@
     },
     {
       "cat": "police",
-      "nations": [
-        "eng"
-      ],
-      "region": "mid",
-      "title": "Business Operations Services Co-ordinator",
-      "org": "Warwickshire Police",
-      "place": "Warwickshire",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/1644-Business-Operations-Services-Co-ordinator/en-GB",
-      "ptype": "staff",
-      "pay": "See advert"
-    },
-    {
-      "cat": "police",
       "ptype": "staff",
       "nations": [
         "eng"
@@ -5649,22 +5531,6 @@
       "pmax": 35772,
       "closes": "Closes 20 Dec 2026",
       "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/3258-DRIVE-Independent-Domestic-Violence-Advisor-VOICE-FTC-to-31-03-2028/en-GB"
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "sco"
-      ],
-      "region": "sco",
-      "title": "Resource Deployment Support Officer",
-      "org": "Police Scotland",
-      "place": "Inverness, Old Perth Road",
-      "pay": "£32,104",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5804-Resource-Deployment-Support-Officer/en-GB",
-      "pmin": 32104,
-      "pmax": 32104
     },
     {
       "cat": "police",
@@ -5880,22 +5746,6 @@
         "eng"
       ],
       "region": "ne",
-      "title": "Data and Information – DBS Team Leader",
-      "org": "West Yorkshire Police",
-      "place": "Wakefield",
-      "pay": "£33,603 - £35,772",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8143-IT8143-Data-and-Information-DBS-Team-Leader-External-WYP-Website/en-GB",
-      "pmin": 33603,
-      "pmax": 35772
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
       "title": "Police Staff Investigator – Prosecutions & Casualty Prevention Unit (Digital Submissions & Investigations)",
       "org": "West Yorkshire Police",
       "place": "Bradford",
@@ -5904,22 +5754,6 @@
       "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8169-XA8169-Police-Staff-Investigator-Prosecutions-Casualty-Prevention-Unit-Digital-Submissions-Investigations-External-WYP-Website/en-GB",
       "pmin": 30333,
       "pmax": 32613
-    },
-    {
-      "cat": "police",
-      "ptype": "staff",
-      "nations": [
-        "eng"
-      ],
-      "region": "ne",
-      "title": "Pol-Ed Content Creator and CPD Trainer",
-      "org": "West Yorkshire Police",
-      "place": "Wakefield",
-      "pay": "£37,020 - £39,276",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8163-YP8163-Pol-Ed-Content-Creator-and-CPD-Trainer-External-WYP-Website/en-GB",
-      "pmin": 37020,
-      "pmax": 39276
     },
     {
       "cat": "police",
@@ -6247,7 +6081,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/20538",
       "source": "moj",
       "sourceJobId": "20538",
-      "lastCheckedAt": "2026-12-07T10:56:56Z"
+      "lastCheckedAt": "2026-12-08T02:37:24Z"
     },
     {
       "cat": "justice",
@@ -6263,7 +6097,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/22510-Probation-Officer-Southampton/22510",
       "source": "moj",
       "sourceJobId": "22510",
-      "lastCheckedAt": "2026-12-07T10:56:15Z",
+      "lastCheckedAt": "2026-12-08T02:36:48Z",
       "pmin": 37238,
       "pmax": 44520
     },
@@ -6281,7 +6115,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/19858-Qualified-Probation-Officer/19858",
       "source": "moj",
       "sourceJobId": "19858",
-      "lastCheckedAt": "2026-12-07T10:57:03Z",
+      "lastCheckedAt": "2026-12-08T02:37:32Z",
       "pmin": 37238,
       "pmax": 44520
     },
@@ -6299,7 +6133,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24410-Community-Payback-Probation-Services-Officer-Derbyshire/24410",
       "source": "moj",
       "sourceJobId": "24410",
-      "lastCheckedAt": "2026-12-07T10:55:29Z",
+      "lastCheckedAt": "2026-12-08T02:36:06Z",
       "pmin": 28064,
       "pmax": 33549
     },
@@ -6317,7 +6151,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24408-Community-Payback-Probation-Services-Officer-Leicester/24408",
       "source": "moj",
       "sourceJobId": "24408",
-      "lastCheckedAt": "2026-12-07T10:55:31Z",
+      "lastCheckedAt": "2026-12-08T02:36:08Z",
       "pmin": 28064,
       "pmax": 33549
     },
@@ -6335,7 +6169,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24379-Probation-Services-Officer-Leicester/24379",
       "source": "moj",
       "sourceJobId": "24379",
-      "lastCheckedAt": "2026-12-07T10:55:33Z",
+      "lastCheckedAt": "2026-12-08T02:36:09Z",
       "pmin": 28064,
       "pmax": 33549
     },
@@ -6353,7 +6187,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24318",
       "source": "moj",
       "sourceJobId": "24318",
-      "lastCheckedAt": "2026-12-07T10:55:41Z",
+      "lastCheckedAt": "2026-12-08T02:36:16Z",
       "pmin": 28064,
       "pmax": 33549
     },
@@ -6384,115 +6218,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24486",
-      "lastCheckedAt": "2026-12-07T10:55:08Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24427 - Probation Services Officer - Stockton and Hartlepool",
-      "org": "Ministry of Justice",
-      "place": "Stockton-on-Tees",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 07-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24427-Probation-Services-Officer-Stockton-and-Hartlepool/24427",
-      "region": "ne",
-      "source": "moj",
-      "sourceJobId": "24427",
-      "lastCheckedAt": "2026-12-07T10:55:16Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24424 - Probation Services Officer - Sunderland",
-      "org": "Ministry of Justice",
-      "place": "Sunderland",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 07-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24424-Probation-Services-Officer-Sunderland/24424",
-      "region": "ne",
-      "source": "moj",
-      "sourceJobId": "24424",
-      "lastCheckedAt": "2026-12-07T10:55:20Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24421 - Probation Services Officer - County Durham & Darlington",
-      "org": "Ministry of Justice",
-      "place": "Darlington, Durham, Newton Aycliffe, Peterlee",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 07-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24421-Probation-Services-Officer-County-Durham-Darlington/24421",
-      "region": "ne",
-      "source": "moj",
-      "sourceJobId": "24421",
-      "lastCheckedAt": "2026-12-07T10:55:21Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24419 - Probation Services Officer - Courts & Enforcement",
-      "org": "Ministry of Justice",
-      "place": "Bedlington, Durham, Middlesbrough, Newcastle-upon-Tyne, Newton Aycliffe, North Shields, South Shields",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 07-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24419-Probation-Services-Officer-Courts-Enforcement/24419",
-      "region": "ne",
-      "source": "moj",
-      "sourceJobId": "24419",
-      "lastCheckedAt": "2026-12-07T10:55:23Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24416 - Probation Services Officer - North East Prisons",
-      "org": "Ministry of Justice",
-      "place": "Durham, Morpeth, Stockton-on-Tees, Yarm",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 07-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24416-Probation-Services-Officer-North-East-Prisons/24416",
-      "region": "ne",
-      "source": "moj",
-      "sourceJobId": "24416",
-      "lastCheckedAt": "2026-12-07T10:55:24Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
-    },
-    {
-      "cat": "justice",
-      "title": "24414 - Probation Services Officer - Gateshead and South Tyneside",
-      "org": "Ministry of Justice",
-      "place": "Gateshead, South Shields",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 07-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24414-Probation-Services-Officer-Gateshead-and-South-Tyneside/24414",
-      "region": "ne",
-      "source": "moj",
-      "sourceJobId": "24414",
-      "lastCheckedAt": "2026-12-07T10:55:26Z",
+      "lastCheckedAt": "2026-12-08T02:35:55Z",
       "jroles": [
         "probation"
       ],
@@ -6510,7 +6236,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24378",
-      "lastCheckedAt": "2026-12-07T10:55:34Z",
+      "lastCheckedAt": "2026-12-08T02:36:11Z",
       "jroles": [
         "probation"
       ],
@@ -6528,7 +6254,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24231",
-      "lastCheckedAt": "2026-12-07T10:55:44Z",
+      "lastCheckedAt": "2026-12-08T02:36:19Z",
       "jroles": [
         "probation"
       ],
@@ -6546,7 +6272,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "23759",
-      "lastCheckedAt": "2026-12-07T10:56:01Z",
+      "lastCheckedAt": "2026-12-08T02:36:34Z",
       "jroles": [
         "probation"
       ],
@@ -6564,7 +6290,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "21629",
-      "lastCheckedAt": "2026-12-07T10:56:18Z",
+      "lastCheckedAt": "2026-12-08T02:36:51Z",
       "jroles": [
         "probation"
       ],
@@ -6582,7 +6308,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "21393",
-      "lastCheckedAt": "2026-12-07T10:56:27Z",
+      "lastCheckedAt": "2026-12-08T02:37:00Z",
       "jroles": [
         "probation"
       ],
@@ -6600,7 +6326,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "20574",
-      "lastCheckedAt": "2026-12-07T10:56:50Z",
+      "lastCheckedAt": "2026-12-08T02:37:20Z",
       "jroles": [
         "probation"
       ],
@@ -6618,7 +6344,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21315",
-      "lastCheckedAt": "2026-12-07T10:56:28Z",
+      "lastCheckedAt": "2026-12-08T02:37:01Z",
       "jroles": [
         "prison"
       ]
@@ -6634,7 +6360,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20553",
-      "lastCheckedAt": "2026-12-07T10:56:55Z",
+      "lastCheckedAt": "2026-12-08T02:37:23Z",
       "jroles": [
         "prison"
       ]
@@ -6650,7 +6376,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "16570",
-      "lastCheckedAt": "2026-12-07T10:57:06Z",
+      "lastCheckedAt": "2026-12-08T02:37:35Z",
       "jroles": [
         "probation"
       ],
@@ -6668,7 +6394,7 @@
       "region": "wal",
       "source": "moj",
       "sourceJobId": "16569",
-      "lastCheckedAt": "2026-12-07T10:57:08Z",
+      "lastCheckedAt": "2026-12-08T02:37:36Z",
       "jroles": [
         "probation"
       ],
@@ -6686,7 +6412,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "16568",
-      "lastCheckedAt": "2026-12-07T10:57:09Z",
+      "lastCheckedAt": "2026-12-08T02:37:38Z",
       "jroles": [
         "probation"
       ],
@@ -6704,7 +6430,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16567",
-      "lastCheckedAt": "2026-12-07T10:57:11Z",
+      "lastCheckedAt": "2026-12-08T02:37:39Z",
       "jroles": [
         "probation"
       ],
@@ -6722,7 +6448,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "16566",
-      "lastCheckedAt": "2026-12-07T10:57:13Z",
+      "lastCheckedAt": "2026-12-08T02:37:41Z",
       "jroles": [
         "probation"
       ],
@@ -6740,7 +6466,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "16565",
-      "lastCheckedAt": "2026-12-07T10:57:14Z",
+      "lastCheckedAt": "2026-12-08T02:37:42Z",
       "jroles": [
         "probation"
       ],
@@ -6758,7 +6484,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "16564",
-      "lastCheckedAt": "2026-12-07T10:57:16Z",
+      "lastCheckedAt": "2026-12-08T02:37:44Z",
       "jroles": [
         "probation"
       ],
@@ -6776,7 +6502,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16563",
-      "lastCheckedAt": "2026-12-07T10:57:17Z",
+      "lastCheckedAt": "2026-12-08T02:37:45Z",
       "jroles": [
         "probation"
       ],
@@ -6794,7 +6520,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16562",
-      "lastCheckedAt": "2026-12-07T10:57:19Z",
+      "lastCheckedAt": "2026-12-08T02:37:46Z",
       "jroles": [
         "probation"
       ],
@@ -6812,7 +6538,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "16549",
-      "lastCheckedAt": "2026-12-07T10:57:21Z",
+      "lastCheckedAt": "2026-12-08T02:37:48Z",
       "jroles": [
         "probation"
       ],
@@ -6830,7 +6556,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "16431",
-      "lastCheckedAt": "2026-12-07T10:57:23Z",
+      "lastCheckedAt": "2026-12-08T02:37:49Z",
       "jroles": [
         "probation"
       ],
@@ -6848,7 +6574,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "16391",
-      "lastCheckedAt": "2026-12-07T10:57:25Z",
+      "lastCheckedAt": "2026-12-08T02:37:51Z",
       "jroles": [
         "probation"
       ],
@@ -6866,7 +6592,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "16390",
-      "lastCheckedAt": "2026-12-07T10:57:26Z",
+      "lastCheckedAt": "2026-12-08T02:37:52Z",
       "jroles": [
         "probation"
       ],
@@ -6884,7 +6610,7 @@
       "region": "wal",
       "source": "moj",
       "sourceJobId": "16388",
-      "lastCheckedAt": "2026-12-07T10:57:28Z",
+      "lastCheckedAt": "2026-12-08T02:37:54Z",
       "jroles": [
         "probation"
       ],
@@ -6902,7 +6628,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "16387",
-      "lastCheckedAt": "2026-12-07T10:57:30Z",
+      "lastCheckedAt": "2026-12-08T02:37:56Z",
       "jroles": [
         "probation"
       ],
@@ -6920,7 +6646,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16383",
-      "lastCheckedAt": "2026-12-07T10:57:32Z",
+      "lastCheckedAt": "2026-12-08T02:37:57Z",
       "jroles": [
         "probation"
       ],
@@ -6938,7 +6664,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "16379",
-      "lastCheckedAt": "2026-12-07T10:57:33Z",
+      "lastCheckedAt": "2026-12-08T02:37:59Z",
       "jroles": [
         "probation"
       ],
@@ -6956,7 +6682,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "16377",
-      "lastCheckedAt": "2026-12-07T10:57:35Z",
+      "lastCheckedAt": "2026-12-08T02:38:00Z",
       "jroles": [
         "probation"
       ],
@@ -6974,7 +6700,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16375",
-      "lastCheckedAt": "2026-12-07T10:57:36Z",
+      "lastCheckedAt": "2026-12-08T02:38:02Z",
       "jroles": [
         "probation"
       ],
@@ -6992,7 +6718,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "16373",
-      "lastCheckedAt": "2026-12-07T10:57:38Z",
+      "lastCheckedAt": "2026-12-08T02:38:03Z",
       "jroles": [
         "probation"
       ],
@@ -7010,7 +6736,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "16371",
-      "lastCheckedAt": "2026-12-07T10:57:40Z",
+      "lastCheckedAt": "2026-12-08T02:38:04Z",
       "jroles": [
         "probation"
       ],
@@ -7028,7 +6754,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "16368",
-      "lastCheckedAt": "2026-12-07T10:57:42Z",
+      "lastCheckedAt": "2026-12-08T02:38:06Z",
       "jroles": [
         "probation"
       ],
@@ -7046,7 +6772,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "15708",
-      "lastCheckedAt": "2026-12-07T10:57:43Z",
+      "lastCheckedAt": "2026-12-08T02:38:07Z",
       "jroles": [
         "probation"
       ],
@@ -7064,7 +6790,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24439",
-      "lastCheckedAt": "2026-12-07T10:55:15Z",
+      "lastCheckedAt": "2026-12-08T02:36:02Z",
       "jroles": [
         "probation"
       ],
@@ -7082,7 +6808,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24173",
-      "lastCheckedAt": "2026-12-07T10:55:51Z",
+      "lastCheckedAt": "2026-12-08T02:36:25Z",
       "jroles": [
         "probation"
       ],
@@ -7100,7 +6826,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24583",
-      "lastCheckedAt": "2026-12-07T10:54:25Z",
+      "lastCheckedAt": "2026-12-08T02:35:14Z",
       "jroles": [
         "probation"
       ],
@@ -7118,7 +6844,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24582",
-      "lastCheckedAt": "2026-12-07T10:54:27Z",
+      "lastCheckedAt": "2026-12-08T02:35:16Z",
       "jroles": [
         "probation"
       ],
@@ -7136,7 +6862,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24581",
-      "lastCheckedAt": "2026-12-07T10:54:29Z",
+      "lastCheckedAt": "2026-12-08T02:35:17Z",
       "jroles": [
         "probation"
       ],
@@ -7154,7 +6880,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24580",
-      "lastCheckedAt": "2026-12-07T10:54:30Z",
+      "lastCheckedAt": "2026-12-08T02:35:19Z",
       "jroles": [
         "probation"
       ],
@@ -7172,7 +6898,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24579",
-      "lastCheckedAt": "2026-12-07T10:54:32Z",
+      "lastCheckedAt": "2026-12-08T02:35:22Z",
       "jroles": [
         "probation"
       ],
@@ -7190,7 +6916,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24578",
-      "lastCheckedAt": "2026-12-07T10:54:33Z",
+      "lastCheckedAt": "2026-12-08T02:35:24Z",
       "jroles": [
         "probation"
       ],
@@ -7208,7 +6934,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24575",
-      "lastCheckedAt": "2026-12-07T10:54:35Z",
+      "lastCheckedAt": "2026-12-08T02:35:26Z",
       "jroles": [
         "probation"
       ],
@@ -7226,7 +6952,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24573",
-      "lastCheckedAt": "2026-12-07T10:54:37Z",
+      "lastCheckedAt": "2026-12-08T02:35:27Z",
       "jroles": [
         "probation"
       ],
@@ -7244,7 +6970,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24572",
-      "lastCheckedAt": "2026-12-07T10:54:38Z",
+      "lastCheckedAt": "2026-12-08T02:35:29Z",
       "jroles": [
         "probation"
       ],
@@ -7262,7 +6988,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24570",
-      "lastCheckedAt": "2026-12-07T10:54:40Z",
+      "lastCheckedAt": "2026-12-08T02:35:31Z",
       "jroles": [
         "probation"
       ],
@@ -7280,7 +7006,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24568",
-      "lastCheckedAt": "2026-12-07T10:54:42Z",
+      "lastCheckedAt": "2026-12-08T02:35:32Z",
       "jroles": [
         "probation"
       ],
@@ -7298,7 +7024,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24565",
-      "lastCheckedAt": "2026-12-07T10:54:43Z",
+      "lastCheckedAt": "2026-12-08T02:35:34Z",
       "jroles": [
         "probation"
       ],
@@ -7316,7 +7042,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24561",
-      "lastCheckedAt": "2026-12-07T10:54:45Z",
+      "lastCheckedAt": "2026-12-08T02:35:35Z",
       "jroles": [
         "probation"
       ],
@@ -7334,7 +7060,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24557",
-      "lastCheckedAt": "2026-12-07T10:54:48Z",
+      "lastCheckedAt": "2026-12-08T02:35:38Z",
       "jroles": [
         "probation"
       ],
@@ -7352,7 +7078,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24556",
-      "lastCheckedAt": "2026-12-07T10:54:50Z",
+      "lastCheckedAt": "2026-12-08T02:35:40Z",
       "jroles": [
         "probation"
       ],
@@ -7370,7 +7096,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24555",
-      "lastCheckedAt": "2026-12-07T10:54:51Z",
+      "lastCheckedAt": "2026-12-08T02:35:41Z",
       "jroles": [
         "probation"
       ],
@@ -7388,7 +7114,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24551",
-      "lastCheckedAt": "2026-12-07T10:54:53Z",
+      "lastCheckedAt": "2026-12-08T02:35:43Z",
       "jroles": [
         "probation"
       ],
@@ -7443,7 +7169,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/24591-Probation-Service-Officer-Cheshire-Court/24591",
       "source": "moj",
       "sourceJobId": "24591",
-      "lastCheckedAt": "2026-12-07T10:54:23Z"
+      "lastCheckedAt": "2026-12-08T02:35:13Z"
     },
     {
       "cat": "justice",
@@ -7459,7 +7185,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/23437-Probation-Officer-Kent-Surrey-and-Sussex/23437",
       "source": "moj",
       "sourceJobId": "23437",
-      "lastCheckedAt": "2026-12-07T10:56:04Z"
+      "lastCheckedAt": "2026-12-08T02:36:37Z"
     },
     {
       "cat": "justice",
@@ -7475,7 +7201,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/23443-Probation-Officer-Public-Protection-Kent-Surrey-and-Sussex/23443",
       "source": "moj",
       "sourceJobId": "23443",
-      "lastCheckedAt": "2026-12-07T10:56:02Z"
+      "lastCheckedAt": "2026-12-08T02:36:35Z"
     },
     {
       "cat": "justice",
@@ -7742,45 +7468,6 @@
       "pay": "See advert",
       "closes": "Closes 21 Dec 2026",
       "url": "https://apply.practiceplushij.com/vacancies/15971/general-practitioner.html"
-    },
-    {
-      "cat": "ambulance",
-      "skills": [
-        "nurse"
-      ],
-      "region": "lon",
-      "title": "Practice Nurse – HMP Thameside (prison healthcare)",
-      "org": "Practice Plus Group – Health in Justice",
-      "place": "HMP Thameside, London",
-      "pay": "See advert",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://apply.practiceplushij.com/vacancies/15711/practice-nurse.html"
-    },
-    {
-      "cat": "ambulance",
-      "skills": [
-        "nurse"
-      ],
-      "region": "uk",
-      "title": "Nursing and Quality Manager (Mental Health) – North (prison healthcare)",
-      "org": "Practice Plus Group – Health in Justice",
-      "place": "Hybrid, North Directorate",
-      "pay": "See advert",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://apply.practiceplushij.com/vacancies/15634/nursing-and-quality-manager-mental-health.html"
-    },
-    {
-      "cat": "ambulance",
-      "skills": [
-        "nurse"
-      ],
-      "region": "lon|east",
-      "title": "Nursing and Quality Manager (Mental Health) – London & East (prison healthcare)",
-      "org": "Practice Plus Group – Health in Justice",
-      "place": "Hybrid, London & East Directorate",
-      "pay": "See advert",
-      "closes": "Closes 7 Dec 2026",
-      "url": "https://apply.practiceplushij.com/vacancies/15622/nursing-and-quality-manager-mental-health.html"
     },
     {
       "cat": "ambulance",
@@ -8358,7 +8045,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Wrexham-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Berwyn/20522",
       "source": "moj",
       "sourceJobId": "20522",
-      "lastCheckedAt": "2026-12-07T10:57:01Z"
+      "lastCheckedAt": "2026-12-08T02:37:29Z"
     },
     {
       "cat": "justice",
@@ -8376,7 +8063,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/20564",
       "source": "moj",
       "sourceJobId": "20564",
-      "lastCheckedAt": "2026-12-07T10:56:51Z"
+      "lastCheckedAt": "2026-12-08T02:37:21Z"
     },
     {
       "cat": "justice",
@@ -8394,7 +8081,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Bristol-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Bristol/21263",
       "source": "moj",
       "sourceJobId": "21263",
-      "lastCheckedAt": "2026-12-07T10:56:35Z"
+      "lastCheckedAt": "2026-12-08T02:37:07Z"
     },
     {
       "cat": "justice",
@@ -8412,7 +8099,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Reading-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Huntercombe/20656",
       "source": "moj",
       "sourceJobId": "20656",
-      "lastCheckedAt": "2026-12-07T10:56:41Z"
+      "lastCheckedAt": "2026-12-08T02:37:12Z"
     },
     {
       "cat": "justice",
@@ -8430,7 +8117,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Norwich-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202608-Prison-Officer-HMP-Norwich/20590",
       "source": "moj",
       "sourceJobId": "20590",
-      "lastCheckedAt": "2026-12-07T10:56:47Z"
+      "lastCheckedAt": "2026-12-08T02:37:17Z"
     },
     {
       "cat": "police",
@@ -8733,7 +8420,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/March-United-Kingdom-of-Great-Britain-and-Northern-Ireland-202611-Prison-Officer-HMP-Whitemoor/23948",
       "source": "moj",
       "sourceJobId": "23948",
-      "lastCheckedAt": "2026-12-07T10:55:55Z"
+      "lastCheckedAt": "2026-12-08T02:36:29Z"
     },
     {
       "cat": "justice",
@@ -8786,7 +8473,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/20528",
       "source": "moj",
       "sourceJobId": "20528",
-      "lastCheckedAt": "2026-12-07T10:56:59Z"
+      "lastCheckedAt": "2026-12-08T02:37:27Z"
     },
     {
       "cat": "justice",
@@ -8803,25 +8490,7 @@
       "url": "https://jobs.justice.gov.uk/careers/JobDetail/Ipswich-United-Kingdom-of-Great-Britain-and-Northern-Ireland-24132-Operational-Support-Grade-HMP-Hollesley-Prison-Support-Role/24132",
       "source": "moj",
       "sourceJobId": "24132",
-      "lastCheckedAt": "2026-12-07T10:55:52Z"
-    },
-    {
-      "cat": "justice",
-      "title": "24369 - Community Payback Supervisor - Yorkshire and the Humber Probation Service - Unpaid Work - Scunthorpe & Grimsby - Full Time",
-      "org": "Ministry of Justice",
-      "place": "Grimsby, Scunthorpe",
-      "pay": "£28,064 - £33,549",
-      "closes": "Closes 07-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24369-Community-Payback-Supervisor-Yorkshire-and-the-Humber-Probation-Service-Unpaid-Work-Scunthorpe-Grimsby-Full-Time/24369",
-      "region": "ne",
-      "source": "moj",
-      "sourceJobId": "24369",
-      "lastCheckedAt": "2026-12-07T10:55:36Z",
-      "jroles": [
-        "probation"
-      ],
-      "pmin": 28064,
-      "pmax": 33549
+      "lastCheckedAt": "2026-12-08T02:36:26Z"
     },
     {
       "cat": "justice",
@@ -8834,7 +8503,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24328",
-      "lastCheckedAt": "2026-12-07T10:55:39Z",
+      "lastCheckedAt": "2026-12-08T02:36:14Z",
       "jroles": [
         "probation"
       ],
@@ -8852,7 +8521,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24226",
-      "lastCheckedAt": "2026-12-07T10:55:46Z",
+      "lastCheckedAt": "2026-12-08T02:36:21Z",
       "pmin": 24645,
       "pmax": 26723
     },
@@ -8867,7 +8536,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24210",
-      "lastCheckedAt": "2026-12-07T10:55:47Z",
+      "lastCheckedAt": "2026-12-08T02:36:22Z",
       "pmin": 34928,
       "pmax": 36778
     },
@@ -8882,7 +8551,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24209",
-      "lastCheckedAt": "2026-12-07T10:55:49Z",
+      "lastCheckedAt": "2026-12-08T02:36:24Z",
       "pmin": 34928,
       "pmax": 36778
     },
@@ -8915,7 +8584,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "23062",
-      "lastCheckedAt": "2026-12-07T10:56:11Z",
+      "lastCheckedAt": "2026-12-08T02:36:44Z",
       "jroles": [
         "probation"
       ],
@@ -8933,7 +8602,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "23951",
-      "lastCheckedAt": "2026-12-07T10:55:54Z",
+      "lastCheckedAt": "2026-12-08T02:36:28Z",
       "jroles": [
         "prison"
       ]
@@ -8949,7 +8618,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "22917",
-      "lastCheckedAt": "2026-12-07T10:56:13Z"
+      "lastCheckedAt": "2026-12-08T02:36:46Z"
     },
     {
       "cat": "justice",
@@ -8962,7 +8631,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21986",
-      "lastCheckedAt": "2026-12-07T10:56:16Z",
+      "lastCheckedAt": "2026-12-08T02:36:49Z",
       "jroles": [
         "prison"
       ]
@@ -8978,7 +8647,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21432",
-      "lastCheckedAt": "2026-12-07T10:56:19Z",
+      "lastCheckedAt": "2026-12-08T02:36:51Z",
       "jroles": [
         "prison"
       ]
@@ -8994,7 +8663,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21431",
-      "lastCheckedAt": "2026-12-07T10:56:20Z",
+      "lastCheckedAt": "2026-12-08T02:36:52Z",
       "jroles": [
         "prison"
       ]
@@ -9010,7 +8679,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21427",
-      "lastCheckedAt": "2026-12-07T10:56:21Z",
+      "lastCheckedAt": "2026-12-08T02:36:53Z",
       "jroles": [
         "prison"
       ]
@@ -9026,7 +8695,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21426",
-      "lastCheckedAt": "2026-12-07T10:56:22Z",
+      "lastCheckedAt": "2026-12-08T02:36:54Z",
       "jroles": [
         "prison"
       ]
@@ -9042,7 +8711,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21424",
-      "lastCheckedAt": "2026-12-07T10:56:23Z",
+      "lastCheckedAt": "2026-12-08T02:36:55Z",
       "jroles": [
         "prison"
       ]
@@ -9058,7 +8727,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21421",
-      "lastCheckedAt": "2026-12-07T10:56:24Z",
+      "lastCheckedAt": "2026-12-08T02:36:56Z",
       "jroles": [
         "prison"
       ]
@@ -9074,7 +8743,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21417",
-      "lastCheckedAt": "2026-12-07T10:56:25Z",
+      "lastCheckedAt": "2026-12-08T02:36:57Z",
       "jroles": [
         "prison"
       ]
@@ -9090,7 +8759,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21415",
-      "lastCheckedAt": "2026-12-07T10:56:26Z",
+      "lastCheckedAt": "2026-12-08T02:36:58Z",
       "jroles": [
         "prison"
       ]
@@ -9106,7 +8775,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21312",
-      "lastCheckedAt": "2026-12-07T10:56:29Z",
+      "lastCheckedAt": "2026-12-08T02:37:02Z",
       "jroles": [
         "prison"
       ]
@@ -9122,7 +8791,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21309",
-      "lastCheckedAt": "2026-12-07T10:56:30Z",
+      "lastCheckedAt": "2026-12-08T02:37:03Z",
       "jroles": [
         "prison"
       ]
@@ -9138,7 +8807,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21306",
-      "lastCheckedAt": "2026-12-07T10:56:31Z",
+      "lastCheckedAt": "2026-12-08T02:37:04Z",
       "jroles": [
         "prison"
       ]
@@ -9154,7 +8823,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21273",
-      "lastCheckedAt": "2026-12-07T10:56:33Z",
+      "lastCheckedAt": "2026-12-08T02:37:05Z",
       "jroles": [
         "prison"
       ]
@@ -9170,7 +8839,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21268",
-      "lastCheckedAt": "2026-12-07T10:56:34Z",
+      "lastCheckedAt": "2026-12-08T02:37:06Z",
       "jroles": [
         "prison"
       ]
@@ -9186,7 +8855,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "21259",
-      "lastCheckedAt": "2026-12-07T10:56:36Z",
+      "lastCheckedAt": "2026-12-08T02:37:08Z",
       "jroles": [
         "prison"
       ]
@@ -9202,7 +8871,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20662",
-      "lastCheckedAt": "2026-12-07T10:56:37Z",
+      "lastCheckedAt": "2026-12-08T02:37:09Z",
       "jroles": [
         "prison"
       ]
@@ -9218,7 +8887,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20660",
-      "lastCheckedAt": "2026-12-07T10:56:38Z",
+      "lastCheckedAt": "2026-12-08T02:37:10Z",
       "jroles": [
         "prison"
       ]
@@ -9234,7 +8903,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20659",
-      "lastCheckedAt": "2026-12-07T10:56:39Z",
+      "lastCheckedAt": "2026-12-08T02:37:11Z",
       "jroles": [
         "prison"
       ]
@@ -9250,7 +8919,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20658",
-      "lastCheckedAt": "2026-12-07T10:56:40Z",
+      "lastCheckedAt": "2026-12-08T02:37:11Z",
       "jroles": [
         "prison"
       ]
@@ -9266,7 +8935,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20638",
-      "lastCheckedAt": "2026-12-07T10:56:42Z",
+      "lastCheckedAt": "2026-12-08T02:37:13Z",
       "jroles": [
         "prison"
       ]
@@ -9282,7 +8951,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20622",
-      "lastCheckedAt": "2026-12-07T10:56:43Z",
+      "lastCheckedAt": "2026-12-08T02:37:14Z",
       "jroles": [
         "prison"
       ]
@@ -9298,7 +8967,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20618",
-      "lastCheckedAt": "2026-12-07T10:56:44Z",
+      "lastCheckedAt": "2026-12-08T02:37:15Z",
       "jroles": [
         "prison"
       ]
@@ -9314,7 +8983,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20617",
-      "lastCheckedAt": "2026-12-07T10:56:46Z",
+      "lastCheckedAt": "2026-12-08T02:37:16Z",
       "jroles": [
         "prison"
       ]
@@ -9330,7 +8999,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20589",
-      "lastCheckedAt": "2026-12-07T10:56:48Z",
+      "lastCheckedAt": "2026-12-08T02:37:18Z",
       "jroles": [
         "prison"
       ]
@@ -9346,7 +9015,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20562",
-      "lastCheckedAt": "2026-12-07T10:56:52Z",
+      "lastCheckedAt": "2026-12-08T02:37:22Z",
       "jroles": [
         "prison"
       ]
@@ -9362,7 +9031,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20557",
-      "lastCheckedAt": "2026-12-07T10:56:53Z",
+      "lastCheckedAt": "2026-12-08T02:37:22Z",
       "jroles": [
         "prison"
       ]
@@ -9378,7 +9047,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20532",
-      "lastCheckedAt": "2026-12-07T10:56:57Z",
+      "lastCheckedAt": "2026-12-08T02:37:25Z",
       "jroles": [
         "prison"
       ]
@@ -9394,7 +9063,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20530",
-      "lastCheckedAt": "2026-12-07T10:56:58Z",
+      "lastCheckedAt": "2026-12-08T02:37:26Z",
       "jroles": [
         "prison"
       ]
@@ -9410,7 +9079,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20523",
-      "lastCheckedAt": "2026-12-07T10:57:00Z",
+      "lastCheckedAt": "2026-12-08T02:37:28Z",
       "jroles": [
         "prison"
       ]
@@ -9426,7 +9095,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "20272",
-      "lastCheckedAt": "2026-12-07T10:57:02Z",
+      "lastCheckedAt": "2026-12-08T02:37:30Z",
       "jroles": [
         "prison"
       ]
@@ -9442,7 +9111,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "16571",
-      "lastCheckedAt": "2026-12-07T10:57:05Z",
+      "lastCheckedAt": "2026-12-08T02:37:33Z",
       "jroles": [
         "probation"
       ],
@@ -9460,24 +9129,9 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24413",
-      "lastCheckedAt": "2026-12-07T10:55:28Z",
+      "lastCheckedAt": "2026-12-08T02:36:05Z",
       "pmin": 34928,
       "pmax": 36778
-    },
-    {
-      "cat": "justice",
-      "title": "24524 - Case Administrator - Exeter (South West)",
-      "org": "Ministry of Justice",
-      "place": "Exeter",
-      "pay": "£24,645 - £26,723, Pro-Rata for Part-Time roles",
-      "closes": "Closes 07-Dec-2026",
-      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24524-Case-Administrator-Exeter-South-West/24524",
-      "region": "sw",
-      "source": "moj",
-      "sourceJobId": "24524",
-      "lastCheckedAt": "2026-12-07T10:54:58Z",
-      "pmin": 24645,
-      "pmax": 26723
     },
     {
       "cat": "justice",
@@ -9490,7 +9144,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24426",
-      "lastCheckedAt": "2026-12-07T10:55:18Z",
+      "lastCheckedAt": "2026-12-08T02:36:03Z",
       "jroles": [
         "probation"
       ],
@@ -9508,7 +9162,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24475",
-      "lastCheckedAt": "2026-12-07T10:55:10Z",
+      "lastCheckedAt": "2026-12-08T02:35:57Z",
       "pmin": 54148,
       "pmax": 54148
     },
@@ -9523,7 +9177,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24453",
-      "lastCheckedAt": "2026-12-07T10:55:13Z",
+      "lastCheckedAt": "2026-12-08T02:36:00Z",
       "jroles": [
         "probation"
       ],
@@ -9755,7 +9409,7 @@
       "region": "uk",
       "source": "nhs_jobs_E0059",
       "sourceJobId": "5749550",
-      "lastCheckedAt": "2026-12-07T10:45:43.319125Z",
+      "lastCheckedAt": "2026-12-08T02:27:09.514227Z",
       "skills": [
         "nurse",
         "para"
@@ -9772,7 +9426,7 @@
       "region": "uk",
       "source": "nhs_jobs_E0059",
       "sourceJobId": "5749551",
-      "lastCheckedAt": "2026-12-07T10:45:43.968159Z",
+      "lastCheckedAt": "2026-12-08T02:27:09.975170Z",
       "skills": [
         "nurse",
         "para"
@@ -9789,7 +9443,7 @@
       "region": "uk",
       "source": "nhs_jobs_E0059",
       "sourceJobId": "5736998",
-      "lastCheckedAt": "2026-12-07T10:45:44.621437Z",
+      "lastCheckedAt": "2026-12-08T02:27:10.527871Z",
       "skills": [
         "nurse",
         "para"
@@ -9806,7 +9460,7 @@
       "region": "uk",
       "source": "btp",
       "sourceJobId": "1707",
-      "lastCheckedAt": "2026-12-07T10:50:16.383000Z",
+      "lastCheckedAt": "2026-12-08T02:31:12.295929Z",
       "ptype": "officer",
       "ranks": [
         "pc"
@@ -9828,7 +9482,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24675",
-      "lastCheckedAt": "2026-12-07T10:53:43Z",
+      "lastCheckedAt": "2026-12-08T02:34:34Z",
       "jroles": [
         "probation"
       ]
@@ -9844,7 +9498,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24542",
-      "lastCheckedAt": "2026-12-07T10:54:54Z"
+      "lastCheckedAt": "2026-12-08T02:35:45Z"
     },
     {
       "cat": "justice",
@@ -9857,7 +9511,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24528",
-      "lastCheckedAt": "2026-12-07T10:54:55Z",
+      "lastCheckedAt": "2026-12-08T02:35:45Z",
       "jroles": [
         "prison"
       ]
@@ -9873,7 +9527,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24525",
-      "lastCheckedAt": "2026-12-07T10:54:56Z",
+      "lastCheckedAt": "2026-12-08T02:35:46Z",
       "jroles": [
         "prison"
       ]
@@ -9889,7 +9543,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24523",
-      "lastCheckedAt": "2026-12-07T10:54:59Z",
+      "lastCheckedAt": "2026-12-08T02:35:47Z",
       "jroles": [
         "prison"
       ]
@@ -9905,7 +9559,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24522",
-      "lastCheckedAt": "2026-12-07T10:55:01Z",
+      "lastCheckedAt": "2026-12-08T02:35:49Z",
       "jroles": [
         "probation"
       ]
@@ -9921,7 +9575,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24521",
-      "lastCheckedAt": "2026-12-07T10:55:02Z",
+      "lastCheckedAt": "2026-12-08T02:35:50Z",
       "jroles": [
         "prison"
       ]
@@ -9937,7 +9591,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24509",
-      "lastCheckedAt": "2026-12-07T10:55:05Z",
+      "lastCheckedAt": "2026-12-08T02:35:52Z",
       "jroles": [
         "prison"
       ]
@@ -9953,7 +9607,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24698",
-      "lastCheckedAt": "2026-12-07T10:53:31Z"
+      "lastCheckedAt": "2026-12-08T02:34:23Z"
     },
     {
       "cat": "justice",
@@ -9966,7 +9620,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24663",
-      "lastCheckedAt": "2026-12-07T10:53:50Z"
+      "lastCheckedAt": "2026-12-08T02:34:41Z"
     },
     {
       "cat": "justice",
@@ -9979,7 +9633,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24616",
-      "lastCheckedAt": "2026-12-07T10:54:11Z"
+      "lastCheckedAt": "2026-12-08T02:35:02Z"
     },
     {
       "cat": "justice",
@@ -9992,7 +9646,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24611",
-      "lastCheckedAt": "2026-12-07T10:54:16Z"
+      "lastCheckedAt": "2026-12-08T02:35:06Z"
     },
     {
       "cat": "justice",
@@ -10005,7 +9659,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24558",
-      "lastCheckedAt": "2026-12-07T10:54:46Z",
+      "lastCheckedAt": "2026-12-08T02:35:37Z",
       "jroles": [
         "probation"
       ]
@@ -10021,7 +9675,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24516",
-      "lastCheckedAt": "2026-12-07T10:55:04Z"
+      "lastCheckedAt": "2026-12-08T02:35:51Z"
     },
     {
       "cat": "justice",
@@ -10034,7 +9688,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24469",
-      "lastCheckedAt": "2026-12-07T10:55:11Z",
+      "lastCheckedAt": "2026-12-08T02:35:59Z",
       "jroles": [
         "probation"
       ]
@@ -10050,7 +9704,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24314",
-      "lastCheckedAt": "2026-12-07T10:55:42Z",
+      "lastCheckedAt": "2026-12-08T02:36:17Z",
       "jroles": [
         "probation"
       ]
@@ -10066,7 +9720,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24795",
-      "lastCheckedAt": "2026-12-07T10:53:11Z",
+      "lastCheckedAt": "2026-12-08T02:34:06Z",
       "jroles": [
         "probation"
       ]
@@ -10082,7 +9736,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24721",
-      "lastCheckedAt": "2026-12-07T10:53:23Z"
+      "lastCheckedAt": "2026-12-08T02:34:17Z"
     },
     {
       "cat": "justice",
@@ -10095,7 +9749,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "23940",
-      "lastCheckedAt": "2026-12-07T10:55:57Z",
+      "lastCheckedAt": "2026-12-08T02:36:31Z",
       "jroles": [
         "probation"
       ]
@@ -10111,7 +9765,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "23939",
-      "lastCheckedAt": "2026-12-07T10:55:59Z",
+      "lastCheckedAt": "2026-12-08T02:36:32Z",
       "jroles": [
         "probation"
       ]
@@ -10127,7 +9781,7 @@
       "region": "uk",
       "source": "btp",
       "sourceJobId": "1732",
-      "lastCheckedAt": "2026-12-07T10:50:06.525908Z",
+      "lastCheckedAt": "2026-12-08T02:31:02.221450Z",
       "force": "special",
       "ptype": "officer",
       "ranks": [
@@ -10149,7 +9803,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24926",
-      "lastCheckedAt": "2026-12-07T10:52:42Z",
+      "lastCheckedAt": "2026-12-08T02:33:38Z",
       "jroles": [
         "probation"
       ]
@@ -10165,7 +9819,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24922",
-      "lastCheckedAt": "2026-12-07T10:52:44Z",
+      "lastCheckedAt": "2026-12-08T02:33:40Z",
       "jroles": [
         "probation"
       ]
@@ -10181,7 +9835,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24921",
-      "lastCheckedAt": "2026-12-07T10:52:46Z",
+      "lastCheckedAt": "2026-12-08T02:33:41Z",
       "jroles": [
         "probation"
       ]
@@ -10197,7 +9851,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24919",
-      "lastCheckedAt": "2026-12-07T10:52:47Z",
+      "lastCheckedAt": "2026-12-08T02:33:43Z",
       "jroles": [
         "probation"
       ]
@@ -10213,7 +9867,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24910",
-      "lastCheckedAt": "2026-12-07T10:52:49Z",
+      "lastCheckedAt": "2026-12-08T02:33:45Z",
       "jroles": [
         "probation"
       ]
@@ -10229,7 +9883,7 @@
       "region": "wal",
       "source": "moj",
       "sourceJobId": "24898",
-      "lastCheckedAt": "2026-12-07T10:52:52Z",
+      "lastCheckedAt": "2026-12-08T02:33:48Z",
       "jroles": [
         "probation"
       ]
@@ -10245,7 +9899,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24894",
-      "lastCheckedAt": "2026-12-07T10:52:54Z",
+      "lastCheckedAt": "2026-12-08T02:33:49Z",
       "jroles": [
         "probation"
       ]
@@ -10261,7 +9915,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24853",
-      "lastCheckedAt": "2026-12-07T10:52:59Z",
+      "lastCheckedAt": "2026-12-08T02:33:55Z",
       "jroles": [
         "probation"
       ]
@@ -10277,7 +9931,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24830",
-      "lastCheckedAt": "2026-12-07T10:53:04Z",
+      "lastCheckedAt": "2026-12-08T02:34:00Z",
       "jroles": [
         "probation"
       ]
@@ -10293,7 +9947,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24828",
-      "lastCheckedAt": "2026-12-07T10:53:06Z"
+      "lastCheckedAt": "2026-12-08T02:34:02Z"
     },
     {
       "cat": "justice",
@@ -10306,7 +9960,7 @@
       "region": "wal",
       "source": "moj",
       "sourceJobId": "24820",
-      "lastCheckedAt": "2026-12-07T10:53:08Z",
+      "lastCheckedAt": "2026-12-08T02:34:03Z",
       "jroles": [
         "probation"
       ]
@@ -10322,7 +9976,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24801",
-      "lastCheckedAt": "2026-12-07T10:53:09Z",
+      "lastCheckedAt": "2026-12-08T02:34:05Z",
       "jroles": [
         "probation"
       ]
@@ -10354,7 +10008,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24784",
-      "lastCheckedAt": "2026-12-07T10:53:15Z",
+      "lastCheckedAt": "2026-12-08T02:34:09Z",
       "jroles": [
         "probation"
       ]
@@ -10370,7 +10024,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24759",
-      "lastCheckedAt": "2026-12-07T10:53:18Z",
+      "lastCheckedAt": "2026-12-08T02:34:13Z",
       "jroles": [
         "probation"
       ]
@@ -10386,7 +10040,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24740",
-      "lastCheckedAt": "2026-12-07T10:53:22Z"
+      "lastCheckedAt": "2026-12-08T02:34:16Z"
     },
     {
       "cat": "justice",
@@ -10399,7 +10053,7 @@
       "region": "mid",
       "source": "moj",
       "sourceJobId": "24716",
-      "lastCheckedAt": "2026-12-07T10:53:26Z",
+      "lastCheckedAt": "2026-12-08T02:34:19Z",
       "jroles": [
         "probation"
       ]
@@ -10415,7 +10069,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24711",
-      "lastCheckedAt": "2026-12-07T10:53:28Z",
+      "lastCheckedAt": "2026-12-08T02:34:21Z",
       "jroles": [
         "probation"
       ]
@@ -10431,7 +10085,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24692",
-      "lastCheckedAt": "2026-12-07T10:53:34Z",
+      "lastCheckedAt": "2026-12-08T02:34:26Z",
       "jroles": [
         "probation"
       ]
@@ -10447,7 +10101,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24661",
-      "lastCheckedAt": "2026-12-07T10:53:52Z"
+      "lastCheckedAt": "2026-12-08T02:34:43Z"
     },
     {
       "cat": "justice",
@@ -10460,7 +10114,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24657",
-      "lastCheckedAt": "2026-12-07T10:53:55Z"
+      "lastCheckedAt": "2026-12-08T02:34:46Z"
     },
     {
       "cat": "justice",
@@ -10473,7 +10127,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24654",
-      "lastCheckedAt": "2026-12-07T10:53:57Z"
+      "lastCheckedAt": "2026-12-08T02:34:49Z"
     },
     {
       "cat": "justice",
@@ -10486,7 +10140,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24630",
-      "lastCheckedAt": "2026-12-07T10:54:05Z",
+      "lastCheckedAt": "2026-12-08T02:34:56Z",
       "jroles": [
         "probation"
       ]
@@ -10502,7 +10156,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24367",
-      "lastCheckedAt": "2026-12-07T10:55:38Z",
+      "lastCheckedAt": "2026-12-08T02:36:13Z",
       "jroles": [
         "probation"
       ]
@@ -10518,7 +10172,7 @@
       "region": "wal",
       "source": "moj",
       "sourceJobId": "24994",
-      "lastCheckedAt": "2026-12-07T10:52:34Z",
+      "lastCheckedAt": "2026-12-08T02:33:31Z",
       "jroles": [
         "probation"
       ]
@@ -10534,7 +10188,7 @@
       "region": "wal",
       "source": "moj",
       "sourceJobId": "24993",
-      "lastCheckedAt": "2026-12-07T10:52:36Z"
+      "lastCheckedAt": "2026-12-08T02:33:32Z"
     },
     {
       "cat": "justice",
@@ -10547,7 +10201,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24973",
-      "lastCheckedAt": "2026-12-07T10:52:39Z",
+      "lastCheckedAt": "2026-12-08T02:33:35Z",
       "jroles": [
         "probation"
       ]
@@ -10563,7 +10217,7 @@
       "region": "sw",
       "source": "moj",
       "sourceJobId": "24971",
-      "lastCheckedAt": "2026-12-07T10:52:40Z",
+      "lastCheckedAt": "2026-12-08T02:33:37Z",
       "jroles": [
         "probation"
       ]
@@ -10579,7 +10233,7 @@
       "region": "nw",
       "source": "moj",
       "sourceJobId": "24883",
-      "lastCheckedAt": "2026-12-07T10:52:56Z"
+      "lastCheckedAt": "2026-12-08T02:33:51Z"
     },
     {
       "cat": "justice",
@@ -10592,7 +10246,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24847",
-      "lastCheckedAt": "2026-12-07T10:53:02Z"
+      "lastCheckedAt": "2026-12-08T02:33:59Z"
     },
     {
       "cat": "justice",
@@ -10605,7 +10259,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24777",
-      "lastCheckedAt": "2026-12-07T10:53:16Z",
+      "lastCheckedAt": "2026-12-08T02:34:11Z",
       "jroles": [
         "probation"
       ]
@@ -10621,7 +10275,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24694",
-      "lastCheckedAt": "2026-12-07T10:53:33Z",
+      "lastCheckedAt": "2026-12-08T02:34:25Z",
       "jroles": [
         "probation"
       ]
@@ -10637,7 +10291,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24487",
-      "lastCheckedAt": "2026-12-07T10:55:06Z",
+      "lastCheckedAt": "2026-12-08T02:35:54Z",
       "jroles": [
         "probation"
       ]
@@ -10653,7 +10307,7 @@
       "region": "ne",
       "source": "moj",
       "sourceJobId": "24855",
-      "lastCheckedAt": "2026-12-07T10:52:57Z",
+      "lastCheckedAt": "2026-12-08T02:33:54Z",
       "jroles": [
         "probation"
       ]
@@ -10669,7 +10323,7 @@
       "region": "east",
       "source": "moj",
       "sourceJobId": "24852",
-      "lastCheckedAt": "2026-12-07T10:53:01Z",
+      "lastCheckedAt": "2026-12-08T02:33:57Z",
       "jroles": [
         "probation"
       ]
@@ -10685,7 +10339,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24708",
-      "lastCheckedAt": "2026-12-07T10:53:29Z",
+      "lastCheckedAt": "2026-12-08T02:34:22Z",
       "jroles": [
         "prison"
       ]
@@ -10701,7 +10355,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24687",
-      "lastCheckedAt": "2026-12-07T10:53:38Z"
+      "lastCheckedAt": "2026-12-08T02:34:29Z"
     },
     {
       "cat": "justice",
@@ -10714,7 +10368,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24677",
-      "lastCheckedAt": "2026-12-07T10:53:40Z"
+      "lastCheckedAt": "2026-12-08T02:34:31Z"
     },
     {
       "cat": "justice",
@@ -10727,7 +10381,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24648",
-      "lastCheckedAt": "2026-12-07T10:54:00Z",
+      "lastCheckedAt": "2026-12-08T02:34:52Z",
       "jroles": [
         "prison"
       ]
@@ -10743,7 +10397,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24643",
-      "lastCheckedAt": "2026-12-07T10:54:01Z",
+      "lastCheckedAt": "2026-12-08T02:34:53Z",
       "jroles": [
         "prison"
       ]
@@ -10759,7 +10413,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24639",
-      "lastCheckedAt": "2026-12-07T10:54:02Z",
+      "lastCheckedAt": "2026-12-08T02:34:54Z",
       "jroles": [
         "prison"
       ]
@@ -10775,7 +10429,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24637",
-      "lastCheckedAt": "2026-12-07T10:54:03Z",
+      "lastCheckedAt": "2026-12-08T02:34:55Z",
       "jroles": [
         "prison"
       ]
@@ -10791,7 +10445,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24622",
-      "lastCheckedAt": "2026-12-07T10:54:06Z",
+      "lastCheckedAt": "2026-12-08T02:34:57Z",
       "jroles": [
         "prison"
       ]
@@ -10807,7 +10461,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24621",
-      "lastCheckedAt": "2026-12-07T10:54:07Z",
+      "lastCheckedAt": "2026-12-08T02:34:58Z",
       "jroles": [
         "prison"
       ]
@@ -10823,7 +10477,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24620",
-      "lastCheckedAt": "2026-12-07T10:54:08Z",
+      "lastCheckedAt": "2026-12-08T02:34:59Z",
       "jroles": [
         "prison"
       ]
@@ -10839,7 +10493,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24619",
-      "lastCheckedAt": "2026-12-07T10:54:09Z",
+      "lastCheckedAt": "2026-12-08T02:35:00Z",
       "jroles": [
         "prison"
       ]
@@ -10855,7 +10509,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24615",
-      "lastCheckedAt": "2026-12-07T10:54:12Z",
+      "lastCheckedAt": "2026-12-08T02:35:03Z",
       "jroles": [
         "prison"
       ]
@@ -10871,7 +10525,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24614",
-      "lastCheckedAt": "2026-12-07T10:54:13Z",
+      "lastCheckedAt": "2026-12-08T02:35:04Z",
       "jroles": [
         "prison"
       ]
@@ -10887,7 +10541,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24613",
-      "lastCheckedAt": "2026-12-07T10:54:14Z",
+      "lastCheckedAt": "2026-12-08T02:35:05Z",
       "jroles": [
         "prison"
       ]
@@ -10903,7 +10557,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24606",
-      "lastCheckedAt": "2026-12-07T10:54:17Z",
+      "lastCheckedAt": "2026-12-08T02:35:07Z",
       "jroles": [
         "prison"
       ]
@@ -10919,7 +10573,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24605",
-      "lastCheckedAt": "2026-12-07T10:54:18Z",
+      "lastCheckedAt": "2026-12-08T02:35:08Z",
       "jroles": [
         "prison"
       ]
@@ -10935,7 +10589,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24602",
-      "lastCheckedAt": "2026-12-07T10:54:19Z",
+      "lastCheckedAt": "2026-12-08T02:35:09Z",
       "jroles": [
         "prison"
       ]
@@ -10951,7 +10605,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24596",
-      "lastCheckedAt": "2026-12-07T10:54:20Z",
+      "lastCheckedAt": "2026-12-08T02:35:10Z",
       "jroles": [
         "prison"
       ]
@@ -10967,7 +10621,7 @@
       "region": "uk",
       "source": "moj",
       "sourceJobId": "24595",
-      "lastCheckedAt": "2026-12-07T10:54:21Z",
+      "lastCheckedAt": "2026-12-08T02:35:11Z",
       "jroles": [
         "prison"
       ]
@@ -10983,7 +10637,7 @@
       "region": "lon",
       "source": "moj",
       "sourceJobId": "24979",
-      "lastCheckedAt": "2026-12-07T10:52:37Z",
+      "lastCheckedAt": "2026-12-08T02:33:34Z",
       "jroles": [
         "probation"
       ]
@@ -10999,7 +10653,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9335",
       "sourceJobId": "5756263",
-      "lastCheckedAt": "2026-12-07T10:45:45.993684Z"
+      "lastCheckedAt": "2026-12-08T02:27:11.726521Z"
     },
     {
       "cat": "ambulance",
@@ -11012,7 +10666,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9335",
       "sourceJobId": "5748624",
-      "lastCheckedAt": "2026-12-07T10:45:46.579852Z"
+      "lastCheckedAt": "2026-12-08T02:27:12.095338Z"
     },
     {
       "cat": "ambulance",
@@ -11025,7 +10679,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9335",
       "sourceJobId": "5770202",
-      "lastCheckedAt": "2026-12-07T10:45:48.425462Z"
+      "lastCheckedAt": "2026-12-08T02:27:12.848225Z"
     },
     {
       "cat": "ambulance",
@@ -11038,7 +10692,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9335",
       "sourceJobId": "5770885",
-      "lastCheckedAt": "2026-12-07T10:45:47.405591Z"
+      "lastCheckedAt": "2026-12-08T02:27:12.448613Z"
     },
     {
       "cat": "ambulance",
@@ -11051,7 +10705,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9202",
       "sourceJobId": "5765785",
-      "lastCheckedAt": "2026-12-07T10:45:49.408659Z"
+      "lastCheckedAt": "2026-12-08T02:27:14.747923Z"
     },
     {
       "cat": "ambulance",
@@ -11064,7 +10718,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9202",
       "sourceJobId": "5750476",
-      "lastCheckedAt": "2026-12-07T10:45:50.279838Z"
+      "lastCheckedAt": "2026-12-08T02:27:13.694466Z"
     },
     {
       "cat": "ambulance",
@@ -11077,7 +10731,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9202",
       "sourceJobId": "5766338",
-      "lastCheckedAt": "2026-12-07T10:45:50.699541Z"
+      "lastCheckedAt": "2026-12-08T02:27:14.215126Z"
     },
     {
       "cat": "ambulance",
@@ -11090,7 +10744,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9202",
       "sourceJobId": "5751190",
-      "lastCheckedAt": "2026-12-07T10:45:51.362087Z"
+      "lastCheckedAt": "2026-12-08T02:27:15.597100Z"
     },
     {
       "cat": "ambulance",
@@ -11103,20 +10757,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9242",
       "sourceJobId": "5666711",
-      "lastCheckedAt": "2026-12-07T10:45:52.631208Z"
-    },
-    {
-      "cat": "ambulance",
-      "title": "Fleet Supervisor",
-      "org": "North West Ambulance Service NHS Trust",
-      "place": "Workington, CA14 4PW",
-      "pay": "£39,959 to £48,117 a year Per annum",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9242-26-0211",
-      "region": "uk",
-      "source": "nhs_jobs_C9242",
-      "sourceJobId": "5685090",
-      "lastCheckedAt": "2026-12-07T10:45:56.181593Z"
+      "lastCheckedAt": "2026-12-08T02:27:16.439998Z"
     },
     {
       "cat": "ambulance",
@@ -11129,7 +10770,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9242",
       "sourceJobId": "5762275",
-      "lastCheckedAt": "2026-12-07T10:45:54.652195Z"
+      "lastCheckedAt": "2026-12-08T02:27:17.094737Z"
     },
     {
       "cat": "ambulance",
@@ -11142,7 +10783,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9242",
       "sourceJobId": "5766844",
-      "lastCheckedAt": "2026-12-07T10:45:53.697813Z"
+      "lastCheckedAt": "2026-12-08T02:27:18.872231Z"
     },
     {
       "cat": "ambulance",
@@ -11155,7 +10796,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9242",
       "sourceJobId": "5595515",
-      "lastCheckedAt": "2026-12-07T10:45:57.590227Z"
+      "lastCheckedAt": "2026-12-08T02:27:17.571209Z"
     },
     {
       "cat": "ambulance",
@@ -11168,7 +10809,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9242",
       "sourceJobId": "5765680",
-      "lastCheckedAt": "2026-12-07T10:45:58.470525Z"
+      "lastCheckedAt": "2026-12-08T02:27:18.158838Z"
     },
     {
       "cat": "ambulance",
@@ -11181,33 +10822,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9247",
       "sourceJobId": "5753798",
-      "lastCheckedAt": "2026-12-07T10:45:59.886598Z"
-    },
-    {
-      "cat": "ambulance",
-      "title": "Ambulance Care Assistant (Bank) - Dunstable",
-      "org": "East of England Ambulance Service",
-      "place": "Dunstable, LU6 3DH",
-      "pay": "£25,760 to £27,476 a year pa pro rata (£13.17 per hour)",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9247-26-00004",
-      "region": "uk",
-      "source": "nhs_jobs_C9247",
-      "sourceJobId": "5746433",
-      "lastCheckedAt": "2026-12-07T10:46:01.217643Z"
-    },
-    {
-      "cat": "ambulance",
-      "title": "Ambulance Care Assistant (Bank) - Bedford",
-      "org": "East of England Ambulance Service",
-      "place": "Bedford, MK41 0RG",
-      "pay": "£25,760 to £27,476 a year pa pro rata (£13.17 per hour)",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9247-26-00003",
-      "region": "uk",
-      "source": "nhs_jobs_C9247",
-      "sourceJobId": "5745998",
-      "lastCheckedAt": "2026-12-07T10:46:02.649943Z"
+      "lastCheckedAt": "2026-12-08T02:27:20.090138Z"
     },
     {
       "cat": "ambulance",
@@ -11220,7 +10835,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9247",
       "sourceJobId": "5754925",
-      "lastCheckedAt": "2026-12-07T10:46:03.756649Z"
+      "lastCheckedAt": "2026-12-08T02:27:20.417024Z"
     },
     {
       "cat": "civilian",
@@ -11233,7 +10848,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5750623",
-      "lastCheckedAt": "2026-12-07T10:46:08.396372Z",
+      "lastCheckedAt": "2026-12-08T02:27:23.714708Z",
       "areas": [
         "medical"
       ]
@@ -11249,7 +10864,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5750907",
-      "lastCheckedAt": "2026-12-07T10:46:07.830880Z",
+      "lastCheckedAt": "2026-12-08T02:27:23.108795Z",
       "areas": [
         "medical"
       ]
@@ -11265,7 +10880,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5764468",
-      "lastCheckedAt": "2026-12-07T10:46:15.271389Z",
+      "lastCheckedAt": "2026-12-08T02:27:28.054941Z",
       "areas": [
         "medical"
       ]
@@ -11281,7 +10896,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5753399",
-      "lastCheckedAt": "2026-12-07T10:46:10.339474Z",
+      "lastCheckedAt": "2026-12-08T02:27:25.562658Z",
       "areas": [
         "medical"
       ]
@@ -11297,7 +10912,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5750519",
-      "lastCheckedAt": "2026-12-07T10:46:11.057709Z",
+      "lastCheckedAt": "2026-12-08T02:27:26.094692Z",
       "areas": [
         "medical"
       ]
@@ -11313,7 +10928,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5760030",
-      "lastCheckedAt": "2026-12-07T10:46:17.417234Z",
+      "lastCheckedAt": "2026-12-08T02:27:30.764152Z",
       "areas": [
         "medical"
       ]
@@ -11329,7 +10944,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5771546",
-      "lastCheckedAt": "2026-12-07T10:46:18.054034Z",
+      "lastCheckedAt": "2026-12-08T02:27:31.321235Z",
       "areas": [
         "medical"
       ]
@@ -11345,7 +10960,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5743135",
-      "lastCheckedAt": "2026-12-07T10:46:19.502661Z",
+      "lastCheckedAt": "2026-12-08T02:27:32.243340Z",
       "areas": [
         "medical"
       ]
@@ -11361,7 +10976,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5771638",
-      "lastCheckedAt": "2026-12-07T10:46:21.972305Z",
+      "lastCheckedAt": "2026-12-08T02:27:34.275165Z",
       "areas": [
         "medical"
       ]
@@ -11377,7 +10992,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5769541",
-      "lastCheckedAt": "2026-12-07T10:46:28.741168Z",
+      "lastCheckedAt": "2026-12-08T02:27:36.648505Z",
       "areas": [
         "medical"
       ]
@@ -11393,7 +11008,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5769215",
-      "lastCheckedAt": "2026-12-07T10:46:25.581081Z",
+      "lastCheckedAt": "2026-12-08T02:27:39.934463Z",
       "areas": [
         "medical"
       ]
@@ -11409,7 +11024,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5763707",
-      "lastCheckedAt": "2026-12-07T10:46:26.439731Z",
+      "lastCheckedAt": "2026-12-08T02:27:40.356228Z",
       "areas": [
         "medical"
       ]
@@ -11425,7 +11040,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5749133",
-      "lastCheckedAt": "2026-12-07T10:46:34.518170Z",
+      "lastCheckedAt": "2026-12-08T02:27:43.944782Z",
       "areas": [
         "medical"
       ]
@@ -11441,7 +11056,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5759879",
-      "lastCheckedAt": "2026-12-07T10:46:46.315825Z",
+      "lastCheckedAt": "2026-12-08T02:27:53.939390Z",
       "areas": [
         "medical"
       ]
@@ -11457,7 +11072,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5754587",
-      "lastCheckedAt": "2026-12-07T10:46:52.553210Z",
+      "lastCheckedAt": "2026-12-08T02:27:57.442183Z",
       "areas": [
         "medical"
       ]
@@ -11473,7 +11088,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5759806",
-      "lastCheckedAt": "2026-12-07T10:47:00.376091Z",
+      "lastCheckedAt": "2026-12-08T02:28:00.430025Z",
       "areas": [
         "medical"
       ]
@@ -11489,7 +11104,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5759764",
-      "lastCheckedAt": "2026-12-07T10:46:59.009986Z",
+      "lastCheckedAt": "2026-12-08T02:28:01.262610Z",
       "areas": [
         "medical"
       ]
@@ -11505,7 +11120,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5759936",
-      "lastCheckedAt": "2026-12-07T10:46:58.012323Z",
+      "lastCheckedAt": "2026-12-08T02:28:03.254748Z",
       "areas": [
         "medical"
       ]
@@ -11521,23 +11136,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9190",
       "sourceJobId": "5764355",
-      "lastCheckedAt": "2026-12-07T10:47:05.894281Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Appointment Co-ordinator",
-      "org": "The Mid Yorkshire Teaching NHS Trust",
-      "place": "Dewsbury, West Yorkshire, WF13 4HS",
-      "pay": "£25,760 to £27,476 a year",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9377-26-00001",
-      "region": "uk",
-      "source": "nhs_jobs_C9377",
-      "sourceJobId": "5736249",
-      "lastCheckedAt": "2026-12-07T10:47:15.758933Z",
+      "lastCheckedAt": "2026-12-08T02:28:05.235162Z",
       "areas": [
         "medical"
       ]
@@ -11553,7 +11152,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9421",
       "sourceJobId": "5752406",
-      "lastCheckedAt": "2026-12-07T10:47:22.766624Z",
+      "lastCheckedAt": "2026-12-08T02:28:15.000717Z",
       "areas": [
         "medical"
       ]
@@ -11569,7 +11168,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9423",
       "sourceJobId": "5752742",
-      "lastCheckedAt": "2026-12-07T10:47:26.052992Z",
+      "lastCheckedAt": "2026-12-08T02:28:17.456640Z",
       "areas": [
         "medical"
       ]
@@ -11585,23 +11184,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5771600",
-      "lastCheckedAt": "2026-12-07T10:47:30.818219Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Ward Clerk",
-      "org": "Manchester University NHS Foundation Trust",
-      "place": "Urmston, M14 5SL",
-      "pay": "£25,272 a year per annum pro rota",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9349-26-00232",
-      "region": "uk",
-      "source": "nhs_jobs_C9349",
-      "sourceJobId": "5769612",
-      "lastCheckedAt": "2026-12-07T10:47:34.350556Z",
+      "lastCheckedAt": "2026-12-08T02:28:24.031495Z",
       "areas": [
         "medical"
       ]
@@ -11617,7 +11200,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5769521",
-      "lastCheckedAt": "2026-12-07T10:47:35.625493Z",
+      "lastCheckedAt": "2026-12-08T02:28:26.016947Z",
       "areas": [
         "medical"
       ]
@@ -11633,7 +11216,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5762005",
-      "lastCheckedAt": "2026-12-07T10:47:36.584579Z",
+      "lastCheckedAt": "2026-12-08T02:28:27.154364Z",
       "areas": [
         "medical"
       ]
@@ -11649,23 +11232,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5771550",
-      "lastCheckedAt": "2026-12-07T10:47:37.848064Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Emergency Department Receptionist",
-      "org": "Manchester University NHS Foundation Trust",
-      "place": "Manchester, M13 9WL",
-      "pay": "£25,272 a year Per annum pro rata",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9349-26-00187",
-      "region": "uk",
-      "source": "nhs_jobs_C9349",
-      "sourceJobId": "5760289",
-      "lastCheckedAt": "2026-12-07T10:47:38.628646Z",
+      "lastCheckedAt": "2026-12-08T02:28:28.180336Z",
       "areas": [
         "medical"
       ]
@@ -11681,7 +11248,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5747547",
-      "lastCheckedAt": "2026-12-07T10:46:05.380239Z",
+      "lastCheckedAt": "2026-12-08T02:27:21.538046Z",
       "areas": [
         "medical"
       ]
@@ -11697,7 +11264,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5757850",
-      "lastCheckedAt": "2026-12-07T10:46:06.040161Z",
+      "lastCheckedAt": "2026-12-08T02:27:22.094338Z",
       "areas": [
         "medical"
       ]
@@ -11713,23 +11280,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5758566",
-      "lastCheckedAt": "2026-12-07T10:46:06.671705Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Clinical Nurse Specialist",
-      "org": "Leeds Teaching Hospitals",
-      "place": "Leeds, West Yorkshire, LS1 3EX",
-      "pay": "£39.96 to £47.12 a year",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9298-26-00022",
-      "region": "uk",
-      "source": "nhs_jobs_C9298",
-      "sourceJobId": "5742978",
-      "lastCheckedAt": "2026-12-07T10:46:07.266125Z",
+      "lastCheckedAt": "2026-12-08T02:27:22.638619Z",
       "areas": [
         "medical"
       ]
@@ -11745,7 +11296,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5749524",
-      "lastCheckedAt": "2026-12-07T10:46:08.928113Z",
+      "lastCheckedAt": "2026-12-08T02:27:24.132861Z",
       "areas": [
         "medical"
       ]
@@ -11761,7 +11312,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5760457",
-      "lastCheckedAt": "2026-12-07T10:46:09.413523Z",
+      "lastCheckedAt": "2026-12-08T02:27:24.537645Z",
       "areas": [
         "medical"
       ]
@@ -11777,7 +11328,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5725887",
-      "lastCheckedAt": "2026-12-07T10:46:09.952657Z",
+      "lastCheckedAt": "2026-12-08T02:27:25.062877Z",
       "areas": [
         "medical"
       ]
@@ -11809,7 +11360,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5765792",
-      "lastCheckedAt": "2026-12-07T10:46:12.221430Z",
+      "lastCheckedAt": "2026-12-08T02:27:26.656452Z",
       "areas": [
         "medical"
       ]
@@ -11825,7 +11376,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5743212",
-      "lastCheckedAt": "2026-12-07T10:46:13.956512Z",
+      "lastCheckedAt": "2026-12-08T02:27:27.322675Z",
       "areas": [
         "medical"
       ]
@@ -11841,7 +11392,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5740667",
-      "lastCheckedAt": "2026-12-07T10:46:14.502529Z",
+      "lastCheckedAt": "2026-12-08T02:27:27.714385Z",
       "areas": [
         "medical"
       ]
@@ -11857,7 +11408,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5751920",
-      "lastCheckedAt": "2026-12-07T10:46:16.389340Z",
+      "lastCheckedAt": "2026-12-08T02:27:29.847849Z",
       "areas": [
         "medical"
       ]
@@ -11873,7 +11424,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5752193",
-      "lastCheckedAt": "2026-12-07T10:46:17.000807Z",
+      "lastCheckedAt": "2026-12-08T02:27:30.370376Z",
       "areas": [
         "medical"
       ]
@@ -11889,7 +11440,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5749064",
-      "lastCheckedAt": "2026-12-07T10:46:15.757899Z",
+      "lastCheckedAt": "2026-12-08T02:27:29.191255Z",
       "areas": [
         "medical"
       ]
@@ -11905,7 +11456,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5726400",
-      "lastCheckedAt": "2026-12-07T10:46:18.846950Z",
+      "lastCheckedAt": "2026-12-08T02:27:31.817931Z",
       "areas": [
         "medical"
       ]
@@ -11921,7 +11472,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5758719",
-      "lastCheckedAt": "2026-12-07T10:46:19.983061Z",
+      "lastCheckedAt": "2026-12-08T02:27:32.762958Z",
       "areas": [
         "medical"
       ]
@@ -11937,7 +11488,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5768494",
-      "lastCheckedAt": "2026-12-07T10:46:20.481550Z",
+      "lastCheckedAt": "2026-12-08T02:27:33.304636Z",
       "areas": [
         "medical"
       ]
@@ -11953,7 +11504,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5760407",
-      "lastCheckedAt": "2026-12-07T10:46:21.423886Z",
+      "lastCheckedAt": "2026-12-08T02:27:33.749582Z",
       "areas": [
         "medical"
       ]
@@ -11969,7 +11520,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9298",
       "sourceJobId": "5773256",
-      "lastCheckedAt": "2026-12-07T10:46:22.515613Z",
+      "lastCheckedAt": "2026-12-08T02:27:34.700682Z",
       "areas": [
         "medical"
       ]
@@ -11985,7 +11536,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5714999",
-      "lastCheckedAt": "2026-12-07T10:46:27.550931Z",
+      "lastCheckedAt": "2026-12-08T02:27:35.509436Z",
       "areas": [
         "medical"
       ]
@@ -12001,7 +11552,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5737864",
-      "lastCheckedAt": "2026-12-07T10:46:28.121546Z",
+      "lastCheckedAt": "2026-12-08T02:27:36.201822Z",
       "areas": [
         "medical"
       ]
@@ -12017,7 +11568,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5770878",
-      "lastCheckedAt": "2026-12-07T10:46:29.631856Z",
+      "lastCheckedAt": "2026-12-08T02:27:37.156829Z",
       "areas": [
         "medical"
       ]
@@ -12033,7 +11584,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5772881",
-      "lastCheckedAt": "2026-12-07T10:46:30.104457Z",
+      "lastCheckedAt": "2026-12-08T02:27:37.739029Z",
       "areas": [
         "medical"
       ]
@@ -12049,7 +11600,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5736859",
-      "lastCheckedAt": "2026-12-07T10:46:23.533794Z",
+      "lastCheckedAt": "2026-12-08T02:27:38.240453Z",
       "areas": [
         "medical"
       ]
@@ -12065,7 +11616,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5752531",
-      "lastCheckedAt": "2026-12-07T10:46:24.905661Z",
+      "lastCheckedAt": "2026-12-08T02:27:38.936642Z",
       "areas": [
         "medical"
       ]
@@ -12081,7 +11632,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5761672",
-      "lastCheckedAt": "2026-12-07T10:46:24.128081Z",
+      "lastCheckedAt": "2026-12-08T02:27:39.339127Z",
       "areas": [
         "medical"
       ]
@@ -12097,7 +11648,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5722754",
-      "lastCheckedAt": "2026-12-07T10:46:36.525126Z",
+      "lastCheckedAt": "2026-12-08T02:27:45.618342Z",
       "areas": [
         "medical"
       ]
@@ -12113,7 +11664,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5756510",
-      "lastCheckedAt": "2026-12-07T10:46:37.258355Z",
+      "lastCheckedAt": "2026-12-08T02:27:46.025748Z",
       "areas": [
         "medical"
       ]
@@ -12129,7 +11680,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5759579",
-      "lastCheckedAt": "2026-12-07T10:46:37.984999Z",
+      "lastCheckedAt": "2026-12-08T02:27:46.631075Z",
       "areas": [
         "medical"
       ]
@@ -12145,7 +11696,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5772884",
-      "lastCheckedAt": "2026-12-07T10:46:38.639228Z",
+      "lastCheckedAt": "2026-12-08T02:27:47.908911Z",
       "areas": [
         "medical"
       ]
@@ -12161,7 +11712,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5721926",
-      "lastCheckedAt": "2026-12-07T10:46:30.987839Z",
+      "lastCheckedAt": "2026-12-08T02:27:41.006818Z",
       "areas": [
         "medical"
       ]
@@ -12177,7 +11728,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5769264",
-      "lastCheckedAt": "2026-12-07T10:46:31.772894Z",
+      "lastCheckedAt": "2026-12-08T02:27:41.541595Z",
       "areas": [
         "medical"
       ]
@@ -12193,7 +11744,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5720537",
-      "lastCheckedAt": "2026-12-07T10:46:32.317329Z",
+      "lastCheckedAt": "2026-12-08T02:27:42.204681Z",
       "areas": [
         "medical"
       ]
@@ -12209,7 +11760,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5765660",
-      "lastCheckedAt": "2026-12-07T10:46:32.935054Z",
+      "lastCheckedAt": "2026-12-08T02:27:42.758710Z",
       "areas": [
         "medical"
       ]
@@ -12225,7 +11776,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5769060",
-      "lastCheckedAt": "2026-12-07T10:46:33.805417Z",
+      "lastCheckedAt": "2026-12-08T02:27:43.454831Z",
       "areas": [
         "medical"
       ]
@@ -12241,7 +11792,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5760820",
-      "lastCheckedAt": "2026-12-07T10:46:35.036329Z",
+      "lastCheckedAt": "2026-12-08T02:27:44.509120Z",
       "areas": [
         "medical"
       ]
@@ -12257,7 +11808,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9419",
       "sourceJobId": "5772392",
-      "lastCheckedAt": "2026-12-07T10:46:36.001942Z",
+      "lastCheckedAt": "2026-12-08T02:27:45.134771Z",
       "areas": [
         "medical"
       ]
@@ -12273,7 +11824,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5751649",
-      "lastCheckedAt": "2026-12-07T10:46:40.163862Z",
+      "lastCheckedAt": "2026-12-08T02:27:50.560054Z",
       "areas": [
         "medical"
       ]
@@ -12289,23 +11840,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5751237",
-      "lastCheckedAt": "2026-12-07T10:46:40.984953Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Junior Sister",
-      "org": "Hull University Teaching Hospitals NHS Trust",
-      "place": "Hull, HU3 2JZ",
-      "pay": "£39,959 to £48,117 a year per annum, pro rata",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9356-26-00036",
-      "region": "uk",
-      "source": "nhs_jobs_C9356",
-      "sourceJobId": "5758752",
-      "lastCheckedAt": "2026-12-07T10:46:41.638819Z",
+      "lastCheckedAt": "2026-12-08T02:27:48.909741Z",
       "areas": [
         "medical"
       ]
@@ -12321,7 +11856,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5725733",
-      "lastCheckedAt": "2026-12-07T10:46:42.681069Z",
+      "lastCheckedAt": "2026-12-08T02:27:52.042496Z",
       "areas": [
         "medical"
       ]
@@ -12337,23 +11872,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5754466",
-      "lastCheckedAt": "2026-12-07T10:46:44.886148Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Locum Consultant in Stroke Medicine",
-      "org": "Hull University Teaching Hospitals NHS Trust",
-      "place": "Hull, HU3 2JZ",
-      "pay": "£113,565 to £150,569 a year PA PR",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9356-26-00008",
-      "region": "uk",
-      "source": "nhs_jobs_C9356",
-      "sourceJobId": "5745847",
-      "lastCheckedAt": "2026-12-07T10:46:48.414931Z",
+      "lastCheckedAt": "2026-12-08T02:27:53.273376Z",
       "areas": [
         "medical"
       ]
@@ -12369,7 +11888,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5745756",
-      "lastCheckedAt": "2026-12-07T10:46:49.526640Z",
+      "lastCheckedAt": "2026-12-08T02:27:55.474410Z",
       "areas": [
         "medical"
       ]
@@ -12385,7 +11904,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5748441",
-      "lastCheckedAt": "2026-12-07T10:46:50.582845Z",
+      "lastCheckedAt": "2026-12-08T02:27:56.048541Z",
       "areas": [
         "medical"
       ]
@@ -12401,7 +11920,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5749358",
-      "lastCheckedAt": "2026-12-07T10:46:51.749219Z",
+      "lastCheckedAt": "2026-12-08T02:27:56.935197Z",
       "areas": [
         "medical"
       ]
@@ -12417,7 +11936,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5747838",
-      "lastCheckedAt": "2026-12-07T10:46:54.904187Z",
+      "lastCheckedAt": "2026-12-08T02:27:58.198167Z",
       "areas": [
         "medical"
       ]
@@ -12433,7 +11952,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5745758",
-      "lastCheckedAt": "2026-12-07T10:46:56.430350Z",
+      "lastCheckedAt": "2026-12-08T02:27:58.962642Z",
       "areas": [
         "medical"
       ]
@@ -12449,7 +11968,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9356",
       "sourceJobId": "5748113",
-      "lastCheckedAt": "2026-12-07T10:46:53.863344Z",
+      "lastCheckedAt": "2026-12-08T02:27:59.825990Z",
       "areas": [
         "medical"
       ]
@@ -12465,7 +11984,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9190",
       "sourceJobId": "5761030",
-      "lastCheckedAt": "2026-12-07T10:47:03.660901Z",
+      "lastCheckedAt": "2026-12-08T02:28:04.491881Z",
       "areas": [
         "medical"
       ]
@@ -12481,7 +12000,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9190",
       "sourceJobId": "5764975",
-      "lastCheckedAt": "2026-12-07T10:47:07.896817Z",
+      "lastCheckedAt": "2026-12-08T02:28:05.662890Z",
       "areas": [
         "medical"
       ]
@@ -12497,7 +12016,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9190",
       "sourceJobId": "5761519",
-      "lastCheckedAt": "2026-12-07T10:47:09.250185Z",
+      "lastCheckedAt": "2026-12-08T02:28:06.342575Z",
       "areas": [
         "medical"
       ]
@@ -12513,39 +12032,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9190",
       "sourceJobId": "5769954",
-      "lastCheckedAt": "2026-12-07T10:47:10.324761Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Matron-Clinical Nurse Specialist Nurses",
-      "org": "Sheffield Teaching Hospitals NHS Foundation Trust",
-      "place": "Sheffield, S10 2JF",
-      "pay": "£57,528 to £64,750 a year per annum",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9190-26-00045",
-      "region": "uk",
-      "source": "nhs_jobs_C9190",
-      "sourceJobId": "5758315",
-      "lastCheckedAt": "2026-12-07T10:47:11.931930Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Locum Consultant in Benign Gynaecology",
-      "org": "Sheffield Teaching Hospitals NHS Foundation Trust",
-      "place": "Sheffield, S10 2SF",
-      "pay": "£113,565 to £150,569 a year per annum",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9190-26-00041",
-      "region": "uk",
-      "source": "nhs_jobs_C9190",
-      "sourceJobId": "5755539",
-      "lastCheckedAt": "2026-12-07T10:47:11.162245Z",
+      "lastCheckedAt": "2026-12-08T02:28:06.874530Z",
       "areas": [
         "medical"
       ]
@@ -12561,7 +12048,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9389",
       "sourceJobId": "5726940",
-      "lastCheckedAt": "2026-12-07T10:47:13.802323Z",
+      "lastCheckedAt": "2026-12-08T02:28:08.040325Z",
       "areas": [
         "medical"
       ]
@@ -12577,7 +12064,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9389",
       "sourceJobId": "5755713",
-      "lastCheckedAt": "2026-12-07T10:47:14.427660Z",
+      "lastCheckedAt": "2026-12-08T02:28:08.780201Z",
       "areas": [
         "medical"
       ]
@@ -12593,23 +12080,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9377",
       "sourceJobId": "5747381",
-      "lastCheckedAt": "2026-12-07T10:47:15.330009Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Functional Urology Clinical Nurse Specialist",
-      "org": "The Mid Yorkshire Teaching NHS Trust",
-      "place": "Wakefield, West Yorkshire, WF1 4DG",
-      "pay": "£39,959 to £48,117 a year",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9377-26-00008",
-      "region": "uk",
-      "source": "nhs_jobs_C9377",
-      "sourceJobId": "5749324",
-      "lastCheckedAt": "2026-12-07T10:47:16.247143Z",
+      "lastCheckedAt": "2026-12-08T02:28:09.746966Z",
       "areas": [
         "medical"
       ]
@@ -12625,23 +12096,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9377",
       "sourceJobId": "5768210",
-      "lastCheckedAt": "2026-12-07T10:47:16.804345Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Consultant in Ophthalmology (interest in Glaucoma)",
-      "org": "The Mid Yorkshire Teaching NHS Trust",
-      "place": "Wakefield, West Yorkshire, WF1 4DG",
-      "pay": "£113,565 to £150,569 a year",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9377-001670",
-      "region": "uk",
-      "source": "nhs_jobs_C9377",
-      "sourceJobId": "5716326",
-      "lastCheckedAt": "2026-12-07T10:47:17.449703Z",
+      "lastCheckedAt": "2026-12-08T02:28:10.199644Z",
       "areas": [
         "medical"
       ]
@@ -12657,7 +12112,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9272",
       "sourceJobId": "5762726",
-      "lastCheckedAt": "2026-12-07T10:47:18.605456Z",
+      "lastCheckedAt": "2026-12-08T02:28:11.376641Z",
       "areas": [
         "medical"
       ]
@@ -12673,7 +12128,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9272",
       "sourceJobId": "5762358",
-      "lastCheckedAt": "2026-12-07T10:47:19.450307Z",
+      "lastCheckedAt": "2026-12-08T02:28:12.501630Z",
       "areas": [
         "medical"
       ]
@@ -12689,7 +12144,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9272",
       "sourceJobId": "5730444",
-      "lastCheckedAt": "2026-12-07T10:47:20.258913Z",
+      "lastCheckedAt": "2026-12-08T02:28:13.220092Z",
       "areas": [
         "medical"
       ]
@@ -12705,23 +12160,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9272",
       "sourceJobId": "5757843",
-      "lastCheckedAt": "2026-12-07T10:47:19.024302Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Staff Nurse / ODP - MEOC",
-      "org": "Doncaster & Bassetlaw Teaching Hospitals NHS FT",
-      "place": "Mexborough, S64 0AZ",
-      "pay": "See advert",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9272-26-00008",
-      "region": "uk",
-      "source": "nhs_jobs_C9272",
-      "sourceJobId": "5746537",
-      "lastCheckedAt": "2026-12-07T10:47:20.885855Z",
+      "lastCheckedAt": "2026-12-08T02:28:13.814507Z",
       "areas": [
         "medical"
       ]
@@ -12737,7 +12176,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9272",
       "sourceJobId": "5764020",
-      "lastCheckedAt": "2026-12-07T10:47:21.925181Z",
+      "lastCheckedAt": "2026-12-08T02:28:14.375011Z",
       "areas": [
         "medical"
       ]
@@ -12753,7 +12192,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9421",
       "sourceJobId": "5751353",
-      "lastCheckedAt": "2026-12-07T10:47:23.189526Z",
+      "lastCheckedAt": "2026-12-08T02:28:15.452824Z",
       "areas": [
         "medical"
       ]
@@ -12769,7 +12208,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9423",
       "sourceJobId": "5720695",
-      "lastCheckedAt": "2026-12-07T10:47:25.043749Z",
+      "lastCheckedAt": "2026-12-08T02:28:18.064124Z",
       "areas": [
         "medical"
       ]
@@ -12785,7 +12224,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9423",
       "sourceJobId": "5736029",
-      "lastCheckedAt": "2026-12-07T10:47:26.920730Z",
+      "lastCheckedAt": "2026-12-08T02:28:19.165558Z",
       "areas": [
         "medical"
       ]
@@ -12801,7 +12240,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9423",
       "sourceJobId": "5758512",
-      "lastCheckedAt": "2026-12-07T10:47:28.033440Z",
+      "lastCheckedAt": "2026-12-08T02:28:19.862013Z",
       "areas": [
         "medical"
       ]
@@ -12817,7 +12256,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9423",
       "sourceJobId": "5767101",
-      "lastCheckedAt": "2026-12-07T10:47:28.614855Z",
+      "lastCheckedAt": "2026-12-08T02:28:20.671430Z",
       "areas": [
         "medical"
       ]
@@ -12833,23 +12272,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5772065",
-      "lastCheckedAt": "2026-12-07T10:47:31.681116Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Junior Locally Employed Doctor in General Surgery",
-      "org": "Manchester University NHS Foundation Trust",
-      "place": "Manchester, M23 9LT",
-      "pay": "£55,355 a year per annum / pro rata",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9349-26-00233",
-      "region": "uk",
-      "source": "nhs_jobs_C9349",
-      "sourceJobId": "5770284",
-      "lastCheckedAt": "2026-12-07T10:47:30.201500Z",
+      "lastCheckedAt": "2026-12-08T02:28:24.460623Z",
       "areas": [
         "medical"
       ]
@@ -12865,23 +12288,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5718180",
-      "lastCheckedAt": "2026-12-07T10:47:32.800622Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Specialist Nurse for Non-Invasive Ventilation",
-      "org": "Manchester University NHS Foundation Trust",
-      "place": "Manchester, M13 9WL",
-      "pay": "£39,959 to £48,117 a year per annum pro rata",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9349-26-00106",
-      "region": "uk",
-      "source": "nhs_jobs_C9349",
-      "sourceJobId": "5746590",
-      "lastCheckedAt": "2026-12-07T10:47:33.538929Z",
+      "lastCheckedAt": "2026-12-08T02:28:25.191283Z",
       "areas": [
         "medical"
       ]
@@ -12897,23 +12304,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5770774",
-      "lastCheckedAt": "2026-12-07T10:47:35.130641Z",
-      "areas": [
-        "medical"
-      ]
-    },
-    {
-      "cat": "civilian",
-      "title": "Sister - Starlight Unit",
-      "org": "Manchester University NHS Foundation Trust",
-      "place": "Wythenshawe, M23 9LT",
-      "pay": "£39,959 to £48,117 a year Per Annum (Pro Rata)",
-      "closes": "Closes 07 Dec 2026",
-      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9349-26-00176",
-      "region": "uk",
-      "source": "nhs_jobs_C9349",
-      "sourceJobId": "5759275",
-      "lastCheckedAt": "2026-12-07T10:47:39.269548Z",
+      "lastCheckedAt": "2026-12-08T02:28:25.532994Z",
       "areas": [
         "medical"
       ]
@@ -12945,7 +12336,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5769553",
-      "lastCheckedAt": "2026-12-07T10:47:40.006343Z",
+      "lastCheckedAt": "2026-12-08T02:28:21.789340Z",
       "areas": [
         "medical"
       ]
@@ -12961,7 +12352,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5772087",
-      "lastCheckedAt": "2026-12-07T10:47:40.694158Z",
+      "lastCheckedAt": "2026-12-08T02:28:22.448816Z",
       "areas": [
         "medical"
       ]
@@ -12977,7 +12368,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5772246",
-      "lastCheckedAt": "2026-12-07T10:47:41.229219Z",
+      "lastCheckedAt": "2026-12-08T02:28:22.928615Z",
       "areas": [
         "medical"
       ]
@@ -12993,7 +12384,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5772115",
-      "lastCheckedAt": "2026-12-07T10:47:37.406239Z",
+      "lastCheckedAt": "2026-12-08T02:28:27.608539Z",
       "areas": [
         "medical"
       ]
@@ -13009,7 +12400,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9349",
       "sourceJobId": "5765583",
-      "lastCheckedAt": "2026-12-07T10:47:42.461859Z",
+      "lastCheckedAt": "2026-12-08T02:28:28.611552Z",
       "areas": [
         "medical"
       ]
@@ -13025,7 +12416,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9196",
       "sourceJobId": "5749247",
-      "lastCheckedAt": "2026-12-07T10:47:43.861073Z",
+      "lastCheckedAt": "2026-12-08T02:28:29.616078Z",
       "areas": [
         "medical"
       ]
@@ -13041,7 +12432,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9196",
       "sourceJobId": "5767833",
-      "lastCheckedAt": "2026-12-07T10:47:44.548599Z",
+      "lastCheckedAt": "2026-12-08T02:28:31.637395Z",
       "areas": [
         "medical"
       ]
@@ -13057,7 +12448,7 @@
       "region": "uk",
       "source": "nhs_jobs_C9196",
       "sourceJobId": "5754344",
-      "lastCheckedAt": "2026-12-07T10:47:45.585600Z",
+      "lastCheckedAt": "2026-12-08T02:28:30.413413Z",
       "areas": [
         "medical"
       ]
@@ -13073,15 +12464,338 @@
       "region": "uk",
       "source": "nhs_jobs_C9190",
       "sourceJobId": "5773420",
-      "lastCheckedAt": "2026-12-07T10:47:12.701214Z",
+      "lastCheckedAt": "2026-12-08T02:28:07.263665Z",
       "areas": [
         "medical"
       ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Locum Consultant in Paediatric Haematology",
+      "org": "Leeds Teaching Hospitals",
+      "place": "Leeds, West Yorkshire, LS1 3EX",
+      "pay": "£113,565 to £150,569 a year",
+      "closes": "Closes 22 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9298-26-00100",
+      "region": "uk",
+      "source": "nhs_jobs_C9298",
+      "sourceJobId": "5773651",
+      "lastCheckedAt": "2026-12-08T02:27:28.664364Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Theatre Practitioner/ Registered Nurse/ODP",
+      "org": "York and Scarborough Teaching Hospitals NHS Foundation Trust",
+      "place": "Bridlington, YO16 4QP",
+      "pay": "£32,073 to £39,043 a year pro rata",
+      "closes": "Closes 21 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9419-26-00054",
+      "region": "uk",
+      "source": "nhs_jobs_C9419",
+      "sourceJobId": "5773530",
+      "lastCheckedAt": "2026-12-08T02:27:47.219855Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Consultant Anaesthetist in Paediatric Anaesthesia",
+      "org": "Hull University Teaching Hospitals NHS Trust",
+      "place": "Hull, HU3 2JZ",
+      "pay": "£113,565 to £150,569 a year per annum",
+      "closes": "Closes 04 Jan 2027",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9356-26-00049",
+      "region": "uk",
+      "source": "nhs_jobs_C9356",
+      "sourceJobId": "5774846",
+      "lastCheckedAt": "2026-12-08T02:27:49.740452Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Locum Consultant Paediatric Urologist Surgeon",
+      "org": "Hull University Teaching Hospitals NHS Trust",
+      "place": "Hull, HU3 2JZ",
+      "pay": "£113,565 to £150,569 a year PA PR",
+      "closes": "Closes 21 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9356-26-00051",
+      "region": "uk",
+      "source": "nhs_jobs_C9356",
+      "sourceJobId": "5774945",
+      "lastCheckedAt": "2026-12-08T02:27:51.471601Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Higher Level Pharmacy Support Worker - Medicines Management",
+      "org": "Hull University Teaching Hospitals NHS Trust",
+      "place": "Hull, HU32JZ",
+      "pay": "£25,760 to £27,476 a year per annum",
+      "closes": "Closes 21 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9356-26-00053",
+      "region": "uk",
+      "source": "nhs_jobs_C9356",
+      "sourceJobId": "5775160",
+      "lastCheckedAt": "2026-12-08T02:27:54.722952Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Sister / Charge Nurse - Paediatric Emergency Department",
+      "org": "Doncaster & Bassetlaw Teaching Hospitals NHS FT",
+      "place": "Bassetlaw Hospital, S81 0BE",
+      "pay": "£39,959 to £48,117 a year Pro Rata Per Annum",
+      "closes": "Closes 21 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9272-26-00028",
+      "region": "uk",
+      "source": "nhs_jobs_C9272",
+      "sourceJobId": "5774402",
+      "lastCheckedAt": "2026-12-08T02:28:11.920722Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Diabetes Specialist Nurse",
+      "org": "Harrogate and District NHS Foundation Trust",
+      "place": "Harrogate, HG2 7SX",
+      "pay": "£39,959 to £48,117 a year per annum, pro rata",
+      "closes": "Closes 21 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9421-26-00031",
+      "region": "uk",
+      "source": "nhs_jobs_C9421",
+      "sourceJobId": "5773471",
+      "lastCheckedAt": "2026-12-08T02:28:15.924812Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Consultant - Obstetrics & Gynaecology",
+      "org": "Airedale NHS Foundation Trust",
+      "place": "Steeton, BD20 6TD",
+      "pay": "£113,565 to £150,569 a year per annum",
+      "closes": "Closes 04 Jan 2027",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9423-26-00020",
+      "region": "uk",
+      "source": "nhs_jobs_C9423",
+      "sourceJobId": "5773569",
+      "lastCheckedAt": "2026-12-08T02:28:17.030746Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Urology Consultant",
+      "org": "Airedale NHS Foundation Trust",
+      "place": "Steeton, Keighley, BD20 6TD",
+      "pay": "£113,565 to £150,569 a year plus on call per annum",
+      "closes": "Closes 31 Jan 2027",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9423-26-00021",
+      "region": "uk",
+      "source": "nhs_jobs_C9423",
+      "sourceJobId": "5773766",
+      "lastCheckedAt": "2026-12-08T02:28:18.688399Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Nursing Assistant - Acute Kidney Unit",
+      "org": "Manchester University NHS Foundation Trust",
+      "place": "Manchester, M13 9WL",
+      "pay": "£25,272 to £27,476 a year Per Annum, (Pro Rata)",
+      "closes": "Closes 14 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9349-26-00279",
+      "region": "uk",
+      "source": "nhs_jobs_C9349",
+      "sourceJobId": "5774489",
+      "lastCheckedAt": "2026-12-08T02:28:23.489873Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Contraception, Sexual and Reproductive Health Nurse",
+      "org": "Manchester University NHS Foundation Trust",
+      "place": "Salford, M6 5QX",
+      "pay": "£32,073 to £48,117 a year Per annum (pro rata)",
+      "closes": "Closes 14 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9349-26-00281",
+      "region": "uk",
+      "source": "nhs_jobs_C9349",
+      "sourceJobId": "5774549",
+      "lastCheckedAt": "2026-12-08T02:28:26.481113Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "civilian",
+      "title": "Deputy Sister/Charge Nurse - Chemotherapy Village",
+      "org": "Guy's and St Thomas' NHS Foundation Trust",
+      "place": "London, SE1 9RT",
+      "pay": "£47,951 to £56,863 a year p.a inc HCA",
+      "closes": "Closes 13 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9196-26-00059",
+      "region": "uk",
+      "source": "nhs_jobs_C9196",
+      "sourceJobId": "5773828",
+      "lastCheckedAt": "2026-12-08T02:28:30.940566Z",
+      "areas": [
+        "medical"
+      ]
+    },
+    {
+      "cat": "police",
+      "title": "Transferee and Re-Joiner Police Constables - Crewe",
+      "org": "British Transport Police",
+      "place": "Crewe, United Kingdom",
+      "pay": "Constable Rank",
+      "closes": "Closes 21 December, 2026",
+      "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Crewe/1962",
+      "region": "uk",
+      "source": "btp",
+      "sourceJobId": "1962",
+      "lastCheckedAt": "2026-12-08T02:29:22.152752Z",
+      "routes": [
+        "transferee",
+        "rejoiner"
+      ],
+      "ptype": "officer",
+      "force": "special",
+      "ranks": [
+        "pc"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "25062 - Probation Service Officer - HMP Onley (East of England)",
+      "org": "Ministry of Justice",
+      "place": "Rugby",
+      "pay": "£28,064 - £33,549",
+      "closes": "Closes 04-Jan-2027",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/25062-Probation-Service-Officer-HMP-Onley-East-of-England/25062",
+      "region": "east",
+      "source": "moj",
+      "sourceJobId": "25062",
+      "lastCheckedAt": "2026-12-08T02:33:21Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "25060 - Probation Service Officer - HMP Five Wells (East of England)",
+      "org": "Ministry of Justice",
+      "place": "Wellingborough",
+      "pay": "£28,064 - £33,549",
+      "closes": "Closes 04-Jan-2027",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/25060-Probation-Service-Officer-HMP-Five-Wells-East-of-England/25060",
+      "region": "east",
+      "source": "moj",
+      "sourceJobId": "25060",
+      "lastCheckedAt": "2026-12-08T02:33:23Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "25052 - Community Payback Placement Co-Ordinator - Brighton / Worthing; East Sussex - Including weekends (KSS)",
+      "org": "Ministry of Justice",
+      "place": "Brighton and Hove, Worthing",
+      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
+      "closes": "Closes 03-Jan-2027",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/25052-Community-Payback-Placement-Co-Ordinator-Brighton-Worthing-East-Sussex-Including-weekends-KSS/25052",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "25052",
+      "lastCheckedAt": "2026-12-08T02:33:24Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "25051 - Community Payback Placement Co-Ordinator - Medway / Maidstone; Kent - Including weekends (KSS)",
+      "org": "Ministry of Justice",
+      "place": "Chatham, Maidstone",
+      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
+      "closes": "Closes 03-Jan-2027",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/25051-Community-Payback-Placement-Co-Ordinator-Medway-Maidstone-Kent-Including-weekends-KSS/25051",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "25051",
+      "lastCheckedAt": "2026-12-08T02:33:26Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "25050 - Community Payback Placement Co-Ordinator - Guildford / Staines; Surrey - Including weekends (KSS)",
+      "org": "Ministry of Justice",
+      "place": "Guildford, Staines",
+      "pay": "£28,064 - £33,549, Pro-Rata for Part-Time roles",
+      "closes": "Closes 03-Jan-2027",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/25050-Community-Payback-Placement-Co-Ordinator-Guildford-Staines-Surrey-Including-weekends-KSS/25050",
+      "region": "uk",
+      "source": "moj",
+      "sourceJobId": "25050",
+      "lastCheckedAt": "2026-12-08T02:33:28Z",
+      "jroles": [
+        "probation"
+      ]
+    },
+    {
+      "cat": "justice",
+      "title": "25036 - Case Administrator - Coventry",
+      "org": "Ministry of Justice",
+      "place": "Coventry",
+      "pay": "£24,645 - £26,723",
+      "closes": "Closes 05-Jan-2027",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/25036-Case-Administrator-Coventry/25036",
+      "region": "mid",
+      "source": "moj",
+      "sourceJobId": "25036",
+      "lastCheckedAt": "2026-12-08T02:33:29Z"
+    },
+    {
+      "cat": "justice",
+      "title": "24882 - Qualified Probation Officer - North Essex - East of England",
+      "org": "Ministry of Justice",
+      "place": "Chelmsford, Colchester, Harlow",
+      "pay": "£37,238 - £44,520",
+      "closes": "Closes 30-Apr-2027",
+      "url": "https://jobs.justice.gov.uk/careers/JobDetail/24882-Qualified-Probation-Officer-North-Essex-East-of-England/24882",
+      "region": "east",
+      "source": "moj",
+      "sourceJobId": "24882",
+      "lastCheckedAt": "2026-12-08T02:33:52Z",
+      "jroles": [
+        "probation"
+      ]
     }
   ],
-  "publishedAt": "2026-12-07T10:58:08Z",
+  "publishedAt": "2026-12-08T02:38:33Z",
   "sourceHealth": {
-    "attemptedAt": "2026-12-07T10:58:08Z",
+    "attemptedAt": "2026-12-08T02:38:33Z",
     "sources": [
       {
         "adapter": "tal",
@@ -13121,7 +12835,7 @@
         "id": "nhs_jobs_C9242",
         "status": "success",
         "success": true,
-        "verifiedJobs": 6,
+        "verifiedJobs": 5,
         "rejectedJobs": 0
       },
       {
@@ -13129,7 +12843,7 @@
         "id": "nhs_jobs_C9247",
         "status": "success",
         "success": true,
-        "verifiedJobs": 4,
+        "verifiedJobs": 2,
         "rejectedJobs": 0
       },
       {
@@ -13145,7 +12859,7 @@
         "id": "nhs_jobs_C9298",
         "status": "success",
         "success": true,
-        "verifiedJobs": 28,
+        "verifiedJobs": 27,
         "rejectedJobs": 0
       },
       {
@@ -13153,7 +12867,7 @@
         "id": "nhs_jobs_C9419",
         "status": "success",
         "success": true,
-        "verifiedJobs": 22,
+        "verifiedJobs": 23,
         "rejectedJobs": 0
       },
       {
@@ -13161,7 +12875,7 @@
         "id": "nhs_jobs_C9356",
         "status": "success",
         "success": true,
-        "verifiedJobs": 17,
+        "verifiedJobs": 18,
         "rejectedJobs": 0
       },
       {
@@ -13169,7 +12883,7 @@
         "id": "nhs_jobs_C9190",
         "status": "success",
         "success": true,
-        "verifiedJobs": 8,
+        "verifiedJobs": 6,
         "rejectedJobs": 0
       },
       {
@@ -13185,7 +12899,7 @@
         "id": "nhs_jobs_C9377",
         "status": "success",
         "success": true,
-        "verifiedJobs": 5,
+        "verifiedJobs": 2,
         "rejectedJobs": 0
       },
       {
@@ -13201,7 +12915,7 @@
         "id": "nhs_jobs_C9421",
         "status": "success",
         "success": true,
-        "verifiedJobs": 2,
+        "verifiedJobs": 3,
         "rejectedJobs": 0
       },
       {
@@ -13209,7 +12923,7 @@
         "id": "nhs_jobs_C9423",
         "status": "success",
         "success": true,
-        "verifiedJobs": 5,
+        "verifiedJobs": 7,
         "rejectedJobs": 0
       },
       {
@@ -13217,7 +12931,7 @@
         "id": "nhs_jobs_C9349",
         "status": "success",
         "success": true,
-        "verifiedJobs": 17,
+        "verifiedJobs": 14,
         "rejectedJobs": 0
       },
       {
@@ -13225,7 +12939,7 @@
         "id": "nhs_jobs_C9196",
         "status": "success",
         "success": true,
-        "verifiedJobs": 3,
+        "verifiedJobs": 4,
         "rejectedJobs": 0
       },
       {
@@ -13242,7 +12956,7 @@
         "id": "btp",
         "status": "success",
         "success": true,
-        "verifiedJobs": 15,
+        "verifiedJobs": 16,
         "rejectedJobs": 0
       },
       {
@@ -13250,7 +12964,7 @@
         "id": "moj",
         "status": "partial",
         "success": false,
-        "verifiedJobs": 193,
+        "verifiedJobs": 192,
         "rejectedJobs": 0,
         "reason": "source reported error or failure"
       },
