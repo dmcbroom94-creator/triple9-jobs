@@ -140,6 +140,37 @@ cursor:pointer;margin:8px 0;font-family:Inter,sans-serif}
 .flow-result{border:2px solid var(--gold);border-radius:var(--radius);background:#1A1405;
 padding:16px 18px;margin-top:12px}
 .flow-result h3{margin-top:0}
+/* --- "Am I charging this?" flow: visual separation (v8.4, Dan 9 Dec: "really dark and all
+   blend into one" on a phone). Scoped to #flow-box so the OOCD helper, which shares these
+   classes, is untouched. Three elements, three unmistakably different fills:
+   pale-blue question card (hub-tile Option C) / white answer buttons with navy border /
+   gold outcome box. Dark text on pale fills, never white-on-dark-on-dark. --- */
+#flow-box{border:none;background:transparent;padding:0}
+#flow-box .flow-box{background:linear-gradient(180deg,#EAF2FD,#C9DCF7);
+border:2px solid #7FA8D9;border-bottom:4px solid #0B1B3F;border-radius:14px;
+box-shadow:0 4px 14px rgba(0,0,0,.35);padding:20px}
+#flow-box .flow-step h3{color:#0B1B3F;font-size:1.45rem}
+#flow-box .flow-step .muted{color:#33507A}
+#flow-box .flow-step .opts{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+#flow-box .flow-step .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;
+width:100%;min-height:56px;background:#fff;color:#0B1B3F;border:2px solid #0B1B3F;
+border-radius:10px;padding:16px;font-size:17px;font-weight:700;
+box-shadow:0 2px 0 #0B1B3F;cursor:pointer;margin:0;text-align:left;font-family:Inter,sans-serif}
+#flow-box .flow-step .opt::after{content:"›";color:#0066FF;font-size:1.5em;font-weight:800;line-height:1}
+#flow-box .flow-step .opt:hover,#flow-box .flow-step .opt:active{background:#FFD21F;border-color:#0B1B3F}
+#flow-box .flow-step .opt:active{transform:translateY(1px);box-shadow:none}
+#flow-box .flow-route{background:#fff;border:2px solid #38BDF8;border-radius:10px;
+padding:12px 16px;margin:14px 0 16px}
+#flow-box .flow-route>p{margin:0 0 4px;color:#0066FF;font-size:15px;font-weight:800;
+letter-spacing:.04em;text-transform:uppercase}
+#flow-box .flow-route .flow-list{margin:6px 0 0;padding-left:20px}
+#flow-box .flow-route .flow-list li{color:#33507A;margin:8px 0}
+#flow-box .flow-route .flow-list li b{color:#0B1B3F}
+#flow-box .flow-result{background:linear-gradient(180deg,#FFE066,#FFC93C);
+border:3px solid #0B1B3F;border-radius:12px;padding:18px 20px;margin:0 0 18px;
+box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#flow-box .flow-result h3{color:#0B1B3F;font-size:1.5rem}
+#flow-box .flow-result p{color:#111827}
 .clock{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .clock-step{flex:1 1 200px;border:1px solid var(--line);border-radius:var(--radius);
 background:var(--panel);padding:14px;text-align:center}
@@ -1414,11 +1445,11 @@ function flowAnswer(i,j){
   }
   var end=FLOW_END[n];
   var html='<div class="flow-box flow-step"><h3>Outcome</h3>'
-    +'<p><b>Your route:</b></p><ol class="flow-list">';
+    +'<div class="flow-route"><p><b>Your route:</b></p><ol class="flow-list">';
   flowRoute.forEach(function(step){
     html+='<li><b>'+escHtml(step.q)+'</b><br>'+escHtml(step.a)+'</li>';
   });
-  html+='</ol>'
+  html+='</ol></div>'
     +'<div class="flow-result"><h3>'+escHtml(end.t)+'</h3><p>'+escHtml(end.b)+'</p></div>'
     +'<button type="button" class="btn" onclick="flowStartAgain()">Start again</button>'
     +'<button type="button" class="btn secondary" onclick="flowBack()">‹ Back</button></div>';
