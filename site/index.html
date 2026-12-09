@@ -208,10 +208,12 @@ section.t9-hero{padding-top:24px!important;padding-bottom:36px!important}
 section[style*="border-top: 4px solid #FFD23F"]{padding:20px 16px!important}
 section[style*="border-top: 4px solid #FFD23F"]>div{gap:10px!important}
 }
-/* Sergeant's Toolbox sticker (9 Dec 2026) — gold pill, peeled-sticker look, top-right of the hero. */
-.t9-toolbox-sticker{position:absolute;top:14px;right:16px;z-index:2;display:inline-block;padding:9px 15px;background:#FFD23F;color:#0B1B3F;border:3px solid #0B1B3F;border-radius:999px;font-family:'Barlow Condensed',Inter,sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1;text-decoration:none;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+/* Sergeant's Toolbox sticker (9 Dec 2026) — gold pill, peeled-sticker look, centred row BELOW the hero.
+   Moved out of the hero top corner 9 Dec 2026 (same day) after Dan reported it overlapping the logo on his real phone. */
+.t9-toolbox-sticker-row{background:#0B1B3F;text-align:center;padding:16px 16px 18px}
+.t9-toolbox-sticker{display:inline-block;padding:9px 15px;background:#FFD23F;color:#0B1B3F;border:3px solid #0B1B3F;border-radius:999px;font-family:'Barlow Condensed',Inter,sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1;text-decoration:none;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 6px 16px rgba(0,0,0,.45)}
 .t9-toolbox-sticker:hover{background:#FFE066}
-@media (max-width:600px){.t9-toolbox-sticker{top:10px;right:10px;padding:7px 12px;font-size:12px;border-width:2px}}
+@media (max-width:600px){.t9-toolbox-sticker{padding:7px 12px;font-size:12px;border-width:2px}}
 </style>
 <style id="t9-slim-header">
 /* Slim header rules (8 Dec 2026) — copied from the standard header so this page matches the rest. */
@@ -359,7 +361,6 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 
 
 <section class="t9-hero" style="background: radial-gradient(ellipse at 15% 0%, rgba(0,120,255,0.35), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(0,120,255,0.28), transparent 50%), #020F26; color: #FFFFFF; padding: 40px 24px 72px; position: relative; overflow: hidden">
-<a class="t9-toolbox-sticker" href="/sergeants-toolbox/">★ NEW: Sergeant's Toolbox</a>
 <svg aria-hidden="true" viewBox="0 0 800 280" style="position: absolute; right: -60px; bottom: 0; width: min(920px, 78%); height: auto; opacity: 0.13; pointer-events: none">
 <defs><pattern id="blcChq" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#0B1B3F"></rect><rect x="20" y="12" width="20" height="12" fill="#0B1B3F"></rect></pattern></defs>
 <g fill="#FFFFFF">
@@ -401,6 +402,8 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </section>
 
 
+
+<div class="t9-toolbox-sticker-row"><a class="t9-toolbox-sticker" href="/sergeants-toolbox/">★ NEW: Sergeant's Toolbox</a></div>
 
 <a href="exam-prep/" style="display: block; background: #FFD23F; color: #0B1B3F; text-decoration: none; padding: 16px 24px; border-bottom: 4px solid #0B1B3F">
 <span style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; text-align: center; font-size: 18px; line-height: 1.4">
@@ -1068,7 +1071,6 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 
 
 <section class="t9-hero" style="background: radial-gradient(ellipse at 15% 0%, rgba(0,120,255,0.35), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(0,120,255,0.28), transparent 50%), #020F26; color: #FFFFFF; padding: 40px 24px 72px; position: relative; overflow: hidden">
-<a class="t9-toolbox-sticker" href="/sergeants-toolbox/">★ NEW: Sergeant's Toolbox</a>
 <svg aria-hidden="true" viewBox="0 0 800 280" style="position: absolute; right: -60px; bottom: 0; width: min(920px, 78%); height: auto; opacity: 0.13; pointer-events: none">
 <defs><pattern id="blcChq" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#0B1B3F"></rect><rect x="20" y="12" width="20" height="12" fill="#0B1B3F"></rect></pattern></defs>
 <g fill="#FFFFFF">
@@ -1110,6 +1112,8 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </section>
 
 
+
+<div class="t9-toolbox-sticker-row"><a class="t9-toolbox-sticker" href="/sergeants-toolbox/">★ NEW: Sergeant's Toolbox</a></div>
 
 <a href="exam-prep/" style="display: block; background: #FFD23F; color: #0B1B3F; text-decoration: none; padding: 16px 24px; border-bottom: 4px solid #0B1B3F">
 <span style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; text-align: center; font-size: 18px; line-height: 1.4">
