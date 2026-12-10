@@ -85,7 +85,7 @@
     const list = root.querySelector('[data-offers-list]');
     status.textContent = 'Loading featured offers…';
     try {
-      const response = await fetch('featured-offers.json', { cache: 'no-cache' });
+      const response = await fetch('/featured-offers.json', { cache: 'no-cache' });
       if (!response.ok) throw new Error('Could not load offers');
       const data = await response.json();
       if (!data || !Array.isArray(data.offers)) throw new Error('Invalid offers data');
