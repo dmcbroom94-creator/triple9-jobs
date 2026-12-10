@@ -171,6 +171,33 @@ border:3px solid #0B1B3F;border-radius:12px;padding:18px 20px;margin:0 0 18px;
 box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #flow-box .flow-result h3{color:#0B1B3F;font-size:1.5rem}
 #flow-box .flow-result p{color:#111827}
+/* --- Tailored tree (v9, Dan 10 Dec 2026): offence picker + facts strip.
+   Same visual language as the flow card: pale-blue fill, dark navy text,
+   gold accents. Phone-first: full-width controls, 52px touch targets. --- */
+.flow-picker{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+padding:16px 18px;margin:0 0 14px}
+.flow-picker label{display:block;font-weight:800;color:var(--gold);font-size:17px;margin-bottom:8px}
+.flow-picker input[type="search"],.flow-picker select{display:block;width:100%;min-height:52px;
+background:#fff;color:#0B1B3F;border:2px solid #0B1B3F;border-radius:10px;
+padding:12px 14px;font-size:17px;font-family:Inter,sans-serif;margin:0 0 10px}
+.flow-picker select{font-weight:700}
+.flow-picker p{margin:6px 0 0}
+.flow-facts{background:linear-gradient(180deg,#EAF2FD,#C9DCF7);border:2px solid #7FA8D9;
+border-bottom:4px solid #0B1B3F;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);
+padding:18px 20px;margin:0 0 14px;color:#0B1B3F}
+.flow-facts:empty{display:none}
+.flow-facts h3{color:#0B1B3F;margin:0 0 2px;font-size:1.35rem}
+.flow-facts-statute{color:#33507A;margin:0 0 10px;font-weight:600}
+.flow-facts dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 10px}
+.flow-facts dt{font-weight:800;color:#33507A}
+.flow-facts dd{margin:0}
+.flow-facts .flow-fact-note{font-weight:600;color:#33507A;margin-top:2px}
+.flow-facts-flags{margin:8px 0}
+.flow-facts .btn{margin-top:6px}
+#flow-box .flow-tail{margin:12px 0 0;font-weight:800;color:#0B1B3F}
+#flow-box .flow-tail-list{margin:6px 0 0;padding-left:20px;color:#111827}
+#flow-box .flow-tail-list li{margin:6px 0}
+@media (max-width:560px){.flow-facts dl{grid-template-columns:1fr;gap:2px 0}.flow-facts dd{margin-bottom:8px}}
 .clock{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .clock-step{flex:1 1 200px;border:1px solid var(--line);border-radius:var(--radius);
 background:var(--panel);padding:14px;text-align:center}
@@ -419,7 +446,12 @@ details.sub-block .sub-body>:last-child{margin-bottom:0}
 <section class="tool-section" id="sec-flow">
 <button type="button" class="back-btn" onclick="showHub()">← All sections</button>
 <p class="crumb"><a href="#" onclick="showHub();return false;">⌂ Home</a> <span aria-hidden="true">›</span> <strong>Am I charging this?</strong></p>
-<div class="sec-head"><span class="sec-num">2</span><div class="sec-head-text"><h2 id="flow">“Am I charging this?” — the charging decision tree</h2><p class="sec-kicker">Branching tree — one clear outcome.</p></div></div><div class="sec-intro"><p>Answer each question and the tree branches. Every route ends in exactly one outcome — charge, send to CPS, deal with it out of court, build the file, or no charge — and your route is shown on the outcome, so you can see how you got there and defend the decision.</p></div><div class="flow-box" id="flow-box"></div>
+<div class="sec-head"><span class="sec-num">2</span><div class="sec-head-text"><h2 id="flow">“Am I charging this?” — the charging decision tree</h2><p class="sec-kicker">Branching tree — one clear outcome.</p></div></div><div class="sec-intro"><p>Pick the offence first and the tree tailors itself — who charges, the time limit and the interview position come from that offence's card. Not sure which offence? Choose “Not sure / general question” for the general tree. Answer each question and the tree branches. Every route ends in exactly one outcome — charge, send to CPS, deal with it out of court, build the file, or no charge — and your route is shown on the outcome, so you can see how you got there and defend the decision.</p></div><div class="flow-picker" id="flow-picker">
+<label for="flow-pick-filter">1. Pick the offence</label>
+<input type="search" id="flow-pick-filter" placeholder="Type to filter the list — e.g. theft, assault, driving" autocomplete="off">
+<select id="flow-pick-select" aria-label="Pick the offence"></select>
+<p class="small muted">The facts below come from that offence's card. Classification, time limit and consent requirements are still pending PNLD verification — check PNLD before relying on them.</p>
+</div><div id="flow-facts"></div><div class="flow-box" id="flow-box"></div>
 <button type="button" class="back-btn" onclick="showHub()">← All sections</button>
 </section>
 <section class="tool-section" id="sec-charging">
@@ -1148,6 +1180,140 @@ var FLOW_END={
 var flowStep=0;
 var flowRoute=[];   /* [{q, a}] — answers taken on this run, shown on the outcome */
 var flowHist=[];    /* question indices visited, for the Back button */
+var flowOffence=null; /* the picked offence object, or null for the general tree */
+/* --- Tailored tree (v9, Dan 10 Dec 2026: "a bit basic" — the old tree never
+   asked what the offence was). Step 0 is an offence picker. When an offence is
+   picked, its card facts are shown above the questions and the who-charges
+   question answers itself from the card. "Not sure" runs the original generic
+   tree unchanged. No new legal claims: every fact comes from the offence card;
+   consent is NOT in the card data, so it is always shown as "check PNLD". --- */
+function flowAuthText(o){
+  if(o.auth==='police')return 'Police can charge';
+  if(o.auth==='cps')return 'CPS must charge';
+  return 'Police if GAP, else CPS';
+}
+function flowFactsHtml(o){
+  var flags='';
+  if(o.flags.indexOf('pnld')>=0)flags+='<span class="flag" title="Classification, time limit and consent requirements must be verified against PNLD before this tool goes live.">⚠ PNLD check pending</span>';
+  if(o.flags.indexOf('nip')>=0)flags+='<span class="flag" title="Notice of intended prosecution 14-day rule — verify exact wording and the offences it applies to against RTOA 1988 s.1.">⚠ NIP rule — verify</span>';
+  if(o.flags.indexOf('cc')>=0)flags+='<span class="flag" title="Conditional-caution position for adult knife offences was not fully verified in the research.">⚠ Conditional caution — verify</span>';
+  var authNote=o.auth_note?'<div class="flow-fact-note">'+escHtml(o.auth_note)+'</div>':'';
+  return '<div class="flow-facts"><h3>'+escHtml(o.name)+'</h3>'
+    +'<p class="flow-facts-statute">'+escHtml(o.statute)+' · '+escHtml(o.cat)+'</p>'
+    +'<dl>'
+    +'<dt>Who charges</dt><dd><b>'+escHtml(flowAuthText(o))+'</b>'+authNote+'</dd>'
+    +'<dt>Mode of trial</dt><dd>'+escHtml(o.cls)+'</dd>'
+    +'<dt>Time limit</dt><dd>'+escHtml(o.time)+'</dd>'
+    +'<dt>Interview</dt><dd>'+escHtml(o.interview)+'</dd>'
+    +'<dt>Straight charge</dt><dd>'+escHtml(o.straight)+'</dd>'
+    +'<dt>Max sentence</dt><dd>'+escHtml(o.max)+'</dd>'
+    +'<dt>Consent to prosecute</dt><dd>Not shown in this tool — check PNLD</dd>'
+    +'</dl>'
+    +'<p class="flow-facts-flags">'+flags+'</p>'
+    +'<p><button type="button" class="btn secondary" onclick="flowClearPick()">‹ Change offence</button></p></div>';
+}
+/* Offence-specific lines appended to a terminal outcome. Every line is drawn
+   from the picked offence's card data; nothing is invented. At least one line
+   is always produced (max sentence as the fallback). */
+function flowTailLines(key){
+  var o=flowOffence;
+  if(!o)return [];
+  var lines=[];
+  if(o.cls==='Summary'&&o.time.indexOf('6 months')===0){
+    lines.push('Summary-only: 6-month time limit from the date of the offence (Magistrates\' Courts Act 1980, s.127) — check the clock before you decide.');
+  }else if(o.cls==='Indictable'){
+    lines.push('Indictable-only: Crown Court only — no summary trial, and no 6-month time limit.');
+  }else if(o.cls==='Varies'){
+    lines.push('Mode of trial varies by offence — check the offence card / PNLD.');
+  }else if(o.time.indexOf('Varies')===0){
+    lines.push('Time limit varies — check PNLD.');
+  }
+  if(o.flags.indexOf('nip')>=0){
+    lines.push('NIP 14-day rule may apply to this offence — verify against RTOA 1988 s.1.');
+  }
+  if(key==='POLICE'){
+    if(o.auth==='gap')lines.push('GAP route for this offence: '+o.gap);
+    if(o.straight.indexOf('Yes')===0)lines.push('Straight charge is available for this offence (police charge in custody).');
+    if(o.interview.indexOf('Often charged without interview')===0)lines.push('Postal charge is common for this offence — an interview is not always needed.');
+  }
+  if(key==='CPS'&&o.auth_note){
+    lines.push('Charging note from the offence card: '+o.auth_note);
+  }
+  if(key==='OOCD'){
+    lines.push('Offence card says on out-of-court disposal: '+o.oocd+' — indicative only, for a first-time, low-gravity, admitted case; the individual case decides.');
+  }
+  if(!lines.length){
+    lines.push('Max sentence for this offence: '+o.max+'.');
+  }
+  return lines;
+}
+function flowPickOptions(filter){
+  var q=norm(filter||'');
+  var opts='<option value="">— Choose an offence —</option>';
+  opts+='<option value="generic">Not sure / general question</option>';
+  OFFENCES.forEach(function(o,i){
+    var hay=norm(o.name+' '+o.statute+' '+o.cat);
+    if(q&&hay.indexOf(q)<0)return;
+    opts+='<option value="'+i+'">'+escHtml(o.name)+'</option>';
+  });
+  return opts;
+}
+function flowPickInit(){
+  var sel=document.getElementById('flow-pick-select');
+  var inp=document.getElementById('flow-pick-filter');
+  if(!sel)return;
+  sel.innerHTML=flowPickOptions('');
+  if(inp)inp.addEventListener('input',function(){
+    var cur=sel.value;
+    sel.innerHTML=flowPickOptions(inp.value);
+    /* keep the current pick visible even if it no longer matches the filter */
+    if(cur!==''&&cur!=='generic'&&sel.querySelector('option[value="'+cur+'"]')==null){
+      var o=OFFENCES[+cur];
+      var opt=document.createElement('option');
+      opt.value=cur;opt.textContent=o.name;opt.selected=true;
+      sel.insertBefore(opt,sel.options[1]||null);
+    }else{sel.value=cur;}
+  });
+  sel.addEventListener('change',function(){
+    flowPickChange(sel.value);
+  });
+  flowShowIntro();
+}
+function flowShowIntro(){
+  var host=document.getElementById('flow-box');
+  if(!host)return;
+  host.innerHTML='<div class="flow-box flow-step"><h3>Pick an offence to begin</h3>'
+    +'<p class="muted">Choose the offence above and the tree tailors itself — who charges, the time limit and the interview position come from that offence\u2019s card. Or choose \u201cNot sure / general question\u201d for the general tree, which asks the same six questions without offence facts.</p></div>';
+}
+function flowPickChange(val){
+  flowRoute=[];flowHist=[];
+  if(val==='generic'){
+    flowOffence=null;
+    document.getElementById('flow-facts').innerHTML='';
+    showFlow(0);
+    return;
+  }
+  if(val===''||val==null){
+    flowOffence=null;
+    document.getElementById('flow-facts').innerHTML='';
+    flowShowIntro();
+    return;
+  }
+  flowOffence=OFFENCES[+val];
+  document.getElementById('flow-facts').innerHTML=flowFactsHtml(flowOffence);
+  showFlow(0);
+}
+function flowClearPick(){
+  flowOffence=null;flowRoute=[];flowHist=[];
+  var sel=document.getElementById('flow-pick-select');
+  var inp=document.getElementById('flow-pick-filter');
+  if(sel){sel.innerHTML=flowPickOptions('');sel.value='';}
+  if(inp)inp.value='';
+  document.getElementById('flow-facts').innerHTML='';
+  flowShowIntro();
+  var pk=document.getElementById('flow-picker');
+  if(pk&&pk.scrollIntoView)pk.scrollIntoView({block:'nearest'});
+}
 function flowStartAgain(){
   flowRoute=[];flowHist=[];showFlow(0);
 }
@@ -1161,6 +1327,36 @@ function showFlow(i){
   var host=document.getElementById('flow-box');
   if(!host)return;
   if(i>=FLOW.length){return;}
+  /* Tailored tree: the who-charges question (index 4) answers itself from the
+     picked offence's card. Police → straight to the interview question (the
+     auto step is recorded in the route, but not on the Back stack — Back from
+     the next question returns to the public-interest question). CPS → straight
+     to the "Send it to CPS" outcome. GAP is conditional, so it still asks —
+     reworded around whether a guilty plea is anticipated. */
+  if(i===4&&flowOffence){
+    var o=flowOffence;
+    if(o.auth==='police'){
+      flowRoute.push({q:'Who charges this offence?',a:'Police can charge — from the offence card (DG7 §4.2).'});
+      showFlow(5);
+      return;
+    }
+    if(o.auth==='cps'){
+      flowRoute.push({q:'Who charges this offence?',a:'CPS must charge — from the offence card.'+(o.auth_note?' '+o.auth_note:'')});
+      showFlowOutcome('CPS');
+      return;
+    }
+    var html='<div class="flow-box flow-step"><h3>Is this a GAP case — guilty plea anticipated?</h3>'
+      +'<p class="muted">'+escHtml(o.gap)+'</p><div class="opts">'
+      +'<button type="button" class="opt" onclick="flowGapAnswer(true)">Yes — GAP, police can charge</button>'
+      +'<button type="button" class="opt" onclick="flowGapAnswer(false)">No — not GAP, send to CPS</button>'
+      +'</div>';
+    if(flowHist.length){
+      html+='<p><button type="button" class="btn secondary" onclick="flowBack()">‹ Back</button></p>';
+    }
+    html+='</div>';
+    host.innerHTML=html;
+    return;
+  }
   var f=FLOW[i];
   var html='<div class="flow-box flow-step"><h3>'+escHtml(f.q)+'</h3>'
     +'<p class="muted">'+escHtml(f.hint)+'</p><div class="opts">';
@@ -1174,6 +1370,41 @@ function showFlow(i){
   html+='</div>';
   host.innerHTML=html;
 }
+function flowGapAnswer(isGap){
+  var o=flowOffence;
+  flowRoute.push({q:'Is this a GAP case — guilty plea anticipated?',a:isGap?'Yes — GAP, police can charge':'No — not GAP, send to CPS'});
+  if(isGap){
+    flowHist.push(4);
+    showFlow(5);
+  }else{
+    showFlowOutcome('CPS');
+  }
+}
+function showFlowOutcome(key){
+  var host=document.getElementById('flow-box');
+  if(!host)return;
+  var end=FLOW_END[key];
+  var html='<div class="flow-box flow-step"><h3>Outcome</h3>'
+    +'<div class="flow-route"><p><b>Your route:</b></p><ol class="flow-list">';
+  if(flowOffence){
+    html+='<li><b>Offence:</b> '+escHtml(flowOffence.name)+' — '+escHtml(flowOffence.statute)+'</li>';
+  }
+  flowRoute.forEach(function(step){
+    html+='<li><b>'+escHtml(step.q)+'</b><br>'+escHtml(step.a)+'</li>';
+  });
+  html+='</ol></div>'
+    +'<div class="flow-result"><h3>'+escHtml(end.t)+'</h3><p>'+escHtml(end.b)+'</p>';
+  var tails=flowTailLines(key);
+  if(tails.length){
+    html+='<p class="flow-tail"><b>For this offence:</b></p><ul class="flow-tail-list">';
+    tails.forEach(function(t){html+='<li>'+escHtml(t)+'</li>';});
+    html+='</ul>';
+  }
+  html+='</div>'
+    +'<button type="button" class="btn" onclick="flowStartAgain()">Start again</button>'
+    +'<button type="button" class="btn secondary" onclick="flowBack()">‹ Back</button></div>';
+  host.innerHTML=html;
+}
 function flowAnswer(i,j){
   var f=FLOW[i],n=f.next[j];
   var host=document.getElementById('flow-box');
@@ -1183,17 +1414,7 @@ function flowAnswer(i,j){
     showFlow(n);
     return;
   }
-  var end=FLOW_END[n];
-  var html='<div class="flow-box flow-step"><h3>Outcome</h3>'
-    +'<div class="flow-route"><p><b>Your route:</b></p><ol class="flow-list">';
-  flowRoute.forEach(function(step){
-    html+='<li><b>'+escHtml(step.q)+'</b><br>'+escHtml(step.a)+'</li>';
-  });
-  html+='</ol></div>'
-    +'<div class="flow-result"><h3>'+escHtml(end.t)+'</h3><p>'+escHtml(end.b)+'</p></div>'
-    +'<button type="button" class="btn" onclick="flowStartAgain()">Start again</button>'
-    +'<button type="button" class="btn secondary" onclick="flowBack()">‹ Back</button></div>';
-  host.innerHTML=html;
+  showFlowOutcome(n);
 }
 /* --- OOCD decision helper --- */
 var OOCD=[
@@ -1570,7 +1791,7 @@ document.addEventListener('DOMContentLoaded',function(){
   renderOffenceList();
   renderCaseList();
   renderAuthList();
-  showFlow(0);
+  flowPickInit();
   showOocd(0);
   wireChecklist();
   var h=(location.hash||'').slice(1);
