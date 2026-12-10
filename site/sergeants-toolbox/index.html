@@ -227,6 +227,40 @@ letter-spacing:.04em;text-transform:uppercase}
 .oocd-tree .tree-notinforce{background:#E5E7EB;border:2px solid #9CA3AF;border-radius:10px;padding:12px 16px;margin:0 0 10px}
 .oocd-tree .tree-notinforce p{margin:0;color:#374151}
 .oocd-tree .tree-disc{margin:0;color:#33507A}
+/* --- OOCD decision tree, white (v10.2, Dan 10 Dec 2026: "make the decision
+   tree a different colour, maybe white so it stand out more"). The tree was
+   pale blue on navy and blended into the page. Both halves now sit on white
+   panels with the SAME treatment (2px navy border, 4px navy base, 14px
+   radius, soft shadow) so the static overview inside the fold and the
+   walkthrough outside it read as one matched pair — no half-white seams.
+   Stage cards stay pale blue so they still read against the white panel;
+   the "After the disposal" note takes the same pale tint so it stays
+   distinct from the panel. The walkthrough mirrors the main charging flow
+   (white answer buttons with navy borders, gold hover, gold outcome box),
+   with a pale route trail. No content, wording, structure or fold
+   behaviour changed. --- */
+.oocd-tree{background:#fff;border:2px solid #0B1B3F;border-bottom:4px solid #0B1B3F;
+border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:18px 20px;margin:0 0 14px}
+.oocd-tree .tree-note{background:#EAF2FD}
+#oocd-box{border:none;background:transparent;padding:0}
+#oocd-box .flow-box{background:#fff;border:2px solid #0B1B3F;border-bottom:4px solid #0B1B3F;
+border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:20px}
+#oocd-box .flow-step h3{color:#0B1B3F;font-size:1.45rem}
+#oocd-box .flow-step .muted{color:#33507A}
+#oocd-box .flow-step .opts{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+#oocd-box .flow-step .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;
+width:100%;min-height:56px;background:#fff;color:#0B1B3F;border:2px solid #0B1B3F;
+border-radius:10px;padding:16px;font-size:17px;font-weight:700;
+box-shadow:0 2px 0 #0B1B3F;cursor:pointer;margin:0;text-align:left;font-family:Inter,sans-serif}
+#oocd-box .flow-step .opt::after{content:"›";color:#0066FF;font-size:1.5em;font-weight:800;line-height:1}
+#oocd-box .flow-step .opt:hover,#oocd-box .flow-step .opt:active{background:#FFD21F;border-color:#0B1B3F}
+#oocd-box .flow-step .opt:active{transform:translateY(1px);box-shadow:none}
+#oocd-box .flow-route{background:#EAF2FD}
+#oocd-box .flow-result{background:linear-gradient(180deg,#FFE066,#FFC93C);
+border:3px solid #0B1B3F;border-radius:12px;padding:18px 20px;margin:0 0 18px;
+box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#oocd-box .flow-result h3{color:#0B1B3F;font-size:1.5rem}
+#oocd-box .flow-result p{color:#111827}
 /* --- OOCD readability (v10.1, Dan 10 Dec 2026: eligibility first, easier
    to read). Scoped to #sec-oocd so no other section changes. The five
    disposal names are the anchor of the section — gold, larger. A little
