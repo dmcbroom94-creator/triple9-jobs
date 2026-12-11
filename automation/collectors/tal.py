@@ -1,4 +1,6 @@
-"""Read-only, narrow Oleeo collector for police tenants. See notes/tal.md.
+"""Read-only Oleeo collector for police tenants (widened 11 Dec 2026 to
+officer entry routes, all officer ranks, police-staff, control-room, PCSO
+and clearly-labelled volunteer vacancies; see _classify). See notes/tal.md.
 
 STAGING (8 Dec 2026): generalised from Avon-only to one tenant at a time.
 run(existing_jobs=()) never writes, publishes, schedules, logs in, or submits forms.
@@ -49,12 +51,11 @@ TENANTS = {
                    "https://gloucestershireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/6/adv/", "solr"),
     "shrsc": _Tenant("shrsc", "shrsc.tal.net", "shrsc_oleeo", "Shared HR Service Centre", "mid",
                    "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/1/adv/", "solr"),
-    # NOTE 8 Dec 2026: the SHRSC board serves BOTH Derbyshire Constabulary and
+    # NOTE: the SHRSC board serves BOTH Derbyshire Constabulary and
     # Leicestershire Police (plus Derbyshire OPCC) -- the board table has an
-    # Organisation column per row. The collector currently labels every job
-    # from this tenant with the tenant org above, so per-force org is WRONG
-    # for this tenant until the org column is parsed (see README §7). Do not
-    # deploy this tenant without that fix or Dan accepting the shared label.
+    # Organisation column per row, which _board now parses (11 Dec 2026) so
+    # each job carries its real force; the tenant org above is only the
+    # fallback when a board has no Organisation column.
     "staffordshirepolice": _Tenant("staffordshirepolice", "staffordshirepolice.tal.net", "staffordshirepolice_oleeo", "Staffordshire Police", "mid",
                    "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/1/adv/", "solr"),
     "westyorkshirepolice": _Tenant("westyorkshirepolice", "westyorkshirepolice.tal.net", "westyorkshirepolice_oleeo", "West Yorkshire Police", "ne",
@@ -63,8 +64,9 @@ TENANTS = {
                    # but live ONLY as postings links from the force's own
                    # transfer pages -- the external board lists just 15 Police
                    # Staff + 1 Special Constable. All four close 31 Dec 2026.
-                   # Verified live 11 Dec 2026. Do not add staff postings
-                   # here: staff titles stay out of scope (Dan, 11 Dec 2026).
+                   # Verified live 11 Dec 2026. Board staff/special rows are
+                   # collected from the board itself since the 11 Dec 2026
+                   # widening; do not seed staff postings here.
                    ("https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candidate/postings/3188",
                     "https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candidate/postings/3189",
                     "https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candidate/postings/3190",
@@ -273,33 +275,116 @@ class _Client:
         self.rules, self.delay = _robots_rules(self.get(self.robots_url, robots=True))
 
 
-# FIX 11 Dec 2026: transferee/rejoiner officer adverts were silently skipped.
-# Their titles do not start "Police Constable" and are not exactly "Detective
-# Sergeant" -- e.g. "Transferee - Detective Constable (Q3)", "Transferees -
-# Uniformed Officers (Q3)" -- so _kind returned None for all four live West
-# Yorkshire transferee vacancies. A transferee/rejoiner title is admitted as
-# an officer role only when it also names an officer rank (in the title, or
-# -- for rank-less titles such as "TR08 Transferees - Various Non-Armed
-# Roles" -- in the advert text). Staff transferee titles stay excluded:
-# "staff"/"PCSO" in the title vetoes admission (Dan, 11 Dec 2026).
-_OFFICER_RANK = re.compile(r"\b(?:constables?|sergeants?|inspectors?|detectives?|uniformed\s+officers?)\b", re.I)
-_TRANSFEREE = re.compile(r"\btransferees?\b|\brejoiners?\b", re.I)
+# WIDENED 11 Dec 2026 (Dan: "Fix it — widen coverage to every force").
+# The old _kind admitted only titles starting "Police Constable", exact
+# "Detective Sergeant", exact "Emergency Call Handler / Dispatcher" and
+# transferee titles naming a rank, so student-officer/PCEP/PCDA entry
+# routes and almost every police-staff vacancy on the scanned boards were
+# silently skipped (~136 live board vacancies verifying ~15 jobs).
+# _classify now maps a board title to the feed taxonomy:
+#   officer  cat=police ptype=officer -- constable/detective ranks (all
+#            ranks, abbreviations in label positions), student-officer and
+#            entry routes (PCEP/PCDA/DCEP/DHEP/PPD, degree holder, initial
+#            entry, new recruit), transferee/rejoiner officer titles.
+#   staff    cat=police ptype=staff -- genuine police-staff vacancies on a
+#            police board (investigator, analyst, custody/detention,
+#            fingerprint/forensic/digital, PCSO, and the rest of the board:
+#            every non-junk row on an external police board is a real
+#            vacancy, still proven by the detail page's Apply control,
+#            location and closing date before it can publish).
+#   control  cat=control -- call handler / dispatcher / control-room /
+#            contact-centre variants.
+#   specials cat=police ptype=officer entry=volunteer; other volunteers
+#            cat=police ptype=staff entry=volunteer, admitted only when
+#            the title clearly labels the role volunteer/unpaid (a bare
+#            "Cadet Leader" is a known volunteer role with no label and
+#            stays out).
+# Junk stays out: talent banks/pools, register-your-interest and
+# expression-of-interest campaign pages, webinars/open days/recruitment
+# events, work experience/placements/internships, internal-only adverts.
+_OFFICER_RANK = re.compile(r"\b(?:constables?|sergeants?|inspectors?|superintendents?|detectives?|uniformed\s+officers?)\b", re.I)
+_TRANSFEREE = re.compile(r"\b(?:transferees?|re[\s\-]?joiners?|transferring)\b", re.I)
 _STAFF_SIGNAL = re.compile(r"\b(?:staff|pcso|police\s+community\s+support\s+officer)\b", re.I)
+_JUNK_TITLE = re.compile(
+    r"\b(?:talent\s+(?:bank|pool|community)|register\s+(?:your\s+)?interest"
+    r"|expressions?\s+of\s+interest|webinar|familiarisation\s+event"
+    r"|recruitment\s+(?:day|event)|open\s+day|work\s+experience"
+    r"|student\s+placement|internships?|interns?|future\s+(?:vacancies|opportunities)"
+    r"|keep\s+me\s+informed|internal\s+(?:only|applicants\s+only))\b", re.I)
+_SPECIAL = re.compile(r"\bspecial\s+(?:police\s+)?constables?\b", re.I)
+_VOLUNTEER_LABEL = re.compile(r"\b(?:volunteers?|voluntary|unpaid)\b", re.I)
+# A paid role managing volunteers is staff, not a volunteer role.
+_VOLUNTEER_MANAGER = re.compile(r"\bvolunteers?\s+(?:co-?ordinator|manager|administrator|recruitment)\b"
+                                r"|\bco-?ordinator\s+of\s+volunteers?\b", re.I)
+# Known volunteer roles whose bare title carries no volunteer label.
+_UNLABELLED_VOLUNTEER = re.compile(r"\b(?:assistant\s+|unit\s+)?cadet\s+(?:scheme\s+)?leaders?\b|\bpolice\s+cadets?\b", re.I)
+_CONTROL_TITLE = re.compile(
+    r"\b(?:call\s+handlers?|dispatchers?|dispatch\s+operators?|control\s+room"
+    r"|contact\s+(?:handlers?|officers?|centre|center|management)"
+    r"|communications?\s+(?:centre|center)\b|force\s+contact"
+    r"|999\s+contact|occ\b|cad\s+(?:officers?|operators?))\b", re.I)
+_PCSO = re.compile(r"\b(?:pcsos?|police\s+community\s+support\s+officers?)\b", re.I)
+_ENTRY_ROUTE = re.compile(
+    r"\b(?:student\s+officers?|trainee\s+(?:detective|constable)s?"
+    r"|pcep|dcep|pcda|dcdhep|dhep|pc[\s\-]?dhep|ppd"
+    r"|degree\s+(?:holder\s+)?(?:entry|apprenticeship)|entry\s+(?:programme|program|route)"
+    r"|professional\s+policing\s+degree|initial\s+entry"
+    r"|new\s+recruits?\b[^)]*\b(?:constables?|officers?|detectives?)\b"
+    r"|(?:constables?|officers?|detectives?)\b[^)]*\bnew\s+recruits?\b)", re.I)
+_OFFICER_TITLE = re.compile(
+    r"\b(?:police\s+(?:constables?|officers?)|detective\s+(?:constables?|sergeants?|inspectors?|chief\s+inspectors?)"
+    r"|chief\s+(?:inspectors?|superintendents?)|constables?|sergeants?|inspectors?|superintendents?"
+    r"|uniformed\s+officers?|transferring\s+officers?|armed\s+response(?:\s+vehicle)?\s+officers?"
+    r"|authorised\s+firearms\s+officers?)\b", re.I)
+# Rank abbreviations count only in label positions (start, after a dash or
+# slash, parenthesised, "PC - ...", "DC Investigator"), never bare in prose.
+_RANK_ABBREV = re.compile(
+    r"(?:^|[\-–—/(\[,:]\s*)(?:pc|dc|ps|ds|di|dci)s?\b"
+    r"|\b(?:pc|dc|ps|ds|di|dci)s?\s*(?:[\-–—/&]|only\b|pathways?\b|investigator\b)", re.I)
+# Rank words as the object of a support role do not make it an officer job.
+_OFFICER_OBJECT = re.compile(
+    r"\b(?:police|detective)\s+(?:officers?|constables?)\s+(?:training|recruitment|support)\b"
+    r"|\b(?:former|ex|retired)[\s\-]+(?:police|detective)\s+(?:officers?|constables?)\b", re.I)
+_STAFF_PREFIX = re.compile(r"^\s*(?:[A-Z]{2,}\d*\s*[-–—]\s*)?(?:police\s+)?staff\b", re.I)
+
+
+def _classify(title, advert_text=None):
+    """Map a police-board title to {cat, ptype?, entry?}, or None for junk."""
+    title = _clean(title)
+    if not title or _JUNK_TITLE.search(title):
+        return None
+    if re.search(r"\bpolice\s+constable\s+volunteer\b", title, re.I):
+        return None  # Ambiguous: not a labelled Special Constable advert.
+    if _SPECIAL.search(title):
+        return {"cat": "police", "ptype": "officer", "entry": "volunteer"}
+    if _VOLUNTEER_LABEL.search(title) and not _VOLUNTEER_MANAGER.search(title):
+        return {"cat": "police", "ptype": "staff", "entry": "volunteer"}
+    if _UNLABELLED_VOLUNTEER.search(title):
+        return None
+    if _CONTROL_TITLE.search(title) and not _OFFICER_TITLE.search(title):
+        return {"cat": "control"}
+    if _PCSO.search(title):
+        return {"cat": "police", "ptype": "staff"}
+    if _STAFF_PREFIX.search(title):
+        return {"cat": "police", "ptype": "staff"}
+    entry_route = bool(_ENTRY_ROUTE.search(title))
+    officer = entry_route or bool(_OFFICER_TITLE.search(title)) or bool(_RANK_ABBREV.search(title))
+    if not officer and _TRANSFEREE.search(title) and not _STAFF_SIGNAL.search(title):
+        # Rank-less transferee titles (e.g. "Transferees - Various
+        # Non-Armed Roles") are officer roles only when the advert text
+        # names an officer rank; otherwise they fall through to staff.
+        officer = bool(advert_text and _OFFICER_RANK.search(advert_text))
+    if officer and not _OFFICER_OBJECT.search(title):
+        job = {"cat": "police", "ptype": "officer"}
+        if entry_route:
+            job["entry"] = "new"
+        return job
+    return {"cat": "police", "ptype": "staff"}
 
 
 def _kind(title, advert_text=None):
-    if re.search(r"\b(?:volunteer|special constable|talent bank|register (?:your )?interest)\b", title, re.I):
-        return None
-    if re.match(r"^Police Constable\b", title, re.I) or re.fullmatch(r"Detective Sergeant", title, re.I):
-        return "police"
-    if re.fullmatch(r"Emergency Call Handler\s*/\s*Dispatcher", title, re.I):
-        return "control"
-    if _TRANSFEREE.search(title) and not _STAFF_SIGNAL.search(title):
-        if _OFFICER_RANK.search(title):
-            return "police"
-        if advert_text and _OFFICER_RANK.search(advert_text):
-            return "police"
-    return None
+    classified = _classify(title, advert_text)
+    return classified["cat"] if classified else None
 
 
 def _next_page(soup, current, tenant=None):
@@ -359,7 +444,7 @@ def _board(html, url, tenant=None):
             if oid in seen:
                 continue
             seen[oid] = title
-            entries.append((oid, title, detail_url))
+            entries.append((oid, title, detail_url, None, None))
         if not entries:
             raise SourceError("link-list board unexpectedly empty")
         next_url = _next_page(soup, url, tenant)
@@ -374,6 +459,19 @@ def _board(html, url, tenant=None):
         text = _clean(soup.select_one('#results_list').get_text(' ', strip=True))
         if not re.search(r'\b(?:no (?:vacancies|results)|0 results)\b', text, re.I):
             raise SourceError("result table unexpectedly empty")
+    # Some boards (SHRSC: Derbyshire + Leicestershire + OPCC) carry an
+    # Organisation column; parse it so each job names its real force
+    # instead of the shared tenant label. Absent column -> tenant org.
+    org_index = None
+    closes_index = None
+    for header in soup.select('#results_list tr'):
+        cells = [_clean(c.get_text(' ', strip=True)).casefold().rstrip('*') for c in header.select('th, td')]
+        if org_index is None and ('organisation' in cells or 'organization' in cells):
+            org_index = cells.index('organisation') if 'organisation' in cells else cells.index('organization')
+        if closes_index is None and 'closing date' in cells:
+            closes_index = cells.index('closing date')
+        if org_index is not None and closes_index is not None:
+            break
     entries = []
     for row in rows:
         anchors = row.select('a.subject[href]')
@@ -385,7 +483,18 @@ def _board(html, url, tenant=None):
         row_id = row.get('data-oppid')
         if not title or (row_id and row_id != oid):
             raise SourceError("vacancy identity mismatch")
-        entries.append((oid, title, detail_url))
+        org = None
+        board_closes = None
+        cells = row.select('td')
+        if org_index is not None and org_index < len(cells):
+            candidate = _clean(cells[org_index].get_text(' ', strip=True))
+            if candidate and len(candidate) <= 120:
+                org = candidate
+        if closes_index is not None and closes_index < len(cells):
+            candidate = _clean(cells[closes_index].get_text(' ', strip=True))
+            if candidate and len(candidate) <= 60:
+                board_closes = candidate
+        entries.append((oid, title, detail_url, org, board_closes))
     totals = []
     for node in soup.select('#results_list, .search-results'):
         text = _clean(node.get_text(' ', strip=True))
@@ -409,14 +518,47 @@ def _field_values(soup):
         label = group.select_one('.hform_lbl_text')
         value = group.select_one('.form_value .form-control-static') or group.select_one('.form_value')
         if label and value:
-            key = _clean(label.get_text(' ', strip=True)).lower()
+            # Labels vary by tenant: "Closing date*" (Northamptonshire).
+            key = _clean(label.get_text(' ', strip=True)).lower().rstrip('*:').strip()
             if key not in {'location', 'salary', 'closing date', 'rank'}:
                 continue
             val = _clean(value.get_text(' ', strip=True))
             if key in fields and fields[key] != val:
+                if key == 'location':
+                    # Some adverts list two Location fields (e.g.
+                    # Lincolnshire "Headquarters, Nettleham, Other" +
+                    # "Hybrid"); publish both rather than failing the
+                    # whole tenant scan.
+                    if val and val not in fields[key].split(' / '):
+                        fields[key] = fields[key] + ' / ' + val
+                    continue
                 raise SourceError("conflicting detail field: " + key)
             fields[key] = val
     return fields
+
+
+def _parse_closes_text(text):
+    """Parse a closing-date string from a field, board column or prose.
+    Returns a datetime or None; never raises."""
+    if not text:
+        return None
+    cleaned = _clean(text).replace(',', ' ')
+    cleaned = re.sub(r'\b(?:GMT|BST|UTC)\b', '', cleaned, flags=re.I)
+    cleaned = re.sub(r'(\d{1,2})(?:st|nd|rd|th)\b', r'\1', cleaned, flags=re.I)
+    cleaned = _clean(cleaned)
+    for fmt in ('%d/%m/%Y %H:%M', '%d/%m/%Y', '%d %b %Y %H:%M', '%d %B %Y %H:%M',
+                '%d %b %Y', '%d %B %Y', '%d-%b-%Y', '%d-%B-%Y'):
+        try:
+            return datetime.strptime(cleaned, fmt)
+        except ValueError:
+            continue
+    return None
+
+
+_CLOSES_PROSE_RE = re.compile(
+    r"(?:closing date|applications? close|close[sd]? (?:at|on))\b.{0,80}?"
+    r"(\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}"
+    r"|\d{1,2}/\d{1,2}/\d{4})", re.I)
 
 
 def _is_closed(soup):
@@ -457,7 +599,7 @@ _EXCLUDED_TITLE = re.compile(
     r"|webinar|familiarisation\s+event|recruitment\s+(?:day|event)|open\s+day)\b", re.I)
 
 
-def _detail(html, url, expected_title=None, tenant=None):
+def _detail(html, url, expected_title=None, tenant=None, board_closes=None):
     tenant = tenant or AVON
     soup = BeautifulSoup(html, 'html.parser')
     for tag in soup.select('script, style, template'):
@@ -498,26 +640,28 @@ def _detail(html, url, expected_title=None, tenant=None):
     fields = _field_values(soup)
     if not fields.get('location'):
         raise SourceError('detail location missing')
+    # Advert prose lets _classify prove rank-less transferee titles are
+    # officer roles; it is never published.
+    advert_text = _clean(main.get_text(' ', strip=True))
     date_text = fields.get('closing date', '')
     if date_text:
-        try:
-            parsed = None
-            for fmt in ('%d/%m/%Y, %H:%M', '%d/%m/%Y', '%d %b %Y %H:%M %Z', '%d %b %Y'):
-                try:
-                    parsed = datetime.strptime(date_text, fmt)
-                    break
-                except ValueError:
-                    pass
-            if parsed is None:
-                raise ValueError('unrecognised date')
-            if parsed.date() < datetime.now(timezone.utc).date():
-                raise ValueError('contradictory past date and open control')
-            closes = 'Closes ' + parsed.strftime('%-d %b %Y')
-        except ValueError as exc:
-            raise SourceError('malformed or inconsistent detail closing date') from exc
+        parsed = _parse_closes_text(date_text)
+        if parsed is None or parsed.date() < datetime.now(timezone.utc).date():
+            raise SourceError('malformed or inconsistent detail closing date')
+        closes = 'Closes ' + parsed.strftime('%-d %b %Y')
     else:
+        # Several tenants publish no Closing date field; the real date is
+        # on the board row or in the advert prose. Use it when it parses
+        # and is not past (the open Apply control outranks a stale date);
+        # never invent one.
         closes = 'Open – see advert'
-    return 'open', (title, fields, closes)
+        prose = _CLOSES_PROSE_RE.search(advert_text)
+        for candidate in (board_closes, prose.group(1) if prose else None):
+            parsed = _parse_closes_text(candidate)
+            if parsed is not None and parsed.date() >= datetime.now(timezone.utc).date():
+                closes = 'Closes ' + parsed.strftime('%-d %b %Y')
+                break
+    return 'open', (title, fields, closes, advert_text)
 
 
 # Closing dates on postings pages live in the advert prose, e.g. "Closing
@@ -658,39 +802,50 @@ def _scan_tenant(tenant, existing, max_detail_requests, session, sleep):
             entries, next_url, total = _board(client.get(url), url, tenant)
             if total is not None:
                 totals.append(total)
-            for oid, title, detail_url in entries:
+            for oid, title, detail_url, org, board_closes in entries:
                 if oid in seen_ids:
                     if seen_ids[oid][0].casefold() != title.casefold():
                         raise SourceError('conflicting duplicate opportunity')
                     continue
                 seen_ids[oid] = (title, detail_url)
                 if _kind(title):
-                    candidates.append((oid, title, detail_url))
+                    candidates.append((oid, title, detail_url, org, board_closes))
             url = next_url
         if totals and (len(set(totals)) != 1 or len(seen_ids) != totals[0]):
             raise SourceError('incomplete or changing result count')
         jobs, details_checked = [], {}
-        for oid, title, detail_url in candidates:
+        for oid, title, detail_url, org, board_closes in candidates:
             if len(details_checked) >= max_detail_requests:
                 raise SourceError('detail request limit reached; scan incomplete')
             # Link-list boards show anchor text that may differ from the
             # detail heading; the detail title is authoritative there.
             title_arg = title if tenant.layout == "solr" else None
-            status, data = _detail(client.get(detail_url), detail_url, title_arg, tenant)
+            status, data = _detail(client.get(detail_url), detail_url, title_arg, tenant, board_closes)
             details_checked[oid] = status
             if status != 'open':
                 continue
-            detail_title, fields, closes = data
-            kind = _kind(detail_title)
-            if not kind:
+            detail_title, fields, closes, advert_text = data
+            classified = _classify(detail_title, advert_text)
+            if not classified:
                 continue
-            if kind == 'police':
-                expected_rank = 'sergeant' if detail_title.casefold() == 'detective sergeant' else 'constable'
-                if not re.fullmatch(r'(?:police\s+)?' + expected_rank, fields.get('rank', ''), re.I):
-                    continue  # The title alone may describe a supporting role.
-            job = {'cat': kind, 'title': detail_title, 'org': tenant.org, 'place': fields['location'], 'pay': fields.get('salary') or 'See advert', 'closes': closes, 'url': detail_url, 'region': tenant.region, 'source': tenant.source, 'sourceJobId': oid, 'lastCheckedAt': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
-            if kind == 'police':
-                job['ptype'] = 'officer'
+            # Rank-field contradiction check: an officer title whose Rank
+            # field says Staff/PCSO is a supporting role, not an officer
+            # vacancy. A missing or officer Rank field never vetoes --
+            # student-officer and staff adverts often carry no Rank, or a
+            # rank wording outside the old constable/sergeant pair.
+            if classified.get('ptype') == 'officer' and classified.get('entry') != 'volunteer':
+                if re.search(r'\b(?:staff|pcso|police\s+community\s+support)\b', fields.get('rank', ''), re.I):
+                    continue
+            # Salary fields sometimes carry junk ("N/A - N/A", pro-rata
+            # fragments on volunteer adverts); publish pay only when the
+            # advert states a £ figure, never invent one.
+            salary = fields.get('salary') or ''
+            pay = salary if '£' in salary else 'See advert'
+            job = {'cat': classified['cat'], 'title': detail_title, 'org': org or tenant.org, 'place': fields['location'], 'pay': pay, 'closes': closes, 'url': detail_url, 'region': tenant.region, 'source': tenant.source, 'sourceJobId': oid, 'lastCheckedAt': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
+            if 'ptype' in classified:
+                job['ptype'] = classified['ptype']
+            if 'entry' in classified:
+                job['entry'] = classified['entry']
             jobs.append(job)
         # TAL postings adverts (seeded URLs + best-effort discovery): they
         # live outside the board, so they are fetched as extra candidates.
@@ -717,12 +872,14 @@ def _scan_tenant(tenant, existing, max_detail_requests, session, sleep):
             if status != 'open':
                 continue
             detail_title, location, closes, advert_text = data
-            kind = _kind(detail_title, advert_text)
-            if not kind:
+            classified = _classify(detail_title, advert_text)
+            if not classified:
                 continue
-            job = {'cat': kind, 'title': detail_title, 'org': tenant.org, 'place': location, 'pay': 'See advert', 'closes': closes, 'url': posting_url, 'region': tenant.region, 'source': tenant.source, 'sourceJobId': key, 'lastCheckedAt': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
-            if kind == 'police':
-                job['ptype'] = 'officer'
+            job = {'cat': classified['cat'], 'title': detail_title, 'org': tenant.org, 'place': location, 'pay': 'See advert', 'closes': closes, 'url': posting_url, 'region': tenant.region, 'source': tenant.source, 'sourceJobId': key, 'lastCheckedAt': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
+            if 'ptype' in classified:
+                job['ptype'] = classified['ptype']
+            if 'entry' in classified:
+                job['entry'] = classified['entry']
             jobs.append(job)
         for old_url in existing:
             try:

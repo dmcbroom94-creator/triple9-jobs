@@ -218,13 +218,19 @@ class TalTests(unittest.TestCase):
         r, _ = scan(f)
         self.assertTrue(r['sources'][0]['success']); self.assertEqual(r['sources'][0]['jobs'], [])
 
-    def test_detective_sergeant_requires_sergeant_rank(self):
+    def test_detective_sergeant_rank_field_contradiction_only(self):
+        # Widened 11 Dec 2026: the Rank field only vetoes an officer title
+        # when it contradicts it (Staff/PCSO). A lagging Constable rank on a
+        # Detective Sergeant advert no longer drops a real vacancy.
         url = BASE + '2164-Detective-Sergeant/en-GB'
         f = {tal.ROBOTS: ROBOTS, tal.BOARD: board([row('2164', 'Detective Sergeant', url)]), url: detail('Detective Sergeant', '2164').replace(field('Rank', 'Constable'), field('Rank', 'Sergeant'))}
         r, _ = scan(f)
         self.assertTrue(r['sources'][0]['success'], r)
         self.assertEqual(r['sources'][0]['jobs'][0]['sourceJobId'], '2164')
         f[url] = detail('Detective Sergeant', '2164')
+        r, _ = scan(f)
+        self.assertEqual([j['sourceJobId'] for j in r['sources'][0]['jobs']], ['2164'])
+        f[url] = detail('Detective Sergeant', '2164').replace(field('Rank', 'Constable'), field('Rank', 'Staff'))
         r, _ = scan(f)
         self.assertEqual(r['sources'][0]['jobs'], [])
 
@@ -258,41 +264,177 @@ class TalTests(unittest.TestCase):
                       'TR05 Transferees - Police Constable',
                       'Rejoiner - Police Constable'):
             self.assertEqual(tal._kind(title), 'police', title)
+        # Widened 11 Dec 2026 (Dan): staff transferee titles are admitted
+        # as police-staff, never as officers.
         for title in ('Transferee - Police Staff Investigator',
                       'Transferee - Police Staff',
                       'Transferee - PCSO'):
-            self.assertIsNone(tal._kind(title), title)
+            self.assertEqual(tal._classify(title), {'cat': 'police', 'ptype': 'staff'}, title)
         # A rank-less transferee title needs the advert text to prove it is
-        # an officer role; the title alone must not admit it.
-        self.assertIsNone(tal._kind('TR08 Transferees - Various Non-Armed Roles'))
-        self.assertEqual(tal._kind('TR08 Transferees - Various Non-Armed Roles',
-                                   'Transferee Constables, Sergeants and Inspectors including Detectives'), 'police')
+        # an officer role; without it, it is staff, not an officer vacancy.
+        self.assertEqual(tal._classify('TR08 Transferees - Various Non-Armed Roles')['ptype'], 'staff')
+        self.assertEqual(tal._classify('TR08 Transferees - Various Non-Armed Roles',
+                                       'Transferee Constables, Sergeants and Inspectors including Detectives')['ptype'], 'officer')
         self.assertIsNone(tal._kind('Police Constable Volunteer'))
         self.assertEqual(tal._kind('Police Constable Transferee'), 'police')
 
+    def test_widened_classification_admissions(self):
+        # Widened 11 Dec 2026 (Dan): entry routes, all ranks, staff,
+        # control variants, PCSO and labelled volunteers. Titles modelled
+        # on the live boards scanned 11 Dec 2026.
+        officer_new = ('Student Officer - PCEP Uniform (December Campaign)',
+                       'Student Officer - PCEP Detective (December Campaign)',
+                       'Police Constable Degree Apprenticeship (PCDA)',
+                       'PCDA – Police Constable Degree Apprenticeship September 2027',
+                       'Detective Constable Degree Holder Entry Programme (DCDHEP)',
+                       'Police Constable - Degree Holder Entry Programme (DHEP)',
+                       'Professional Policing Degree (PPD) Programme',
+                       'Trainee Detective Constable – new recruits (PCEP DC pathway)',
+                       'Police Constable New Recruit',
+                       'Police and Detective Constable - PCEP/DCEP/PCDA')
+        for title in officer_new:
+            self.assertEqual(tal._classify(title),
+                             {'cat': 'police', 'ptype': 'officer', 'entry': 'new'}, title)
+        officer = ('Detective Constable', 'Detective Inspector', 'Detective Chief Inspector',
+                   'Chief Superintendent Promotion Process 2027',
+                   'Sergeant Promotion Process - External',
+                   'Transferee - Inspectors and Detective Inspectors',
+                   'Transferee Opportunities - Armed Response Vehicle Officer',
+                   'Transferee Opportunities - PC - Neighbourhood Only',
+                   'Transferee Opportunities - DC Only',
+                   'PC- Accredited National Firearms Instructor (Transferee)',
+                   'DC Investigator Surveillance - SWROCU',
+                   'PC Investigator Surveillance – SWROCU',
+                   'Rejoiner July 2027 - Police Constable',
+                   'Police Officer Rejoiner', 'Sergeants - Transferee (DP 26a)')
+        for title in officer:
+            self.assertEqual(tal._classify(title), {'cat': 'police', 'ptype': 'officer'}, title)
+        staff = ('Police Staff Investigator (PSI) - PIP level 2',
+                 'Custody Detention Officer', 'Digital Forensic Investigator',
+                 'Crime Intelligence Analyst', 'Fingerprint Officer',
+                 'Forensic Collision Investigator', 'Intelligence Development Officer (Non-Designated)',
+                 'Police Community Support Officer (PCSO)', 'Transferee - PCSO',
+                 'Staff - HR Adviser', 'HR Advisor', 'Executive Assistant',
+                 'Investigator (Adecco Recruitment Agency)', 'Police Lawyer - Hybrid Working',
+                 'NPAS Line Pilot Fixed Wing', 'CAD Officer'.replace('CAD', 'Evidence'),
+                 'Volunteer Coordinator', 'Community Safety Team Volunteer Coordinator')
+        for title in staff:
+            self.assertEqual(tal._classify(title), {'cat': 'police', 'ptype': 'staff'}, title)
+        control = ('Emergency Call Handler / Dispatcher', '999 Contact Handler',
+                   '999 Contact Management & Dispatch Operator',
+                   'Force Contact Centre Operator', 'OCC Communications Officer',
+                   'OCC (Operations & Communications Centre) Contact Handler',
+                   'CAD Officer', 'Contact Officer (999/101 call handler)')
+        for title in control:
+            self.assertEqual(tal._classify(title), {'cat': 'control'}, title)
+        for title in ('Special Constable', 'Special Constable 2026 (Q4)',
+                      'Special Police Constable (Unpaid Voluntary Role) September 2027',
+                      'Special Constable - Transferee'):
+            self.assertEqual(tal._classify(title),
+                             {'cat': 'police', 'ptype': 'officer', 'entry': 'volunteer'}, title)
+        for title in ('Police Chaplaincy Volunteer - Forcewide', 'Community Safety Volunteer',
+                      'Band Volunteer Musician', 'Welfare & Logistical Support Volunteer',
+                      'Volunteer Police Cadet Leader'):
+            self.assertEqual(tal._classify(title),
+                             {'cat': 'police', 'ptype': 'staff', 'entry': 'volunteer'}, title)
+
+    def test_widened_classification_rejections(self):
+        # Junk stays out: campaign/talent pages, events, placements and
+        # unlabelled volunteer roles are not vacancies.
+        for title in ('Talent Bank – Transferee Police Inspector',
+                      'Register your interest - Police Constable',
+                      'Expression of Interest - Special Constable (Volunteer Police Officer)',
+                      'Police Constable Recruitment Event', 'Open Day - Control Room',
+                      'OPCC Intern', 'Work Experience Placement',
+                      'Cadet Leader', 'Assistant Cadet Leader',
+                      'Police Constable Volunteer', 'Internal Only - HR Advisor'):
+            self.assertIsNone(tal._classify(title), title)
+
+    def test_board_organisation_column_names_real_force(self):
+        # SHRSC serves Derbyshire + Leicestershire + OPCC from one board;
+        # the Organisation column must name each job's real force.
+        shrsc = tal.TENANTS['shrsc']
+        base = 'https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/so/pm/6/pl/1/opp/'
+        url = base + '10359-Custody-Detention-Officer/en-GB'
+        header = '<tr><td>Closing Date</td><td>Title</td><td>Location</td><td>Organisation</td></tr>'
+        row_html = ('<tr class="search_res details_row" data-oppid="10359"><td>23 Dec 2026</td>'
+                    '<td><a class="subject" href="%s">Custody Detention Officer</a></td>'
+                    '<td>Forcewide</td><td>Derbyshire Constabulary</td></tr>' % url)
+        board_html = ('<html><div id="results_list"><table class="solr_search_list">%s%s</table></div>'
+                      '<span>End of search results</span></html>' % (header, row_html))
+        submit = '<form class="apply-form" action="%s10359/apply/en-GB"><input type="submit" value="Apply"></form>' % base
+        detail_html = ('<html><div id="vac_desc"><h1>Custody Detention Officer</h1>%s%s%s</div>%s</html>'
+                       % (field('Location', 'Forcewide'), field('Rank', 'Staff'),
+                          field('Closing date', '31/12/2099, 23:55'), submit))
+        f = {'https://shrsc.tal.net/robots.txt': ROBOTS, shrsc.board: board_html, url: detail_html}
+        r, _ = scan(f, tenants=['shrsc'])
+        self.assertTrue(r['sources'][0]['success'], r)
+        job = r['sources'][0]['jobs'][0]
+        self.assertEqual((job['org'], job['cat'], job['ptype']), ('Derbyshire Constabulary', 'police', 'staff'))
+
+    def test_detail_field_variants_from_live_boards(self):
+        # Live-board variants found 11 Dec 2026 dry-run: Northamptonshire
+        # labels the field "Closing date*", Lincolnshire lists two
+        # Location fields, SHRSC salary can be "N/A - N/A", and several
+        # tenants publish the closing date only on the board row.
+        url = BASE + '360-Project-Support-Officer/en-GB'
+        header = '<tr><td>Closing Date</td><td>Title</td></tr>'
+        row_html = ('<tr class="search_res details_row" data-oppid="360"><td>10 Jan 2099 23:55 GMT</td>'
+                    '<td><a class="subject" href="%s">Project Support Officer</a></td></tr>' % url)
+        board_html = ('<html><div id="results_list"><table class="solr_search_list">%s%s</table></div>'
+                      '<span>End of search results</span></html>' % (header, row_html))
+        detail_html = detail('Project Support Officer', '360', closing=None, salary='N/A - N/A')
+        detail_html = detail_html.replace(field('Location', 'Forcewide'),
+                                          field('Location', 'Headquarters, Nettleham, Other') + field('Location', 'Hybrid'))
+        f = {tal.ROBOTS: ROBOTS, tal.BOARD: board_html, url: detail_html}
+        r, _ = scan(f)
+        self.assertTrue(r['sources'][0]['success'], r)
+        job = r['sources'][0]['jobs'][0]
+        self.assertEqual(job['place'], 'Headquarters, Nettleham, Other / Hybrid')
+        self.assertEqual(job['closes'], 'Closes 10 Jan 2099')
+        self.assertEqual(job['pay'], 'See advert')
+        self.assertEqual((job['cat'], job['ptype']), ('police', 'staff'))
+        # West Mercia prose: "The closing date for this post is 12 noon
+        # on Tuesday 15th December 2099" (live wording, 11 Dec 2026).
+        f = {tal.ROBOTS: ROBOTS, tal.BOARD: board([row('111', 'Police Constable Transferee', URL1)]),
+             URL1: detail(closing=None).replace('</div><form',
+                 '<p>The closing date for this post is 12 noon on Tuesday 15th December 2099</p></div><form')}
+        r, _ = scan(f)
+        self.assertTrue(r['sources'][0]['success'], r)
+        self.assertEqual(r['sources'][0]['jobs'][0]['closes'], 'Closes 15 Dec 2099')
+        # "Closing date*" label parses as the closing-date field.
+        f = fixtures()
+        f[URL1] = detail().replace('Closing date', 'Closing date*')
+        r, _ = scan(f)
+        self.assertTrue(r['sources'][0]['success'], r)
+        self.assertEqual(r['sources'][0]['jobs'][0]['closes'], 'Closes 31 Dec 2099')
+
     def test_westyorkshire_postings_are_collected(self):
         # FIX 11 Dec 2026: the four transferee vacancies live only as TAL
-        # postings links, not on the board. The board's staff/special rows
-        # must still be skipped, and discovery failing (unmapped pages)
-        # must not fail the scan -- the seeds carry it.
+        # postings links, not on the board. Since the 11 Dec 2026 widening
+        # the board's staff/special rows are collected too (staff ptype,
+        # special labelled volunteer), and discovery failing (unmapped
+        # pages) must not fail the scan -- the seeds carry it.
         r, _ = scan(wyp_fixtures(), tenants=['westyorkshirepolice'])
         self.assertTrue(r['sources'][0]['success'], r)
         jobs = r['sources'][0]['jobs']
         self.assertEqual([j['sourceJobId'] for j in jobs],
-                         ['posting-3188', 'posting-3189', 'posting-3190', 'posting-3191'])
-        self.assertEqual([j['title'] for j in jobs],
+                         ['8001', '8002', 'posting-3188', 'posting-3189', 'posting-3190', 'posting-3191'])
+        self.assertEqual((jobs[0]['cat'], jobs[0]['ptype']), ('police', 'staff'))
+        self.assertEqual((jobs[1]['cat'], jobs[1]['ptype'], jobs[1]['entry']), ('police', 'officer', 'volunteer'))
+        self.assertEqual([j['title'] for j in jobs[2:]],
                          ['Transferees - Uniformed Officers (Q3)',
                           'Transferee - Detective Constable (Q3)',
                           'Transferee - Detective Sergeant (Q3)',
                           'Transferee - Detective Inspector (Q3)'])
-        for j in jobs:
+        for j in jobs[2:]:
             self.assertEqual((j['cat'], j['ptype'], j['org'], j['region']), ('police', 'officer', 'West Yorkshire Police', 'ne'))
             self.assertEqual(j['closes'], 'Closes 31 Dec 2026')
             self.assertEqual(j['pay'], 'See advert')
             self.assertEqual(j['source'], 'westyorkshirepolice_oleeo')
             self.assertTrue(j['lastCheckedAt'].endswith('Z'))
-        self.assertEqual(jobs[0]['place'], 'Forcewide')
-        self.assertEqual(jobs[1]['place'], 'Various')
+        self.assertEqual(jobs[2]['place'], 'Forcewide')
+        self.assertEqual(jobs[3]['place'], 'Various')
         self.assertEqual(r['closed_urls'], [])
         json.dumps(r)
 
@@ -305,7 +447,7 @@ class TalTests(unittest.TestCase):
         r, _ = scan(f, [WYP_POST + '3188'], tenants=['westyorkshirepolice'])
         self.assertTrue(r['sources'][0]['success'], r)
         self.assertEqual([j['sourceJobId'] for j in r['sources'][0]['jobs']],
-                         ['posting-3189', 'posting-3190', 'posting-3191'])
+                         ['8001', '8002', 'posting-3189', 'posting-3190', 'posting-3191'])
         self.assertEqual(r['closed_urls'], [WYP_POST + '3188'])
 
     def test_postings_discovery_finds_unseeded_advert(self):
@@ -324,7 +466,7 @@ class TalTests(unittest.TestCase):
         f[pages[0]] = Response('forbidden', 403)
         r, _ = scan(f, tenants=['westyorkshirepolice'])
         self.assertTrue(r['sources'][0]['success'], r)
-        self.assertEqual(len(r['sources'][0]['jobs']), 4)
+        self.assertEqual(len(r['sources'][0]['jobs']), 6)
 
 
 def posting(pid, title, location='Various', closing='Closing date: 31st December 2026 at 23:55 hours.', apply=True):
@@ -348,10 +490,20 @@ WYP_POST = 'https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candid
 WYP_BOARD_OPP = 'https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/so/pm/6/pl/1/opp/'
 
 
+def wyp_detail(title, oid, rank='Staff'):
+    submit = ('<form class="apply-form" action="%s%s/apply/en-GB">'
+              '<input type="submit" value="Apply"></form>' % (WYP_BOARD_OPP, oid))
+    return ('<html><div id="vac_desc"><h1>%s</h1>%s%s%s%s</div>%s</html>'
+            % (title, field('Location', 'Leeds'), field('Salary', '£30,000'),
+               field('Rank', rank), field('Closing date', '31/12/2099, 23:55'), submit))
+
+
 def wyp_fixtures():
     f = {WYP_ROBOTS: ROBOTS,
          WYP.board: board([row('8001', 'Police Staff Investigator', WYP_BOARD_OPP + '8001-Police-Staff-Investigator/en-GB'),
                            row('8002', 'Special Constable', WYP_BOARD_OPP + '8002-Special-Constable/en-GB')]),
+         WYP_BOARD_OPP + '8001-Police-Staff-Investigator/en-GB': wyp_detail('Police Staff Investigator', '8001'),
+         WYP_BOARD_OPP + '8002-Special-Constable/en-GB': wyp_detail('Special Constable', '8002', 'Special Constable'),
          WYP_POST + '3188': posting('3188', 'Transferees - Uniformed Officers (Q3)', 'Forcewide'),
          WYP_POST + '3189': posting('3189', 'Transferee - Detective Constable (Q3)'),
          WYP_POST + '3190': posting('3190', 'Transferee - Detective Sergeant (Q3)'),

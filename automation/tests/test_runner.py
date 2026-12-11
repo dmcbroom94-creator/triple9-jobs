@@ -145,6 +145,41 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(stats["added"], 1)
         self.assertEqual(out["jobs"][0]["sourceJobId"], "posting-3188")
 
+    def test_verified_police_candidate_supersedes_legacy_title_org_duplicate(self):
+        # Widening 11 Dec 2026: a collector-verified police job replaces a
+        # source-less legacy entry for the same advert (different URL, same
+        # normalised title+force) instead of double-listing it.
+        old = legacy(cat="police", ptype="staff", title="Police Staff Investigator – Prosecutions Unit",
+                     org="West Yorkshire Police", region="ne",
+                     url="https://www.westyorkshire.police.uk/jobs/staff-investigator")
+        current = job(cat="police", ptype="staff", title="Police Staff Investigator - Prosecutions Unit",
+                      org="West Yorkshire Police", region="ne",
+                      source="westyorkshirepolice_oleeo", sourceJobId="8169",
+                      url="https://westyorkshirepolice.tal.net/vx/opp/8169-investigator/en-GB")
+        out, stats = runner.merge_feed(
+            feed(old), result("tal", [current], source_id="westyorkshirepolice_oleeo"), NOW)
+        self.assertEqual(len(out["jobs"]), 1)
+        self.assertEqual(out["jobs"][0]["sourceJobId"], "8169")
+        self.assertEqual((stats["added"], stats["deduped"]), (1, 1))
+        # Ambiguous: two same-title legacy vacancies at one force are both
+        # kept -- title+force cannot prove which one the candidate is.
+        twin = legacy(cat="police", ptype="staff", title="Police Staff Investigator - Prosecutions Unit",
+                      org="West Yorkshire Police", region="ne",
+                      url="https://www.westyorkshire.police.uk/jobs/staff-investigator-2")
+        out, stats = runner.merge_feed(
+            feed(old, twin), result("tal", [current], source_id="westyorkshirepolice_oleeo"), NOW)
+        self.assertEqual(len(out["jobs"]), 3)
+        self.assertEqual(stats["deduped"], 0)
+        # A sourced entry is never superseded by title+force alone.
+        sourced = job(cat="police", ptype="staff", title="Police Staff Investigator - Prosecutions Unit",
+                      org="West Yorkshire Police", region="ne",
+                      source="westyorkshirepolice_oleeo", sourceJobId="7000",
+                      url="https://westyorkshirepolice.tal.net/vx/opp/7000-investigator/en-GB")
+        out, stats = runner.merge_feed(
+            feed(sourced), result("tal", [current], source_id="westyorkshirepolice_oleeo"), NOW)
+        self.assertEqual(len(out["jobs"]), 2)
+        self.assertEqual(stats["deduped"], 0)
+
     def test_adapter_source_ids_and_nhs_api_numeric_identity(self):
         tal_url = "https://asp.tal.net/vx/opp/123-Constable/en-GB"
         tal_job = job(cat="police", source="avon_oleeo", sourceJobId="123", url=tal_url)

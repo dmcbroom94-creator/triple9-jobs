@@ -292,6 +292,17 @@ def _base_key(job):
         return ("legacy", job["url"])
 
 
+def _title_org_key(job):
+    """Normalised (title, org) for legacy-duplicate detection, or None."""
+    title, org = job.get("title"), job.get("org")
+    if not isinstance(title, str) or not isinstance(org, str):
+        return None
+    def norm(value):
+        return " ".join(re.sub(r"[^a-z0-9]+", " ", value.casefold()).split())
+    key = (norm(title), norm(org))
+    return key if all(key) else None
+
+
 def _nhs_api_alias(job):
     source = job.get("source")
     ident = job.get("sourceJobId")
@@ -456,6 +467,31 @@ def merge_feed(base, results, now=None):
     if closed.intersection(set(selected) | open_url_keys):
         raise ValidationError("the same job was reported both open and closed")
     removed = sum(1 for key in closed if key in by_key)
+    # Legacy-duplicate supersede (11 Dec 2026 widening): a collector-verified
+    # police/control candidate replaces a source-less legacy entry for the
+    # same advert when the URL differs (same-URL duplicates already merge by
+    # canonical key above) but normalised title+force match uniquely on both
+    # sides. Ambiguous matches (two same-title vacancies at one force) and
+    # non-police categories keep the old stable-ID-only behaviour.
+    candidate_keys = {}
+    for key, (_, current) in selected.items():
+        if current.get("cat") in ("police", "control"):
+            tkey = _title_org_key(current)
+            if tkey:
+                candidate_keys.setdefault(tkey, []).append(key)
+    legacy_keys = {}
+    for old in base_jobs:
+        if old.get("cat") in ("police", "control") and not old.get("source"):
+            key = _base_key(old)
+            if key in selected or key in closed:
+                continue
+            tkey = _title_org_key(old)
+            if tkey:
+                legacy_keys.setdefault(tkey, []).append(key)
+    superseded = set()
+    for tkey, keys in legacy_keys.items():
+        if len(keys) == 1 and len(candidate_keys.get(tkey, ())) == 1:
+            superseded.add(keys[0])
     count = len(base_jobs)
     if count and (removed * 10 > count or (count - removed) * 10 < count * 9):
         raise ValidationError("deletion circuit breaker: over 10% of base records")
@@ -467,7 +503,7 @@ def merge_feed(base, results, now=None):
     expired = 0
     for old in base_jobs:
         key = _base_key(old)
-        if key in closed:
+        if key in closed or key in superseded:
             continue
         item = copy.deepcopy(old)
         if key in selected:
@@ -516,6 +552,7 @@ def merge_feed(base, results, now=None):
     out["sourceHealth"] = {"attemptedAt": stamp, "sources": groups}
     validate_feed(out, now)
     return out, {"base": count, "added": added, "changed": changed, "removed": removed,
+                 "deduped": len(superseded),
                  "expired": expired, "openEnded": open_ended,
                  "verified": verified, "verifiedComplete": verified_complete,
                  "successfulSources": sum(record["status"] == "success" for record in groups),
