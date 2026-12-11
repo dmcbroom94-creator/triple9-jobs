@@ -138,6 +138,16 @@ def canonical_url(value, expected=None):
     if owner == "tal":
         match = re.search(r"/opp/(\d+)(?:-[A-Za-z0-9._~-]+)?(?:/[A-Za-z]{2}(?:-[A-Za-z]{2})?)?/?$", path, re.I)
         tenant = host
+        if match is None:
+            # TAL "postings" adverts (e.g. West Yorkshire Police transferee
+            # vacancies, 11 Dec 2026) live outside the board at
+            # /candidate/postings/<id> and carry no /opp/ segment. Their
+            # numeric IDs share a namespace with opportunity IDs on the same
+            # host, so the canonical ID is namespaced ("posting-<id>") to
+            # keep the two apart in feed identity, re-checks and closures.
+            posting = re.search(r"/candidate/postings/(\d+)/?$", path, re.I)
+            if posting is not None:
+                return owner, tenant, "posting-" + str(int(posting.group(1)))
     elif owner == "nhs":
         match = re.fullmatch(r"/candidate/jobadvert/([A-Za-z0-9][A-Za-z0-9-]{2,99})/?", path, re.I)
         tenant = "nhs"

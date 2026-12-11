@@ -30,11 +30,17 @@ MAX_PAGES = 50
 MAX_DETAIL_REQUESTS = 100
 MAX_BYTES = 2_000_000
 
-_Tenant = namedtuple("_Tenant", ("key", "host", "source", "org", "region", "board", "layout"))
+_Tenant = namedtuple("_Tenant", ("key", "host", "source", "org", "region", "board", "layout", "postings"))
+# "postings" defaults to () for tenants without seeded TAL postings URLs.
+_Tenant.__new__.__defaults__ = ((),)
 # One entry per Oleeo tenant, verified tenant-by-tenant against the live board.
 # "board" is the tenant's external vacancies board; "layout" is "solr" (the
 # #results_list table the Avon collector parses) or "links" (vacancies listed
 # as plain opportunity links, e.g. Humberside & South Yorkshire).
+# "postings" is a tuple of seeded TAL "postings" advert URLs for that tenant:
+# adverts that live outside the board (linked from the employer's own site)
+# at /candidate/postings/<id>. Only tenants whose postings URLs have been
+# verified live are listed here.
 # Only tenants whose board URL has been verified live are listed here.
 TENANTS = {
     "asp": _Tenant("asp", "asp.tal.net", "avon_oleeo", "Avon and Somerset Police", "sw",
@@ -52,7 +58,17 @@ TENANTS = {
     "staffordshirepolice": _Tenant("staffordshirepolice", "staffordshirepolice.tal.net", "staffordshirepolice_oleeo", "Staffordshire Police", "mid",
                    "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/1/adv/", "solr"),
     "westyorkshirepolice": _Tenant("westyorkshirepolice", "westyorkshirepolice.tal.net", "westyorkshirepolice_oleeo", "West Yorkshire Police", "ne",
-                   "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/1/adv/", "solr"),
+                   "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/1/adv/", "solr",
+                   # FIX 11 Dec 2026: four transferee vacancies (Q3) are OPEN
+                   # but live ONLY as postings links from the force's own
+                   # transfer pages -- the external board lists just 15 Police
+                   # Staff + 1 Special Constable. All four close 31 Dec 2026.
+                   # Verified live 11 Dec 2026. Do not add staff postings
+                   # here: staff titles stay out of scope (Dan, 11 Dec 2026).
+                   ("https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candidate/postings/3188",
+                    "https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candidate/postings/3189",
+                    "https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candidate/postings/3190",
+                    "https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candidate/postings/3191")),
     "northantspolice": _Tenant("northantspolice", "northantspolice.tal.net", "northantspolice_oleeo", "Northamptonshire Police", "mid",
                    "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/14/adv/", "solr"),
     "westmerciapolice": _Tenant("westmerciapolice", "westmerciapolice.tal.net", "westmerciapolice_oleeo", "West Mercia Police", "mid",
@@ -65,6 +81,19 @@ TENANTS = {
                    "https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/1/adv/", "links"),
 }
 AVON = TENANTS["asp"]
+
+# Employer pages that link out to TAL postings adverts. Best-effort discovery
+# only: the force's site bot-blocks plain HTTP fetches (403 from this sandbox
+# on 11 Dec 2026), so discovery usually yields nothing and the seeded
+# postings URLs above remain authoritative. A discovery failure must never
+# fail a tenant scan -- _discover_postings swallows every failure.
+DISCOVERY_PAGES = {
+    "westyorkshirepolice": (
+        "https://www.westyorkshire.police.uk/jobs-volunteer/transfer-to-us/transferees",
+        "https://www.westyorkshire.police.uk/jobs-volunteer/transfer-to-us/detective-transferees",
+    ),
+}
+_DISCOVERY_HOST = "www.westyorkshire.police.uk"
 
 
 class SourceError(Exception):
@@ -111,6 +140,45 @@ def _canonical_detail(url, tenant=None):
     p = urlsplit(_url(url, tenant=tenant))
     _opp_id(url, tenant)
     return urlunsplit((p.scheme, p.netloc, p.path, "", ""))
+
+
+# TAL "postings" adverts live outside the board at
+# /vx/lang-en-GB/appcentre-3/candidate/postings/<id> (no /opp/ segment, no
+# /en-GB suffix). Their numeric IDs share a namespace with opportunity IDs
+# on the same host, so the collector keys them as "posting-<id>" everywhere
+# (details_checked, sourceJobId) to keep the two apart.
+_POSTING_RE = re.compile(r"/candidate/postings/(\d+)(?:[/?#]|$)", re.I)
+
+
+def _is_posting_url(url, tenant=None):
+    try:
+        path = urlsplit(_url(url, tenant=tenant)).path
+    except (SourceError, TypeError, ValueError):
+        return False
+    return bool(_POSTING_RE.search(path))
+
+
+def _posting_id(url, tenant=None):
+    path = urlsplit(_url(url, tenant=tenant)).path
+    match = _POSTING_RE.search(path)
+    if not match:
+        raise SourceError("not a TAL postings URL")
+    return match.group(1)
+
+
+def _canonical_posting(url, tenant=None):
+    tenant = tenant or AVON
+    p = urlsplit(_url(url, tenant=tenant))
+    _posting_id(url, tenant)
+    return urlunsplit((p.scheme, p.netloc, p.path, "", ""))
+
+
+def _job_key(url, tenant=None):
+    """Stable identity key for a detail URL: bare opportunity ID, or
+    "posting-<id>" for a postings advert."""
+    if _is_posting_url(url, tenant):
+        return "posting-" + _posting_id(url, tenant)
+    return _opp_id(url, tenant)
 
 
 def _robots_rules(text):
@@ -205,13 +273,32 @@ class _Client:
         self.rules, self.delay = _robots_rules(self.get(self.robots_url, robots=True))
 
 
-def _kind(title):
+# FIX 11 Dec 2026: transferee/rejoiner officer adverts were silently skipped.
+# Their titles do not start "Police Constable" and are not exactly "Detective
+# Sergeant" -- e.g. "Transferee - Detective Constable (Q3)", "Transferees -
+# Uniformed Officers (Q3)" -- so _kind returned None for all four live West
+# Yorkshire transferee vacancies. A transferee/rejoiner title is admitted as
+# an officer role only when it also names an officer rank (in the title, or
+# -- for rank-less titles such as "TR08 Transferees - Various Non-Armed
+# Roles" -- in the advert text). Staff transferee titles stay excluded:
+# "staff"/"PCSO" in the title vetoes admission (Dan, 11 Dec 2026).
+_OFFICER_RANK = re.compile(r"\b(?:constables?|sergeants?|inspectors?|detectives?|uniformed\s+officers?)\b", re.I)
+_TRANSFEREE = re.compile(r"\btransferees?\b|\brejoiners?\b", re.I)
+_STAFF_SIGNAL = re.compile(r"\b(?:staff|pcso|police\s+community\s+support\s+officer)\b", re.I)
+
+
+def _kind(title, advert_text=None):
     if re.search(r"\b(?:volunteer|special constable|talent bank|register (?:your )?interest)\b", title, re.I):
         return None
     if re.match(r"^Police Constable\b", title, re.I) or re.fullmatch(r"Detective Sergeant", title, re.I):
         return "police"
     if re.fullmatch(r"Emergency Call Handler\s*/\s*Dispatcher", title, re.I):
         return "control"
+    if _TRANSFEREE.search(title) and not _STAFF_SIGNAL.search(title):
+        if _OFFICER_RANK.search(title):
+            return "police"
+        if advert_text and _OFFICER_RANK.search(advert_text):
+            return "police"
     return None
 
 
@@ -341,7 +428,11 @@ def _is_closed(soup):
     # The early-closure warning ("We reserve the right to close this vacancy
     # early ...") starts differently and still does not match.
     pattern = re.compile(r'^(?:sorry[,!]?\s*)?(?:this (?:vacancy|opportunity|job|role) (?:is|has)(?: now)? closed|applications (?:are|have)(?: now)? closed for this (?:vacancy|opportunity|job|role))[.!]?$' , re.I)
-    closed_to_applications = re.compile(r'^this vacancy is closed to applications\.?$', re.I)
+    # FIX 11 Dec 2026: closed TAL *postings* pages say "This opportunity is
+    # closed to applications." -- the old pattern only knew "vacancy", so a
+    # closed transferee posting (TR08, verified live 11 Dec 2026) was not
+    # recognised as closed.
+    closed_to_applications = re.compile(r'^this (?:vacancy|opportunity) is closed to applications\.?$', re.I)
     closed_to_new = re.compile(r'^this vacancy has now closed to new applicants\b', re.I)
     for s in soup.find_all(string=True):
         text = _clean(s)
@@ -429,6 +520,126 @@ def _detail(html, url, expected_title=None, tenant=None):
     return 'open', (title, fields, closes)
 
 
+# Closing dates on postings pages live in the advert prose, e.g. "Closing
+# date: 31st December 2026 at 23:55 hours." -- there is no structured
+# Closing date field and no salary on the page.
+_POSTING_CLOSE_RE = re.compile(
+    r"Closing date:\s*(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})"
+    r"(?:\s+at\s+(\d{1,2}):(\d{2}))?", re.I)
+
+
+def _posting_detail(html, url, tenant=None):
+    """Parse a TAL postings advert (/candidate/postings/<id>). Same contract
+    as _detail -- ('open', (title, location, closes, advert_text)) or
+    ('closed', None) -- but for the postings layout: the heading is a plain
+    <h1> (no #vac_desc), Location is a .form-group field, the closing date
+    is prose inside the Job Advert field, there is no salary and no Rank
+    field, and the Apply control is a plain form whose action ends
+    /candidate/postings/<id>/apply. The rank check is the caller's _kind
+    admission (with advert text), not a Rank field: transferee adverts are
+    multi-rank by nature."""
+    tenant = tenant or AVON
+    soup = BeautifulSoup(html, 'html.parser')
+    for tag in soup.select('script, style, template'):
+        tag.decompose()
+    if _is_closed(soup):
+        return 'closed', None
+    heading = soup.find('h1')
+    if not heading:
+        raise SourceError('posting layout or status unrecognised')
+    title = _clean(heading.get_text(' ', strip=True))
+    if not title:
+        raise SourceError('posting title missing')
+    pid = _posting_id(url, tenant)
+    active = False
+    for form in soup.select('form'):
+        action = form.get('action', '')
+        try:
+            safe_action = _url(action, url, tenant=tenant)
+        except SourceError:
+            continue
+        if not re.search(r'/candidate/postings/' + re.escape(pid) + r'/apply/?$', urlsplit(safe_action).path, re.I):
+            continue
+        for button in form.select('input[type="submit"], button[type="submit"], button'):
+            label = _clean(button.get('value') or button.get_text(' ', strip=True))
+            if label.lower() == 'apply' and not button.has_attr('disabled') and button.get('aria-disabled') != 'true':
+                active = True
+    if not active:
+        if _EXCLUDED_TITLE.search(title):
+            return 'closed', None
+        raise SourceError('no explicit open application control')
+    location = None
+    advert_text = ''
+    for group in soup.select('.form-group'):
+        label = group.select_one('.hform_lbl_text')
+        value = group.select_one('.form_value .form-control-static') or group.select_one('.form_value')
+        if not label or not value:
+            continue
+        key = _clean(label.get_text(' ', strip=True)).lower()
+        val = _clean(value.get_text(' ', strip=True))
+        if key == 'location' and val:
+            location = val
+        elif key == 'job advert':
+            advert_text = val
+    if not location:
+        raise SourceError('posting location missing')
+    closes = 'Open – see advert'
+    match = _POSTING_CLOSE_RE.search(advert_text)
+    if match:
+        parsed = None
+        day, month, year = match.group(1), match.group(2), match.group(3)
+        hour, minute = match.group(4) or '0', match.group(5) or '0'
+        for fmt in ('%d %B %Y %H:%M', '%d %b %Y %H:%M'):
+            try:
+                parsed = datetime.strptime('%s %s %s %s:%s' % (day, month, year, hour, minute), fmt)
+                break
+            except ValueError:
+                pass
+        if parsed is None:
+            raise SourceError('malformed posting closing date')
+        if parsed.date() < datetime.now(timezone.utc).date():
+            raise SourceError('contradictory past date and open control')
+        closes = 'Closes ' + parsed.strftime('%-d %b %Y')
+    return 'open', (title, location, closes, advert_text)
+
+
+def _discover_postings(tenant, session):
+    """Best-effort discovery of TAL postings links from the employer's own
+    transfer pages (DISCOVERY_PAGES). Returns canonical postings URLs.
+    Never raises and never fails a scan: any failure -- the force's site
+    bot-blocks plain fetches, a page moves, a link is malformed -- yields
+    no links for that page. The seeded postings URLs remain authoritative."""
+    found = []
+    try:
+        pages = DISCOVERY_PAGES.get(tenant.key, ())
+        if not pages or session is None:
+            return []
+        for page_url in pages:
+            try:
+                response = session.get(page_url, timeout=(10, 30), allow_redirects=False)
+            except Exception:
+                continue
+            if getattr(response, "status_code", None) != 200:
+                continue
+            content = getattr(response, "text", "") or ""
+            if not isinstance(content, str) or len(content) > MAX_BYTES:
+                continue
+            soup = BeautifulSoup(content, "html.parser")
+            for a in soup.select('a[href]'):
+                href = a.get("href") or ""
+                if "/candidate/postings/" not in href:
+                    continue
+                try:
+                    canon = _canonical_posting(urljoin(page_url, href), tenant)
+                except SourceError:
+                    continue
+                if canon not in found:
+                    found.append(canon)
+    except Exception:
+        return []
+    return found
+
+
 def _scan_tenant(tenant, existing, max_detail_requests, session, sleep):
     """Scan one tenant; returns (source_record, closed_urls). A failure here
     marks only this tenant's source failed -- other tenants still report."""
@@ -481,20 +692,61 @@ def _scan_tenant(tenant, existing, max_detail_requests, session, sleep):
             if kind == 'police':
                 job['ptype'] = 'officer'
             jobs.append(job)
+        # TAL postings adverts (seeded URLs + best-effort discovery): they
+        # live outside the board, so they are fetched as extra candidates.
+        # The rank-field check does not apply -- postings pages carry no
+        # Rank field and transferee adverts are multi-rank by nature; the
+        # _kind admission (title + advert text) is the gate. No salary is
+        # published on a postings page, so pay is always 'See advert'.
+        posting_urls = []
+        for raw in list(tenant.postings or []):
+            canon = _canonical_posting(raw, tenant)
+            if canon not in posting_urls:
+                posting_urls.append(canon)
+        for found in _discover_postings(tenant, client.session):
+            if found not in posting_urls:
+                posting_urls.append(found)
+        for posting_url in posting_urls:
+            key = _job_key(posting_url, tenant)
+            if key in details_checked:
+                continue
+            if len(details_checked) >= max_detail_requests:
+                raise SourceError('detail request limit reached; scan incomplete')
+            status, data = _posting_detail(client.get(posting_url), posting_url, tenant)
+            details_checked[key] = status
+            if status != 'open':
+                continue
+            detail_title, location, closes, advert_text = data
+            kind = _kind(detail_title, advert_text)
+            if not kind:
+                continue
+            job = {'cat': kind, 'title': detail_title, 'org': tenant.org, 'place': location, 'pay': 'See advert', 'closes': closes, 'url': posting_url, 'region': tenant.region, 'source': tenant.source, 'sourceJobId': key, 'lastCheckedAt': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
+            if kind == 'police':
+                job['ptype'] = 'officer'
+            jobs.append(job)
         for old_url in existing:
             try:
-                old_url = _canonical_detail(old_url, tenant)
-                oid = _opp_id(old_url, tenant)
+                if _is_posting_url(old_url, tenant):
+                    old_url = _canonical_posting(old_url, tenant)
+                    key = _job_key(old_url, tenant)
+                    posting = True
+                else:
+                    old_url = _canonical_detail(old_url, tenant)
+                    key = _opp_id(old_url, tenant)
+                    posting = False
             except (SourceError, TypeError):
                 continue  # Other tenants and unsafe links are out of scope.
-            if oid in details_checked:
-                if details_checked[oid] == 'closed':
+            if key in details_checked:
+                if details_checked[key] == 'closed':
                     closed.append(old_url)
                 continue
             if len(details_checked) >= max_detail_requests:
                 raise SourceError('detail request limit reached; scan incomplete')
-            status, _ = _detail(client.get(old_url), old_url, tenant=tenant)
-            details_checked[oid] = status
+            if posting:
+                status, _ = _posting_detail(client.get(old_url), old_url, tenant)
+            else:
+                status, _ = _detail(client.get(old_url), old_url, tenant=tenant)
+            details_checked[key] = status
             if status == 'closed':
                 closed.append(old_url)
         source.update(success=True, jobs=jobs, error='')

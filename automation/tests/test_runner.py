@@ -125,6 +125,26 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(runner.canonical_url("https://vacancies.btp.police.uk/jobs/job/old-slug/123"),
                          runner.canonical_url("https://vacancies.btp.police.uk/jobs/job/new-slug/123/"))
 
+    def test_tal_postings_url_is_namespaced_from_opp_id(self):
+        # FIX 11 Dec 2026: TAL "postings" adverts (West Yorkshire transferee
+        # vacancies) live at /candidate/postings/<id> with no /opp/ segment.
+        # Their numeric IDs share a namespace with opportunity IDs on the
+        # same host, so the canonical ID is namespaced to keep them apart.
+        posting = "https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candidate/postings/3188"
+        opp = ("https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1"
+               "/candidate/so/pm/6/pl/1/opp/3188-foo/en-GB")
+        self.assertEqual(runner.canonical_url(posting),
+                         ("tal", "westyorkshirepolice.tal.net", "posting-3188"))
+        self.assertNotEqual(runner.canonical_url(posting), runner.canonical_url(opp))
+        self.assertEqual(runner.canonical_url(posting + "?tracking=1"), runner.canonical_url(posting))
+        tal_job = job(cat="police", title="Transferee - Detective Constable (Q3)",
+                      org="West Yorkshire Police", region="ne",
+                      source="westyorkshirepolice_oleeo", sourceJobId="posting-3188",
+                      url=posting, pay="See advert", closes="Closes 31 Dec 2026")
+        out, stats = runner.merge_feed(feed(), result("tal", [tal_job], source_id="westyorkshirepolice_oleeo"), NOW)
+        self.assertEqual(stats["added"], 1)
+        self.assertEqual(out["jobs"][0]["sourceJobId"], "posting-3188")
+
     def test_adapter_source_ids_and_nhs_api_numeric_identity(self):
         tal_url = "https://asp.tal.net/vx/opp/123-Constable/en-GB"
         tal_job = job(cat="police", source="avon_oleeo", sourceJobId="123", url=tal_url)

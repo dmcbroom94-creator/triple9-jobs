@@ -248,6 +248,116 @@ class TalTests(unittest.TestCase):
         finally:
             tal.requests = old
 
+    def test_transferee_titles_are_officer_roles(self):
+        # FIX 11 Dec 2026: all four live West Yorkshire transferee titles
+        # were rejected by _kind, so the vacancies never reached the feed.
+        for title in ('Transferees - Uniformed Officers (Q3)',
+                      'Transferee - Detective Constable (Q3)',
+                      'Transferee - Detective Sergeant (Q3)',
+                      'Transferee - Detective Inspector (Q3)',
+                      'TR05 Transferees - Police Constable',
+                      'Rejoiner - Police Constable'):
+            self.assertEqual(tal._kind(title), 'police', title)
+        for title in ('Transferee - Police Staff Investigator',
+                      'Transferee - Police Staff',
+                      'Transferee - PCSO'):
+            self.assertIsNone(tal._kind(title), title)
+        # A rank-less transferee title needs the advert text to prove it is
+        # an officer role; the title alone must not admit it.
+        self.assertIsNone(tal._kind('TR08 Transferees - Various Non-Armed Roles'))
+        self.assertEqual(tal._kind('TR08 Transferees - Various Non-Armed Roles',
+                                   'Transferee Constables, Sergeants and Inspectors including Detectives'), 'police')
+        self.assertIsNone(tal._kind('Police Constable Volunteer'))
+        self.assertEqual(tal._kind('Police Constable Transferee'), 'police')
+
+    def test_westyorkshire_postings_are_collected(self):
+        # FIX 11 Dec 2026: the four transferee vacancies live only as TAL
+        # postings links, not on the board. The board's staff/special rows
+        # must still be skipped, and discovery failing (unmapped pages)
+        # must not fail the scan -- the seeds carry it.
+        r, _ = scan(wyp_fixtures(), tenants=['westyorkshirepolice'])
+        self.assertTrue(r['sources'][0]['success'], r)
+        jobs = r['sources'][0]['jobs']
+        self.assertEqual([j['sourceJobId'] for j in jobs],
+                         ['posting-3188', 'posting-3189', 'posting-3190', 'posting-3191'])
+        self.assertEqual([j['title'] for j in jobs],
+                         ['Transferees - Uniformed Officers (Q3)',
+                          'Transferee - Detective Constable (Q3)',
+                          'Transferee - Detective Sergeant (Q3)',
+                          'Transferee - Detective Inspector (Q3)'])
+        for j in jobs:
+            self.assertEqual((j['cat'], j['ptype'], j['org'], j['region']), ('police', 'officer', 'West Yorkshire Police', 'ne'))
+            self.assertEqual(j['closes'], 'Closes 31 Dec 2026')
+            self.assertEqual(j['pay'], 'See advert')
+            self.assertEqual(j['source'], 'westyorkshirepolice_oleeo')
+            self.assertTrue(j['lastCheckedAt'].endswith('Z'))
+        self.assertEqual(jobs[0]['place'], 'Forcewide')
+        self.assertEqual(jobs[1]['place'], 'Various')
+        self.assertEqual(r['closed_urls'], [])
+        json.dumps(r)
+
+    def test_closed_postings_advert_leaves_feed(self):
+        # Regression 11 Dec 2026: closed postings pages say "This
+        # opportunity is closed to applications." -- the old closed
+        # patterns only knew "vacancy", so TR08 was not recognised.
+        f = wyp_fixtures()
+        f[WYP_POST + '3188'] = closed_posting('3188', 'Transferees - Uniformed Officers (Q3)')
+        r, _ = scan(f, [WYP_POST + '3188'], tenants=['westyorkshirepolice'])
+        self.assertTrue(r['sources'][0]['success'], r)
+        self.assertEqual([j['sourceJobId'] for j in r['sources'][0]['jobs']],
+                         ['posting-3189', 'posting-3190', 'posting-3191'])
+        self.assertEqual(r['closed_urls'], [WYP_POST + '3188'])
+
+    def test_postings_discovery_finds_unseeded_advert(self):
+        f = wyp_fixtures()
+        for page in tal.DISCOVERY_PAGES['westyorkshirepolice']:
+            f[page] = ('<html><body><a href="%s3195">Apply for the Detective Constable role now</a>'
+                       '</body></html>') % WYP_POST
+        f[WYP_POST + '3195'] = posting('3195', 'Transferee - Police Constable (Q4)')
+        r, _ = scan(f, tenants=['westyorkshirepolice'])
+        self.assertTrue(r['sources'][0]['success'], r)
+        self.assertIn('posting-3195', [j['sourceJobId'] for j in r['sources'][0]['jobs']])
+
+    def test_postings_discovery_failure_is_not_fatal(self):
+        f = wyp_fixtures()
+        pages = tal.DISCOVERY_PAGES['westyorkshirepolice']
+        f[pages[0]] = Response('forbidden', 403)
+        r, _ = scan(f, tenants=['westyorkshirepolice'])
+        self.assertTrue(r['sources'][0]['success'], r)
+        self.assertEqual(len(r['sources'][0]['jobs']), 4)
+
+
+def posting(pid, title, location='Various', closing='Closing date: 31st December 2026 at 23:55 hours.', apply=True):
+    """Minimal TAL postings advert, modelled on the live West Yorkshire
+    Police transferee pages (verified 11 Dec 2026)."""
+    submit = ('<form action="https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/xf-abc/candidate/postings/%s/apply">'
+              '<input type="submit" value="Apply"></form>' % pid) if apply else ''
+    return ('<html><head><title>%s - West Yorkshire Police</title></head><body><h1>%s</h1>'
+            '%s%s%s</body></html>') % (title, title, field('Location', location),
+                                       field('Job Advert', title + ' ' + closing), submit)
+
+
+def closed_posting(pid, title):
+    return ('<html><body><h1>%s</h1>'
+            '<p>This opportunity is closed to applications.</p></body></html>') % title
+
+
+WYP = tal.TENANTS['westyorkshirepolice']
+WYP_ROBOTS = 'https://westyorkshirepolice.tal.net/robots.txt'
+WYP_POST = 'https://westyorkshirepolice.tal.net/vx/lang-en-GB/appcentre-3/candidate/postings/'
+WYP_BOARD_OPP = 'https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/so/pm/6/pl/1/opp/'
+
+
+def wyp_fixtures():
+    f = {WYP_ROBOTS: ROBOTS,
+         WYP.board: board([row('8001', 'Police Staff Investigator', WYP_BOARD_OPP + '8001-Police-Staff-Investigator/en-GB'),
+                           row('8002', 'Special Constable', WYP_BOARD_OPP + '8002-Special-Constable/en-GB')]),
+         WYP_POST + '3188': posting('3188', 'Transferees - Uniformed Officers (Q3)', 'Forcewide'),
+         WYP_POST + '3189': posting('3189', 'Transferee - Detective Constable (Q3)'),
+         WYP_POST + '3190': posting('3190', 'Transferee - Detective Sergeant (Q3)'),
+         WYP_POST + '3191': posting('3191', 'Transferee - Detective Inspector (Q3)')}
+    return f
+
 
 if __name__ == '__main__':
     unittest.main()
