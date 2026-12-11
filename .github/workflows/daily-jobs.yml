@@ -123,6 +123,43 @@ jobs:
           BASE_BLOB: ${{ steps.baseline.outputs.blob }}
         run: bash automation/publish_candidate.sh /tmp/triple9-staged.json "$BASE_COMMIT" "$BASE_BLOB"
 
+      # Job pages + force pages regenerate from the just-published feed so
+      # pages and feed never disagree for more than minutes. Generation
+      # failure never blocks the feed (it runs after publish); whatever
+      # generated cleanly is still committed, then the step reports the
+      # generator's exit code so a broken run is visible.
+      - name: Generate job pages and force pages
+        if: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          python3 automation/seo/generate.py
+          gen_rc=$?
+          git add -- site/jobs site/sitemap-jobs.xml automation/seo/state.json
+          python3 -B - <<'PY' > /tmp/t9-force-pages.txt
+          import json
+          for fname in sorted(json.load(open('automation/seo/force_copy.json'))):
+              print('site/' + fname)
+          PY
+          git add --pathspec-from-file=/tmp/t9-force-pages.txt
+          if git diff --cached --quiet; then
+            echo 'No page changes to publish.'
+          else
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              -c commit.gpgsign=false -c core.hooksPath=/dev/null \
+              commit --quiet -m 'Regenerate job pages and force pages'
+            # No force: a concurrent normal update rejects the push and the
+            # next run regenerates from the then-current feed.
+            git push --quiet origin HEAD:refs/heads/main || { echo 'Page push rejected; remote may have moved.' >&2; exit 1; }
+            echo 'Job pages and force pages published.'
+          fi
+          exit "$gen_rc"
+
+      - name: Validate page generation (dry run)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish != true }}
+        shell: bash
+        run: python3 automation/seo/generate.py --feed /tmp/triple9-staged.json --dry-run
+
       - name: Summarize manual dry run
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish != true }}
         shell: bash
