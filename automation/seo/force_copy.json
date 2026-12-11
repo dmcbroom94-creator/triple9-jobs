@@ -1,0 +1,378 @@
+{
+ "avon-and-somerset-police-jobs.html": {
+  "org": "Avon and Somerset Police",
+  "short": "Avon and Somerset",
+  "match": "Avon (and|&) Somerset",
+  "hero_sub": "Live Avon and Somerset Police vacancies — officer, transferee and police staff roles across Bristol, Bath and Somerset.",
+  "meta": "Avon and Somerset Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Avon and Somerset Police covers Bristol, Bath, Somerset and South Gloucestershire, from the city centre to the Mendips and the Somerset coast. It is a large, diverse force area with busy urban policing and wide rural patches. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "bedfordshire-police-jobs.html": {
+  "org": "Bedfordshire Police",
+  "short": "Bedfordshire",
+  "match": "Bedfordshire Police",
+  "hero_sub": "Live Bedfordshire Police vacancies — officer, transferee and police staff roles across Luton, Bedford and the county.",
+  "meta": "Bedfordshire Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Bedfordshire Police covers Luton, Bedford, Dunstable and the villages between, with London Luton Airport and the M1 corridor bringing a distinctive demand profile. It is a smaller force where transferees quickly know their patch. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "british-transport-police-jobs.html": {
+  "org": "British Transport Police",
+  "short": "British Transport Police",
+  "match": "British Transport Police|^BTP",
+  "hero_sub": "Live British Transport Police vacancies — officer, transferee and police staff roles policing the rail network across Britain.",
+  "meta": "British Transport Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "British Transport Police polices the railways of England, Scotland and Wales — stations, trains and track, from London termini to rural branch lines. It is a national force with a specialist remit, and experience from territorial policing transfers well. Every vacancy below is live on BTP's own careers site, with its closing date."
+ },
+ "cambridgeshire-constabulary-jobs.html": {
+  "org": "Cambridgeshire Constabulary",
+  "short": "Cambridgeshire",
+  "match": "Cambridgeshire Constabulary|Cambridgeshire Police",
+  "hero_sub": "Live Cambridgeshire Constabulary vacancies — officer, transferee and police staff roles across Cambridge and Peterborough.",
+  "meta": "Cambridgeshire Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Cambridgeshire Constabulary covers Cambridge, Peterborough, Huntingdon and the Fens — a mix of a fast-growing university city, a major rail hub and wide rural areas. The force works closely with Bedfordshire and Hertfordshire on specialist units. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "cheshire-constabulary-jobs.html": {
+  "org": "Cheshire Constabulary",
+  "short": "Cheshire",
+  "match": "Cheshire (Constabulary|Police)",
+  "hero_sub": "Live Cheshire Constabulary vacancies — officer, transferee and police staff roles across Chester, Warrington and the county.",
+  "meta": "Cheshire Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Cheshire Constabulary covers Chester, Warrington, Crewe, Macclesfield and the Cheshire Plain, bordering Greater Manchester, Merseyside and North Wales. It is one of the highest-performing forces in the country on many measures. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "city-of-london-police-jobs.html": {
+  "org": "City of London Police",
+  "short": "the City of London",
+  "match": "City of London Police",
+  "hero_sub": "Live City of London Police vacancies — officer, transferee and police staff roles in the Square Mile.",
+  "meta": "City of London Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "The City of London Police covers the Square Mile — the financial district, its bridges and its transport hubs — and is the national lead force for fraud. It is the smallest territorial force in England, with a highly specialist profile. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "civil-nuclear-constabulary-jobs.html": {
+  "org": "Civil Nuclear Constabulary",
+  "short": "the Civil Nuclear Constabulary",
+  "match": "Civil Nuclear Constabulary|^CNC",
+  "hero_sub": "Live Civil Nuclear Constabulary vacancies — armed officer and police staff roles protecting nuclear sites across Britain.",
+  "meta": "Civil Nuclear Constabulary jobs — live armed officer and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "The Civil Nuclear Constabulary is the armed police force that protects civil nuclear sites and material in transit across England and Scotland. Officers are firearms-trained from day one and based at sites from Sellafield to Sizewell. Every vacancy below is live on the CNC's own careers site, with its closing date."
+ },
+ "cleveland-police-jobs.html": {
+  "org": "Cleveland Police",
+  "short": "Cleveland",
+  "match": "Cleveland Police",
+  "hero_sub": "Live Cleveland Police vacancies — officer, transferee and police staff roles across Teesside and Hartlepool.",
+  "meta": "Cleveland Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Cleveland Police covers Middlesbrough, Stockton-on-Tees, Hartlepool and Redcar and Cleveland — a compact, busy force area on the Tees. Demand is high and neighbourhood policing is central to the force's model. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "cumbria-constabulary-jobs.html": {
+  "org": "Cumbria Constabulary",
+  "short": "Cumbria",
+  "match": "Cumbria (Constabulary|Police)",
+  "hero_sub": "Live Cumbria Constabulary vacancies — officer, transferee and police staff roles across the Lake District and Carlisle.",
+  "meta": "Cumbria Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Cumbria Constabulary covers one of the largest and most rural force areas in England — Carlisle, Barrow, Kendal, Whitehaven and the Lake District National Park. Policing here mixes small towns, farming communities and millions of visitors. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "derbyshire-constabulary-jobs.html": {
+  "org": "Derbyshire Constabulary",
+  "short": "Derbyshire",
+  "match": "Derbyshire (Constabulary|Police)",
+  "hero_sub": "Live Derbyshire Constabulary vacancies — officer, transferee and police staff roles across Derby, Chesterfield and the Peak District.",
+  "meta": "Derbyshire Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Derbyshire Constabulary covers Derby, Chesterfield, Buxton and the Peak District, from city neighbourhoods to some of the most visited countryside in England. It works in a strategic alliance with Leicestershire and Nottinghamshire. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "devon-and-cornwall-police-jobs.html": {
+  "org": "Devon & Cornwall Police",
+  "short": "Devon and Cornwall",
+  "match": "Devon (and|&) Cornwall",
+  "hero_sub": "Live Devon & Cornwall Police vacancies — officer, transferee and police staff roles across the South West peninsula.",
+  "meta": "Devon & Cornwall Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Devon & Cornwall Police covers the largest geographical force area in England — Plymouth, Exeter, Truro, Torbay and the Isles of Scilly. Summer visitor numbers transform demand along the coast. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "dorset-police-jobs.html": {
+  "org": "Dorset Police",
+  "short": "Dorset",
+  "match": "^Dorset Police",
+  "hero_sub": "Live Dorset Police vacancies — officer, transferee and police staff roles across Bournemouth, Poole and rural Dorset.",
+  "meta": "Dorset Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Dorset Police covers Bournemouth, Christchurch and Poole — one of the largest urban areas on the south coast — plus the market towns and villages of rural Dorset. It works in a strategic alliance with Devon & Cornwall. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "durham-constabulary-jobs.html": {
+  "org": "Durham Constabulary",
+  "short": "Durham",
+  "match": "Durham (Constabulary|Police)",
+  "hero_sub": "Live Durham Constabulary vacancies — officer, transferee and police staff roles across County Durham and Darlington.",
+  "meta": "Durham Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Durham Constabulary covers County Durham and Darlington, from the cathedral city to former mining communities and the North Pennines. It has a strong reputation for neighbourhood policing and problem-solving. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "dyfed-powys-police-jobs.html": {
+  "org": "Dyfed-Powys Police",
+  "short": "Dyfed-Powys",
+  "match": "Dyfed.Powys",
+  "hero_sub": "Live Dyfed-Powys Police vacancies — officer, transferee and police staff roles across mid and west Wales.",
+  "meta": "Dyfed-Powys Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Dyfed-Powys Police covers the largest force area in England and Wales — Carmarthenshire, Ceredigion, Pembrokeshire and Powys — from the Pembrokeshire coast to the Brecon Beacons. Welsh language skills are valued across the force. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "essex-police-jobs.html": {
+  "org": "Essex Police",
+  "short": "Essex",
+  "match": "^Essex Police",
+  "hero_sub": "Live Essex Police vacancies — officer, transferee and police staff roles across Chelmsford, Colchester and Southend.",
+  "meta": "Essex Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Essex Police covers one of the fastest-growing counties in England — Chelmsford, Colchester, Southend, Basildon and Stansted Airport — bordering London to the south-west. Demand ranges from city-centre night-time economy to rural and coastal policing. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "gloucestershire-constabulary-jobs.html": {
+  "org": "Gloucestershire Constabulary",
+  "short": "Gloucestershire",
+  "match": "Gloucestershire (Constabulary|Police)",
+  "hero_sub": "Live Gloucestershire Constabulary vacancies — officer, transferee and police staff roles across Gloucester and Cheltenham.",
+  "meta": "Gloucestershire Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Gloucestershire Constabulary covers Gloucester, Cheltenham, Stroud, the Forest of Dean and the Cotswolds. It is a smaller force with a strong community focus and a busy events calendar, including the Cheltenham Festival. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "greater-manchester-police-jobs.html": {
+  "org": "Greater Manchester Police",
+  "short": "Greater Manchester",
+  "match": "Greater Manchester Police|^GMP",
+  "hero_sub": "Live Greater Manchester Police vacancies — officer, transferee and police staff roles across the city region.",
+  "meta": "Greater Manchester Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Greater Manchester Police is one of the largest forces in the country, covering the city of Manchester and nine surrounding boroughs, from Rochdale to Stockport. It polices major events, a huge night-time economy and diverse communities. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "gwent-police-jobs.html": {
+  "org": "Gwent Police",
+  "short": "Gwent",
+  "match": "Gwent Police",
+  "hero_sub": "Live Gwent Police vacancies — officer, transferee and police staff roles across Newport and the valleys.",
+  "meta": "Gwent Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Gwent Police covers Newport, Torfaen, Caerphilly, Blaenau Gwent and Monmouthshire in south-east Wales, from the Severn crossings to the heads of the valleys. Welsh language skills are welcomed. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "hampshire-and-isle-of-wight-constabulary-jobs.html": {
+  "org": "Hampshire & Isle of Wight Constabulary",
+  "short": "Hampshire and the Isle of Wight",
+  "match": "Hampshire",
+  "hero_sub": "Live Hampshire & Isle of Wight Constabulary vacancies — officer, transferee and police staff roles across the county and island.",
+  "meta": "Hampshire & Isle of Wight Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Hampshire & Isle of Wight Constabulary covers Southampton, Portsmouth, Winchester, Basingstoke and the Isle of Wight — major ports, motorway corridors and island policing in one force area. It shares specialist units with Thames Valley. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "hertfordshire-constabulary-jobs.html": {
+  "org": "Hertfordshire Constabulary",
+  "short": "Hertfordshire",
+  "match": "Hertfordshire (Constabulary|Police)",
+  "hero_sub": "Live Hertfordshire Constabulary vacancies — officer, transferee and police staff roles across St Albans, Watford and Stevenage.",
+  "meta": "Hertfordshire Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Hertfordshire Constabulary covers St Albans, Watford, Stevenage, Hemel Hempstead and the towns between, on London's northern edge. It works in a strategic alliance with Bedfordshire and Cambridgeshire on specialist units. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "humberside-police-jobs.html": {
+  "org": "Humberside Police",
+  "short": "Humberside",
+  "match": "Humberside Police",
+  "hero_sub": "Live Humberside Police vacancies — officer, transferee and police staff roles across Hull, Grimsby and the East Riding.",
+  "meta": "Humberside Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Humberside Police covers Hull, Grimsby, Scunthorpe, Bridlington and the East Riding, spanning both banks of the Humber. Ports, industry and coastal resorts shape its demand. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "kent-police-jobs.html": {
+  "org": "Kent Police",
+  "short": "Kent",
+  "match": "^Kent Police",
+  "hero_sub": "Live Kent Police vacancies — officer, transferee and police staff roles across Maidstone, Canterbury and the Channel ports.",
+  "meta": "Kent Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Kent Police covers Maidstone, Canterbury, Medway, Dover and the Channel Tunnel — the UK's gateway to Europe, with ports and motorways bringing a distinctive demand profile. It works in partnership with Essex on specialist units. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "lancashire-constabulary-jobs.html": {
+  "org": "Lancashire Constabulary",
+  "short": "Lancashire",
+  "match": "Lancashire (Constabulary|Police)",
+  "hero_sub": "Live Lancashire Constabulary vacancies — officer, transferee and police staff roles across Preston, Blackpool and Blackburn.",
+  "meta": "Lancashire Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Lancashire Constabulary covers Preston, Blackpool, Blackburn, Burnley and Lancaster, from seaside resorts to the Forest of Bowland. It is a large county force with a strong neighbourhood policing tradition. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "leicestershire-police-jobs.html": {
+  "org": "Leicestershire Police",
+  "short": "Leicestershire",
+  "match": "Leicestershire Police",
+  "hero_sub": "Live Leicestershire Police vacancies — officer, transferee and police staff roles across Leicester and the county.",
+  "meta": "Leicestershire Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Leicestershire Police covers the city of Leicester, Loughborough, Hinckley and Rutland — one of the most diverse force areas in the country. It works in a strategic alliance with Derbyshire and Nottinghamshire. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "lincolnshire-police-jobs.html": {
+  "org": "Lincolnshire Police",
+  "short": "Lincolnshire",
+  "match": "Lincolnshire Police",
+  "hero_sub": "Live Lincolnshire Police vacancies — officer, transferee and police staff roles across Lincoln, Boston and the coast.",
+  "meta": "Lincolnshire Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Lincolnshire Police covers one of the largest rural force areas in England — Lincoln, Boston, Grantham, Skegness and the Wolds. Small teams cover big patches, and community knowledge counts. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "merseyside-police-jobs.html": {
+  "org": "Merseyside Police",
+  "short": "Merseyside",
+  "match": "^Merseyside Police",
+  "hero_sub": "Live Merseyside Police vacancies — officer, transferee and police staff roles across Liverpool and the Wirral.",
+  "meta": "Merseyside Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Merseyside Police covers Liverpool, Wirral, Sefton, Knowsley and St Helens — a compact metropolitan force area with major events, a busy port and a strong community identity. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "metropolitan-police-service-jobs.html": {
+  "org": "Metropolitan Police Service",
+  "short": "the Met",
+  "match": "Metropolitan Police|^Met Police",
+  "hero_sub": "Live Metropolitan Police Service vacancies — officer, transferee and police staff roles across London.",
+  "meta": "Metropolitan Police Service jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "The Metropolitan Police Service polices London's 32 boroughs — the largest force in the UK, with national responsibilities for counter-terrorism and protection alongside borough policing. The range of specialist roles is unmatched. Every vacancy below is live on the Met's own careers site, with its closing date."
+ },
+ "ministry-of-defence-police-jobs.html": {
+  "org": "Ministry of Defence Police",
+  "short": "the Ministry of Defence Police",
+  "match": "Ministry of Defence Police|^MDP|MoD Police",
+  "hero_sub": "Live Ministry of Defence Police vacancies — officer and police staff roles protecting defence sites across the UK.",
+  "meta": "Ministry of Defence Police jobs — live officer and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "The Ministry of Defence Police protects defence establishments, personnel and assets across the UK, from naval bases to airfields and headquarters sites. Officers are firearms-trained and work closely with the armed forces. Every vacancy below is live on the MDP's own careers site, with its closing date."
+ },
+ "norfolk-constabulary-jobs.html": {
+  "org": "Norfolk Constabulary",
+  "short": "Norfolk",
+  "match": "Norfolk (Constabulary|Police)",
+  "hero_sub": "Live Norfolk Constabulary vacancies — officer, transferee and police staff roles across Norwich and the county.",
+  "meta": "Norfolk Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Norfolk Constabulary covers Norwich, Great Yarmouth, King's Lynn and the Broads — a large rural county with a busy city and a long coastline. It shares many services with Suffolk Constabulary. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "north-wales-police-jobs.html": {
+  "org": "North Wales Police",
+  "short": "North Wales",
+  "match": "North Wales Police",
+  "hero_sub": "Live North Wales Police vacancies — officer, transferee and police staff roles across Wrexham, Bangor and the coast.",
+  "meta": "North Wales Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "North Wales Police covers Wrexham, Flintshire, Denbighshire, Conwy, Gwynedd and Anglesey, from the Dee estuary to Snowdonia. Welsh language skills are valued and supported across the force. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "north-yorkshire-police-jobs.html": {
+  "org": "North Yorkshire Police",
+  "short": "North Yorkshire",
+  "match": "North Yorkshire Police",
+  "hero_sub": "Live North Yorkshire Police vacancies — officer, transferee and police staff roles across York, Harrogate and the Dales.",
+  "meta": "North Yorkshire Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "North Yorkshire Police covers the largest single county force area in England — York, Harrogate, Scarborough, the Dales and the Moors. Rural policing, tourism and a historic city shape the work. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "northamptonshire-police-jobs.html": {
+  "org": "Northamptonshire Police",
+  "short": "Northamptonshire",
+  "match": "Northamptonshire Police",
+  "hero_sub": "Live Northamptonshire Police vacancies — officer, transferee and police staff roles across Northampton and Kettering.",
+  "meta": "Northamptonshire Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Northamptonshire Police covers Northampton, Kettering, Corby and Wellingborough, with the M1 and major logistics hubs bringing a distinctive roads-policing demand. It works in a strategic alliance with Leicestershire. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "northumbria-police-jobs.html": {
+  "org": "Northumbria Police",
+  "short": "Northumbria",
+  "match": "Northumbria Police",
+  "hero_sub": "Live Northumbria Police vacancies — senior transfers, constable transferees and police staff — plus how a move to Northumbria works.",
+  "meta": "Northumbria Police jobs — live transferee, promotion and police staff vacancies with closing dates, plus how a transfer to Northumbria works.",
+  "intro": "Northumbria Police covers Newcastle, Gateshead, Sunderland, North and South Tyneside and Northumberland — one of the largest force areas in England, from the city centre to the Scottish border. Current openings are unusually senior: external promotion opportunities run from sergeant to chief superintendent, alongside constable transferee and rejoiner posts and a public inquiries adviser role in Newcastle."
+ },
+ "nottinghamshire-police-jobs.html": {
+  "org": "Nottinghamshire Police",
+  "short": "Nottinghamshire",
+  "match": "Nottinghamshire Police",
+  "hero_sub": "Live Nottinghamshire Police vacancies — officer, transferee and police staff roles across Nottingham and the county.",
+  "meta": "Nottinghamshire Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Nottinghamshire Police covers the city of Nottingham, Mansfield, Newark and Worksop, with a busy city centre and former mining communities across the county. It works in a strategic alliance with Derbyshire and Leicestershire. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "police-scotland-jobs.html": {
+  "org": "Police Scotland",
+  "short": "Police Scotland",
+  "match": "Police Scotland",
+  "hero_sub": "Live Police Scotland vacancies — officer, transferee and police staff roles across Scotland.",
+  "meta": "Police Scotland jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Police Scotland is the national force for Scotland, covering Glasgow, Edinburgh, Aberdeen, Dundee, the Highlands and the islands — the second largest force in the UK. Roles range from city-centre policing to remote rural and island postings. Every vacancy below is live on Police Scotland's own careers site, with its closing date."
+ },
+ "south-wales-police-jobs.html": {
+  "org": "South Wales Police",
+  "short": "South Wales",
+  "match": "South Wales Police",
+  "hero_sub": "Live South Wales Police vacancies — officer, transferee and police staff roles across Cardiff, Swansea and the valleys.",
+  "meta": "South Wales Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "South Wales Police covers Cardiff, Swansea, Bridgend, Merthyr Tydfil and the valleys — the largest force in Wales, policing the capital and major events at the Principality Stadium. Welsh language skills are welcomed. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "south-yorkshire-police-jobs.html": {
+  "org": "South Yorkshire Police",
+  "short": "South Yorkshire",
+  "match": "South Yorkshire Police",
+  "hero_sub": "Live South Yorkshire Police vacancies — officer, transferee and police staff roles across Sheffield, Doncaster and Barnsley.",
+  "meta": "South Yorkshire Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "South Yorkshire Police covers Sheffield, Doncaster, Barnsley and Rotherham — a metropolitan force area with major events, two football clubs and busy transport corridors. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "staffordshire-police-jobs.html": {
+  "org": "Staffordshire Police",
+  "short": "Staffordshire",
+  "match": "Staffordshire Police",
+  "hero_sub": "Live Staffordshire Police vacancies — officer, transferee and police staff roles across Stoke-on-Trent and Stafford.",
+  "meta": "Staffordshire Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Staffordshire Police covers Stoke-on-Trent, Stafford, Burton upon Trent, Tamworth and Cannock Chase, at the heart of the motorway network. Neighbourhood policing is central to its model. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "suffolk-constabulary-jobs.html": {
+  "org": "Suffolk Constabulary",
+  "short": "Suffolk",
+  "match": "Suffolk (Constabulary|Police)",
+  "hero_sub": "Live Suffolk Constabulary vacancies — officer, transferee and police staff roles across Ipswich and the county.",
+  "meta": "Suffolk Constabulary jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Suffolk Constabulary covers Ipswich, Bury St Edmunds, Lowestoft and Felixstowe — the UK's busiest container port — plus rural Suffolk and the heritage coast. It shares many services with Norfolk Constabulary. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "surrey-police-jobs.html": {
+  "org": "Surrey Police",
+  "short": "Surrey",
+  "match": "^Surrey Police",
+  "hero_sub": "Live Surrey Police vacancies — officer, transferee and police staff roles across Guildford, Woking and the county.",
+  "meta": "Surrey Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Surrey Police covers Guildford, Woking, Epsom, Redhill and the Surrey Hills, bordering London and serving both commuter towns and rural villages. It works in partnership with Sussex Police on specialist units. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "sussex-police-jobs.html": {
+  "org": "Sussex Police",
+  "short": "Sussex",
+  "match": "^Sussex Police",
+  "hero_sub": "Live Sussex Police vacancies — officer, transferee and police staff roles across Brighton, Crawley and the coast.",
+  "meta": "Sussex Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Sussex Police covers Brighton and Hove, Crawley, Eastbourne, Hastings and Gatwick Airport, from seaside resorts to the South Downs. It works in partnership with Surrey Police on specialist units. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "thames-valley-police-jobs.html": {
+  "org": "Thames Valley Police",
+  "short": "Thames Valley",
+  "match": "Thames Valley Police",
+  "hero_sub": "Live Thames Valley Police vacancies — officer, transferee and police staff roles across Oxford, Reading and Milton Keynes.",
+  "meta": "Thames Valley Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Thames Valley Police is the largest non-metropolitan force in England, covering Oxford, Reading, Milton Keynes, Slough and Aylesbury across Berkshire, Buckinghamshire and Oxfordshire. It shares specialist units with Hampshire. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "warwickshire-police-jobs.html": {
+  "org": "Warwickshire Police",
+  "short": "Warwickshire",
+  "match": "Warwickshire Police",
+  "hero_sub": "Live Warwickshire Police vacancies — detective and firearms transferees and control-room roles — plus how a move to Warwickshire works.",
+  "meta": "Warwickshire Police jobs — live transferee and control-room vacancies with closing dates, plus how a transfer to Warwickshire works.",
+  "intro": "Warwickshire Police is headquartered at Leek Wootton, near Warwick, and covers the whole county — from Stratford-upon-Avon and Rugby to Nuneaton and Leamington Spa. It is a smaller force, which means transferees tend to know their patch and their colleagues well. Current openings are for detective constable transferees, an authorised firearms officer transferee and a control-room communications officer — all closing on 31 December 2026."
+ },
+ "west-mercia-police-jobs.html": {
+  "org": "West Mercia Police",
+  "short": "West Mercia",
+  "match": "West Mercia Police",
+  "hero_sub": "Live West Mercia Police vacancies — officer, transferee and police staff roles across Worcestershire, Shropshire and Herefordshire.",
+  "meta": "West Mercia Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "West Mercia Police covers Worcestershire, Shropshire, Herefordshire and Telford & Wrekin — a large, largely rural force area from the Malverns to the Welsh border. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "west-midlands-police-jobs.html": {
+  "org": "West Midlands Police",
+  "short": "the West Midlands",
+  "match": "West Midlands Police",
+  "hero_sub": "Live West Midlands Police vacancies — officer, transferee and police staff roles across Birmingham and the conurbation.",
+  "meta": "West Midlands Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "West Midlands Police is the second largest force in England, covering Birmingham, Coventry, Wolverhampton, Walsall, Dudley, Sandwell and Solihull. It polices major events, a huge transport network and diverse communities. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "west-yorkshire-police-jobs.html": {
+  "org": "West Yorkshire Police",
+  "short": "West Yorkshire",
+  "match": "West Yorkshire Police",
+  "hero_sub": "Live West Yorkshire Police vacancies — detective and uniformed transferees, police staff and specialists — plus how a move to the force works.",
+  "meta": "West Yorkshire Police jobs — live transferee, rejoiner and police staff vacancies with closing dates, plus how a transfer to West Yorkshire works.",
+  "intro": "West Yorkshire Police covers five districts — Leeds, Bradford, Wakefield, Calderdale and Kirklees — and is one of the largest forces in the country, policing some of the most diverse and complex communities in England. Right now the force is recruiting transferees at every detective rank, from constable to inspector, alongside police staff specialists — including NPAS pilots, investigators and a civil litigation lawyer. Every vacancy below is live on the force's own careers site, with its closing date."
+ },
+ "wiltshire-police-jobs.html": {
+  "org": "Wiltshire Police",
+  "short": "Wiltshire",
+  "match": "^Wiltshire Police",
+  "hero_sub": "Live Wiltshire Police vacancies — officer, transferee and police staff roles across Swindon, Salisbury and the county.",
+  "meta": "Wiltshire Police jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
+  "intro": "Wiltshire Police covers Swindon, Salisbury, Trowbridge and Chippenham, plus Salisbury Plain and its military communities. It is a smaller county force with a strong local policing focus. Every vacancy below is live on the force's own careers site, with its closing date."
+ }
+}
