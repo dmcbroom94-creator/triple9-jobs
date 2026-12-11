@@ -32,9 +32,9 @@
 
   function showIOSHelp() {
     var el = card(
-      '<div style="font-weight:800;font-size:19px;margin-bottom:6px">🔔 Deal alerts on iPhone</div>' +
+      '<div style="font-weight:800;font-size:19px;margin-bottom:6px;text-align:center">🔔 Deal alerts on your iPhone</div>' +
       '<p style="margin:0 0 12px;line-height:1.45;color:#D9E6F7">Apple only allows alerts for sites saved to your Home Screen. ' +
-      'Tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>, open Blue Light Deals from there and tap the bell. Takes 20 seconds.</p>' +
+      'Tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>, open the site from there and tap Turn on phone alerts. Takes 20 seconds.</p>' +
       '<button id="bldPushClose" style="background:#38BDF8;color:#061A3A;border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:15px;cursor:pointer;width:100%">Got it</button>');
     el.querySelector('#bldPushClose').onclick = function () { dismiss(el, true); };
   }
@@ -44,11 +44,11 @@
     if (isIOS && !standalone) return showIOSHelp();
     if (!supported || Notification.permission === 'denied') return;
     var el = card(
-      '<div style="font-weight:800;font-size:19px;margin-bottom:6px">🔔 Never miss a drop</div>' +
-      '<p style="margin:0 0 14px;line-height:1.45;color:#D9E6F7">Get a ping when new deals land. ' +
+      '<div style="font-weight:800;font-size:19px;margin-bottom:6px;text-align:center">🔔 Get deal alerts on your phone</div>' +
+      '<p style="margin:0 0 14px;line-height:1.45;color:#D9E6F7;text-align:center">We ping your phone at 10am and 7pm when new deals land. ' +
       'No spam, turn it off any time. No email, no account.</p>' +
       '<div style="display:flex;gap:10px">' +
-      '<button id="bldPushYes" style="flex:1;background:#38BDF8;color:#061A3A;border:0;border-radius:999px;padding:12px;font-weight:800;font-size:15px;cursor:pointer">Turn on alerts</button>' +
+      '<button id="bldPushYes" style="flex:1;background:#38BDF8;color:#061A3A;border:0;border-radius:999px;padding:12px;font-weight:800;font-size:15px;cursor:pointer">Turn on phone alerts</button>' +
       '<button id="bldPushNo" style="background:transparent;color:#D9E6F7;border:2px solid #3D5A85;border-radius:999px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer">Not now</button></div>');
     el.querySelector('#bldPushNo').onclick = function () { dismiss(el, true); };
     el.querySelector('#bldPushYes').onclick = function () { subscribe(el); };
@@ -71,9 +71,9 @@
         .then(function () {
           localStorage.setItem(DONE_KEY, '1');
           el.innerHTML = '<div style="font-weight:800;font-size:18px">✅ You’re in!</div>' +
-            '<p style="margin:6px 0 0;color:#D9E6F7;line-height:1.45">First ping lands at the next drop.</p>';
+            '<p style="margin:6px 0 0;color:#D9E6F7;line-height:1.45">First ping lands on your phone at the next drop, 10am or 7pm.</p>';
           setTimeout(function () { dismiss(el, false); }, 3500);
-          updateBell();
+          updateBell(); updateInline();
         });
     }).catch(function () { dismiss(el, true); });
   }
@@ -83,7 +83,7 @@
     var bell = document.getElementById('bldPushBell');
     if (!bell) return;
     var on = localStorage.getItem(DONE_KEY) === '1' && supported && Notification.permission === 'granted';
-    bell.innerHTML = on ? '🔔 Alerts on' : '🔔 Get alerts';
+    bell.innerHTML = on ? '🔔 Phone alerts on' : '🔔 Get phone alerts';
   }
   function addBell() {
     var bar = document.querySelector('.deals-toolbar');
@@ -96,8 +96,23 @@
     updateBell();
   }
 
+  /* Inline opt-in card (homepage). Delegated so it survives the homepage
+     re-render; label reflects current state. */
+  function updateInline() {
+    var on = localStorage.getItem(DONE_KEY) === '1' && supported && Notification.permission === 'granted';
+    document.querySelectorAll('.bld-push-inline-btn').forEach(function (b) {
+      b.textContent = on ? '🔔 Phone alerts are on' : '🔔 Turn on phone alerts';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.bld-push-inline-btn')) showPrompt();
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     addBell();
+    updateInline();
+    /* Soft prompt only on the deals page — homepage card is opt-in only. */
+    if (!/^\/deals(\/|$)/.test(location.pathname)) return;
     if (localStorage.getItem(DONE_KEY) === '1') return;
     if (Date.now() < parseInt(localStorage.getItem(SNOOZE_KEY) || '0', 10)) return;
     var shown = false;

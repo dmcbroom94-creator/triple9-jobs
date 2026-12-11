@@ -489,6 +489,21 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </div>
 </section>
 
+<!-- BLUE LIGHT DEALS phone alerts opt-in (homepage, Dan 11 Dec 2026).
+     Same service worker / subscription flow as /deals/ via /deals-push.js.
+     Inserted in BOTH homepage copies (static + template). -->
+<section aria-label="Blue Light Deals phone alerts" style="padding: 8px 24px 28px; background: #F2F4F8">
+<div style="max-width: 1100px; margin: 0 auto">
+<div style="background: #050D1D; border-radius: 20px; padding: 36px 28px 32px; color: #FFFFFF; box-shadow: 0 18px 40px rgba(5,13,29,.28); text-align: center; border: 2px solid #FFD21F">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #38BDF8">Blue Light Deals &middot; Phone alerts</p>
+<h2 style="margin: 0; font-size: clamp(30px, 4.5vw, 44px); font-weight: 800; line-height: 1.05; color: #FFFFFF">Get deal alerts <span style="color: #FFD21F">on your phone</span></h2>
+<p style="margin: 14px auto 0; font-size: 16px; line-height: 1.6; color: #D5DBE8; max-width: 640px">We ping your phone at 10am and 7pm when new deals land &mdash; straight to your lock screen, like a text. No spam, no email, no account, and you can turn it off any time.</p>
+<button type="button" class="bld-push-inline-btn" style="margin: 24px auto 0; display: inline-block; padding: 15px 30px; background: #FFD21F; color: #050D1D; border: 0; border-radius: 999px; font-family: 'Barlow Condensed',Inter,sans-serif; font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; cursor: pointer">&#128276; Turn on phone alerts</button>
+<p style="margin: 14px auto 0; font-size: 13px; line-height: 1.5; color: #B9C1D3; max-width: 560px">On iPhone, add Triple 9 to your Home Screen first &mdash; tap the button and we will show you how. <a href="/deals/" style="color: #FFD21F; font-weight: 700">See today&rsquo;s deals &rarr;</a></p>
+</div>
+</div>
+</section>
+
 <section id="paths" style="background: #F2F4F8; padding: 64px 24px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
@@ -1233,6 +1248,21 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </form>
 </div>
 </details>
+</div>
+</section>
+
+<!-- BLUE LIGHT DEALS phone alerts opt-in (homepage, Dan 11 Dec 2026).
+     Same service worker / subscription flow as /deals/ via /deals-push.js.
+     Inserted in BOTH homepage copies (static + template). -->
+<section aria-label="Blue Light Deals phone alerts" style="padding: 8px 24px 28px; background: #F2F4F8">
+<div style="max-width: 1100px; margin: 0 auto">
+<div style="background: #050D1D; border-radius: 20px; padding: 36px 28px 32px; color: #FFFFFF; box-shadow: 0 18px 40px rgba(5,13,29,.28); text-align: center; border: 2px solid #FFD21F">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #38BDF8">Blue Light Deals &middot; Phone alerts</p>
+<h2 style="margin: 0; font-size: clamp(30px, 4.5vw, 44px); font-weight: 800; line-height: 1.05; color: #FFFFFF">Get deal alerts <span style="color: #FFD21F">on your phone</span></h2>
+<p style="margin: 14px auto 0; font-size: 16px; line-height: 1.6; color: #D5DBE8; max-width: 640px">We ping your phone at 10am and 7pm when new deals land &mdash; straight to your lock screen, like a text. No spam, no email, no account, and you can turn it off any time.</p>
+<button type="button" class="bld-push-inline-btn" style="margin: 24px auto 0; display: inline-block; padding: 15px 30px; background: #FFD21F; color: #050D1D; border: 0; border-radius: 999px; font-family: 'Barlow Condensed',Inter,sans-serif; font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; cursor: pointer">&#128276; Turn on phone alerts</button>
+<p style="margin: 14px auto 0; font-size: 13px; line-height: 1.5; color: #B9C1D3; max-width: 560px">On iPhone, add Triple 9 to your Home Screen first &mdash; tap the button and we will show you how. <a href="/deals/" style="color: #FFD21F; font-weight: 700">See today&rsquo;s deals &rarr;</a></p>
+</div>
 </div>
 </section>
 
@@ -2159,5 +2189,6 @@ class Component extends DCLogic {
   });
 })();
 </script>
+<script src="/deals-push.js" defer></script>
 </body>
 </html>
