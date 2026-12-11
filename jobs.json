@@ -4,6 +4,23 @@
     {
       "cat": "civilian",
       "areas": [
+        "training"
+      ],
+      "hours": "mf",
+      "region": "lon",
+      "pmin": 44941,
+      "pmax": 44941,
+      "title": "Incident Command Trainer",
+      "org": "Babcock",
+      "place": "Beckton Training Centre, London",
+      "pay": "From £44,941 + benefits",
+      "closes": "Closes 3 Jan 2027",
+      "url": "https://uk.indeed.com/viewjob?jk=8aa1263d83aab0f5",
+      "manualReviewUntil": "2027-01-03"
+    },
+    {
+      "cat": "civilian",
+      "areas": [
         "security",
         "operations"
       ],
