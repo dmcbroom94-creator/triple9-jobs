@@ -513,6 +513,35 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </div>
 </section>
 
+<!-- JOB ALERTS signup (homepage, Dan approved 11 Dec 2026). Posts to the same
+     Worker endpoint as /job-alerts/ and the jobs-page mini form. -->
+<section aria-label="Job alerts signup" style="padding: 56px 24px 8px; background: #F2F4F8">
+<div style="max-width: 1100px; margin: 0 auto">
+<div style="background: #050D1D; border-radius: 20px; padding: 40px 28px 36px; color: #FFFFFF; box-shadow: 0 18px 40px rgba(5,13,29,.28); text-align: center">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #38BDF8">Free job alerts</p>
+<h2 style="margin: 0; font-size: clamp(34px, 5vw, 48px); font-weight: 800; line-height: 1.05; color: #FFFFFF">Get new jobs <span style="color: #FFD21F">by email</span></h2>
+<p style="margin: 14px auto 0; font-size: 16px; line-height: 1.6; color: #D5DBE8; max-width: 640px">One email a day, only when new jobs match what you picked &mdash; never an empty email. We will send a confirmation email first, and every alert has an unsubscribe link.</p>
+<form id="t9-alerts-home" novalidate style="margin: 26px auto 0; max-width: 720px; display: flex; flex-direction: column; gap: 16px; text-align: center">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<input type="email" id="t9-alerts-home-email" name="email" autocomplete="email" placeholder="Your email address" required aria-label="Email address" style="flex: 1 1 260px; min-width: 0; padding: 14px 16px; font-family: Inter,system-ui,sans-serif; font-size: 16px; color: #050D1D; background: #FFFFFF; border: 2px solid #38BDF8; border-radius: 10px">
+<button type="submit" style="flex: 0 0 auto; padding: 14px 26px; background: #FFD21F; color: #050D1D; border: 0; border-radius: 10px; font-family: 'Barlow Condensed',Inter,sans-serif; font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; cursor: pointer">Get job alerts</button>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="margin: 0 auto 10px; padding: 0; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #38BDF8">Which services?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="police" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Police</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="fire" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Fire</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="ambulance" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Ambulance</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="prison" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Prison</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="control" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Control room</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="civilian" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Civilian</label></div>
+</fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="margin: 0 auto 10px; padding: 0; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #38BDF8">Which regions? <span style="color: #B9C1D3; letter-spacing: 0; text-transform: none; font-weight: 600">(leave blank for UK-wide)</span></legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="lon" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> London</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="se" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> South East</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="sw" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> South West</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="mid" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Midlands</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="nw" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> North West</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="ne" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> North East</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="sco" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Scotland</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="wal" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Wales</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="east" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> East of England</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="uk" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> UK-wide</label></div>
+</fieldset>
+<label for="t9-alerts-home-consent" style="display: flex; align-items: flex-start; gap: 10px; padding: 13px 16px; background: rgba(255,255,255,.06); border: 2px solid #FFD21F; border-radius: 10px; font-size: 15px; font-weight: 600; line-height: 1.5; color: #FFFFFF; cursor: pointer; text-align: left"><input type="checkbox" id="t9-alerts-home-consent" name="consent" required style="width: 18px; height: 18px; flex: 0 0 auto; accent-color: #FFD21F; margin: 2px 0 0"> <span>Yes, send me a daily email when new jobs match what I&rsquo;ve picked. *</span></label>
+<p id="t9-alerts-home-msg" role="alert" aria-live="polite" style="display: none; margin: 0; padding: 11px 14px; background: #FDECEC; border: 2px solid #C8102E; border-radius: 10px; font-size: 14px; font-weight: 600; color: #7A0C1D"></p>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #B9C1D3; text-align: center">Want a role keyword too? <a href="/job-alerts/" style="color: #FFD21F; font-weight: 700">Set up a full alert &rarr;</a></p>
+</form>
+</div>
+</div>
+</section>
+
 <section id="feed" style="padding: 64px 24px; background: #F2F4F8">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
@@ -1217,6 +1246,35 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <span style="font-size: 15px; color: #D5DBE8"><strong style="font-size: 22px; color: #FFFFFF">20</strong> opportunities</span>
 <span style="margin-top: auto; padding: 11px 18px; border-radius: 8px; background: #0099FE; color: #0B1B3F; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">Explore international jobs →</span>
 </a>
+</div>
+</div>
+</section>
+
+<!-- JOB ALERTS signup (homepage, Dan approved 11 Dec 2026). Posts to the same
+     Worker endpoint as /job-alerts/ and the jobs-page mini form. -->
+<section aria-label="Job alerts signup" style="padding: 56px 24px 8px; background: #F2F4F8">
+<div style="max-width: 1100px; margin: 0 auto">
+<div style="background: #050D1D; border-radius: 20px; padding: 40px 28px 36px; color: #FFFFFF; box-shadow: 0 18px 40px rgba(5,13,29,.28); text-align: center">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #38BDF8">Free job alerts</p>
+<h2 style="margin: 0; font-size: clamp(34px, 5vw, 48px); font-weight: 800; line-height: 1.05; color: #FFFFFF">Get new jobs <span style="color: #FFD21F">by email</span></h2>
+<p style="margin: 14px auto 0; font-size: 16px; line-height: 1.6; color: #D5DBE8; max-width: 640px">One email a day, only when new jobs match what you picked &mdash; never an empty email. We will send a confirmation email first, and every alert has an unsubscribe link.</p>
+<form id="t9-alerts-home" novalidate style="margin: 26px auto 0; max-width: 720px; display: flex; flex-direction: column; gap: 16px; text-align: center">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<input type="email" id="t9-alerts-home-email" name="email" autocomplete="email" placeholder="Your email address" required aria-label="Email address" style="flex: 1 1 260px; min-width: 0; padding: 14px 16px; font-family: Inter,system-ui,sans-serif; font-size: 16px; color: #050D1D; background: #FFFFFF; border: 2px solid #38BDF8; border-radius: 10px">
+<button type="submit" style="flex: 0 0 auto; padding: 14px 26px; background: #FFD21F; color: #050D1D; border: 0; border-radius: 10px; font-family: 'Barlow Condensed',Inter,sans-serif; font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; cursor: pointer">Get job alerts</button>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="margin: 0 auto 10px; padding: 0; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #38BDF8">Which services?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="police" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Police</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="fire" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Fire</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="ambulance" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Ambulance</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="prison" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Prison</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="control" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Control room</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-category" value="civilian" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Civilian</label></div>
+</fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="margin: 0 auto 10px; padding: 0; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #38BDF8">Which regions? <span style="color: #B9C1D3; letter-spacing: 0; text-transform: none; font-weight: 600">(leave blank for UK-wide)</span></legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="lon" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> London</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="se" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> South East</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="sw" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> South West</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="mid" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Midlands</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="nw" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> North West</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="ne" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> North East</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="sco" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Scotland</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="wal" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> Wales</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="east" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> East of England</label><label style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: #FFFFFF"><input type="checkbox" name="home-region" value="uk" style="width: 17px; height: 17px; accent-color: #FFD21F; margin: 0"> UK-wide</label></div>
+</fieldset>
+<label for="t9-alerts-home-consent" style="display: flex; align-items: flex-start; gap: 10px; padding: 13px 16px; background: rgba(255,255,255,.06); border: 2px solid #FFD21F; border-radius: 10px; font-size: 15px; font-weight: 600; line-height: 1.5; color: #FFFFFF; cursor: pointer; text-align: left"><input type="checkbox" id="t9-alerts-home-consent" name="consent" required style="width: 18px; height: 18px; flex: 0 0 auto; accent-color: #FFD21F; margin: 2px 0 0"> <span>Yes, send me a daily email when new jobs match what I&rsquo;ve picked. *</span></label>
+<p id="t9-alerts-home-msg" role="alert" aria-live="polite" style="display: none; margin: 0; padding: 11px 14px; background: #FDECEC; border: 2px solid #C8102E; border-radius: 10px; font-size: 14px; font-weight: 600; color: #7A0C1D"></p>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #B9C1D3; text-align: center">Want a role keyword too? <a href="/job-alerts/" style="color: #FFD21F; font-weight: 700">Set up a full alert &rarr;</a></p>
+</form>
 </div>
 </div>
 </section>
@@ -1995,6 +2053,79 @@ class Component extends DCLogic {
       resetFilters: () => this.setState({ q: '', where: '', tab: 'all', closing: 'soonest', rank: 'any', route: 'any', skill: 'any', area: 'any', ptype: 'any', nation: 'any', forcet: 'any', jrole: 'any', region: 'any', paymin: 'any' }) };
   }
 }
+</script>
+<script>
+/* JOB ALERTS — homepage signup block (Dan approved 11 Dec 2026).
+   Same Worker endpoint and payload shape as /job-alerts/ and the jobs-page
+   mini form. Delegated + late-binding: the homepage renders twice (static
+   #t9-app copy, then t9.js patch-renders the <template id="t9-tpl"> copy),
+   so resolve every node from the live DOM inside the handler. */
+(function () {
+  var ENDPOINT = "https://triple9-job-alerts.zolosmedia.workers.dev/subscribe";
+  document.addEventListener("submit", function (e) {
+    var form = e.target;
+    if (!form || form.id !== "t9-alerts-home") return;
+    e.preventDefault();
+    var msg = form.querySelector("#t9-alerts-home-msg");
+    var btn = form.querySelector('button[type="submit"]');
+    var emailInput = form.querySelector("#t9-alerts-home-email");
+    function fail(text) {
+      msg.textContent = text;
+      msg.style.display = "block";
+    }
+    msg.textContent = "";
+    msg.style.display = "none";
+    var email = emailInput.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      fail("Please enter a valid email address.");
+      emailInput.focus();
+      return;
+    }
+    function checked(name) {
+      return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]:checked'))
+        .map(function (el) { return el.value; });
+    }
+    var categories = checked("home-category");
+    if (!categories.length) {
+      fail("Please tick at least one service.");
+      return;
+    }
+    var consentBox = form.querySelector("#t9-alerts-home-consent");
+    if (!consentBox || !consentBox.checked) {
+      fail("Please tick the consent box so we are allowed to email you job alerts.");
+      return;
+    }
+    /* No region ticked = anywhere (the Worker treats an empty regions list
+       as UK-wide, same as the jobs-page mini form). Consent is the
+       checkbox's real value, never hardcoded. */
+    var payload = { email: email, categories: categories, regions: checked("home-region"),
+                    keyword: "", consent: consentBox.checked, source: "homepage-mini-form" };
+    btn.disabled = true;
+    btn.textContent = "Setting up\u2026";
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (b) { return { status: res.status, body: b }; }); })
+      .then(function (result) {
+        if (result.status >= 200 && result.status < 300) {
+          form.innerHTML = '<p style="margin:0;font-size:17px;line-height:1.6;color:#FFFFFF;text-align:center"><strong>You are nearly there.</strong> We have sent a confirmation email to <strong>' + email.replace(/</g, "&lt;") + '</strong> \u2014 please click the link in it to switch your alert on.</p>';
+          return;
+        }
+        var m = (result.body && (result.body.error || result.body.message)) || "That did not work. Please try again.";
+        if (result.status === 409 || (result.body && result.body.status === "already_subscribed")) {
+          m = "That email address is already signed up for job alerts.";
+        }
+        throw new Error(m);
+      })
+      .catch(function (err) {
+        fail((err && err.message) ? err.message : "We could not reach the sign-up service. Please try again in a moment.");
+        btn.disabled = false;
+        btn.textContent = "Get job alerts";
+      });
+  });
+})();
 </script>
 </body>
 </html>
