@@ -454,7 +454,7 @@ const JOB_ALERTS_ENDPOINT = "https://triple9-job-alerts.zolosmedia.workers.dev/s
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (b) { return { status: res.status, body: b }; }); })
       .then(function (result) {
         if (result.status >= 200 && result.status < 300) {
-          form.innerHTML = '<p style="margin:0;font-size:16px;line-height:1.6;color:#FFFFFF"><strong>You are nearly there.</strong> We have sent a confirmation email to <strong>' + email.replace(/</g, "&lt;") + '</strong> — please click the link in it to switch your alert on.</p>';
+          form.innerHTML = '<p style="margin:0;font-size:16px;line-height:1.6;color:#FFFFFF"><strong>You are nearly there.</strong> We have sent a confirmation email to <strong>' + email.replace(/</g, "&lt;") + '</strong> — please click the link in it to switch your alert on.</p><p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#FFD21F;text-align:center">If it&rsquo;s not in your inbox in a minute, check your spam/junk folder and mark it &lsquo;not spam&rsquo; so your job alerts land properly.</p>';
           return;
         }
         var m = (result.body && (result.body.error || result.body.message)) || "That did not work. Please try again.";
