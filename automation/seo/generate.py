@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Triple 9 SEO page generator — individual job pages + force pages.
+"""Triple 9 SEO page generator — job pages, force pages, category pages.
 
 Runs in the daily-jobs workflow immediately after the feed is published
 (and can be run by hand). Stdlib only. It never touches jobs.json, the
@@ -32,6 +32,16 @@ What it does, from the published feed (jobs.json):
   regions are wrapped in HTML comment markers so daily regeneration is
   idempotent; the first run converts a page, later runs replace only the
   marked regions (plus BASE, hero, meta and stamp).
+- The 10 category pages (firefighter, control-room, police-staff,
+  detective-transferee, prison-officer, paramedic-ambulance,
+  border-force, custody, rail, sergeant/inspector transfer) regenerate
+  the same way: baked cards, BASE array, count and checked stamp from
+  the feed, using Python matchers that mirror each page's JS MATCH
+  filter exactly. Existing intros/metas/design/URLs are preserved.
+  Cards for police/fire jobs link to their /jobs/<slug>/ page (baked
+  and, via an injected JOB_PAGES map, at runtime); other categories
+  link to the official advert. Category pages are already in
+  sitemap.xml, so no sitemap change is needed.
 
 Everything is built and validated in memory before any file is written.
 A page is only rewritten when its content actually changes (the checked
@@ -609,6 +619,198 @@ def regenerate_force_page(src, fname, copy, jobs, today):
     return page, len(matched)
 
 
+
+# ------------------------------------------------------------- category pages
+
+def _any_in(job, field, values):
+    return any(v in values for v in (job.get(field) or []))
+
+
+def _within_review(job, today):
+    """Mirror the pages' withinReview JS: manually-checked listings are
+    hidden once their review date has passed."""
+    until = job.get("manualReviewUntil")
+    if not until:
+        return True
+    try:
+        return date.fromisoformat(str(until)[:10]) >= today
+    except ValueError:
+        return False
+
+
+# Python mirrors of each page's JS `const MATCH = ...` filter. If a page's
+# MATCH changes, change the matcher here in the same commit.
+CATEGORY_MATCHERS = {
+    "firefighter-jobs.html":
+        lambda j, today: j.get("cat") == "fire",
+    "control-room-jobs.html":
+        lambda j, today: j.get("cat") == "control",
+    "police-staff-jobs.html":
+        lambda j, today: j.get("cat") == "police" and j.get("ptype") == "staff",
+    "detective-transferee-jobs.html":
+        lambda j, today: j.get("cat") == "police" and "dc" in (j.get("ranks") or []),
+    "prison-officer-jobs.html":
+        lambda j, today: j.get("cat") == "justice"
+        and _any_in(j, "jroles", ("prison", "youth", "probation")),
+    "paramedic-ambulance-jobs.html":
+        lambda j, today: _within_review(j, today) and (
+            j.get("cat") == "ambulance"
+            or (j.get("cat") == "civilian" and "medical" in (j.get("areas") or []))),
+    "border-force-immigration-jobs.html":
+        lambda j, today: j.get("cat") == "justice"
+        and _any_in(j, "jroles", ("border", "detention")),
+    "custody-nurse-paramedic-jobs.html":
+        lambda j, today: _within_review(j, today)
+        and j.get("cat") == "ambulance"
+        and _any_in(j, "skills", ("nurse", "para"))
+        and (j.get("custodyHealthcare") is True
+             or re.search(r"custody", j["title"] + " " + j["org"], re.I)),
+    "rail-train-driver-jobs.html":
+        lambda j, today: _within_review(j, today) and (
+            (j.get("cat") == "civilian" and "transport" in (j.get("areas") or []))
+            or re.search(r"Network Rail|National Highways|Train Driver|"
+                         r"Transport for London|London Underground",
+                         j["title"] + " " + j["org"], re.I)),
+    "police-sergeant-inspector-transfer-jobs.html":
+        lambda j, today: j.get("cat") in ("police", "control")
+        and _any_in(j, "ranks", ("ps", "insp", "ci", "supt")),
+}
+
+
+def category_baked(matched, empty_text, slug_by_url):
+    if not matched:
+        return EMPTY_BOX.format(text=esc(empty_text))
+    parts = []
+    for j in matched:
+        slug = slug_by_url.get(j["url"]) if j.get("cat") in SCOPE_CATS else None
+        card = ARTICLE_BAKED.format(
+            title=esc(j["title"]), org=esc(j["org"]), place=esc(j["place"]),
+            pay=esc(pay_label(j)), closes=esc(j["closes"]),
+            url=esc(f"/jobs/{slug}/" if slug else j["url"]))
+        if slug:
+            card = card.replace(' target="_blank" rel="noopener"', "", 1)
+        parts.append(card)
+    return "\n".join(parts)
+
+
+def regenerate_category_page(src, fname, jobs, today, slug_by_url):
+    """Return (new_page, matched_count). Raises ValueError on structure drift.
+
+    Preserves the page's design, intro copy, meta, canonical and JSON-LD;
+    regenerates only the vacancy regions, BASE array, JOB_PAGES map,
+    baked count and checked stamp."""
+    matcher = CATEGORY_MATCHERS[fname]
+    matched = sorted((j for j in jobs if matcher(j, today)), key=sort_key)
+    checked = long_date(today)
+    converting = "<!--t9:vacancies-baked:start-->" not in src
+
+    tpl_start = src.index('<template id="t9-tpl">')
+    baked, template = src[:tpl_start], src[tpl_start:]
+
+    # BASE array + JOB_PAGES map (runtime internal links for police/fire)
+    m = re.search(r"const BASE = (\[.*?\]);\n(?:const JOB_PAGES = \{.*?\};\n)?const MATCH",
+                  template, re.S)
+    if not m:
+        raise ValueError("BASE array not found")
+    new_base = json.dumps(matched, ensure_ascii=False, separators=(",", ":"))
+    job_pages = {j["url"]: f"/jobs/{slug_by_url[j['url']]}/"
+                 for j in matched
+                 if j.get("cat") in SCOPE_CATS and j["url"] in slug_by_url}
+    template = template.replace(
+        m.group(0),
+        f"const BASE = {new_base};\n"
+        f"const JOB_PAGES = {json.dumps(job_pages, ensure_ascii=False, separators=(',', ':'))};\n"
+        "const MATCH", 1)
+    # drop any JOB_PAGES from a previous run (it sat between BASE and MATCH,
+    # so the regex above already swallowed it; guard against duplicates)
+    if template.count("const JOB_PAGES") != 1:
+        raise ValueError("JOB_PAGES duplicated")
+
+    # runtime: prefer the internal job page where one exists
+    if "JOB_PAGES[j.url]" not in template:
+        if "return { ...j," in template:
+            template = template.replace(
+                "return { ...j,",
+                "return { ...j, url: JOB_PAGES[j.url] || j.url,", 1)
+        elif "({ ...j," in template:
+            template = template.replace(
+                "({ ...j,",
+                "({ ...j, url: JOB_PAGES[j.url] || j.url,", 1)
+        else:
+            raise ValueError("renderVals map shape not found")
+
+    # empty text: the page's own wording from its JS
+    empty_m = re.search(r'emptyText: "([^"]*)"', template)
+    empty_text = (empty_m.group(1) if empty_m else
+                  "No jobs in this category are listed on Triple 9 Careers. "
+                  "Check back soon.")
+    baked_region = ("<!--t9:vacancies-baked:start-->\n"
+                    + category_baked(matched, empty_text, slug_by_url)
+                    + "\n<!--t9:vacancies-baked:end-->")
+
+    # template region: wrap the existing sc-for + noJobs block unchanged
+    tpl_m = re.search(r'<sc-for list="\{\{jobs\}\}" as="job" '
+                      r'hint-placeholder-count="4">.*?</sc-for>\s*'
+                      r'<sc-if value="\{\{noJobs\}\}">.*?</sc-if>',
+                      template, re.S)
+    if not tpl_m:
+        raise ValueError("template vacancy block not found")
+    if "{{job.title}}" not in tpl_m.group(0) or "{{noJobs}}" not in tpl_m.group(0):
+        raise ValueError("template vacancy block unexpected")
+    tpl_region = ("<!--t9:vacancies-template:start-->\n" + tpl_m.group(0)
+                  + "\n<!--t9:vacancies-template:end-->")
+
+    if converting:
+        b0 = baked.index(JOBS_OPEN)
+        b1 = baked.index(BTNS, b0)
+        baked = baked[:b0] + JOBS_OPEN + "\n" + baked_region + "\n</div>\n" + baked[b1:]
+        t0 = template.index(JOBS_OPEN)
+        t1 = template.index(BTNS, t0)
+        template = (template[:t0] + JOBS_OPEN + "\n" + tpl_region
+                    + "\n</div>\n" + template[t1:])
+    else:
+        baked, n = re.subn(r"<!--t9:vacancies-baked:start-->.*?<!--t9:vacancies-baked:end-->",
+                           lambda _: baked_region, baked, count=1, flags=re.S)
+        if n != 1:
+            raise ValueError("baked markers not replaced")
+        template, n = re.subn(r"<!--t9:vacancies-template:start-->.*?<!--t9:vacancies-template:end-->",
+                              lambda _: tpl_region, template, count=1, flags=re.S)
+        if n != 1:
+            raise ValueError("template markers not replaced")
+
+    page = baked + template
+
+    # baked count line ("N jobs listed" / "1 job listed" / empty)
+    count_text = (f"{len(matched)} job listed" if len(matched) == 1
+                  else f"{len(matched)} jobs listed" if matched else "")
+    count_pat = re.compile(
+        r'(<p style="margin: -10px 0 0; text-align: center; font-size: 15px; '
+        r'color: #3B4458">)(?:\d+ jobs? listed)?(</p>)')
+    page, n = count_pat.subn(lambda mm: mm.group(1) + count_text + mm.group(2),
+                             page, count=1)
+    if n != 1:
+        raise ValueError("baked count line not found")
+
+    # checked stamp after the baked availability notice (insert once,
+    # then update). Baked notice is the first 13px notice paragraph;
+    # the template copy carries {{availabilityNotice}} instead.
+    stamp = ('<p style="margin: -10px 0 0; text-align: center; font-size: 13px; '
+             f'color: #4A5368">Vacancies last checked {checked}.</p>')
+    stamp_pat = re.compile(r'<p style="margin: -10px 0 0; text-align: center; font-size: 13px; '
+                           r'color: #4A5368">Vacancies last checked [^<]*</p>')
+    if stamp_pat.search(page):
+        page, n = stamp_pat.subn(lambda _: stamp, page, count=1)
+        if n != 1:
+            raise ValueError("stamp not replaced")
+    else:
+        notice_pat = re.compile(r'(<p style="margin: -10px 0 0; text-align: center; '
+                                r'font-size: 13px; color: #4A5368">[^<{][^<]*</p>)')
+        page, n = notice_pat.subn(lambda mm: mm.group(1) + "\n" + stamp,
+                                  page, count=1)
+        if n != 1:
+            raise ValueError("baked availability notice not found")
+    return page, len(matched)
+
 def _normalise_stamps(page):
     page = re.sub(r"Checked on Triple 9 on [^<·]+", "Checked on Triple 9 on DATE", page)
     page = re.sub(r"last checked on [^<—]+", "last checked on DATE", page)
@@ -755,10 +957,33 @@ def main():
         if page != src:
             writes[path] = page
 
+    # --- category pages -----------------------------------------------------
+    slug_by_url = {job["url"]: slug for slug, job in by_slug.items()}
+    category_counts = {}
+    for fname in sorted(CATEGORY_MATCHERS):
+        path = site_dir / fname
+        if not path.exists():
+            errors.append(f"{fname}: category page missing")
+            continue
+        src = path.read_text(encoding="utf-8")
+        try:
+            page, count = regenerate_category_page(src, fname, jobs, today,
+                                                   slug_by_url)
+        except (ValueError, IndexError) as e:
+            errors.append(f"{fname}: {e}")
+            continue
+        category_counts[fname] = count
+        if page != src:
+            writes[path] = page
+
     print(f"job pages: {len(by_slug)} live, {closed_kept} closed-kept, "
           f"{len(deletes)} to delete; force pages: {len(force_counts)} "
           f"({sum(force_counts.values())} vacancies); "
+          f"category pages: {len(category_counts)} "
+          f"({sum(category_counts.values())} vacancies); "
           f"{len(writes)} files to write")
+    for fname, count in sorted(category_counts.items()):
+        print(f"  category {fname}: {count}")
     for e in errors:
         print(f"ERROR: {e}", file=sys.stderr)
 
