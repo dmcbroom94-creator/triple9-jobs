@@ -474,7 +474,7 @@ class AtomicTests(unittest.TestCase):
             return types.SimpleNamespace(run=lambda: calls.append(name) or {"sources": [], "closed_urls": []})
         with patch.object(Path, "is_file", return_value=True), patch.object(runner.importlib, "import_module", side_effect=fake_import):
             result_data = runner.collect_adapters([legacy()])
-        self.assertEqual(len(calls), 7)  # tal, engageats, oracle, nhs, btp, moj, adzuna
+        self.assertEqual(len(calls), 8)  # tal, engageats, oracle, octo, nhs, btp, moj, adzuna
         self.assertTrue(all(isinstance(x, dict) for x in result_data.values()))
 
     def test_successful_cli_writes_only_stage_and_prechecks_input(self):
@@ -658,6 +658,25 @@ class Phase3AdapterConfigTests(unittest.TestCase):
             "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com"
             "/hcmUI/CandidateExperience/en/sites/CX_1/job/501")
         self.assertNotEqual(officer, staff)
+
+    def test_octo_tenant_allowlisted_scoped_and_canonical(self):
+        # Phase 4 (11 Dec 2026): City of London via Octo; feed URL host is
+        # the apply host, data host is the public API (never a feed URL).
+        spec = importlib.util.spec_from_file_location(
+            "octo_collector", ROOT / "collectors" / "octo.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        tenant = module.TENANTS["cityoflondon"]
+        self.assertIn(tenant.apply_host, runner.HOSTS["octo"])
+        self.assertNotIn(tenant.api_host, runner.HOSTS["octo"])
+        self.assertEqual(runner.source_scope("octo", tenant.source),
+                         frozenset((tenant.apply_host,)))
+        self.assertIn(tenant.region, runner.REGIONS)
+        self.assertEqual(
+            runner.canonical_url(
+                "https://cityoflondon-police.octo-firstclass.co.uk"
+                "/candidates/c/applicationform/jobpost/9001"),
+            ("octo", "cityoflondon-police.octo-firstclass.co.uk", "9001"))
 
     def test_south_yorkshire_shared_label_duplicate_dropped(self):
         title = "Constable/Sergeant/Inspector/Chief Inspector Transferee & Rejoiners"

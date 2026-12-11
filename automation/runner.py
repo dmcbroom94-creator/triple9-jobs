@@ -20,7 +20,7 @@ from taxonomy import annotate_job
 
 sys.dont_write_bytecode = True
 
-ADAPTERS = ("tal", "engageats", "oracle", "nhs", "btp", "moj", "adzuna")
+ADAPTERS = ("tal", "engageats", "oracle", "octo", "nhs", "btp", "moj", "adzuna")
 CATEGORIES = frozenset(("police", "justice", "ambulance", "control", "fire", "civilian"))
 REGIONS = frozenset(("lon", "se", "sw", "east", "mid", "nw", "ne", "wal", "sco", "uk"))
 # Explicit recruitment tenants already represented in the curated feed. Adding a
@@ -47,6 +47,11 @@ HOSTS = {
     "oracle": frozenset(("ecwz.fa.em3.oraclecloud.com",
                          "fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com",
                          "fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com")),
+    # Phase 4 (11 Dec 2026): City of London Police via Octo. The feed URL
+    # is the apply host (published for humans, never fetched -- its
+    # robots.txt disallows all crawlers); data comes from the public
+    # octoapi.blueoctopus.co.uk JSON API (collectors/octo.py).
+    "octo": frozenset(("cityoflondon-police.octo-firstclass.co.uk",)),
     "nhs": frozenset(("www.jobs.nhs.uk", "beta.jobs.nhs.uk")),
     "btp": frozenset(("vacancies.btp.police.uk",)),
     "moj": frozenset(("jobs.justice.gov.uk",)),
@@ -173,6 +178,10 @@ def canonical_url(value, expected=None):
         if match is not None:
             return owner, host + "/" + match.group(1), str(int(match.group(2)))
         tenant = host
+    elif owner == "octo":
+        # /candidates/c/applicationform/jobpost/<id>
+        match = re.fullmatch(r"/candidates/c/applicationform/jobpost/(\d+)/?", path, re.I)
+        tenant = host
     elif owner == "nhs":
         match = re.fullmatch(r"/candidate/jobadvert/([A-Za-z0-9][A-Za-z0-9-]{2,99})/?", path, re.I)
         tenant = "nhs"
@@ -208,6 +217,7 @@ def source_scope(adapter, source_id):
         "adzuna": {"adzuna", "adzuna jobs", "jobs by adzuna", "adzuna.co.uk"},
         "engageats": {"engageats"},
         "oracle": {"oracle", "oracle hcm"},
+        "octo": {"octo", "blue octopus", "octo firstclass"},
     }
     if text in aliases[adapter]:
         return HOSTS[adapter]
@@ -221,6 +231,7 @@ def source_scope(adapter, source_id):
     tenant_sources = {
         "engageats": {"cleveland_engageats": "clevelandpolice.engageats.co.uk",
                       "northyorkshire_engageats": "northyorkshirepolice.engageats.co.uk"},
+        "octo": {"cityoflondon_octo": "cityoflondon-police.octo-firstclass.co.uk"},
         "oracle": {"westmidlands_oracle": "ecwz.fa.em3.oraclecloud.com",
                    "southyorkshire_oracle": "fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com",
                    "cnc_oracle": "fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com"},
@@ -645,7 +656,7 @@ def merge_feed(base, results, now=None):
 def collect_adapters(base_jobs):
     """Pass supported adapters relevant safe old URLs; isolate their failures."""
     result = {}
-    old_urls = {"tal": [], "nhs": [], "engageats": [], "oracle": []}
+    old_urls = {"tal": [], "nhs": [], "engageats": [], "oracle": [], "octo": []}
     seen_urls = {name: set() for name in old_urls}
     for job in base_jobs:
         try:
@@ -707,7 +718,8 @@ def collect_adapters(base_jobs):
                 result[name] = run(**kwargs)
                 continue
             keyword = {"tal": "existing_jobs", "nhs": "existing_urls",
-                       "engageats": "existing_jobs", "oracle": "existing_jobs"}.get(name)
+                       "engageats": "existing_jobs", "oracle": "existing_jobs",
+                       "octo": "existing_jobs"}.get(name)
             if keyword:
                 try:
                     params = inspect.signature(run).parameters

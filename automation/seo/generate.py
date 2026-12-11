@@ -26,7 +26,7 @@ What it does, from the published feed (jobs.json):
   closed" page with no JobPosting markup, leave sitemap-jobs.xml at once,
   and are deleted after 30 days.
 - site/sitemap-jobs.xml lists live job pages only (lastmod = run date).
-- All 47 force pages are regenerated from the feed: baked vacancy
+- All 48 force pages are regenerated from the feed: baked vacancy
   snapshot, BASE fallback array, template list, intro/hero/meta from
   force_copy.json, and a "Vacancies last checked" stamp. Generated
   regions are wrapped in HTML comment markers so daily regeneration is

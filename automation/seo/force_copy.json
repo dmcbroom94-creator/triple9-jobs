@@ -279,6 +279,14 @@
   "meta": "Police Scotland jobs — live officer, transferee and police staff vacancies with closing dates, plus how a transfer works.",
   "intro": "Police Scotland is the national force for Scotland, covering Glasgow, Edinburgh, Aberdeen, Dundee, the Highlands and the islands — the second largest force in the UK. Roles range from city-centre policing to remote rural and island postings. Every vacancy below is live on Police Scotland's own careers site, with its closing date."
  },
+ "police-service-of-northern-ireland-jobs.html": {
+  "org": "Police Service of Northern Ireland",
+  "short": "the PSNI",
+  "match": "Police Service of Northern Ireland|^PSNI",
+  "hero_sub": "Police Service of Northern Ireland recruitment — student officer campaigns and transferee routes, explained honestly.",
+  "meta": "PSNI jobs — Police Service of Northern Ireland student officer campaigns, transferee scheme and how recruitment works.",
+  "intro": "The Police Service of Northern Ireland (PSNI) polices Northern Ireland from Belfast to Derry/Londonderry and the border counties. Unlike most forces it does not run an always-open vacancy board: student officers are recruited in campaigns through joinpsni.co.uk, and the October 2026 campaign closed to applications on 30 November 2026 with no date yet announced for the next one. Serving constables and detective constables can ask about the Transferee Scheme by email. When a campaign is open, it will be listed below with its closing date."
+ },
  "south-wales-police-jobs.html": {
   "org": "South Wales Police",
   "short": "South Wales",
