@@ -6,3 +6,4 @@ Disallow: /moderate/
 Disallow: /forum-api.php
 
 Sitemap: https://triple9careers.co.uk/sitemap.xml
+Sitemap: https://triple9careers.co.uk/sitemap-jobs.xml

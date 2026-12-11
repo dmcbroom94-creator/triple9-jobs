@@ -22,6 +22,10 @@ RewriteRule ^blue-light-deals/?$ /deals/ [L,R=301]
 RewriteCond %{THE_REQUEST} \s/[^\s?]*\.html(\?|\s) [NC]
 RewriteCond %{REQUEST_URI} !^/(404|7e6ed52482c55420cdc0d5f5081cb685)\.html$ [NC]
 RewriteRule ^(.+?)\.html$ /$1/ [L,R=301]
+# Job pages: /jobs/<slug>/ -> jobs/<slug>.html (generated daily from the feed)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^jobs/([a-z0-9-]+)/?$ jobs/$1.html [L]
+RewriteRule ^jobs/?$ /#feed [L,R=302]
 # Pretty addresses: /community -> community.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
