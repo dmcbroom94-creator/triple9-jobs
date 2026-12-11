@@ -81,6 +81,63 @@ TENANTS = {
                    "https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/14/adv/", "links"),
     "hpandsyp": _Tenant("hpandsyp", "hpandsyp.tal.net", "hpandsyp_oleeo", "Humberside & South Yorkshire Police", "ne",
                    "https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/1/adv/", "links"),
+    # Phase 2 (11 Dec 2026, Dan: widen coverage to every force). Each board
+    # below was verified live with the collector's plain HTTP client on
+    # 11 Dec 2026 and dry-run end to end; layout is as observed, org names
+    # match the force pages (automation/seo/force_copy.json) exactly.
+    "hampshire-constabulary": _Tenant("hampshire-constabulary", "hampshire-constabulary.tal.net", "hampshire-constabulary_oleeo", "Hampshire & Isle of Wight Constabulary", "se",
+                   "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/14/adv/", "solr"),
+    "wiltshireconstabulary": _Tenant("wiltshireconstabulary", "wiltshireconstabulary.tal.net", "wiltshireconstabulary_oleeo", "Wiltshire Police", "sw",
+                   "https://wiltshireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/14/adv/", "links"),
+    "lancashireconstabulary": _Tenant("lancashireconstabulary", "lancashireconstabulary.tal.net", "lancashireconstabulary_oleeo", "Lancashire Constabulary", "nw",
+                   "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-4/spa-1/candidate/jobboard/vacancy/1/adv/", "links"),
+    "cheshirepolice": _Tenant("cheshirepolice", "cheshirepolice.tal.net", "cheshirepolice_oleeo", "Cheshire Constabulary", "nw",
+                   "https://cheshirepolice.tal.net/vx/mobile-0/appcentre-13/brand-3/candidate/jobboard/vacancy/14", "links"),
+    "greatermanchesterpolice": _Tenant("greatermanchesterpolice", "greatermanchesterpolice.tal.net", "greatermanchesterpolice_oleeo", "Greater Manchester Police", "nw",
+                   "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/jobboard/vacancy/14/adv/", "solr"),
+    "policescotland-spacareers": _Tenant("policescotland-spacareers", "policescotland-spacareers.tal.net", "policescotland-spacareers_oleeo", "Police Scotland", "sco",
+                   "https://policescotland-spacareers.tal.net/vx/mobile-0/appcentre-13/brand-3/candidate/jobboard/vacancy/14", "links"),
+    # Wales: four forces, one shared host, one tenant per force (per-force
+    # appcentre board). Source IDs are per-force; runner.source_scope maps
+    # them to the shared host. run() partitions existing jobs by host, so
+    # each Welsh tenant re-checks every policejobswales legacy URL for
+    # closure -- harmless (same host, detail pages are force-agnostic).
+    "southwales": _Tenant("southwales", "policejobswales.tal.net", "southwales_oleeo", "South Wales Police", "wal",
+                   "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-SouthWales/brand-3/candidate/jobboard/vacancy/6/adv/", "links"),
+    "northwales": _Tenant("northwales", "policejobswales.tal.net", "northwales_oleeo", "North Wales Police", "wal",
+                   "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-NorthWales/brand-3/candidate/jobboard/vacancy/9/adv/", "links"),
+    "gwent": _Tenant("gwent", "policejobswales.tal.net", "gwent_oleeo", "Gwent Police", "wal",
+                   "https://policejobswales.tal.net/vx/appcentre-Gwent/candidate/jobboard/vacancy/7/adv/", "links"),
+    "dyfedpowys": _Tenant("dyfedpowys", "policejobswales.tal.net", "dyfedpowys_oleeo", "Dyfed-Powys Police", "wal",
+                   "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-DyfedPowys/brand-3/spa-1/candidate/jobboard/vacancy/8/adv/", "links"),
+    # Shared Alliance board: Devon & Cornwall + Dorset. Per-job org comes
+    # from the advert's Employing Force field (or the prose equivalent);
+    # the tenant org is only the fallback when neither names a force, and
+    # deliberately names both rather than mislabelling one force's job as
+    # the other's. External board verified 200 (no redirect) 11 Dec 2026.
+    "dcpanddp-jobs": _Tenant("dcpanddp-jobs", "dcpanddp-jobs.tal.net", "dcpanddp-jobs_oleeo", "Devon & Cornwall Police and Dorset Police", "sw",
+                   "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-4/candidate/jobboard/vacancy/1/adv/", "solr"),
+    # Joint Norfolk + Suffolk board: per-job org comes from the location
+    # suffix ("(NonUniform Norfolk)" / "(Uniform Suffolk)"); jobs listing
+    # both counties keep the shared fallback label.
+    "norfolkandsuffolk": _Tenant("norfolkandsuffolk", "norfolkandsuffolk.tal.net", "norfolkandsuffolk_oleeo", "Norfolk Constabulary and Suffolk Constabulary", "east",
+                   "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-6/candidate/jobboard/vacancy/14/adv/", "solr"),
+    # NOT YET ADDED (probed 11 Dec 2026, do not add until a dry run verifies):
+    # - Thames Valley (thamesvalleypolice.tal.net, External/brand-3/
+    #   vacancy/1): Cloudflare 403 "Just a moment..." to the collector's
+    #   plain HTTP client on board and detail URLs (robots.txt is 200).
+    #   Re-probe; add as links/solr as observed once it fetches.
+    # - Bedfordshire/Cambridgeshire/Hertfordshire: tri-force.tal.net
+    #   external boards render empty to plain fetch ("no active
+    #   vacancies", JS/Solr criteria); bch.tal.net external board variants
+    #   302, and its internal board lists internal-only roles that must
+    #   not publish. Needs a board that returns external rows plainly,
+    #   plus per-force org parsing.
+    # - Metropolitan Police (policecareers.tal.net): portal down for
+    #   maintenance, board 302s to register-your-interest; maintenance
+    #   notice says restored by 21 Dec 2026. Re-verify board, pagination
+    #   and the NPCC-vs-Met org rule after 21 Dec 2026.
+    # - City of London is not on TAL (Octo FirstClass) -- Phase 4.
 }
 AVON = TENANTS["asp"]
 
@@ -308,7 +365,7 @@ _STAFF_SIGNAL = re.compile(r"\b(?:staff|pcso|police\s+community\s+support\s+offi
 _JUNK_TITLE = re.compile(
     r"\b(?:talent\s+(?:bank|pool|community)|register\s+(?:your\s+)?interest"
     r"|expressions?\s+of\s+interest|webinar|familiarisation\s+event"
-    r"|recruitment\s+(?:day|event)|open\s+day|work\s+experience"
+    r"|recruitment\s+(?:day|event)|careers?\s+(?:in\s+policing\s+)?event|open\s+day|work\s+experience"
     r"|student\s+placement|internships?|interns?|future\s+(?:vacancies|opportunities)"
     r"|keep\s+me\s+informed|internal\s+(?:only|applicants\s+only))\b", re.I)
 _SPECIAL = re.compile(r"\bspecial\s+(?:police\s+)?constables?\b", re.I)
@@ -444,7 +501,7 @@ def _board(html, url, tenant=None):
             if oid in seen:
                 continue
             seen[oid] = title
-            entries.append((oid, title, detail_url, None, None))
+            entries.append((oid, title, detail_url, None, None, None))
         if not entries:
             raise SourceError("link-list board unexpectedly empty")
         next_url = _next_page(soup, url, tenant)
@@ -464,13 +521,16 @@ def _board(html, url, tenant=None):
     # instead of the shared tenant label. Absent column -> tenant org.
     org_index = None
     closes_index = None
+    location_index = None
     for header in soup.select('#results_list tr'):
         cells = [_clean(c.get_text(' ', strip=True)).casefold().rstrip('*') for c in header.select('th, td')]
         if org_index is None and ('organisation' in cells or 'organization' in cells):
             org_index = cells.index('organisation') if 'organisation' in cells else cells.index('organization')
         if closes_index is None and 'closing date' in cells:
             closes_index = cells.index('closing date')
-        if org_index is not None and closes_index is not None:
+        if location_index is None and 'location' in cells:
+            location_index = cells.index('location')
+        if org_index is not None and closes_index is not None and location_index is not None:
             break
     entries = []
     for row in rows:
@@ -494,7 +554,12 @@ def _board(html, url, tenant=None):
             candidate = _clean(cells[closes_index].get_text(' ', strip=True))
             if candidate and len(candidate) <= 60:
                 board_closes = candidate
-        entries.append((oid, title, detail_url, org, board_closes))
+        board_location = None
+        if location_index is not None and location_index < len(cells):
+            candidate = _clean(cells[location_index].get_text(' ', strip=True))
+            if candidate and len(candidate) <= 200:
+                board_location = candidate
+        entries.append((oid, title, detail_url, org, board_closes, board_location))
     totals = []
     for node in soup.select('#results_list, .search-results'):
         text = _clean(node.get_text(' ', strip=True))
@@ -520,11 +585,24 @@ def _field_values(soup):
         if label and value:
             # Labels vary by tenant: "Closing date*" (Northamptonshire).
             key = _clean(label.get_text(' ', strip=True)).lower().rstrip('*:').strip()
-            if key not in {'location', 'salary', 'closing date', 'rank'}:
+            # Label aliases seen live 11 Dec 2026: Norfolk/Suffolk publish
+            # "Salary range"; Devon & Cornwall/Dorset name the force in an
+            # "Employing Force" field.
+            key = {'salary range': 'salary', 'salary band': 'salary', 'employing force': 'org',
+                   'force': 'org', 'organisation': 'org',
+                   'organization': 'org'}.get(key, key)
+            if key not in {'location', 'salary', 'closing date', 'rank', 'org'}:
                 continue
             val = _clean(value.get_text(' ', strip=True))
             if key in fields and fields[key] != val:
-                if key == 'location':
+                if key == 'salary':
+                    # Police Scotland publishes both "Salary £34,750" and
+                    # "Salary band £34,750 to £39,393"; keep the fuller
+                    # £ figure rather than failing the tenant.
+                    if '£' in val and ('£' not in fields[key] or len(val) > len(fields[key])):
+                        fields[key] = val
+                    continue
+                if key in ('location', 'org'):
                     # Some adverts list two Location fields (e.g.
                     # Lincolnshire "Headquarters, Nettleham, Other" +
                     # "Hybrid"); publish both rather than failing the
@@ -596,10 +674,81 @@ def _is_closed(soup):
 _EXCLUDED_TITLE = re.compile(
     r"\b(?:volunteer|special\s+constable|talent\s+(?:bank|pool|community)"
     r"|register\s+(?:your\s+)?interest|expressions?\s+of\s+interest"
-    r"|webinar|familiarisation\s+event|recruitment\s+(?:day|event)|open\s+day)\b", re.I)
+    r"|webinar|familiarisation\s+event|recruitment\s+(?:day|event)|careers?\s+(?:in\s+policing\s+)?event|open\s+day)\b", re.I)
 
 
-def _detail(html, url, expected_title=None, tenant=None, board_closes=None):
+
+# Advert org values are short forms ("Devon & Cornwall", "Dorset",
+# "Norfolk"); map them to the exact force-page org names so force pages
+# and legacy title+org dedupe pick the jobs up. Unknown values that
+# already look like a full org name pass through cleaned; anything else
+# returns None and the caller falls back to the tenant org.
+_ORG_CANONICAL = {
+    'devon & cornwall': 'Devon & Cornwall Police',
+    'devon and cornwall': 'Devon & Cornwall Police',
+    'dorset': 'Dorset Police',
+    'norfolk': 'Norfolk Constabulary',
+    'suffolk': 'Suffolk Constabulary',
+    'bedfordshire': 'Bedfordshire Police',
+    'cambridgeshire': 'Cambridgeshire Constabulary',
+    'cambridgeshire police': 'Cambridgeshire Constabulary',
+    'hertfordshire': 'Hertfordshire Constabulary',
+    'hertfordshire police': 'Hertfordshire Constabulary',
+    'hampshire': 'Hampshire & Isle of Wight Constabulary',
+    'hampshire constabulary': 'Hampshire & Isle of Wight Constabulary',
+    'wiltshire constabulary': 'Wiltshire Police',
+    'cheshire police': 'Cheshire Constabulary',
+    'lancashire police': 'Lancashire Constabulary',
+    'dyfed powys police': 'Dyfed-Powys Police',
+}
+
+
+def _canonical_org(value):
+    value = _clean(value)
+    if not value or len(value) > 120:
+        return None
+    mapped = _ORG_CANONICAL.get(value.casefold())
+    if mapped:
+        return mapped
+    if re.search(r'\b(?:police|constabulary|opcc|service centre|service center)\b', value, re.I):
+        return value
+    return None
+
+
+def _org_from_location(tenant, location, title=''):
+    """Norfolk/Suffolk joint board: the location suffix names the force,
+    e.g. "Halesworth Police Station (NonUniform Norfolk)"; officer
+    campaign adverts carry no location and name the force in the title
+    instead ("SUFFOLK PCEP", "Transferee ... (NORFOLK)"). A job naming
+    both counties returns None (shared fallback label)."""
+    if tenant.key != 'norfolkandsuffolk':
+        return None
+    for text in (location, title):
+        if not text:
+            continue
+        forces = set()
+        for county, org in (('norfolk', 'Norfolk Constabulary'),
+                            ('suffolk', 'Suffolk Constabulary')):
+            if re.search(r'\b' + county + r'\b', text, re.I):
+                forces.add(org)
+        if len(forces) == 1:
+            return forces.pop()
+        if len(forces) > 1:
+            return None
+    return None
+
+
+# Some Devon & Cornwall/Dorset adverts carry no structured fields at all;
+# the facts are prose: "We are welcoming applications for the role of X
+# with Devon & Cornwall Police based at the following location(s):
+# Police Headquarters, Exeter Salary: Grade 3 - Starts at £26,613 ..."
+_PROSE_FACTS_RE = re.compile(
+    r"\bwith ([A-Z][A-Za-z& ]+?(?:Police|Constabulary)) based at the following "
+    r"location\(s\): (.+?)(?: Salary:| Type of employment:|$)")
+_PROSE_LOCATION_RE = re.compile(r"\blocation\(s\): (.+?)(?: Salary:| Type of employment:|$)", re.I)
+_PROSE_SALARY_RE = re.compile(r"\bSalary: ((?:Grade|Scale) [^£]*£[\d,]+[^.]*)", re.I)
+
+def _detail(html, url, expected_title=None, tenant=None, board_closes=None, board_location=None):
     tenant = tenant or AVON
     soup = BeautifulSoup(html, 'html.parser')
     for tag in soup.select('script, style, template'):
@@ -627,7 +776,7 @@ def _detail(html, url, expected_title=None, tenant=None, board_closes=None):
             continue
         for button in form.select('input[type="submit"], button[type="submit"]'):
             label = _clean(button.get('value') or button.get_text(' ', strip=True))
-            if label.lower() == 'apply' and not button.has_attr('disabled') and button.get('aria-disabled') != 'true':
+            if label.lower() in ('apply', 'apply now') and not button.has_attr('disabled') and button.get('aria-disabled') != 'true':
                 active = True
     if not active:
         # A legacy feed entry that is not a vacancy in scope (a volunteer
@@ -638,11 +787,37 @@ def _detail(html, url, expected_title=None, tenant=None, board_closes=None):
             return 'closed', None
         raise SourceError('no explicit open application control')
     fields = _field_values(soup)
-    if not fields.get('location'):
-        raise SourceError('detail location missing')
     # Advert prose lets _classify prove rank-less transferee titles are
     # officer roles; it is never published.
     advert_text = _clean(main.get_text(' ', strip=True))
+    if not fields.get('location') or not fields.get('org'):
+        prose = _PROSE_FACTS_RE.search(advert_text)
+        if prose:
+            fields.setdefault('org', prose.group(1))
+            fields.setdefault('location', prose.group(2).strip(' .'))
+        elif not fields.get('location'):
+            loc = _PROSE_LOCATION_RE.search(advert_text)
+            if loc:
+                fields['location'] = loc.group(1).strip(' .')
+    if not fields.get('salary'):
+        sal = _PROSE_SALARY_RE.search(advert_text)
+        if sal:
+            fields['salary'] = _clean(sal.group(1)).split(' Please note')[0].strip()
+    if not fields.get('org'):
+        employer = re.search(r'\bEmployer: (.+?)(?: Salary:| Hours:| Location:|$)', advert_text)
+        if employer:
+            fields['org'] = employer.group(1).strip(' .')
+    if not fields.get('location') and board_location:
+        # Officer campaign adverts (Norfolk/Suffolk transferee/PCEP) often
+        # carry no Location field; the board row location is authoritative
+        # enough and also names the force on the joint board.
+        fields['location'] = board_location
+    if not fields.get('location'):
+        # Forcewide officer campaigns (Police Scotland Police Officer /
+        # Rejoiner / Special Constable) publish no location anywhere.
+        # The detail layout and open Apply control are already proven, so
+        # publish as Forcewide rather than failing the whole tenant.
+        fields['location'] = 'Forcewide'
     date_text = fields.get('closing date', '')
     if date_text:
         parsed = _parse_closes_text(date_text)
@@ -706,7 +881,7 @@ def _posting_detail(html, url, tenant=None):
             continue
         for button in form.select('input[type="submit"], button[type="submit"], button'):
             label = _clean(button.get('value') or button.get_text(' ', strip=True))
-            if label.lower() == 'apply' and not button.has_attr('disabled') and button.get('aria-disabled') != 'true':
+            if label.lower() in ('apply', 'apply now') and not button.has_attr('disabled') and button.get('aria-disabled') != 'true':
                 active = True
     if not active:
         if _EXCLUDED_TITLE.search(title):
@@ -802,25 +977,25 @@ def _scan_tenant(tenant, existing, max_detail_requests, session, sleep):
             entries, next_url, total = _board(client.get(url), url, tenant)
             if total is not None:
                 totals.append(total)
-            for oid, title, detail_url, org, board_closes in entries:
+            for oid, title, detail_url, org, board_closes, board_location in entries:
                 if oid in seen_ids:
                     if seen_ids[oid][0].casefold() != title.casefold():
                         raise SourceError('conflicting duplicate opportunity')
                     continue
                 seen_ids[oid] = (title, detail_url)
                 if _kind(title):
-                    candidates.append((oid, title, detail_url, org, board_closes))
+                    candidates.append((oid, title, detail_url, org, board_closes, board_location))
             url = next_url
         if totals and (len(set(totals)) != 1 or len(seen_ids) != totals[0]):
             raise SourceError('incomplete or changing result count')
         jobs, details_checked = [], {}
-        for oid, title, detail_url, org, board_closes in candidates:
+        for oid, title, detail_url, org, board_closes, board_location in candidates:
             if len(details_checked) >= max_detail_requests:
                 raise SourceError('detail request limit reached; scan incomplete')
             # Link-list boards show anchor text that may differ from the
             # detail heading; the detail title is authoritative there.
             title_arg = title if tenant.layout == "solr" else None
-            status, data = _detail(client.get(detail_url), detail_url, title_arg, tenant, board_closes)
+            status, data = _detail(client.get(detail_url), detail_url, title_arg, tenant, board_closes, board_location)
             details_checked[oid] = status
             if status != 'open':
                 continue
@@ -841,7 +1016,9 @@ def _scan_tenant(tenant, existing, max_detail_requests, session, sleep):
             # advert states a £ figure, never invent one.
             salary = fields.get('salary') or ''
             pay = salary if '£' in salary else 'See advert'
-            job = {'cat': classified['cat'], 'title': detail_title, 'org': org or tenant.org, 'place': fields['location'], 'pay': pay, 'closes': closes, 'url': detail_url, 'region': tenant.region, 'source': tenant.source, 'sourceJobId': oid, 'lastCheckedAt': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
+            job_org = (_canonical_org(fields.get('org')) or _canonical_org(org)
+                       or _org_from_location(tenant, fields['location'], detail_title) or tenant.org)
+            job = {'cat': classified['cat'], 'title': detail_title, 'org': job_org, 'place': fields['location'], 'pay': pay, 'closes': closes, 'url': detail_url, 'region': tenant.region, 'source': tenant.source, 'sourceJobId': oid, 'lastCheckedAt': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')}
             if 'ptype' in classified:
                 job['ptype'] = classified['ptype']
             if 'entry' in classified:

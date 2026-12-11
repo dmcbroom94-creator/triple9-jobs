@@ -599,5 +599,30 @@ class ExpiryTests(unittest.TestCase):
             runner.merge_feed(old, result(jobs=[]), NOW)
 
 
+
+class TalTenantConfigTests(unittest.TestCase):
+    """Every TAL tenant in the collector must be allow-listed and scoped
+    in the runner, or its jobs are rejected / its closures vetoed."""
+
+    def test_all_tal_tenants_allowlisted_and_scoped(self):
+        tal_spec = importlib.util.spec_from_file_location(
+            "tal_collector", ROOT / "collectors" / "tal.py")
+        tal = importlib.util.module_from_spec(tal_spec)
+        tal_spec.loader.exec_module(tal)
+        self.assertGreaterEqual(len(tal.TENANTS), 22)  # 10 Phase 1 + 12 Phase 2
+        for key, tenant in tal.TENANTS.items():
+            self.assertIn(tenant.host, runner.TAL_HOSTS, key)
+            self.assertEqual(runner.source_scope("tal", tenant.source),
+                             frozenset((tenant.host,)), key)
+            self.assertIn(tenant.layout, ("solr", "links"), key)
+            self.assertIn(tenant.region, runner.REGIONS, key)
+
+    def test_welsh_sources_scope_to_shared_host(self):
+        for source in ("southwales_oleeo", "northwales_oleeo",
+                       "gwent_oleeo", "dyfedpowys_oleeo"):
+            self.assertEqual(runner.source_scope("tal", source),
+                             frozenset(("policejobswales.tal.net",)), source)
+
+
 if __name__ == "__main__":
     unittest.main()

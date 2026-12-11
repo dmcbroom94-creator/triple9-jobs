@@ -469,6 +469,164 @@ class TalTests(unittest.TestCase):
         self.assertEqual(len(r['sources'][0]['jobs']), 6)
 
 
+
+class Phase2TenantTests(unittest.TestCase):
+    """Phase 2 tenants (11 Dec 2026): shared-board org parsing and the
+    detail-layout variants found on the newly added boards."""
+
+    def test_phase2_tenants_configured(self):
+        expected = {
+            'hampshire-constabulary': ('Hampshire & Isle of Wight Constabulary', 'se', 'solr'),
+            'wiltshireconstabulary': ('Wiltshire Police', 'sw', 'links'),
+            'lancashireconstabulary': ('Lancashire Constabulary', 'nw', 'links'),
+            'cheshirepolice': ('Cheshire Constabulary', 'nw', 'links'),
+            'greatermanchesterpolice': ('Greater Manchester Police', 'nw', 'solr'),
+            'policescotland-spacareers': ('Police Scotland', 'sco', 'links'),
+            'southwales': ('South Wales Police', 'wal', 'links'),
+            'northwales': ('North Wales Police', 'wal', 'links'),
+            'gwent': ('Gwent Police', 'wal', 'links'),
+            'dyfedpowys': ('Dyfed-Powys Police', 'wal', 'links'),
+            'dcpanddp-jobs': ('Devon & Cornwall Police and Dorset Police', 'sw', 'solr'),
+            'norfolkandsuffolk': ('Norfolk Constabulary and Suffolk Constabulary', 'east', 'solr'),
+        }
+        for key, (org, region, layout) in expected.items():
+            tenant = tal.TENANTS[key]
+            self.assertEqual((tenant.org, tenant.region, tenant.layout), (org, region, layout), key)
+            self.assertTrue(tenant.board.startswith('https://' + tenant.host + '/vx/'), key)
+        # Source IDs must be unique: the runner rejects duplicate source IDs.
+        sources = [t.source for t in tal.TENANTS.values()]
+        self.assertEqual(len(sources), len(set(sources)))
+        # Unverified boards stay out until a dry run proves them.
+        for absent in ('thamesvalleypolice', 'bch', 'tri-force', 'policecareers'):
+            self.assertNotIn(absent, tal.TENANTS)
+
+    def _solr_scan(self, tenant_key, oid, title, detail_html, header='<tr><td>Title</td></tr>'):
+        tenant = tal.TENANTS[tenant_key]
+        from urllib.parse import urlsplit
+        parts = urlsplit(tenant.board)
+        base = 'https://%s/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/so/pm/6/pl/1/opp/' % tenant.host
+        url = base + oid + '-Role/en-GB'
+        row_html = ('<tr class="search_res details_row" data-oppid="%s"><td>'
+                    '<a class="subject" href="%s">%s</a></td></tr>' % (oid, url, title))
+        board_html = ('<html><div id="results_list"><table class="solr_search_list">%s%s</table></div>'
+                      '<span>End of search results</span></html>' % (header, row_html))
+        detail_html = detail_html.replace('{BASE}', base).replace('{OID}', oid)
+        f = {'https://%s/robots.txt' % tenant.host: ROBOTS, tenant.board: board_html, url: detail_html}
+        r, _ = scan(f, tenants=[tenant_key])
+        self.assertTrue(r['sources'][0]['success'], r)
+        return r['sources'][0]['jobs'][0]
+
+    def test_employing_force_field_names_real_force(self):
+        # Devon & Cornwall + Dorset shared board: "Employing Force: Dorset"
+        # must publish as Dorset Police, not the shared tenant label.
+        detail_html = ('<html><div id="vac_desc"><h1>Police Enquiry Officer</h1>%s%s%s%s</div>'
+                       '<form class="apply-form" action="{BASE}{OID}/apply/en-GB">'
+                       '<input type="submit" value="Apply"></form></html>'
+                       % (field('Employing Force', 'Dorset'), field('Location', 'Weymouth'),
+                          field('Salary', 'Starts at £28,158 per annum'),
+                          field('Closing Date', '31/12/2099, 12:00')))
+        job = self._solr_scan('dcpanddp-jobs', '7894', 'Police Enquiry Officer', detail_html)
+        self.assertEqual(job['org'], 'Dorset Police')
+        self.assertEqual(job['closes'], 'Closes 31 Dec 2099')
+
+    def test_prose_only_advert_facts(self):
+        # Some DCP adverts have no structured fields; org/location/salary
+        # are prose ("with Devon & Cornwall Police based at ...").
+        detail_html = ('<html><div id="vac_desc"><h1>DBS Vetting Officer</h1>'
+                       '<p>We are welcoming applications for the role of DBS Vetting Officer '
+                       'with Devon &amp; Cornwall Police based at the following location(s): '
+                       'Police Headquarters, Exeter Salary: Grade 3 - Starts at £26,613 rising '
+                       'by yearly increments to a maximum of £27,639 per annum Please note that '
+                       'the above salary is based on working 37 hours per week.</p></div>'
+                       '<form class="apply-form" action="{BASE}{OID}/apply/en-GB">'
+                       '<input type="submit" value="Apply"></form></html>')
+        job = self._solr_scan('dcpanddp-jobs', '7794', 'DBS Vetting Officer', detail_html)
+        self.assertEqual(job['org'], 'Devon & Cornwall Police')
+        self.assertEqual(job['place'], 'Police Headquarters, Exeter')
+        self.assertIn('£26,613', job['pay'])
+        self.assertNotIn('Please note', job['pay'])
+        self.assertEqual(job['closes'], 'Open – see advert')
+
+    def test_norfolk_suffolk_org_from_location_suffix(self):
+        # Joint board: location suffix names the force; "Salary range" is
+        # the salary label; a both-counties job keeps the shared label.
+        for location, org in (('Halesworth Police Station (NonUniform Norfolk)', 'Norfolk Constabulary'),
+                              ('Suffolk Constabulary PHQ (NonUniform Suffolk)', 'Suffolk Constabulary'),
+                              ('Bethel Street (NonUniform Norfolk), Ipswich (NonUniform Suffolk)',
+                               'Norfolk Constabulary and Suffolk Constabulary')):
+            detail_html = ('<html><div id="vac_desc"><h1>Case Assistant</h1>%s%s%s</div>'
+                           '<form class="apply-form" action="{BASE}{OID}/apply/en-GB">'
+                           '<input type="submit" value="Apply"></form></html>'
+                           % (field('Location', location), field('Salary range', '£27,114 - £27,639'),
+                              field('Closing date', '31/12/2099, 17:00')))
+            job = self._solr_scan('norfolkandsuffolk', '2492', 'Case Assistant', detail_html)
+            self.assertEqual(job['org'], org, location)
+            self.assertEqual(job['pay'], '£27,114 - £27,639')
+
+    def test_apply_now_button_is_open_control(self):
+        # Police Scotland labels the submit "Apply now" (live 11 Dec 2026).
+        f = fixtures()
+        f[URL1] = detail().replace('value="Apply"', 'value="Apply now"')
+        r, _ = scan(f)
+        self.assertTrue(r['sources'][0]['success'], r)
+        self.assertEqual(len(r['sources'][0]['jobs']), 1)
+
+    def test_careers_event_is_junk(self):
+        # Gwent board lists a "Careers in Policing Event" with a Register
+        # control, not an Apply control (live 11 Dec 2026).
+        self.assertIsNone(tal._classify('Careers in Policing Event - January 2027'))
+
+    def test_board_location_fallback_and_forcewide_campaign(self):
+        # Norfolk/Suffolk officer campaigns carry no Location field; the
+        # board row location supplies place and force. Police Scotland
+        # forcewide campaigns publish no location anywhere.
+        detail_html = ('<html><div id="vac_desc"><h1>SUFFOLK PCEP (Police Constable Entry Programme)</h1>%s</div>'
+                       '<form class="apply-form" action="{BASE}{OID}/apply/en-GB">'
+                       '<input type="submit" value="Apply"></form></html>'
+                       % field('Closing date', '31/12/2099, 17:00'))
+        header = '<tr><td>Title</td><td>Location</td></tr>'
+        tenant = tal.TENANTS['norfolkandsuffolk']
+        base = 'https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-External/brand-3/candidate/so/pm/6/pl/1/opp/'
+        url = base + '2432-Role/en-GB'
+        row_html = ('<tr class="search_res details_row" data-oppid="2432">'
+                    '<td><a class="subject" href="%s">SUFFOLK PCEP (Police Constable Entry Programme)</a></td>'
+                    '<td>Suffolk (Uniform Suffolk)</td></tr>' % url)
+        board_html = ('<html><div id="results_list"><table class="solr_search_list">%s%s</table></div>'
+                      '<span>End of search results</span></html>' % (header, row_html))
+        f = {'https://norfolkandsuffolk.tal.net/robots.txt': ROBOTS, tenant.board: board_html,
+             url: detail_html.replace('{BASE}', base).replace('{OID}', '2432')}
+        r, _ = scan(f, tenants=['norfolkandsuffolk'])
+        self.assertTrue(r['sources'][0]['success'], r)
+        job = r['sources'][0]['jobs'][0]
+        self.assertEqual((job['org'], job['place']), ('Suffolk Constabulary', 'Suffolk (Uniform Suffolk)'))
+        self.assertEqual((job['ptype'], job['entry']), ('officer', 'new'))
+        # No location anywhere -> Forcewide, tenant still succeeds.
+        f = fixtures()
+        f[URL1] = detail().replace(field('Location', 'Forcewide'), '')
+        r, _ = scan(f)
+        self.assertTrue(r['sources'][0]['success'], r)
+        self.assertEqual(r['sources'][0]['jobs'][0]['place'], 'Forcewide')
+
+    def test_salary_and_salary_band_conflict_keeps_range(self):
+        # Police Scotland: "Salary £34,750" plus "Salary band £34,750 to
+        # £39,393" (live 11 Dec 2026).
+        f = fixtures()
+        f[URL1] = detail(salary='£34,750').replace(
+            field('Rank', 'Constable'),
+            field('Salary band', '£34,750 to £39,393') + field('Rank', 'Constable'))
+        r, _ = scan(f)
+        self.assertTrue(r['sources'][0]['success'], r)
+        self.assertEqual(r['sources'][0]['jobs'][0]['pay'], '£34,750 to £39,393')
+
+    def test_canonical_org_mapping(self):
+        self.assertEqual(tal._canonical_org('Devon & Cornwall'), 'Devon & Cornwall Police')
+        self.assertEqual(tal._canonical_org('Dorset'), 'Dorset Police')
+        self.assertEqual(tal._canonical_org('Derbyshire Constabulary'), 'Derbyshire Constabulary')
+        self.assertIsNone(tal._canonical_org('Somewhere'))
+        self.assertIsNone(tal._canonical_org(''))
+        self.assertIsNone(tal._canonical_org(None))
+
+
 def posting(pid, title, location='Various', closing='Closing date: 31st December 2026 at 23:55 hours.', apply=True):
     """Minimal TAL postings advert, modelled on the live West Yorkshire
     Police transferee pages (verified 11 Dec 2026)."""

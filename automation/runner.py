@@ -30,6 +30,12 @@ TAL_HOSTS = frozenset(f"{x}.tal.net" for x in (
     "northantspolice", "policecareers", "policejobswales", "shrsc",
     "staffordshirepolice", "thamesvalleypolice", "warwickshirepolice",
     "westmerciapolice", "westyorkshirepolice",
+    # Phase 2 (11 Dec 2026): tenants added in collectors/tal.py, each
+    # board verified live and dry-run before listing here.
+    "cheshirepolice", "dcpanddp-jobs", "greatermanchesterpolice",
+    "hampshire-constabulary", "lancashireconstabulary",
+    "norfolkandsuffolk", "policescotland-spacareers",
+    "wiltshireconstabulary",
 ))
 HOSTS = {
     "tal": TAL_HOSTS,
@@ -186,6 +192,11 @@ def source_scope(adapter, source_id):
         return HOSTS[adapter]
     if adapter == "tal" and text == "avon_oleeo":
         return frozenset(("asp.tal.net",))
+    if adapter == "tal" and text in ("southwales_oleeo", "northwales_oleeo",
+                                      "gwent_oleeo", "dyfedpowys_oleeo"):
+        # Four Welsh forces share the policejobswales tenant host; their
+        # per-force source IDs all vouch for that one host (11 Dec 2026).
+        return frozenset(("policejobswales.tal.net",))
     if adapter == "nhs" and text.startswith("nhs_jobs_") and text.removeprefix("nhs_jobs_") in NHS_EMPLOYER_CODES:
         return HOSTS[adapter]
     if adapter == "adzuna" and text.startswith("adzuna_"):
