@@ -8,8 +8,8 @@ self.addEventListener('push', (e) => {
   const title = data.title || 'Blue Light Deals 🚨';
   e.waitUntil(self.registration.showNotification(title, {
     body: data.body || 'New deals just dropped — tap to see today’s picks.',
-    icon: '/assets/push-icon.svg',
-    badge: '/assets/push-icon.svg',
+    icon: '/assets/icon-192.png',
+    badge: '/assets/icon-192.png',
     tag: data.tag || 'blue-light-deals',
     renotify: true,
     data: { url: data.url || 'https://triple9careers.co.uk/deals/' },
