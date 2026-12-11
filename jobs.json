@@ -2,6 +2,26 @@
   "updated": "11 Dec 2026",
   "jobs": [
     {
+      "cat": "civilian",
+      "areas": [
+        "security",
+        "operations"
+      ],
+      "hours": "shift",
+      "region": "mid",
+      "pmin": 36581,
+      "pmax": 39481,
+      "title": "Public Space Officer",
+      "org": "Leicester City Council",
+      "place": "Leicester (York House)",
+      "pay": "£36,581 - £39,481 per year",
+      "closes": "Closes 3 Jan 2027",
+      "url": "https://uk.indeed.com/viewjob?jk=d44c518d156df73a",
+      "source": "manual",
+      "sourceJobId": "REQ8200",
+      "lastCheckedAt": "2026-12-11T17:51:25Z"
+    },
+    {
       "cat": "police",
       "ptype": "officer",
       "nations": [
