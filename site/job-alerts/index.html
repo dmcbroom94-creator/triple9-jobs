@@ -254,6 +254,34 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </fieldset>
 
 <fieldset class="t9-al-field">
+<legend>At what level? <span style="font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;color:#3B4458">(optional)</span></legend>
+<p class="t9-al-hint">Tick any that apply, or leave blank for every level. Picks narrow your alert — for example, Sergeant here plus Transferee below means sergeant transferee roles only.</p>
+<div class="t9-al-checks">
+<label class="t9-al-check"><input type="checkbox" name="rank" value="constable"> Constable</label>
+<label class="t9-al-check"><input type="checkbox" name="rank" value="sergeant"> Sergeant</label>
+<label class="t9-al-check"><input type="checkbox" name="rank" value="inspector"> Inspector</label>
+<label class="t9-al-check"><input type="checkbox" name="rank" value="detective"> Detective</label>
+<label class="t9-al-check"><input type="checkbox" name="rank" value="firearms"> Firearms</label>
+<label class="t9-al-check"><input type="checkbox" name="rank" value="police-staff"> Police staff</label>
+<label class="t9-al-check"><input type="checkbox" name="rank" value="senior-leadership"> Senior leadership</label>
+<label class="t9-al-check"><input type="checkbox" name="rank" value="paramedic"> Paramedic</label>
+<label class="t9-al-check"><input type="checkbox" name="rank" value="firefighter"> Firefighter</label>
+<label class="t9-al-check"><input type="checkbox" name="rank" value="prison-officer"> Prison officer</label>
+</div>
+</fieldset>
+
+<fieldset class="t9-al-field">
+<legend>Via which route? <span style="font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;color:#3B4458">(optional)</span></legend>
+<p class="t9-al-hint">Leave blank for every route.</p>
+<div class="t9-al-checks">
+<label class="t9-al-check"><input type="checkbox" name="route" value="transferee"> Transferee / re-joiner</label>
+<label class="t9-al-check"><input type="checkbox" name="route" value="new-entrant"> New entrant</label>
+<label class="t9-al-check"><input type="checkbox" name="route" value="on-call"> On-call / retained</label>
+<label class="t9-al-check"><input type="checkbox" name="route" value="volunteer"> Volunteer / Special</label>
+</div>
+</fieldset>
+
+<fieldset class="t9-al-field">
 <legend>Where? *</legend>
 <p class="t9-al-hint">Tick the regions you would consider. Pick at least one — or UK-wide for anywhere.</p>
 <div class="t9-al-checks">
@@ -387,6 +415,8 @@ const JOB_ALERTS_ENDPOINT = "https://triple9-job-alerts.zolosmedia.workers.dev/s
     var payload = {
       email: email,
       categories: categories,
+      ranks: checkedValues("rank"),
+      routes: checkedValues("route"),
       regions: regions,
       keyword: document.getElementById("t9-alerts-keyword").value.trim(),
       consent: true,
