@@ -12129,6 +12129,22 @@
       "sourceJobId": "posting-3191",
       "lastCheckedAt": "2026-12-11T06:48:54Z",
       "ptype": "officer"
+    },
+    {
+      "cat": "civilian",
+      "title": "Emergency Preparedness, Resilience, and Response Officer",
+      "org": "Central London Community Healthcare NHS Trust",
+      "place": "London, SW6 4UL",
+      "pay": "£58,133 - £65,261 per annum, inclusive of HCAS",
+      "closes": "Closes 20 Dec 2026",
+      "url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9824-26-00065",
+      "region": "uk",
+      "source": "manual",
+      "sourceJobId": "C9824-26-00065",
+      "lastCheckedAt": "2026-12-11T07:17:01.052Z",
+      "areas": [
+        "medical"
+      ]
     }
   ],
   "publishedAt": "2026-12-11T07:07:40Z",
