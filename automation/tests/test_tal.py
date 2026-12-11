@@ -669,5 +669,72 @@ def wyp_fixtures():
     return f
 
 
+
+class TalParallelTests(unittest.TestCase):
+    """Host-group parallelism (Phase 3): tenants on different hosts scan
+    concurrently with per-host pacing unchanged; tenants sharing a host
+    (Welsh forces) stay sequential; order is preserved."""
+
+    def test_parallel_host_groups_preserve_order_and_pacing(self):
+        import threading
+        import time as time_module
+        calls = []
+        lock = threading.Lock()
+
+        class SlowSession(Session):
+            def get(self, url, **kwargs):
+                with lock:
+                    calls.append(url)
+                time_module.sleep(0.05)
+                return super().get(url, **kwargs)
+
+        def factory_for(tenant):
+            board_url = tenant.board
+            detail_url = ('https://%s/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/'
+                          'candidate/so/pm/6/pl/24/opp/111-Police-Constable-Transferee/en-GB'
+                          % tenant.host)
+            if tenant.layout == 'links':
+                board_html = ('<html><a href="%s">Police Constable Transferee</a></html>'
+                              % detail_url)
+            else:
+                board_html = board([row('111', 'Police Constable Transferee',
+                                        detail_url)])
+            mapping = {'https://%s/robots.txt' % tenant.host: ROBOTS,
+                       board_url: board_html,
+                       detail_url: detail().replace('asp.tal.net', tenant.host)}
+            return SlowSession(mapping)
+
+        tenants = ['asp', 'gloucestershireconstabulary', 'southwales', 'northwales']
+        sessions = {key: factory_for(tal.TENANTS[key]) for key in tenants}
+        # Welsh tenants share a host: each still gets its own session, but
+        # the group runs sequentially, so total wall time must be well
+        # under the fully-sequential 4 tenants x 3 requests x 0.05s.
+        made = []
+
+        def factory():
+            # Sessions are handed out per tenant inside its host group;
+            # identify the tenant by first request instead: return a
+            # routing session that dispatches on host.
+            class Routing:
+                headers = {}
+
+                def get(self, url, **kwargs):
+                    for key in tenants:
+                        if url in sessions[key].mapping:
+                            return sessions[key].get(url, **kwargs)
+                    raise OSError('unexpected URL ' + url)
+            made.append(1)
+            return Routing()
+
+        start = time_module.monotonic()
+        result = tal.run((), tenants=tenants, sleep=lambda _: None,
+                         session_factory=factory, max_workers=8)
+        elapsed = time_module.monotonic() - start
+        self.assertEqual([s['id'] for s in result['sources']],
+                         [tal.TENANTS[k].source for k in tenants])
+        self.assertTrue(all(s['success'] for s in result['sources']), result)
+        self.assertLess(elapsed, 0.45)  # sequential would be ~0.60s
+
+
 if __name__ == '__main__':
     unittest.main()

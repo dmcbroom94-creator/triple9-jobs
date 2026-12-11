@@ -20,7 +20,7 @@ from taxonomy import annotate_job
 
 sys.dont_write_bytecode = True
 
-ADAPTERS = ("tal", "nhs", "btp", "moj", "adzuna")
+ADAPTERS = ("tal", "engageats", "oracle", "nhs", "btp", "moj", "adzuna")
 CATEGORIES = frozenset(("police", "justice", "ambulance", "control", "fire", "civilian"))
 REGIONS = frozenset(("lon", "se", "sw", "east", "mid", "nw", "ne", "wal", "sco", "uk"))
 # Explicit recruitment tenants already represented in the curated feed. Adding a
@@ -39,6 +39,14 @@ TAL_HOSTS = frozenset(f"{x}.tal.net" for x in (
 ))
 HOSTS = {
     "tal": TAL_HOSTS,
+    # Phase 3 (11 Dec 2026): EngageATS + Oracle HCM tenants, each verified
+    # live and dry-run before listing here (collectors/engageats.py,
+    # collectors/oracle.py).
+    "engageats": frozenset(("clevelandpolice.engageats.co.uk",
+                            "northyorkshirepolice.engageats.co.uk")),
+    "oracle": frozenset(("ecwz.fa.em3.oraclecloud.com",
+                         "fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com",
+                         "fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com")),
     "nhs": frozenset(("www.jobs.nhs.uk", "beta.jobs.nhs.uk")),
     "btp": frozenset(("vacancies.btp.police.uk",)),
     "moj": frozenset(("jobs.justice.gov.uk",)),
@@ -154,6 +162,17 @@ def canonical_url(value, expected=None):
             posting = re.search(r"/candidate/postings/(\d+)/?$", path, re.I)
             if posting is not None:
                 return owner, tenant, "posting-" + str(int(posting.group(1)))
+    elif owner == "engageats":
+        # /Vacancies/W/<n>/0/<vacancyId>/<tenantCode>/<slug>
+        match = re.fullmatch(r"/Vacancies/W/\d+/0/(\d+)/\d+/[A-Za-z0-9][A-Za-z0-9\-]*/?", path, re.I)
+        tenant = host
+    elif owner == "oracle":
+        # /hcmUI/CandidateExperience/en/sites/<site>/job/<id>; the site is
+        # part of identity (CNC runs officer + staff sites on one host).
+        match = re.fullmatch(r"/hcmUI/CandidateExperience/en/sites/([A-Za-z0-9_]+)/job/(\d+)/?", path, re.I)
+        if match is not None:
+            return owner, host + "/" + match.group(1), str(int(match.group(2)))
+        tenant = host
     elif owner == "nhs":
         match = re.fullmatch(r"/candidate/jobadvert/([A-Za-z0-9][A-Za-z0-9-]{2,99})/?", path, re.I)
         tenant = "nhs"
@@ -187,6 +206,8 @@ def source_scope(adapter, source_id):
         "btp": {"btp", "british transport police", "btp jobs"},
         "moj": {"moj", "justice", "ministry of justice", "hmpps", "moj jobs"},
         "adzuna": {"adzuna", "adzuna jobs", "jobs by adzuna", "adzuna.co.uk"},
+        "engageats": {"engageats"},
+        "oracle": {"oracle", "oracle hcm"},
     }
     if text in aliases[adapter]:
         return HOSTS[adapter]
@@ -197,6 +218,15 @@ def source_scope(adapter, source_id):
         # Four Welsh forces share the policejobswales tenant host; their
         # per-force source IDs all vouch for that one host (11 Dec 2026).
         return frozenset(("policejobswales.tal.net",))
+    tenant_sources = {
+        "engageats": {"cleveland_engageats": "clevelandpolice.engageats.co.uk",
+                      "northyorkshire_engageats": "northyorkshirepolice.engageats.co.uk"},
+        "oracle": {"westmidlands_oracle": "ecwz.fa.em3.oraclecloud.com",
+                   "southyorkshire_oracle": "fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com",
+                   "cnc_oracle": "fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com"},
+    }
+    if text in tenant_sources.get(adapter, {}):
+        return frozenset((tenant_sources[adapter][text],))
     if adapter == "nhs" and text.startswith("nhs_jobs_") and text.removeprefix("nhs_jobs_") in NHS_EMPLOYER_CODES:
         return HOSTS[adapter]
     if adapter == "adzuna" and text.startswith("adzuna_"):
@@ -478,6 +508,48 @@ def merge_feed(base, results, now=None):
     if closed.intersection(set(selected) | open_url_keys):
         raise ValidationError("the same job was reported both open and closed")
     removed = sum(1 for key in closed if key in by_key)
+    # Shared-label cross-adapter dedupe (Phase 3, 11 Dec 2026): South
+    # Yorkshire transferees are dual-posted on the shared Humberside &
+    # South Yorkshire Oleeo board (org label names both forces) and on
+    # South Yorkshire's own Oracle site. When two adapters verify the same
+    # normalised title and one org's force tokens are a strict subset of
+    # the other's, keep the specific-force candidate and drop the
+    # shared-label one -- unless its place names the other force, which
+    # means it is that force's own same-title vacancy.
+    def _org_tokens(org):
+        words = re.sub(r"[^a-z0-9]+", " ", org.casefold()).split()
+        return {w for w in words if w not in ("police", "constabulary", "and", "the")}
+    shared_deduped = 0
+    by_title = {}
+    for key, (_, current) in selected.items():
+        if current.get("cat") in ("police", "control"):
+            tkey = _title_org_key(current)
+            if tkey:
+                by_title.setdefault(tkey[0], []).append(key)
+    for keys in by_title.values():
+        if len(keys) < 2:
+            continue
+        for shared_key in list(keys):
+            if shared_key not in selected:
+                continue
+            shared = selected[shared_key][1]
+            shared_tokens = _org_tokens(shared["org"])
+            for specific_key in keys:
+                if specific_key == shared_key or specific_key not in selected:
+                    continue
+                if specific_key[0] == shared_key[0]:
+                    continue  # Same adapter: distinct vacancies, keep both.
+                specific_tokens = _org_tokens(selected[specific_key][1]["org"])
+                if not specific_tokens or not specific_tokens < shared_tokens:
+                    continue
+                place = " " + re.sub(r"[^a-z0-9]+", " ",
+                                     shared["place"].casefold()) + " "
+                if any(" %s " % token in place
+                       for token in shared_tokens - specific_tokens):
+                    continue  # Place names the other force: its own vacancy.
+                del selected[shared_key]
+                shared_deduped += 1
+                break
     # Legacy-duplicate supersede (11 Dec 2026 widening): a collector-verified
     # police/control candidate replaces a source-less legacy entry for the
     # same advert when the URL differs (same-URL duplicates already merge by
@@ -563,7 +635,7 @@ def merge_feed(base, results, now=None):
     out["sourceHealth"] = {"attemptedAt": stamp, "sources": groups}
     validate_feed(out, now)
     return out, {"base": count, "added": added, "changed": changed, "removed": removed,
-                 "deduped": len(superseded),
+                 "deduped": len(superseded) + shared_deduped,
                  "expired": expired, "openEnded": open_ended,
                  "verified": verified, "verifiedComplete": verified_complete,
                  "successfulSources": sum(record["status"] == "success" for record in groups),
@@ -573,8 +645,8 @@ def merge_feed(base, results, now=None):
 def collect_adapters(base_jobs):
     """Pass supported adapters relevant safe old URLs; isolate their failures."""
     result = {}
-    old_urls = {"tal": [], "nhs": []}
-    seen_urls = {"tal": set(), "nhs": set()}
+    old_urls = {"tal": [], "nhs": [], "engageats": [], "oracle": []}
+    seen_urls = {name: set() for name in old_urls}
     for job in base_jobs:
         try:
             url = job["url"]
@@ -634,7 +706,8 @@ def collect_adapters(base_jobs):
                     kwargs["tenants"] = list(module.TENANTS)
                 result[name] = run(**kwargs)
                 continue
-            keyword = {"tal": "existing_jobs", "nhs": "existing_urls"}.get(name)
+            keyword = {"tal": "existing_jobs", "nhs": "existing_urls",
+                       "engageats": "existing_jobs", "oracle": "existing_jobs"}.get(name)
             if keyword:
                 try:
                     params = inspect.signature(run).parameters

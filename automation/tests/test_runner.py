@@ -80,7 +80,7 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(stats["added"], 0)
         self.assertEqual(out["updated"], "19 Nov 2026")
         self.assertEqual(out["publishedAt"], "2026-11-19T22:30:00Z")
-        health = out["sourceHealth"]["sources"][1]
+        health = next(s for s in out["sourceHealth"]["sources"] if s["id"] == "nhs")
         self.assertEqual((health["id"], health["status"], health["verifiedJobs"]), ("nhs", "success", 1))
 
     def test_changed_pay_removes_stale_bounds_unless_explicit(self):
@@ -474,7 +474,7 @@ class AtomicTests(unittest.TestCase):
             return types.SimpleNamespace(run=lambda: calls.append(name) or {"sources": [], "closed_urls": []})
         with patch.object(Path, "is_file", return_value=True), patch.object(runner.importlib, "import_module", side_effect=fake_import):
             result_data = runner.collect_adapters([legacy()])
-        self.assertEqual(len(calls), 5)  # tal, nhs, btp, moj, adzuna
+        self.assertEqual(len(calls), 7)  # tal, engageats, oracle, nhs, btp, moj, adzuna
         self.assertTrue(all(isinstance(x, dict) for x in result_data.values()))
 
     def test_successful_cli_writes_only_stage_and_prechecks_input(self):
@@ -622,6 +622,87 @@ class TalTenantConfigTests(unittest.TestCase):
                        "gwent_oleeo", "dyfedpowys_oleeo"):
             self.assertEqual(runner.source_scope("tal", source),
                              frozenset(("policejobswales.tal.net",)), source)
+
+
+class Phase3AdapterConfigTests(unittest.TestCase):
+    """EngageATS + Oracle tenants must be allow-listed and scoped, or their
+    jobs are rejected / closures vetoed (Phase 3, 11 Dec 2026)."""
+
+    def test_engageats_and_oracle_tenants_allowlisted_and_scoped(self):
+        for adapter in ("engageats", "oracle"):
+            spec = importlib.util.spec_from_file_location(
+                adapter + "_collector", ROOT / "collectors" / (adapter + ".py"))
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            for key, tenant in module.TENANTS.items():
+                self.assertIn(tenant.host, runner.HOSTS[adapter], key)
+                self.assertEqual(runner.source_scope(adapter, tenant.source),
+                                 frozenset((tenant.host,)), key)
+                self.assertIn(tenant.region, runner.REGIONS, key)
+
+    def test_canonical_urls_engageats_and_oracle(self):
+        self.assertEqual(
+            runner.canonical_url(
+                "https://clevelandpolice.engageats.co.uk/Vacancies/W/2057/0/477442/19486/pcep"),
+            ("engageats", "clevelandpolice.engageats.co.uk", "477442"))
+        self.assertEqual(
+            runner.canonical_url(
+                "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com"
+                "/hcmUI/CandidateExperience/en/sites/CX_1/job/10754"),
+            ("oracle", "fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/CX_1", "10754"))
+        # CNC officer/staff sites on one host keep distinct identities.
+        officer = runner.canonical_url(
+            "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com"
+            "/hcmUI/CandidateExperience/en/sites/CX_1001/job/501")
+        staff = runner.canonical_url(
+            "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com"
+            "/hcmUI/CandidateExperience/en/sites/CX_1/job/501")
+        self.assertNotEqual(officer, staff)
+
+    def test_south_yorkshire_shared_label_duplicate_dropped(self):
+        title = "Constable/Sergeant/Inspector/Chief Inspector Transferee & Rejoiners"
+        tal_job = job(cat="police", title=title, ptype="officer",
+                      org="Humberside & South Yorkshire Police",
+                      place="South Yorkshire", region="ne",
+                      source="hpandsyp_oleeo", sourceJobId="8994",
+                      url="https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/"
+                          "appcentre-3/candidate/so/pm/1/pl/1/opp/8994-transferee/en-GB")
+        oracle_job = job(cat="police", title=title, ptype="officer",
+                         org="South Yorkshire Police", place="South Yorkshire",
+                         region="ne", source="southyorkshire_oracle",
+                         sourceJobId="10754",
+                         url="https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com"
+                             "/hcmUI/CandidateExperience/en/sites/CX_1/job/10754")
+        results = {}
+        results.update(result("tal", [tal_job], source_id="hpandsyp_oleeo"))
+        results.update(result("oracle", [oracle_job],
+                              source_id="southyorkshire_oracle"))
+        out, stats = runner.merge_feed(feed(), results, NOW)
+        self.assertEqual([j["source"] for j in out["jobs"]],
+                         ["southyorkshire_oracle"])
+        self.assertEqual(stats["deduped"], 1)
+
+    def test_humberside_place_same_title_kept(self):
+        title = "Transferee Police Constable"
+        tal_job = job(cat="police", title=title, ptype="officer",
+                      org="Humberside & South Yorkshire Police",
+                      place="Hull, Humberside", region="ne",
+                      source="hpandsyp_oleeo", sourceJobId="9001",
+                      url="https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/"
+                          "appcentre-3/candidate/so/pm/1/pl/1/opp/9001-transferee/en-GB")
+        oracle_job = job(cat="police", title=title, ptype="officer",
+                         org="South Yorkshire Police", place="South Yorkshire",
+                         region="ne", source="southyorkshire_oracle",
+                         sourceJobId="10755",
+                         url="https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com"
+                             "/hcmUI/CandidateExperience/en/sites/CX_1/job/10755")
+        results = {}
+        results.update(result("tal", [tal_job], source_id="hpandsyp_oleeo"))
+        results.update(result("oracle", [oracle_job],
+                              source_id="southyorkshire_oracle"))
+        out, stats = runner.merge_feed(feed(), results, NOW)
+        self.assertEqual(len(out["jobs"]), 2)
+        self.assertEqual(stats["deduped"], 0)
 
 
 if __name__ == "__main__":

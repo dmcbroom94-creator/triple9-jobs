@@ -376,7 +376,7 @@ _VOLUNTEER_MANAGER = re.compile(r"\bvolunteers?\s+(?:co-?ordinator|manager|admin
 # Known volunteer roles whose bare title carries no volunteer label.
 _UNLABELLED_VOLUNTEER = re.compile(r"\b(?:assistant\s+|unit\s+)?cadet\s+(?:scheme\s+)?leaders?\b|\bpolice\s+cadets?\b", re.I)
 _CONTROL_TITLE = re.compile(
-    r"\b(?:call\s+handlers?|dispatchers?|dispatch\s+operators?|control\s+room"
+    r"\b(?:call\s+handlers?|call\s+handling|dispatchers?|dispatch\s+operators?|control\s+room"
     r"|contact\s+(?:handlers?|officers?|centre|center|management)"
     r"|communications?\s+(?:centre|center)\b|force\s+contact"
     r"|999\s+contact|occ\b|cad\s+(?:officers?|operators?))\b", re.I)
@@ -1091,7 +1091,10 @@ def _scan_tenant(tenant, existing, max_detail_requests, session, sleep):
     return source, closed
 
 
-def run(existing_jobs=(), *, tenants=None, max_detail_requests=MAX_DETAIL_REQUESTS, session=None, sleep=time.sleep):
+MAX_WORKERS = 8
+
+
+def run(existing_jobs=(), *, tenants=None, max_detail_requests=MAX_DETAIL_REQUESTS, session=None, sleep=time.sleep, session_factory=None, max_workers=MAX_WORKERS):
     """Discover vacancies; optionally check existing source jobs/URL strings for closure.
 
     tenants: tenant keys to scan (default Avon only, preserving the old
@@ -1099,6 +1102,15 @@ def run(existing_jobs=(), *, tenants=None, max_detail_requests=MAX_DETAIL_REQUES
     re-checks its own adverts. max_detail_requests is a safety limit per
     tenant, not an instruction to return success for a partial scan. Callers
     must not use unsuccessful scans to remove or publish jobs.
+
+    Parallelism (Phase 3, 11 Dec 2026): sequential scanning of 22 tenants
+    at the 10s per-host pacing is ~470 requests / ~78 minutes, close to
+    the daily workflow timeout. Tenants are therefore grouped by host and
+    host groups run concurrently (capped at max_workers): pacing is per
+    host and unchanged, tenants sharing a host (the four Welsh forces)
+    still scan sequentially, and results keep tenant order. Each tenant
+    gets its own session. A shared injected session (tests) or
+    max_workers=1 forces the old sequential path.
     """
     wanted = tuple(tenants) if tenants is not None else ("asp",)
     unknown = [t for t in wanted if t not in TENANTS]
@@ -1120,11 +1132,29 @@ def run(existing_jobs=(), *, tenants=None, max_detail_requests=MAX_DETAIL_REQUES
         except (ValueError, AttributeError, TypeError):
             continue
         by_host.setdefault(host, []).append(old_url)
-    all_closed = []
-    for key in wanted:
+    def scan(key, tenant_session):
         tenant = TENANTS[key]
-        source, closed = _scan_tenant(tenant, by_host.get(tenant.host, []),
-                                      max_detail_requests, session, sleep)
+        return _scan_tenant(tenant, by_host.get(tenant.host, []),
+                            max_detail_requests, tenant_session, sleep)
+    if session is not None or max_workers == 1 or len(wanted) == 1:
+        results = [scan(key, session) for key in wanted]
+    else:
+        factory = session_factory or requests.Session
+        groups = {}
+        for key in wanted:
+            groups.setdefault(TENANTS[key].host, []).append(key)
+        def scan_group(keys):
+            return {key: scan(key, factory()) for key in keys}
+        from concurrent.futures import ThreadPoolExecutor
+        workers = max(1, min(max_workers, len(groups)))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            grouped = list(pool.map(scan_group, groups.values()))
+        by_key = {}
+        for group in grouped:
+            by_key.update(group)
+        results = [by_key[key] for key in wanted]
+    all_closed = []
+    for source, closed in results:
         result['sources'].append(source)
         all_closed.extend(closed)
     result['closed_urls'] = list(dict.fromkeys(all_closed))
