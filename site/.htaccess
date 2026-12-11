@@ -12,6 +12,11 @@ RewriteRule ^(.+)/index\.html$ /$1/ [L,R=301]
 # Legacy Blue Light Deals stub -> /deals/
 RewriteCond %{THE_REQUEST} \s/blue-light-deals\.html[\s?] [NC]
 RewriteRule ^blue-light-deals\.html$ /deals/ [L,R=301]
+# Legacy Blue Light Deals directory URL -> /deals/ (the .html stub above
+# only catches the .html form; the pretty-URL rewrite below would otherwise
+# serve the old stub page at /blue-light-deals/)
+RewriteCond %{THE_REQUEST} \s/blue-light-deals/?(\?|\s) [NC]
+RewriteRule ^blue-light-deals/?$ /deals/ [L,R=301]
 # Any other .html URL -> clean URL (301), except the 404 page and the Bing verification file.
 # Keyed on THE_REQUEST so it cannot loop with the internal pretty rewrite below.
 RewriteCond %{THE_REQUEST} \s/[^\s?]*\.html(\?|\s) [NC]
