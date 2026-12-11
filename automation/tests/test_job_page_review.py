@@ -163,7 +163,7 @@ class ExternalConfigReferenceTests(unittest.TestCase):
         for name in PAGES:
             with self.subTest(page=name):
                 sources = parse_page(name).script_sources
-                self.assertIn("config.js", [urlsplit(src).path for src in sources])
+                self.assertIn("config.js", [urlsplit(src).path.rsplit("/", 1)[-1] for src in sources])
 
 
 @unittest.skipUnless(NODE, "Node is required for JavaScript execution")
