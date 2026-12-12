@@ -209,7 +209,7 @@
   }
  },
  "administration-assistant-criminal-justice-support-unit-south-wales-police-10094": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -639,7 +639,7 @@
   }
  },
  "capital-programme-manager-south-wales-police-10131": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1026,6 +1026,25 @@
    "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2807"
   }
  },
+ "communications-and-engagement-specialist-gwent-police-10228": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 7 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Gwent Police",
+   "pay": "£41,796-£44,103",
+   "place": "Gwent Police Headquarters",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10228",
+   "title": "Communications and Engagement Specialist",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-11/brand-3/candidate/so/pm/6/pl/16/opp/10228-Communications-and-Engagement-Specialist/en-GB"
+  }
+ },
  "communications-and-marketing-officer-go-safe-cross-hands-dyfed-powys-police-10215": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -1282,6 +1301,25 @@
    "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/984-CTPNW-Data-Engineer-Grade-H-J-Data-Science-Unit-984/en-GB"
   }
  },
+ "ctpnw-data-engineer-grade-h-j-data-science-unit-gmp-permanent-role-lancashire-constabulary-7918": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Open – see advert",
+   "entry": null,
+   "hours": null,
+   "org": "Lancashire Constabulary",
+   "pay": "Grade H/J - £41,799 - £51,459 + 20% Market Rate Supplement",
+   "place": "Other",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "7918",
+   "title": "- CTPNW - Data Engineer - Grade H/J - Data Science Unit. GMP - Permanent role",
+   "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7918-CTPNW-Data-Engineer-Grade-H-J-Data-Science-Unit-GMP-Permanent-role/en-GB"
+  }
+ },
  "ctpnw-intelligence-management-officer-grade-f-prevent-unit-999-greater-manchester-police-999": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -1299,6 +1337,25 @@
    "sourceJobId": "999",
    "title": "CTPNW - Intelligence Management Officer - Grade F - Prevent Unit - 999",
    "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/999-CTPNW-Intelligence-Management-Officer-Grade-F-Prevent-Unit-999/en-GB"
+  }
+ },
+ "ctpnw-intelligence-management-officer-grade-f-prevent-unit-gmp-permenent-role-lancashire-constabulary-7917": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Open – see advert",
+   "entry": null,
+   "hours": null,
+   "org": "Lancashire Constabulary",
+   "pay": "Grade F - £33,603 - £35,772",
+   "place": "Other",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "7917",
+   "title": "- CTPNW - Intelligence Management Officer - Grade F - Prevent Unit - GMP. Permenent role",
+   "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7917-CTPNW-Intelligence-Management-Officer-Grade-F-Prevent-Unit-GMP-Permenent-role/en-GB"
   }
  },
  "ctpnw-ports-officer-constable-borders-unit-980-greater-manchester-police-980": {
@@ -1416,7 +1473,7 @@
   }
  },
  "dbs-vetting-officer-devon-cornwall-police-7794": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1687,7 +1744,7 @@
   }
  },
  "detective-constable-degree-holder-entry-programme-dcdhep-staffordshire-police-3221": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -2166,6 +2223,25 @@
    "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7719-Disclosure-Exhibits-Officer-MIR/en-GB"
   }
  },
+ "disruptions-and-performance-analyst-south-wales-police-10219": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 1 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "South Wales Police",
+   "pay": "£34,782.00 - £40,653.00",
+   "place": "Bridgend",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10219",
+   "title": "Disruptions and Performance Analyst",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-3/candidate/so/pm/6/pl/15/opp/10219-Disruptions-and-Performance-Analyst/en-GB"
+  }
+ },
  "domestic-abuse-coordinator-suffolk-constabulary-2489": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -2446,7 +2522,7 @@
   }
  },
  "esfm-heavy-vehicle-technician-humberside-south-yorkshire-police-10351": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -2483,8 +2559,27 @@
    "url": "https://wiltshireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/2661-Evidential-Property-Officer/en-GB"
   }
  },
- "executive-assistant-lincolnshire-police-353": {
+ "evolve-research-development-assistant-south-yorkshire-police-11309": {
   "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 3 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "South Yorkshire Police",
+   "pay": "£25,242 - £27,204",
+   "place": "Sheffield, South Yorkshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "11309",
+   "title": "EVOLVE Research & Development Assistant",
+   "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11309"
+  }
+ },
+ "executive-assistant-lincolnshire-police-353": {
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -2604,7 +2699,7 @@
   }
  },
  "facilities-mechanical-officer-south-wales-police-10129": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3563,7 +3658,7 @@
   }
  },
  "it-trainer-derbyshire-constabulary-10202": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3757,7 +3852,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 31 Dec 2026",
+   "closes": "Closes 7 Jan 2027",
    "entry": null,
    "hours": null,
    "org": "Gwent Police",
@@ -3807,6 +3902,25 @@
    "sourceJobId": "609",
    "title": "Management Assistant (Criminal Justice) - HIOWC609",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/609-Management-Assistant-Criminal-Justice-HIOWC609/en-GB"
+  }
+ },
+ "mandatory-trainer-south-yorkshire-police-11300": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 3 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "South Yorkshire Police",
+   "pay": "£32,613 - £37,020",
+   "place": "South Yorkshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "11300",
+   "title": "Mandatory Trainer",
+   "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11300"
   }
  },
  "mash-research-coordinator-suffolk-constabulary-2510": {
@@ -3962,7 +4076,7 @@
   }
  },
  "national-humint-unit-trainer-counter-terrorism-policing-hq-band-d-metropolitan-police-service-6ee47ad92d": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4004,7 +4118,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 13 Dec 2026",
+   "closes": "Closes 3 Jan 2027",
    "entry": null,
    "hours": null,
    "org": "Hampshire & Isle of Wight Constabulary",
@@ -4176,7 +4290,7 @@
   }
  },
  "network-engineer-warwickshire-police-1627": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4495,6 +4609,25 @@
    "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2861"
   }
  },
+ "occupational-health-and-wellbeing-manager-gwent-police-10220": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 7 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Gwent Police",
+   "pay": "£55,323-£59,190",
+   "place": "Llantarnam Police Station",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10220",
+   "title": "Occupational Health and Wellbeing Manager",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-11/brand-3/candidate/so/pm/6/pl/16/opp/10220-Occupational-Health-and-Wellbeing-Manager/en-GB"
+  }
+ },
  "occupational-health-physician-ohp-doctor-part-time-ref-199-greater-manchester-police-199": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -4531,6 +4664,25 @@
    "sourceJobId": null,
    "title": "Occupational Health Physician (Part-time)",
    "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/199-Occupational-Health-Physician-OHP-Doctor-Part-time-Ref-199/en-GB"
+  }
+ },
+ "occupational-health-practice-lead-gwent-police-10208": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 7 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Gwent Police",
+   "pay": "£45,198-£48,693 Pro Rata",
+   "place": "Other",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10208",
+   "title": "Occupational Health Practice Lead",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-11/brand-3/candidate/so/pm/6/pl/16/opp/10208-Occupational-Health-Practice-Lead/en-GB"
   }
  },
  "office-manager-legal-hiowc605-hampshire-isle-of-wight-constabulary-605": {
@@ -5921,6 +6073,25 @@
    "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/3340-PCDA-Police-Constable-Degree-Apprenticeship-September-2027/en-GB"
   }
  },
+ "pensions-analyst-wiltshire-police-2677": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 8 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Wiltshire Police",
+   "pay": "See advert",
+   "place": "Headquarters Devizes",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2677",
+   "title": "Pensions Analyst",
+   "url": "https://wiltshireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/2677-Pensions-Analyst/en-GB"
+  }
+ },
  "people-support-administrator-north-wales-police-10197": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -6489,7 +6660,7 @@
   }
  },
  "police-constable-degree-holder-entry-programme-dhep-staffordshire-police-3036": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -7334,7 +7505,7 @@
   }
  },
  "police-officer-colchester-hitchin-southend-brighton-guildford-ashford-maidstone-southampton-and-bournemouth-british-transport-police-1969": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -7349,6 +7520,25 @@
    "routes": null,
    "sourceJobId": "1969",
    "title": "Police Officer - Colchester, Hitchin, Southend, Brighton, Guildford, Ashford, Maidstone, Southampton and Bournemouth",
+   "url": "https://vacancies.btp.police.uk/jobs/job/Police-Officer-Colchester-Hitchin-Southend-Brighton-Guildford-Ashford-Maidstone-Southampton-and-Bournemouth/1969"
+  }
+ },
+ "police-officer-colchester-hitchin-southend-brighton-guildford-ashford-maidstone-southampton-and-bournemouth-no-degree-required-british-transport-police-1969": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 7 February, 2027",
+   "entry": null,
+   "hours": null,
+   "org": "British Transport Police",
+   "pay": "£33,609 per annum rising year-on-year to £52,014 after five years.",
+   "place": "Colchester, Hitchin, Southend, Brighton, Guildford, Ashford, Maidstone, Southampton and Bournemouth, United Kingdom",
+   "ptype": "officer",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "1969",
+   "title": "Police Officer - Colchester, Hitchin, Southend, Brighton, Guildford, Ashford, Maidstone, Southampton and Bournemouth (No Degree Required)",
    "url": "https://vacancies.btp.police.uk/jobs/job/Police-Officer-Colchester-Hitchin-Southend-Brighton-Guildford-Ashford-Maidstone-Southampton-and-Bournemouth/1969"
   }
  },
@@ -7673,6 +7863,25 @@
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-5/brand-3/wid-2/candidate/so/pm/6/pl/15/opp/9663-Police-Sergeant-Inspector-Transferee-Opportunity/en-GB"
   }
  },
+ "police-staff-investigator-level-2-historical-investigation-unit-ref-26-133-cleveland-police-478176": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 7 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Cleveland Police",
+   "pay": "£38,316 - £44,106",
+   "place": "Middlesbrough",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "478176",
+   "title": "Police Staff Investigator Level 2 – Historical Investigation Unit (Ref 26-133)",
+   "url": "https://clevelandpolice.engageats.co.uk/Vacancies/W/6206/0/478176/19486/police-staff-investigator-level-2-historical-investigation-unit-ref-26-133"
+  }
+ },
  "police-staff-investigator-level-2-protecting-vulnerable-people-pvp-ref-26-128-cleveland-police-477489": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -7921,7 +8130,7 @@
   }
  },
  "product-lead-police-scotland-5816": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -7940,7 +8149,7 @@
   }
  },
  "product-lead-police-scotland-5817": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -8262,7 +8471,7 @@
   }
  },
  "recruitment-selection-officer-12-month-fixed-contract-west-midlands-police-2879": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -8277,6 +8486,25 @@
    "routes": null,
    "sourceJobId": "2879",
    "title": "Recruitment & Selection Officer - 12 Month Fixed Contract",
+   "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2879"
+  }
+ },
+ "recruitment-selection-officer-12-month-fixed-term-contract-west-midlands-police-2879": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 4 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "West Midlands Police",
+   "pay": "£29,928.00 - £33,756.00",
+   "place": "Birmingham, West Midlands",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2879",
+   "title": "Recruitment & Selection Officer - 12 Month Fixed Term Contract",
    "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2879"
   }
  },
@@ -8843,7 +9071,7 @@
   }
  },
  "safeguarding-mash-athena-investigations-incident-processor-norfolk-constabulary-2469": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -9220,6 +9448,25 @@
    "sourceJobId": "6188",
    "title": "Senior Specialist Deskside & Engineering Services",
    "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6188-Senior-Specialist-Deskside-Engineering-Services/en-GB"
+  }
+ },
+ "seocbndment-ctpnw-sgt-dshu-merseyside-lancashire-constabulary-7919": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Open – see advert",
+   "entry": null,
+   "hours": null,
+   "org": "Lancashire Constabulary",
+   "pay": "See advert",
+   "place": "Other",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "7919",
+   "title": "- Seocbndment - CTPNW Sgt DSHU - Merseyside",
+   "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7919-Seocbndment-CTPNW-Sgt-DSHU-Merseyside/en-GB"
   }
  },
  "sergeant-detective-sergeant-promotions-south-yorkshire-police-11347": {
@@ -10978,6 +11225,25 @@
    "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1009-Transfer-Secondment-CTPNW-Digital-Forensic-Investigator-Police-Constable-Detective-Constable-Investigations-1009/en-GB"
   }
  },
+ "transfer-secondment-ctpnw-digital-forensic-investigator-police-constable-detective-constable-investigations-gmp-lancashire-constabulary-7915": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Open – see advert",
+   "entry": null,
+   "hours": null,
+   "org": "Lancashire Constabulary",
+   "pay": "See advert",
+   "place": "Other",
+   "ptype": "officer",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "7915",
+   "title": "- Transfer / Secondment - CTPNW - Digital Forensic Investigator - Police Constable / Detective Constable - Investigations - GMP",
+   "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7915-Transfer-Secondment-CTPNW-Digital-Forensic-Investigator-Police-Constable-Detective-Constable-Investigations-GMP/en-GB"
+  }
+ },
  "transfer-secondment-ctpnw-ports-officer-constable-borders-unit-1010-greater-manchester-police-1010": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -10995,6 +11261,63 @@
    "sourceJobId": "1010",
    "title": "Transfer/Secondment - CTPNW - Ports Officer - Constable - Borders Unit - 1010",
    "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1010-Transfer-Secondment-CTPNW-Ports-Officer-Constable-Borders-Unit-1010/en-GB"
+  }
+ },
+ "transfer-secondment-ctpnw-ports-officer-constable-borders-unit-gmp-lancashire-constabulary-7914": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Open – see advert",
+   "entry": null,
+   "hours": null,
+   "org": "Lancashire Constabulary",
+   "pay": "See advert",
+   "place": "Other",
+   "ptype": "officer",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "7914",
+   "title": "- Transfer/Secondment - CTPNW - Ports Officer - Constable - Borders Unit - GMP",
+   "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7914-Transfer-Secondment-CTPNW-Ports-Officer-Constable-Borders-Unit-GMP/en-GB"
+  }
+ },
+ "transfer-secondment-ctpnw-prepare-officer-constable-protect-prepare-unit-1007-greater-manchester-police-1007": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 6 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Greater Manchester Police",
+   "pay": "See advert",
+   "place": "GMP Force Headquarters, Central Park Complex, Northampton Road, Manchester, M40 5BP",
+   "ptype": "officer",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "1007",
+   "title": "Transfer/Secondment - CTPNW - Prepare Officer - Constable - Protect & Prepare Unit - 1007",
+   "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1007-Transfer-Secondment-CTPNW-Prepare-Officer-Constable-Protect-Prepare-Unit-1007/en-GB"
+  }
+ },
+ "transfer-secondment-ctpnw-prepare-officer-constable-protect-prepare-unit-gmp-lancashire-constabulary-7922": {
+  "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Open – see advert",
+   "entry": null,
+   "hours": null,
+   "org": "Lancashire Constabulary",
+   "pay": "See advert",
+   "place": "Other",
+   "ptype": "officer",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "7922",
+   "title": "- Transfer/Secondment - CTPNW - Prepare Officer - Constable - Protect & Prepare Unit - GMP",
+   "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7922-Transfer-Secondment-CTPNW-Prepare-Officer-Constable-Protect-Prepare-Unit-GMP/en-GB"
   }
  },
  "transfer-secondment-ctpnw-prevent-officer-police-constable-prevent-1004-greater-manchester-police-1004": {
@@ -11016,8 +11339,27 @@
    "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1004-Transfer-Secondment-CTPNW-Prevent-Officer-Police-Constable-Prevent-1004/en-GB"
   }
  },
- "transferee-and-re-joiner-detective-constables-liverpool-british-transport-police-1933": {
+ "transfer-secondment-ctpnw-prevent-officer-police-constable-prevent-gmp-lancashire-constabulary-7916": {
   "closed": null,
+  "first_seen": "2026-12-12",
+  "job": {
+   "cat": "police",
+   "closes": "Open – see advert",
+   "entry": null,
+   "hours": null,
+   "org": "Lancashire Constabulary",
+   "pay": "See advert",
+   "place": "Other",
+   "ptype": "officer",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "7916",
+   "title": "- Transfer/Secondment - CTPNW - Prevent Officer - Police Constable - Prevent - GMP",
+   "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7916-Transfer-Secondment-CTPNW-Prevent-Officer-Police-Constable-Prevent-GMP/en-GB"
+  }
+ },
+ "transferee-and-re-joiner-detective-constables-liverpool-british-transport-police-1933": {
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -11209,7 +11551,7 @@
   }
  },
  "transferee-and-re-joiner-police-constables-doncaster-british-transport-police-1934": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -11693,7 +12035,7 @@
   }
  },
  "transferee-constable-isle-of-skye-police-scotland-5749": {
-  "closed": null,
+  "closed": "2026-12-12",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
