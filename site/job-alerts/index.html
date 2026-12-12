@@ -471,5 +471,33 @@ const JOB_ALERTS_ENDPOINT = "https://triple9-job-alerts.zolosmedia.workers.dev/s
 })();
 </script>
 
+<script id="t9-alert-prefill">
+/* Pre-tick alert choices passed in the URL (e.g. from "Email me jobs like
+   this" on a job page: /job-alerts/?category=police&rank=sergeant&route=transferee).
+   Runs after the signup script and only ticks boxes, so it cannot break signup. */
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var names = ['category', 'rank', 'route', 'region'];
+    var present = names.some(function (name) { return params.has(name); });
+    if (!present) return;
+    names.forEach(function (name) {
+      var wanted = (params.get(name) || '').split(',').map(function (v) {
+        return v.trim().toLowerCase();
+      }).filter(Boolean);
+      if (!wanted.length) return;
+      var boxes = document.querySelectorAll('input[type="checkbox"][name="' + name + '"]');
+      Array.prototype.forEach.call(boxes, function (box) {
+        if (wanted.indexOf(box.value.toLowerCase()) !== -1 && !box.checked) {
+          box.checked = true;
+          box.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+    var form = document.getElementById('t9-alerts-form');
+    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) { /* prefill is best-effort only */ }
+})();
+</script>
 </body>
 </html>
