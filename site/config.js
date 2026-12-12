@@ -64,60 +64,11 @@ window.T9_COURSES_URL = 'https://raw.githubusercontent.com/dmcbroom94-creator/tr
   };
 })();
 
-/* JobPosting structured data for Google for Jobs. Called with a page's
-   filtered job list after the live feed loads; builds one JSON-LD block
-   (max 50 jobs) from the feed's own fields. No datePosted is set: the feed
-   carries no true first-posted date, and guessing one would be misleading.
-   Best-effort only: any failure must never break the page. */
-window.T9_injectJobPosting = function (jobs) {
-  try {
-    if (!Array.isArray(jobs) || !jobs.length) return;
-    var MONTHS = { january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11, jan: 0, feb: 1, mar: 2, apr: 3, jun: 5, jul: 6, aug: 7, sep: 8, sept: 8, oct: 9, nov: 10, dec: 11 };
-    function parseClose(s) {
-      if (typeof s !== 'string') return null;
-      var m = /(\d{1,2})\s+([A-Za-z]+)\s*,?\s*(\d{4})/.exec(s);
-      if (!m) return null;
-      var mo = MONTHS[m[2].toLowerCase()];
-      if (mo == null) return null;
-      var d = new Date(Date.UTC(+m[3], mo, +m[1]));
-      return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
-    }
-    function salary(job) {
-      var min = (typeof job.pmin === 'number') ? job.pmin : null;
-      var max = (typeof job.pmax === 'number') ? job.pmax : null;
-      if (min == null && typeof job.pay === 'string') {
-        var m = /\u00a3([\d,]+)\s*[\u2013-]\s*\u00a3([\d,]+)/.exec(job.pay);
-        if (!m) m = /\u00a3([\d,]+)[^\u00a3]{0,60}?to \u00a3([\d,]+)/.exec(job.pay);
-        if (m) { min = +m[1].replace(/,/g, ''); max = +m[2].replace(/,/g, ''); }
-      }
-      if (min == null) return undefined;
-      var s = { '@type': 'MonetaryAmount', currency: 'GBP', value: { '@type': 'QuantitativeValue', unitText: 'YEAR' } };
-      s.value.minValue = min;
-      if (max != null) s.value.maxValue = max;
-      return s;
-    }
-    var list = jobs.slice(0, 50).map(function (job) {
-      var place = String(job.place || '').replace(/,\s*United Kingdom\s*$/i, '').trim();
-      var jp = {
-        '@type': 'JobPosting',
-        title: job.title,
-        description: job.title + ' at ' + (job.org || '') + (place ? ' (' + place + ')' : '') + (job.pay ? '. Pay: ' + job.pay : '') + ' See the full advert on Triple 9 Careers for eligibility, closing date and how to apply.',
-        hiringOrganization: { '@type': 'Organization', name: job.org || 'Triple 9 Careers' },
-        jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: place || undefined, addressCountry: 'GB' } },
-        url: job.url
-      };
-      var sal = salary(job);
-      if (sal) jp.baseSalary = sal;
-      var vt = parseClose(job.closes);
-      if (vt) jp.validThrough = vt;
-      return jp;
-    });
-    var old = document.getElementById('t9-jobposting-ld');
-    if (old) old.remove();
-    var el = document.createElement('script');
-    el.type = 'application/ld+json';
-    el.id = 't9-jobposting-ld';
-    el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': list });
-    document.head.appendChild(el);
-  } catch (e) { /* never break the page */ }
-};
+/* JobPosting structured data lives on the individual /jobs/<slug>/ pages,
+   which carry the full schema including datePosted and are listed in
+   sitemap-jobs.xml. Listing pages must NOT inject JobPosting blocks: the
+   feed has no true first-posted date, and injecting up to 50 postings
+   without datePosted triggered a critical Google Search Console error
+   (12 Dec 2026, missing "datePosted") that blocks those postings from
+   Google for Jobs. Kept as a no-op so existing page calls stay harmless. */
+window.T9_injectJobPosting = function () {};
