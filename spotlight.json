@@ -1,5 +1,5 @@
 {
-  "updated": "1 Dec 2026",
+  "updated": "12 Dec 2026",
   "people": [
     {
       "name": "Laura | Extra Income for Shift Workers",
@@ -56,6 +56,22 @@
       "blurb": "Online fitness coach — get in shape around shift work.",
       "photo": "spotlight/rhys.niemann-avatar.jpg",
       "screenshot": "spotlight/rhys.niemann-snapshot.jpg"
+    },
+    {
+      "name": "Brick Cop",
+      "handle": "brick_cop",
+      "category": "content",
+      "blurb": "Former Met sergeant telling policing stories — in Lego.",
+      "photo": "spotlight/brick_cop-avatar.svg",
+      "screenshot": "spotlight/brick_cop-snapshot.svg"
+    },
+    {
+      "name": "Emergency Services Humour",
+      "handle": "emergency_services_humour",
+      "category": "content",
+      "blurb": "Emergency services humour and news for the people still doing the job.",
+      "photo": "spotlight/emergency_services_humour-avatar.svg",
+      "screenshot": "spotlight/emergency_services_humour-snapshot.svg"
     }
   ]
 }
