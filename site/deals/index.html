@@ -474,9 +474,11 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 #dealGrid .rank{position:absolute;left:-4px;top:-8px;z-index:5;background:#FFD21F;color:#050D1D;font-weight:900;font-size:20px;min-width:38px;height:38px;padding:0 6px;display:grid;place-items:center;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 #dealGrid .card-visual{grid-column:1;grid-row:1/3;height:auto;min-height:150px;margin:14px 0 14px 14px;border-radius:14px;overflow:hidden}
 #dealGrid .card-visual img.photo{border-radius:14px}
-#dealGrid .retailer{position:absolute;left:6px;bottom:6px;font-size:10px;padding:4px 7px}
+#dealGrid .retailer{position:absolute;left:6px;bottom:6px;z-index:3;max-width:calc(100% - 12px);font-size:10px;padding:4px 7px;white-space:nowrap}
 #dealGrid .drop-tag{display:none}
-#dealGrid .off-badge{right:6px;bottom:6px;width:38px;height:38px;font-size:13px}
+/* Discount circle sits top-right, retailer pill bottom-left — never share an edge, so they cannot overlap at phone width */
+#dealGrid .off-badge{top:6px;right:6px;bottom:auto;z-index:3;width:38px;height:38px;font-size:13px}
+#dealGrid .expired-badge{top:6px;right:6px;bottom:auto}
 #dealGrid .card-body{grid-column:2;grid-row:1;padding:14px 14px 6px;gap:4px;min-width:0}
 #dealGrid .card-top{position:absolute;top:8px;right:8px}
 #dealGrid .prices{order:1;margin:0;padding:0}
