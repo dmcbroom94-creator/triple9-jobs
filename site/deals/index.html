@@ -488,6 +488,12 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 #dealGrid .meta{order:4;margin:2px 0 6px;font-size:12px}
 #dealGrid .card-cta{grid-column:2;grid-row:2;margin:4px 14px 14px;background:#0066FF;color:#fff;font-weight:900;font-size:17px;padding:13px;border-radius:999px;min-height:50px}
 #dealGrid .card-cta:hover{background:#0052cc}
+#dotd{padding-top:6px!important}
+#dotd .dod{border:3px solid #FFD21F;box-shadow:0 0 0 4px rgba(255,210,31,.25),0 18px 44px rgba(5,13,29,.45);background:linear-gradient(135deg,#050D1D,#0B2A6B)}
+#dotd .tag{font-size:14px;padding:9px 16px;background:#FFD21F;color:#050D1D}
+#dotd h3{font-size:clamp(36px,6vw,48px)}
+.dod-cta{display:flex;align-items:center;justify-content:center;margin-top:16px;background:#FFD21F;color:#050D1D;font-weight:900;font-size:19px;padding:16px 20px;border-radius:999px;text-decoration:none;min-height:56px;box-shadow:0 10px 24px rgba(255,210,31,.35)}
+.dod-cta:hover{background:#ffe14d}
 @media(max-width:430px){#dealGrid .card{grid-template-columns:104px 1fr}#dealGrid .card-visual{min-height:138px;margin:12px 0 12px 12px}#dealGrid .card-body{padding:12px 12px 4px}#dealGrid .card-cta{margin:4px 12px 12px}#dealGrid .now{font-size:26px}#dealGrid .card-body h3{font-size:16px}}
 </style>
 </head>
@@ -522,6 +528,26 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
   <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,5vw,44px);line-height:1;text-transform:uppercase;margin:18px 0 0">Blue Light Deals</h1>
 
   <!-- Today's deals -->
+  <!-- Deal of the day -->
+  <section id="dotd" style="padding-top:20px">
+    <div class="dod">
+      <div>
+        <span class="tag">★ Deal of the day</span>
+        <h3>One best buy, properly checked</h3>
+        <p>The Shark PowerDetect IA3241UKT auto-empty cordless vacuum at Shark: £319.99 today, down from £519.99 — a £200 saving, checked live on 9 December 2026. Shark’s flagship auto-empty pet cordless with a 5-year guarantee.</p>
+        <a href="https://www.sharkninja.co.uk/shark-powerdetect-speed-clean-and-empty-pet-pro-cordless-vacuum-ultramarine-ia3241ukt/IA3241UKT.html" target="_blank" rel="noopener sponsored" aria-label="Get deal: Shark PowerDetect IA3241UKT at Shark"></a>
+        <div class="dod-price"><span class="big">£319.99</span><span class="was2">£519.99</span></div>
+        <p class="meta meta-dod">Added 4 Dec, 19:00 · Price checked 13 Dec, 10:00</p>
+        <a class="dod-cta" href="https://www.sharkninja.co.uk/shark-powerdetect-speed-clean-and-empty-pet-pro-cordless-vacuum-ultramarine-ia3241ukt/IA3241UKT.html" target="_blank" rel="noopener sponsored">Get deal at Shark — £319.99 →</a>
+      </div>
+      <div class="dod-box">
+        <div class="row"><span>Was</span><b>£519.99</b></div>
+        <div class="row"><span>Today</span><b style="color:var(--amber)">£319.99</b></div>
+        <div class="row"><span>Verdict</span><b class="verdict">Genuine deal ✓</b></div>
+      </div>
+    </div>
+  </section>
+
   <section id="today">
     <div class="sec-head"><h2>Today's <span class="accent">picks</span></h2><span class="when">✓ Drops 10:00 &amp; 19:00</span></div>
     <p class="sub">Every price checked against its history before it posts. Tap a category to jump straight to it, or the bookmark to save a deal for later. <a class="codes-link" href="/discount-codes/">Exclusive discount codes →</a></p>
@@ -2496,25 +2522,6 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
       </article>
     </div>
     <p id="noDeals" class="hidden" style="margin-top:14px">No deals in this category today — check back at the next drop.</p>
-  </section>
-
-  <!-- Deal of the day -->
-  <section id="dotd" style="padding-top:20px">
-    <div class="dod">
-      <div>
-        <span class="tag">★ Deal of the day</span>
-        <h3>One best buy, properly checked</h3>
-        <p>The Shark PowerDetect IA3241UKT auto-empty cordless vacuum at Shark: £319.99 today, down from £519.99 — a £200 saving, checked live on 9 December 2026. Shark’s flagship auto-empty pet cordless with a 5-year guarantee.</p>
-        <img class="dod-img" width="1200" height="240" src="https://assets.sharkninja.com/image/upload/f_auto/q_auto/SharkNinja-EU/IA3241UKT_01.jpg" alt="Shark PowerDetect Speed Clean and Empty Pet Pro Cordless Vacuum - Ultramarine IA3241UKT" loading="lazy" onerror="this.style.display='none'">
-        <div class="dod-price"><span class="big">£319.99</span><span class="was2">£519.99</span></div>
-        <p class="meta meta-dod">Added 4 Dec, 19:00 · Price checked 13 Dec, 10:00</p>
-      </div>
-      <div class="dod-box">
-        <div class="row"><span>Was</span><b>£519.99</b></div>
-        <div class="row"><span>Today</span><b style="color:var(--amber)">£319.99</b></div>
-        <div class="row"><span>Verdict</span><b class="verdict">Genuine deal ✓</b></div>
-      </div>
-    </div>
   </section>
 
   <!-- In The Fridge x Triple 9 — partner cross-promo (NOT a deal card) -->
