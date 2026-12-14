@@ -4,6 +4,27 @@
     {
       "cat": "civilian",
       "areas": [
+        "operations",
+        "security"
+      ],
+      "hours": "flex",
+      "region": "nw",
+      "pmin": 52161,
+      "pmax": 52161,
+      "title": "Operational Resilience – Operations and Systems Senior Advisor",
+      "org": "BAE Systems",
+      "place": "Warton / Samlesbury, Lancashire (hybrid, minimum 3 days a week on site)",
+      "pay": "£52,161+ depending on experience",
+      "closes": "Closes 17 Dec 2026",
+      "url": "https://www.securityclearedjobs.com/job/802088608/operational-resilience-operations-and-systems-senior-advisor?LinkSource=SimilarJobPlatform",
+      "source": "manual",
+      "sourceJobId": "802088608",
+      "lastCheckedAt": "2026-12-14T21:43:00Z",
+      "manualReviewUntil": "2026-12-17"
+    },
+    {
+      "cat": "civilian",
+      "areas": [
         "training"
       ],
       "hours": "mf",
