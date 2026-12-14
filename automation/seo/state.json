@@ -57,7 +57,7 @@
   }
  },
  "6522-assistant-hr-advisor-gloucestershire-constabulary-1297": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -266,7 +266,7 @@
   }
  },
  "assistant-accountant-maternity-cover-hertfordshire-constabulary-2fe8793cf2": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -323,7 +323,7 @@
   }
  },
  "assistant-chief-officer-scottish-fire-and-rescue-service-497935": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "fire",
@@ -753,7 +753,7 @@
   }
  },
  "central-detained-property-assistant-west-midlands-police-2820": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1207,7 +1207,7 @@
   }
  },
  "crime-scene-investigator-tier-2-derbyshire-constabulary-10341": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1415,6 +1415,25 @@
    "url": "https://northyorkshirepolice.engageats.co.uk/Vacancies/W/4655/0/477331/21992/customer-service-officer-fixed-term-contract-scarborough"
   }
  },
+ "cyber-risk-analyst-civil-nuclear-constabulary-798": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 3 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Civil Nuclear Constabulary",
+   "pay": "£38,316",
+   "place": "Harwell, Oxfordshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "798",
+   "title": "Cyber Risk Analyst",
+   "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/798"
+  }
+ },
  "cyber-security-analyst-north-yorkshire-police-477955": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -1432,6 +1451,25 @@
    "sourceJobId": "477955",
    "title": "Cyber Security Analyst",
    "url": "https://northyorkshirepolice.engageats.co.uk/Vacancies/W/6963/0/477955/21992/cyber-security-analyst"
+  }
+ },
+ "cyber-security-skills-coordinator-civil-nuclear-constabulary-799": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 3 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Civil Nuclear Constabulary",
+   "pay": "£30,291",
+   "place": "Harwell, Oxfordshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "799",
+   "title": "Cyber Security Skills Coordinator",
+   "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/799"
   }
  },
  "data-forensic-technician-devon-cornwall-police-7872": {
@@ -1470,6 +1508,25 @@
    "sourceJobId": "11321",
    "title": "Data Science Manager",
    "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11321"
+  }
+ },
+ "data-security-analyst-civil-nuclear-constabulary-802": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 3 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Civil Nuclear Constabulary",
+   "pay": "£38,316",
+   "place": "Harwell, Oxfordshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "802",
+   "title": "Data Security Analyst",
+   "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/802"
   }
  },
  "dbs-vetting-officer-devon-cornwall-police-7794": {
@@ -1973,7 +2030,7 @@
   }
  },
  "detective-sergeant-investigations-serocu-thames-valley-police-58a0c1d93c": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -2736,6 +2793,25 @@
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/10196-Finance-and-Creditors-Administrator/en-GB"
   }
  },
+ "finance-business-partner-civil-nuclear-constabulary-797": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 10 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Civil Nuclear Constabulary",
+   "pay": "See advert",
+   "place": "Harwell, Oxfordshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "797",
+   "title": "Finance Business Partner",
+   "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/797"
+  }
+ },
  "financial-intelligence-officer-joint-asset-recovery-team-devon-cornwall-police-7787": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -2889,7 +2965,7 @@
   }
  },
  "force-intelligence-analyst-hiowc585-hampshire-isle-of-wight-constabulary-585": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -2908,7 +2984,7 @@
   }
  },
  "force-intelligence-researcher-hiowc597-hampshire-isle-of-wight-constabulary-597": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -2965,7 +3041,7 @@
   }
  },
  "forensic-collision-investigator-leicestershire-police-10137": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3125,6 +3201,25 @@
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-11/brand-3/candidate/so/pm/6/pl/16/opp/9961-Gwent-Police-Transferee-Police-Inspector-Detective-Inspector/en-GB"
   }
  },
+ "head-of-cyber-security-civil-nuclear-constabulary-805": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 3 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Civil Nuclear Constabulary",
+   "pay": "£72,197",
+   "place": "Harwell, Oxfordshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "805",
+   "title": "Head of Cyber Security",
+   "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/805"
+  }
+ },
  "head-of-digital-development-and-delivery-south-yorkshire-police-11322": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -3202,7 +3297,7 @@
   }
  },
  "head-of-operational-intelligence-ersou-rocu-po5-bedfordshire-police-d4d880dc33": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3370,6 +3465,25 @@
    "sourceJobId": "350",
    "title": "HR Business Partner",
    "url": "https://lincs-police.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/350-HR-Business-Partner/en-GB"
+  }
+ },
+ "iam-system-engineer-civil-nuclear-constabulary-803": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 3 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Civil Nuclear Constabulary",
+   "pay": "£38,316",
+   "place": "Harwell, Oxfordshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "803",
+   "title": "IAM System Engineer",
+   "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/803"
   }
  },
  "incident-and-problem-analyst-wiltshire-police-2358": {
@@ -3753,7 +3867,7 @@
   }
  },
  "lead-analyst-hiowc586-hampshire-isle-of-wight-constabulary-586": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3962,7 +4076,7 @@
   }
  },
  "mental-health-specialist-registered-mental-nurse-part-time-people-branch-ref-821-greater-manchester-police-821": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4553,7 +4667,7 @@
   }
  },
  "npas-xp353-line-pilot-fixed-wing-external-west-yorkshire-police-8054": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -6515,7 +6629,7 @@
   }
  },
  "police-constable-degree-apprenticeship-pcda-hampshire-isle-of-wight-constabulary-a8c312b2c3": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -6816,7 +6930,7 @@
   }
  },
  "police-constable-entry-programme-pcep-july-2027-northamptonshire-police-3248": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -7087,7 +7201,7 @@
   }
  },
  "police-constable-new-recruits-entry-programme-pcep-hampshire-isle-of-wight-constabulary-aa2f5999ef": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -7685,6 +7799,48 @@
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/402-Police-Officer-Recruitment-Detective-Constable-Entry-Programme-DCEP/en-GB"
   }
  },
+ "police-officer-recruitment-police-constable-degree-apprenticeship-pcda-hiowc210-hampshire-isle-of-wight-constabulary-210": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 31 Jan 2027",
+   "entry": "new",
+   "hours": "shift",
+   "org": "Hampshire & Isle of Wight Constabulary",
+   "pay": "See advert",
+   "place": "Countywide",
+   "ptype": "officer",
+   "ranks": [
+    "pc"
+   ],
+   "routes": null,
+   "sourceJobId": "210",
+   "title": "Police Officer Recruitment - Police Constable Degree Apprenticeship (PCDA) - HIOWC210",
+   "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/210-Police-Officer-Recruitment-Police-Constable-Degree-Apprenticeship-PCDA-HIOWC210/en-GB"
+  }
+ },
+ "police-officer-recruitment-police-constable-entry-programme-pcep-hiowc202-hampshire-isle-of-wight-constabulary-202": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 31 Dec 2027",
+   "entry": "new",
+   "hours": "shift",
+   "org": "Hampshire & Isle of Wight Constabulary",
+   "pay": "See advert",
+   "place": "Countywide",
+   "ptype": "officer",
+   "ranks": [
+    "pc"
+   ],
+   "routes": null,
+   "sourceJobId": "202",
+   "title": "Police Officer Recruitment - Police Constable Entry Programme (PCEP) - HIOWC202",
+   "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/202-Police-Officer-Recruitment-Police-Constable-Entry-Programme-PCEP-HIOWC202/en-GB"
+  }
+ },
  "police-officer-rejoiner-staffordshire-police-3051": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -7883,7 +8039,7 @@
   }
  },
  "police-staff-investigator-level-2-protecting-vulnerable-people-pvp-ref-26-128-cleveland-police-477489": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -8376,7 +8532,7 @@
   }
  },
  "public-inquiries-and-data-strategy-adviser-northumbria-police-c3c87b7bc7": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -8919,7 +9075,7 @@
   }
  },
  "resource-coordinator-assistant-hiowc-593-hampshire-isle-of-wight-constabulary-593": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -9413,7 +9569,7 @@
   }
  },
  "senior-software-developer-west-midlands-police-2718": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -9622,7 +9778,7 @@
   }
  },
  "sju-collision-assessment-officer-hiowc608-hampshire-isle-of-wight-constabulary-608": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -9660,7 +9816,7 @@
   }
  },
  "sju-prosecutions-team-clerk-hiowc-584-hampshire-isle-of-wight-constabulary-584": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -10628,7 +10784,7 @@
   }
  },
  "staff-raneem-s-law-domestic-abuse-specialist-team-leader-opfcc-northamptonshire-police-3146": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -11067,6 +11223,25 @@
    "url": "https://lincs-police.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/352-Taser-Trainer/en-GB"
   }
  },
+ "technical-cyber-analyst-civil-nuclear-constabulary-804": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 3 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Civil Nuclear Constabulary",
+   "pay": "£38,316",
+   "place": "Harwell, Oxfordshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "804",
+   "title": "Technical Cyber Analyst",
+   "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/804"
+  }
+ },
  "technical-manager-hiowc590-hampshire-isle-of-wight-constabulary-590": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -11383,7 +11558,7 @@
   }
  },
  "transferee-and-re-joiner-detective-constables-london-british-transport-police-1732": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -11503,7 +11678,7 @@
   }
  },
  "transferee-and-re-joiner-police-constables-control-room-british-transport-police-1908": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -11966,7 +12141,7 @@
   }
  },
  "transferee-constable-forensic-collision-investigator-le-26-leicestershire-police-10194": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13364,7 +13539,7 @@
   }
  },
  "transferee-police-constable-hampshire-isle-of-wight-constabulary-80bfb543df": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13383,6 +13558,29 @@
    ],
    "sourceJobId": null,
    "title": "Transferee Police Constable",
+   "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/220-Transferee-Police-Constable-HIOWC220/en-GB"
+  }
+ },
+ "transferee-police-constable-hiowc220-hampshire-isle-of-wight-constabulary-220": {
+  "closed": null,
+  "first_seen": "2026-12-14",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 28 May 2027",
+   "entry": null,
+   "hours": "shift",
+   "org": "Hampshire & Isle of Wight Constabulary",
+   "pay": "See advert",
+   "place": "Various",
+   "ptype": "officer",
+   "ranks": [
+    "pc"
+   ],
+   "routes": [
+    "transferee"
+   ],
+   "sourceJobId": "220",
+   "title": "Transferee Police Constable - HIOWC220",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/220-Transferee-Police-Constable-HIOWC220/en-GB"
   }
  },
@@ -13909,7 +14107,7 @@
   }
  },
  "transferee-special-constables-april-2027-intake-british-transport-police-2618c27501": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -14169,7 +14367,7 @@
   }
  },
  "vehicle-technician-west-midlands-police-2778": {
-  "closed": null,
+  "closed": "2026-12-14",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
