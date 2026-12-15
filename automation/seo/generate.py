@@ -654,8 +654,7 @@ CATEGORY_MATCHERS = {
         and _any_in(j, "jroles", ("prison", "youth", "probation")),
     "paramedic-ambulance-jobs.html":
         lambda j, today: _within_review(j, today) and (
-            j.get("cat") == "ambulance"
-            or (j.get("cat") == "civilian" and "medical" in (j.get("areas") or []))),
+            j.get("cat") == "ambulance"),
     "border-force-immigration-jobs.html":
         lambda j, today: j.get("cat") == "justice"
         and _any_in(j, "jroles", ("border", "detention")),

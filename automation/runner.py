@@ -21,7 +21,7 @@ from taxonomy import annotate_job
 sys.dont_write_bytecode = True
 
 ADAPTERS = ("tal", "engageats", "oracle", "octo", "nhs", "btp", "moj", "adzuna")
-CATEGORIES = frozenset(("police", "justice", "ambulance", "control", "fire", "civilian"))
+CATEGORIES = frozenset(("police", "justice", "ambulance", "control", "fire", "nca", "civilian"))
 REGIONS = frozenset(("lon", "se", "sw", "east", "mid", "nw", "ne", "wal", "sco", "uk"))
 # Explicit recruitment tenants already represented in the curated feed. Adding a
 # tenant is an operator-reviewed code change, not a wildcard trust decision.

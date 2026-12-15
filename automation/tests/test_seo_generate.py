@@ -58,8 +58,8 @@ class CategoryMatcherTests(unittest.TestCase):
     def test_paramedic_and_review_window(self):
         self.assertTrue(self.match("paramedic-ambulance-jobs.html",
                                    job(cat="ambulance")))
-        self.assertTrue(self.match("paramedic-ambulance-jobs.html",
-                                   job(cat="civilian", areas=["medical"])))
+        self.assertFalse(self.match("paramedic-ambulance-jobs.html",
+                                    job(cat="civilian", areas=["medical"])))
         self.assertFalse(self.match(
             "paramedic-ambulance-jobs.html",
             job(cat="ambulance", manualReviewUntil="2026-11-28")))

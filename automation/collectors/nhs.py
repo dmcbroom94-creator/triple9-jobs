@@ -393,14 +393,13 @@ def _category(title, text, code):
     if re.search(r"\b(?:internal (?:only|applicants)|existing (?:staff|employees) only)\b", t + " " + body):
         return None
     if code in HOSPITAL_CODES:
-        # Hospital admin/support roles surface as civilian jobs with the
-        # site's "medical" area, which is how the Ambulance & medical tab
-        # and the Civilian tab's medical filter both find them. Clinical
-        # roles (December 2026 widening) map the same way.
+        # Hospital admin/support and clinical roles are medical jobs:
+        # they belong in Ambulance & medical, never Civilian (Dan,
+        # 15 Dec 2026). The "medical" area is kept as a tag only.
         if _HOSPITAL_ALLOW.search(t):
-            return "civilian"
+            return "ambulance"
         if _clinical_title(t):
-            return "civilian"
+            return "ambulance"
         return None
     if code != "E0059" and _AMBULANCE_SUPPORT.search(t):
         return "ambulance"
@@ -445,7 +444,7 @@ def _validate_job(job, source_id):
         if (not isinstance(areas, list) or not areas or len(areas) > 50
                 or any(not isinstance(a, str) or not a.strip() or len(a) > 100 for a in areas)):
             raise SourceError("constructed job has invalid areas")
-    if (job["cat"] not in ("ambulance", "justice", "civilian") or job["region"] != "uk"
+    if (job["cat"] not in ("ambulance", "justice") or job["region"] != "uk"
             or job["source"] != source_id or not job["sourceJobId"].isdigit()
             or not _official_advert(job["url"])):
         raise SourceError("constructed job has invalid category, source, id, region, or URL")
@@ -504,9 +503,8 @@ def _scan(code, fetch, *, max_pages=MAX_PAGES, max_candidates=MAX_CANDIDATES):
                     "url": row["url"], "region": "uk", "source": source_id,
                     "sourceJobId": row["id"], "lastCheckedAt": detail["checked"],
                 }
-                if code in HOSPITAL_CODES and cat == "civilian":
-                    # The site's Ambulance & medical tab and the Civilian
-                    # tab's medical area filter both read this value.
+                if code in HOSPITAL_CODES and cat == "ambulance":
+                    # Medical tag for filtering; category is ambulance.
                     job["areas"] = ["medical"]
                 _validate_job(job, source_id)
                 source["jobs"].append(job)

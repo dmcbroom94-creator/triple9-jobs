@@ -150,7 +150,10 @@ def _job(result, slug, areas, now):
     if url is None:
         raise SourceError("advert has no official Adzuna landing URL")
     return {
-        "cat": "civilian", "title": title, "org": org,
+        # Medical searches (paramedic/ECA/ACA) are Ambulance & medical
+        # jobs, never Civilian (Dan, 15 Dec 2026).
+        "cat": "ambulance" if "medical" in areas else "civilian",
+        "title": title, "org": org,
         "place": place or "UK", "pay": _pay(result), "closes": "See advert",
         "url": url, "region": "uk", "source": "adzuna_" + slug,
         "sourceJobId": ident,

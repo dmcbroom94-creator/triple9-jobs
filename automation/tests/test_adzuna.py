@@ -107,7 +107,7 @@ class AdzunaAdapterTest(unittest.TestCase):
                 result = self.run_fake([payload(ad(1, title=title))] + [payload()] * 10)
                 self.assertEqual(result["sources"][0]["jobs"], [])
 
-    def test_paramedic_searches_map_to_civilian_medical(self):
+    def test_paramedic_searches_map_to_ambulance_medical(self):
         # The five paramedic searches added 7 Dec 2026 (owner-approved).
         result = self.run_fake([payload()] * 6 + [
             payload(ad(1, title="Paramedic")),
@@ -122,7 +122,7 @@ class AdzunaAdapterTest(unittest.TestCase):
             self.assertTrue(sources["adzuna_" + slug]["success"])
         jobs = [j for s in result["sources"] for j in s["jobs"]]
         self.assertEqual(len(jobs), 5)
-        self.assertTrue(all(j["cat"] == "civilian"
+        self.assertTrue(all(j["cat"] == "ambulance"
                             and j["areas"] == ["medical"] for j in jobs))
 
     def test_paramedic_apprentice_is_not_excluded(self):

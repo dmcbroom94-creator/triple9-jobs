@@ -341,7 +341,7 @@ class NHSAdapterTest(unittest.TestCase):
         # And a paramedic teaching post is still not a frontline post.
         self.assertFalse(nhs._title_candidate("Paramedic Lecturer", "C9298"))
 
-    def test_hospital_trust_roles_are_civilian_with_medical_area(self):
+    def test_hospital_trust_roles_are_ambulance_with_medical_area(self):
         leeds = "C9298"
         for title in ("Ward Clerk", "Emergency Department Receptionist",
                       "Bank Porter", "Healthcare Support Worker",
@@ -353,7 +353,7 @@ class NHSAdapterTest(unittest.TestCase):
                 src = run_fake(f, [leeds])["sources"][0]
                 self.assertTrue(src["success"], src["error"])
                 self.assertEqual(len(src["jobs"]), 1)
-                self.assertEqual(src["jobs"][0]["cat"], "civilian")
+                self.assertEqual(src["jobs"][0]["cat"], "ambulance")
                 self.assertEqual(src["jobs"][0].get("areas"), ["medical"])
 
     def test_hospital_trust_rejects_non_clinical_and_admin_titles(self):
@@ -370,7 +370,7 @@ class NHSAdapterTest(unittest.TestCase):
                 self.assertTrue(src["success"], src["error"])
                 self.assertEqual(src["jobs"], [])
 
-    def test_hospital_clinical_roles_are_civilian_with_medical_area(self):
+    def test_hospital_clinical_roles_are_ambulance_with_medical_area(self):
         leeds = "C9298"
         for title in ("Staff Nurse, Immunology & Allergy Department",
                       "Consultant in Stroke Medicine",
@@ -383,7 +383,7 @@ class NHSAdapterTest(unittest.TestCase):
                 src = run_fake(f, [leeds])["sources"][0]
                 self.assertTrue(src["success"], src["error"])
                 self.assertEqual(len(src["jobs"]), 1)
-                self.assertEqual(src["jobs"][0]["cat"], "civilian")
+                self.assertEqual(src["jobs"][0]["cat"], "ambulance")
                 self.assertEqual(src["jobs"][0].get("areas"), ["medical"])
 
     def test_paramedic_without_operational_body_text_is_ambulance(self):
@@ -418,7 +418,7 @@ class NHSAdapterTest(unittest.TestCase):
         for code in nhs.HOSPITAL_CODES:
             self.assertIn(code, nhs.EMPLOYERS)
 
-    def test_validate_job_accepts_civilian_with_medical_area(self):
+    def test_validate_job_accepts_ambulance_with_medical_area(self):
         row = vacancy(1, code="C9298", title="Ward Clerk")
         f = FakeHTTP({("C9298", 1): xml([row])},
                      {row["url"]: detail(row, description="Ward based support role.")})

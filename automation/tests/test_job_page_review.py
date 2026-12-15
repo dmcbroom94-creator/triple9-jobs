@@ -246,12 +246,13 @@ class PageMatchTests(unittest.TestCase):
             ({"cat": "police", "title": "Unrelated job"}, False),
         ])
 
-    def test_ambulance_and_civilian_medical_including_first_responder(self):
+    def test_ambulance_medical_including_first_responder(self):
         self.check_jobs(PAGES[1], [
             ({"cat": "ambulance", "skills": ["para"]}, True),
             ({"cat": "ambulance"}, True),
-            ({"cat": "civilian", "areas": ["medical"], "title": "First Responder"}, True),
-            ({"cat": "civilian", "areas": ["transport", "medical"]}, True),
+            ({"cat": "ambulance", "areas": ["medical"], "title": "First Responder"}, True),
+            ({"cat": "civilian", "areas": ["medical"], "title": "First Responder"}, False),
+            ({"cat": "civilian", "areas": ["transport", "medical"]}, False),
             ({"cat": "civilian", "areas": ["transport"], "title": "First Responder"}, False),
             ({"cat": "civilian"}, False),
             ({"cat": "police", "areas": ["medical"]}, False),
@@ -281,7 +282,7 @@ class PageMatchTests(unittest.TestCase):
             {**common, "url": "https://example.test/custody", "cat": "ambulance",
              "title": "Registered Nurse/Paramedic", "skills": ["nurse", "para"],
              "custodyHealthcare": True},
-            {**common, "url": "https://example.test/medical", "cat": "civilian",
+            {**common, "url": "https://example.test/medical", "cat": "ambulance",
              "title": "Private paramedic", "areas": ["medical"], "skills": ["para"]},
             {**common, "url": "https://example.test/security", "cat": "civilian",
              "title": "Security officer", "areas": ["security"]},
@@ -293,7 +294,7 @@ class PageMatchTests(unittest.TestCase):
         self.assertEqual(result[0]["titles"], ["Registered Nurse/Paramedic", "Private paramedic"])
         self.assertEqual(result[0]["nAmb"], 2)
         self.assertEqual(result[1]["titles"], ["Registered Nurse/Paramedic", "Private paramedic"])
-        self.assertEqual(result[2]["titles"], ["Private paramedic", "Security officer"])
+        self.assertEqual(result[2]["titles"], ["Security officer"])
         self.assertEqual(result[3]["titles"], ["Registered Nurse/Paramedic"])
         self.assertIn("Custody healthcare", result[3]["tags"][0])
 
