@@ -614,7 +614,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </span>
 <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 800; text-transform: uppercase; line-height: 1">National Crime Agency</span>
 <span style="font-size: 15px; line-height: 1.5; color: #D5DBE8; max-width: 260px">Investigator and intelligence roles tackling serious and organised crime.</span>
-<span style="font-size: 15px; color: #D5DBE8"><strong style="font-size: 22px; color: #FFFFFF">1</strong> jobs</span>
+<span style="font-size: 15px; color: #D5DBE8"><strong style="font-size: 22px; color: #FFFFFF">1</strong> job</span>
 <span style="margin-top: auto; padding: 11px 18px; border-radius: 8px; background: #FFD21F; color: #050D1D; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View jobs →</span>
 </a>
 <a class="t9-card t9-path" href="#feed" style="flex: 0 1 340px; min-width: 250px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px 24px; background: #0B1B3F; border-radius: 16px; color: #FFFFFF; text-decoration: none; box-shadow: 0 8px 20px rgba(11,27,63,0.14)">
@@ -1408,7 +1408,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </span>
 <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 800; text-transform: uppercase; line-height: 1">National Crime Agency</span>
 <span style="font-size: 15px; line-height: 1.5; color: #D5DBE8; max-width: 260px">Investigator and intelligence roles tackling serious and organised crime.</span>
-<span style="font-size: 15px; color: #D5DBE8"><strong style="font-size: 22px; color: #FFFFFF">{{nNca}}</strong> jobs</span>
+<span style="font-size: 15px; color: #D5DBE8"><strong style="font-size: 22px; color: #FFFFFF">{{nNca}}</strong> {{nNcaWord}}</span>
 <span style="margin-top: auto; padding: 11px 18px; border-radius: 8px; background: #FFD21F; color: #050D1D; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View jobs →</span>
 </a>
 <a class="t9-card t9-path" href="#feed" onClick="{{goCivilian}}" style="flex: 0 1 340px; min-width: 250px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px 24px; background: #0B1B3F; border-radius: 16px; color: #FFFFFF; text-decoration: none; box-shadow: 0 8px 20px rgba(11,27,63,0.14)">
@@ -2067,7 +2067,7 @@ class Component extends DCLogic {
       { tag: 'Franchise', name: 'First aid training', desc: 'Run your own first aid classes. Ideal for paramedics.', url: 'https://minifirstaid.co.uk/blog/be-part-of-something-incredible', style: pcard('#0B1B3F', '#FFFFFF') },
       { tag: 'CV help', name: 'Professional CV', desc: 'Have an expert rewrite your CV for civilian employers.', url: 'https://www.topcv.co.uk/', style: pcard('#0B1B3F', '#FFFFFF') }
     ];
-    return { partners, goPolice: go('police'), goAmb: go('ambulance'), goFire: go('fire'), goControl: go('control'), goCivilian: go('civilian'), goJustice: go('justice'), goNca: go('nca'), nJustice: cnt('justice'), nNca: cnt('nca'),
+    return { partners, goPolice: go('police'), goAmb: go('ambulance'), goFire: go('fire'), goControl: go('control'), goCivilian: go('civilian'), goJustice: go('justice'), goNca: go('nca'), nJustice: cnt('justice'), nNca: cnt('nca'), nNcaWord: cnt('nca') === 1 ? 'job' : 'jobs',
       nPolice: cnt('police'), nAmb: cnt('ambulance'), nFire: cnt('fire'), nControl: cnt('control'), nCivilian: cnt('civilian'),
       tabs, jobs, sectors, isPolice: tab === 'police', isAmb: tab === 'ambulance', isCiv: tab === 'civilian', isNca: tab === 'nca', areaChips, ptypeChips, forceChips, jroleChips, regionChips, payChips, hoursChips, closingChips, isJus: tab === 'justice', isSpecial: tab === 'police' && this.state.forcet === 'special', isOfficerView: this.state.ptype !== 'staff',
       menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close menu' : 'Open menu',
