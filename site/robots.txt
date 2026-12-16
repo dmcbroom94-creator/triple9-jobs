@@ -4,6 +4,9 @@ Disallow: /404.html
 Disallow: /moderate.html
 Disallow: /moderate/
 Disallow: /forum-api.php
+Disallow: /*.bak*
+Disallow: /exam-prep/questions.json
+Disallow: /go/
 
 Sitemap: https://triple9careers.co.uk/sitemap.xml
 Sitemap: https://triple9careers.co.uk/sitemap-jobs.xml
