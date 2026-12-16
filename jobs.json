@@ -17399,6 +17399,306 @@
    "source": "manual",
    "lastCheckedAt": "2026-12-16T22:10:00Z",
    "manualReviewUntil": "2027-01-08"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "investigation",
+    "management"
+   ],
+   "hours": "flex",
+   "region": "ne",
+   "pmin": 50908,
+   "pmax": 53051,
+   "title": "Protecting Communities Manager – Trading Standards",
+   "org": "West Yorkshire Joint Services",
+   "place": "Morley, Leeds (hybrid)",
+   "pay": "£50,908 – £53,051 a year",
+   "closes": "Closes 17 Dec 2026",
+   "url": "http://www.wyjs.org.uk/work-for-us/protecting-communities-manager/",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2026-12-17"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "investigation",
+    "operations"
+   ],
+   "hours": "flex",
+   "region": "mid",
+   "pmin": 46575,
+   "pmax": 46575,
+   "title": "Accredited Financial Investigators",
+   "org": "Gambling Commission",
+   "place": "Birmingham (hybrid, 1+ day/week in office)",
+   "pay": "£46,575 a year",
+   "closes": "Closes 20 Dec 2026",
+   "url": "https://ioregulation.org/jobs-board/gambling-commission-accredited-financial-investigators-20122026",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2026-12-20"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "investigation",
+    "management"
+   ],
+   "hours": "flex",
+   "region": "ne",
+   "pmin": 45529,
+   "pmax": 49817,
+   "title": "Corporate Fraud Manager",
+   "org": "Veritau",
+   "place": "York / Northallerton / Leicester (hybrid)",
+   "pay": "£45,529 – £49,817 + 3% performance pay",
+   "closes": "Closes 22 Dec 2026",
+   "url": "https://veritau.co.uk/careers/current-vacancies/",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2026-12-22"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management"
+   ],
+   "hours": "flex",
+   "region": "mid",
+   "pmin": 62179,
+   "pmax": 65938,
+   "title": "Operations Manager – Community Safety (fixed term to Mar 2029)",
+   "org": "Sandwell Council",
+   "place": "Oldbury (hybrid 3 days office / 2 home)",
+   "pay": "£62,179 – £65,938 a year",
+   "closes": "Closes 3 Jan 2027",
+   "url": "https://www.wmjobs.co.uk/job/284584/operations-manager-community-safety/",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-03"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "safety",
+    "operations"
+   ],
+   "hours": "flex",
+   "region": "lon",
+   "pmin": 53919,
+   "pmax": 57150,
+   "title": "Health & Safety Advisor (Trades)",
+   "org": "Haringey Council",
+   "place": "Wood Green, London (hybrid opportunities)",
+   "pay": "£53,919 – £57,150 a year (PO5)",
+   "closes": "Closes 3 Jan 2027",
+   "url": "https://jobsharingey.dev.psweb.uk/jobs/health-safety-advisor-trades-13889",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-03"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "training",
+    "management"
+   ],
+   "hours": "mf",
+   "region": "lon",
+   "pmin": 45000,
+   "pmax": 45000,
+   "title": "Learning & Development Manager",
+   "org": "Royal Ballet and Opera",
+   "place": "Covent Garden, London",
+   "pay": "c. £45,000 a year",
+   "closes": "Closes 3 Jan 2027",
+   "url": "https://jobs.thestage.co.uk/career/32538/learning-development-manager-greater-london-london-wc2e-9dd",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-03"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "customer",
+    "management"
+   ],
+   "hours": "flex",
+   "region": "mid",
+   "pmin": 57500,
+   "pmax": 57500,
+   "title": "Housing Manager",
+   "org": "ExtraCare Charitable Trust",
+   "place": "Coventry (hybrid, 3 days home)",
+   "pay": "£57,500 a year",
+   "closes": "Closes 4 Jan 2027",
+   "url": "https://jobs.cih.org/job/housing-manager-40762",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-04"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management"
+   ],
+   "hours": "mf",
+   "region": "sw",
+   "pmin": 41177,
+   "pmax": 46579,
+   "title": "School Office Manager",
+   "org": "The Wellington Academy",
+   "place": "Ludgershall, Wiltshire",
+   "pay": "£41,177 – £46,579 a year (FTE)",
+   "closes": "Closes 4 Jan 2027",
+   "url": "https://teaching-vacancies.service.gov.uk/jobs/school-business-manager-the-wellington-academy",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-04"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management"
+   ],
+   "hours": "mf",
+   "region": "lon",
+   "pmin": 45000,
+   "pmax": 45000,
+   "title": "Designated Safeguarding Lead",
+   "org": "Croydon College",
+   "place": "Croydon, London",
+   "pay": "£45,000 a year",
+   "closes": "Closes 9 Jan 2027",
+   "url": "https://teaching-vacancies.service.gov.uk/jobs/designated-safeguarding-lead-croydon-college",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-09"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "security"
+   ],
+   "hours": "mf",
+   "region": "lon",
+   "pmin": 41236,
+   "pmax": 43406,
+   "title": "ASB Officer (Tenancy Enforcement Lead)",
+   "org": "Metropolitan Thames Valley Housing",
+   "place": "Wembley, London (regional travel)",
+   "pay": "£41,236 – £43,406 a year",
+   "closes": "Closes 10 Jan 2027",
+   "url": "https://jobs.insidehousing.co.uk/job/4675213/asb-officer",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-10"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "customer",
+    "operations"
+   ],
+   "hours": "mf",
+   "region": "se",
+   "pmin": 38510,
+   "pmax": 43149,
+   "title": "Housing Officer",
+   "org": "Milton Keynes City Council",
+   "place": "Central Milton Keynes (site-based)",
+   "pay": "£38,510 – £43,149 a year",
+   "closes": "Closes 10 Jan 2027",
+   "url": "http://careers.milton-keynes.gov.uk/jobs/job/Housing-Officer/2294",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-10"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management"
+   ],
+   "hours": "mf",
+   "region": "mid",
+   "pmin": 44253,
+   "pmax": 47665,
+   "title": "Programme Development Lead – Safeguarding Partnership",
+   "org": "Walsall Council",
+   "place": "Walsall",
+   "pay": "£44,253 – £47,665 a year (Grade G9)",
+   "closes": "Closes 10 Jan 2027",
+   "url": "https://www.wmjobs.co.uk/job/284709/programme-development-lead-ref-ch11426/",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-10"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "safety",
+    "management"
+   ],
+   "hours": "flex",
+   "region": "sco",
+   "pmin": 66000,
+   "pmax": 66000,
+   "title": "Health & Safety Manager – Corporate Services",
+   "org": "ScottishPower",
+   "place": "Glasgow (hybrid)",
+   "pay": "From £66,000 + up to 20% bonus & car allowance",
+   "closes": "Closes 11 Jan 2027",
+   "url": "https://getintoenergy.jobs/glasgow-gbr/health-safety-manager-corporate-services/B2A5382804F945AE9A0776D914FB8A18/job/",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-11"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "investigation",
+    "operations"
+   ],
+   "hours": "flex",
+   "region": "uk",
+   "pmin": 42000,
+   "pmax": 45000,
+   "title": "Senior Fraud Handler",
+   "org": "ClaimSorted",
+   "place": "Remote (UK)",
+   "pay": "£42,000 – £45,000 a year",
+   "closes": "See advert",
+   "url": "https://jobs.ashbyhq.com/claimsorted/cc644bd0-0bc7-4507-a092-4976371c572b",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-15"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "safety",
+    "management"
+   ],
+   "hours": "flex",
+   "region": "lon",
+   "pmin": 50000,
+   "pmax": 55000,
+   "title": "Health & Safety Manager",
+   "org": "First Mile",
+   "place": "London (High Holborn / Park Royal, multi-site)",
+   "pay": "£50,000 – £55,000 a year",
+   "closes": "See advert",
+   "url": "https://jobs.workable.com/view/342395a1-2359-49b3-a27c-98671f7771c8",
+   "source": "manual",
+   "lastCheckedAt": "2026-12-16T22:15:00Z",
+   "manualReviewUntil": "2027-01-15"
   }
  ],
  "publishedAt": "2026-12-16T03:00:23Z",
