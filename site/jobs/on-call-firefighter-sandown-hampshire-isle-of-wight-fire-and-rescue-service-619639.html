@@ -153,6 +153,57 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 .t9-dd>nav[aria-label="Mobile"] a.t9-tile-app::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22/%3E%3Cpolyline%20points=%227%2010%2012%2015%2017%2010%22/%3E%3Cline%20x1=%2212%22%20y1=%2215%22%20x2=%2212%22%20y2=%223%22/%3E%3C/svg%3E")!important}
 .t9-dd>nav a[aria-current="page"]{box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 -5px 0 rgba(0,0,0,.18),0 10px 22px rgba(11,27,63,.22)!important}
 </style>
+<style id="t9-groupc-job">
+/* GROUP C job-page redesign — premium navy/gold. Gold = pay + apply only. */
+section.t9-hero{background:radial-gradient(900px 420px at 50% -10%,#16407F 0%,transparent 60%),linear-gradient(160deg,#050D1D 0%,#0B1B3F 55%,#10275C 100%)!important;padding:34px 20px 40px!important;border-bottom:5px solid #FFD21F}
+section.t9-hero h1{font-size:clamp(34px,8.5vw,58px)!important;letter-spacing:-.01em;text-wrap:balance}
+section.t9-hero .t9-d2{font-size:17px!important;font-weight:600;color:#E7EEFC!important}
+section.t9-hero .t9-d3{font-size:13px!important;color:#9FC6FF!important;margin-top:2px!important}
+.t9c-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:8px}
+.t9c-paybadge{display:inline-block;background:linear-gradient(180deg,#FFE14D,#FFD21F);color:#0B1B3F;font-weight:900;font-size:17px;line-height:1.25;text-align:center;padding:10px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(255,210,31,.35),inset 0 -3px 0 rgba(11,27,63,.18)}
+.t9c-closes{display:inline-block;border:2px solid rgba(255,255,255,.55);color:#FFFFFF;font-weight:800;font-size:14px;text-align:center;padding:8px 16px;border-radius:999px}
+.t9c-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 34px;background:linear-gradient(180deg,#FFE14D,#FFD21F);color:#0B1B3F!important;text-decoration:none;font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.05em;text-align:center;border-radius:14px;box-shadow:0 12px 28px rgba(255,210,31,.35),inset 0 -4px 0 rgba(11,27,63,.22);margin-top:6px}
+.t9c-cta:hover,.t9c-cta:focus-visible{background:linear-gradient(180deg,#FFF0A0,#FFE14D);transform:translateY(-1px)}
+.t9c-cta:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.t9c-cta .t9c-arrow{font-size:20px;line-height:1}
+/* Save / Share / Email bar (job-actions.js): gold is reserved for Apply */
+body .t9-job-actions{background:linear-gradient(180deg,#EAF1FB,#F4F8FF)!important;padding:16px 20px 2px!important}
+body .t9-job-actions .t9-job-action{border-radius:12px!important;min-height:50px!important}
+body .t9-job-actions .t9-job-action-alerts{background:#FFFFFF!important;border-color:#0B1B3F!important;color:#0B1B3F!important}
+body .t9-job-actions .t9-job-action-alerts:hover,body .t9-job-actions .t9-job-action-alerts:focus-visible{background:#EAF1FB!important;color:#0B1B3F!important}
+section.t9c-body{background:linear-gradient(180deg,#EAF1FB 0%,#F4F8FF 220px,#EEF3FB 100%)!important;padding:34px 20px 56px!important}
+.t9c-wrap{max-width:980px!important}
+.t9c-card{background:#FFFFFF!important;border:2px solid rgba(0,102,255,.16)!important;border-radius:20px!important;padding:26px!important;box-shadow:0 14px 34px rgba(5,13,29,.12)!important;position:relative;overflow:hidden}
+.t9c-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#0066FF,#38BDF8)}
+.t9c-card h2,.t9c-apply h2{font-size:clamp(24px,5vw,30px)!important;text-transform:uppercase;letter-spacing:.01em}
+.t9c-card h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;margin-top:8px;background:linear-gradient(90deg,#0066FF,#FFD21F)}
+.t9c-card ul{list-style:none;padding-left:0!important}
+.t9c-card li{position:relative;padding-left:26px}
+.t9c-card li::before{content:"";position:absolute;left:2px;top:.52em;width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#FFD21F,#F5B301);box-shadow:inset 0 0 0 2px #0B1B3F}
+.t9c-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.t9c-tile{background:linear-gradient(180deg,#F4F8FF,#EAF1FB);border:2px solid rgba(11,27,63,.1);border-radius:16px;padding:16px;text-align:center}
+.t9c-tile dt{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#0066FF;margin:0 0 6px}
+.t9c-tile dd{margin:0;font-size:17px;font-weight:800;line-height:1.35;color:#0B1B3F;text-wrap:balance}
+.t9c-tile--pay{background:linear-gradient(180deg,#0B1B3F,#10275C);border-color:#FFD21F;box-shadow:inset 0 0 0 2px rgba(255,210,31,.35)}
+.t9c-tile--pay dt{color:#FFD21F}
+.t9c-tile--pay dd{color:#FFFFFF}
+.t9c-tile--closes{border-color:rgba(245,179,1,.65)}
+.t9c-ref{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.t9c-apply{background:radial-gradient(700px 300px at 15% -20%,#16407F 0%,transparent 60%),linear-gradient(150deg,#050D1D,#0B1B3F 60%,#10275C)!important;border:2px solid rgba(255,210,31,.5)!important;border-radius:20px!important;padding:28px!important;box-shadow:0 18px 40px rgba(5,13,29,.28)!important;align-items:center!important;text-align:center}
+.t9c-apply p{max-width:640px}
+.t9c-apply-btn{padding:16px 34px!important;border-radius:14px!important;background:linear-gradient(180deg,#FFE14D,#FFD21F)!important;font-size:16px!important;box-shadow:0 12px 28px rgba(255,210,31,.3),inset 0 -4px 0 rgba(11,27,63,.22)}
+.t9c-backlinks a{border-radius:12px!important;padding:14px 22px!important}
+@media (max-width:600px){
+  section.t9-hero{padding:26px 16px 32px!important}
+  .t9c-cta{width:min(440px,100%);box-sizing:border-box}
+  .t9c-paybadge{font-size:16px}
+  .t9c-tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .t9c-tile{padding:13px 10px}
+  .t9c-tile dd{font-size:15px}
+  .t9c-card,.t9c-apply{padding:20px!important}
+}
+@media (min-width:900px){.t9c-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div id="t9-app">
@@ -184,8 +235,10 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <section class="t9-hero" style="background: #0B1B3F; color: #FFFFFF; padding: 48px 24px 72px; position: relative; overflow: hidden">
 <div style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
 <h1 class="t9-in" style="margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 0.95; font-weight: 800">On-Call Firefighter (Sandown)</h1>
-<p class="t9-in t9-d2" style="margin: 0; font-size: 18px; line-height: 1.5; color: #D5DBE8; max-width: 720px">Hampshire &amp; Isle of Wight Fire and Rescue Service · Sandown, Isle of Wight · Annual retaining fee £2,365 – £6,054 plus incident call-out payments</p>
-<p class="t9-in t9-d3" style="margin: 0; font-size: 15px; color: #7CC8FF">Checked on Triple 9 on 11 Dec 2026</p>
+<p class="t9-in t9-d2" style="margin: 0; font-size: 18px; line-height: 1.5; color: #D5DBE8; max-width: 720px">Hampshire &amp; Isle of Wight Fire and Rescue Service · Sandown, Isle of Wight</p>
+<p class="t9-in t9-d3" style="margin: 0; font-size: 15px; color: #7CC8FF">Checked on Triple 9 on 16 Dec 2026</p>
+<div class="t9c-meta"><span class="t9c-paybadge">Annual retaining fee £2,365 – £6,054 plus incident call-out payments</span><span class="t9c-closes">Open – see advert</span></div>
+<a class="t9c-cta" href="https://careers.newjob.org.uk/HFRS/job/Sandown-On-Call-Firefighter-%28Sandown%29-HIWFRS619639-IOW/1264685601/" target="_blank" rel="noopener">View the official advert<span class="t9c-arrow" aria-hidden="true">&#8594;</span></a>
 </div>
 </section>
 <div class="t9-band" aria-hidden="true" style="overflow: hidden">
@@ -193,39 +246,39 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #000000 0 24px, #FFFFFF 24px 48px)"></div>
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #FFFFFF 0 24px, #000000 24px 48px)"></div>
 </div>
-<section style="padding: 48px 24px 64px; background: #F2F4F8">
-<div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<section class="t9c-body">
+<div class="t9c-wrap" style="margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
 
-<div style="background: #FFFFFF; border-radius: 16px; padding: 26px; box-shadow: 0 6px 18px rgba(11,27,63,0.08)">
-<h2 style="margin: 0 0 14px; font-size: 28px; font-weight: 800; line-height: 1.1">About this job</h2>
-<dl style="margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; font-size: 16px; line-height: 1.5; color: #3B4458">
-<dt style="font-weight: 800; color: #0B1B3F">Employer</dt><dd style="margin: 0">Hampshire &amp; Isle of Wight Fire and Rescue Service</dd>
-<dt style="font-weight: 800; color: #0B1B3F">Location</dt><dd style="margin: 0">Sandown, Isle of Wight</dd>
-<dt style="font-weight: 800; color: #0B1B3F">Salary</dt><dd style="margin: 0">Annual retaining fee £2,365 – £6,054 plus incident call-out payments</dd>
-<dt style="font-weight: 800; color: #0B1B3F">Closing date</dt><dd style="margin: 0">Open – see advert</dd>
-<dt style="font-weight: 800; color: #0B1B3F">Reference</dt><dd style="margin: 0">619639</dd>
+<div class="t9c-card">
+<h2 style="margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1">About this job</h2>
+<dl class="t9c-tiles">
+<div class="t9c-tile"><dt>Employer</dt><dd>Hampshire &amp; Isle of Wight Fire and Rescue Service</dd></div>
+<div class="t9c-tile"><dt>Location</dt><dd>Sandown, Isle of Wight</dd></div>
+<div class="t9c-tile t9c-tile--pay"><dt>Salary</dt><dd>Annual retaining fee £2,365 – £6,054 plus incident call-out payments</dd></div>
+<div class="t9c-tile t9c-tile--closes"><dt>Closing date</dt><dd>Open – see advert</dd></div>
 </dl>
+<p class="t9c-ref">Reference 619639</p>
 </div>
 
-<div style="background: #FFFFFF; border-radius: 16px; padding: 26px; box-shadow: 0 6px 18px rgba(11,27,63,0.08); display: flex; flex-direction: column; gap: 12px">
+<div class="t9c-card" style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1">What the role involves</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3B4458">Hampshire &amp; Isle of Wight Fire and Rescue Service is recruiting for the role of On-Call Firefighter (Sandown), based in Sandown, Isle of Wight. This is a fire and rescue service role. Pay: Annual retaining fee £2,365 – £6,054 plus incident call-out payments. The advert is open-ended — check the official advert for the closing date. This is an on-call role. Full duties, shift pattern and requirements are in the official advert — read it before applying.</p><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.55; color: #3B4458"><li>Employer: Hampshire &amp; Isle of Wight Fire and Rescue Service.</li><li>Location: Sandown, Isle of Wight.</li><li>Pay: Annual retaining fee £2,365 – £6,054 plus incident call-out payments.</li><li>Closing date: Open – see advert — adverts can close early, so check the official advert.</li></ul>
 </div>
 
-<div style="background: #FFFFFF; border-radius: 16px; padding: 26px; box-shadow: 0 6px 18px rgba(11,27,63,0.08); display: flex; flex-direction: column; gap: 12px">
+<div class="t9c-card" style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1">What you need</h2>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.55; color: #3B4458"><li>See the official advert for the full person specification, eligibility criteria and selection process.</li></ul>
 </div>
 
-<div style="background: #0B1B3F; border-radius: 16px; padding: 26px; box-shadow: 0 6px 18px rgba(11,27,63,0.08); display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<div class="t9c-apply" style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1; color: #FFFFFF">How to apply</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D5DBE8">Apply on the employer's own site — Triple 9 doesn't take applications. Check the closing date and the full advert before you apply, as adverts can close early.</p>
-<a href="https://careers.newjob.org.uk/HFRS/job/Sandown-On-Call-Firefighter-%28Sandown%29-HIWFRS619639-IOW/1264685601/" target="_blank" rel="noopener" style="padding: 14px 22px; border-radius: 8px; background: #FFD21F; color: #0B1B3F; text-decoration: none; font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em">View the official advert</a>
+<a class="t9c-apply-btn" href="https://careers.newjob.org.uk/HFRS/job/Sandown-On-Call-Firefighter-%28Sandown%29-HIWFRS619639-IOW/1264685601/" target="_blank" rel="noopener" style="padding: 14px 22px; border-radius: 8px; background: #FFD21F; color: #0B1B3F; text-decoration: none; font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em">View the official advert</a>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center"><a href="/firefighter-jobs/" style="padding: 13px 18px; border-radius: 8px; background: #0099FE; color: #020F26; text-decoration: none; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em">Firefighter jobs</a><a href="/#feed" style="padding: 13px 18px; border-radius: 8px; background: #0B1B3F; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em">See all jobs</a></div>
+<div class="t9c-backlinks" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center"><a href="/firefighter-jobs/" style="padding: 13px 18px; border-radius: 8px; background: #0099FE; color: #020F26; text-decoration: none; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em">Firefighter jobs</a><a href="/#feed" style="padding: 13px 18px; border-radius: 8px; background: #0B1B3F; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em">See all jobs</a></div>
 
-<p style="margin: 0; text-align: center; font-size: 13px; color: #4A5368">Triple 9 Careers is an independent job board, not affiliated with Hampshire &amp; Isle of Wight Fire and Rescue Service. Details are taken from the official advert and were last checked on 11 Dec 2026 — always rely on the employer's advert for the final details, pay and closing date.</p>
+<p style="margin: 0; text-align: center; font-size: 13px; color: #4A5368">Triple 9 Careers is an independent job board, not affiliated with Hampshire &amp; Isle of Wight Fire and Rescue Service. Details are taken from the official advert and were last checked on 16 Dec 2026 — always rely on the employer's advert for the final details, pay and closing date.</p>
 
 </div>
 </section>
