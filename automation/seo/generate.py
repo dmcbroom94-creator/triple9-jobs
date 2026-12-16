@@ -975,6 +975,36 @@ def main():
         if page != src:
             writes[path] = page
 
+
+    # --- homepage feed date/count stamp ---------------------------------
+    # The homepage static fallback (badge, saved-jobs notice, UPDATED /
+    # FALLBACK_COUNT consts, see-all count) must never lag the feed
+    # (Dan, 15 Dec 2026: "Still says 14th"). Stamp it from the just-
+    # published feed on every daily run; the workflow commits
+    # site/index.html alongside the generated pages.
+    hp_path = site_dir / "index.html"
+    updated = (feed.get("updated") or "").strip()
+    if hp_path.exists() and re.fullmatch(r"\d{1,2} [A-Z][a-z]{2} \d{4}", updated):
+        hp = hp_path.read_text(encoding="utf-8")
+        n = len(jobs)
+        hp2 = re.sub(r"(Jobs feed updated )\d{1,2} [A-Z][a-z]{2} \d{4}"
+                     r"(?: &middot; \d+ jobs| \u00b7 \d+ jobs)?",
+                     rf"\g<1>{updated} &middot; {n} jobs", hp)
+        hp2 = re.sub(r'(id="t9-feed-notice-date">)\d{1,2} [A-Z][a-z]{2} \d{4}(</span>)',
+                     rf"\g<1>{updated}\g<2>", hp2)
+        hp2 = re.sub(r"(Showing saved jobs from )\d{1,2} [A-Z][a-z]{2} \d{4}",
+                     rf"\g<1>{updated}", hp2)
+        hp2 = re.sub(r"(const UPDATED = ')\d{1,2} [A-Z][a-z]{2} \d{4}(')",
+                     rf"\g<1>{updated}\g<2>", hp2)
+        hp2 = re.sub(r"(const FALLBACK_COUNT = )\d+",
+                     rf"\g<1>{n}", hp2)
+        hp2 = re.sub(r'(id="t9-feed-count">)\d+(</span>)',
+                     rf"\g<1>{n}\g<2>", hp2)
+        hp2 = re.sub(r"(see all )\d+( jobs)", rf"\g<1>{n}\g<2>", hp2)
+        if hp2 != hp:
+            writes[hp_path] = hp2
+            print(f"homepage stamped: {updated}, {n} jobs")
+
     print(f"job pages: {len(by_slug)} live, {closed_kept} closed-kept, "
           f"{len(deletes)} to delete; force pages: {len(force_counts)} "
           f"({sum(force_counts.values())} vacancies); "
