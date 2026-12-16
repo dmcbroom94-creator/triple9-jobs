@@ -204,7 +204,198 @@ details.t9-pnav-standalone>summary{display:none}
 .t9-pnav-bottom .t9-pnav-on{color:#FFD21F}
 body{padding-bottom:74px}
 }
-</style></head>
+</style><style id="t9-uniform-a">
+
+/* Triple 9 uniform sweep shard A — homepage chrome, both baked + t9-tpl copies.
+   Subnav hidden, MENU all widths, gold Sergeant's Toolbox (homepage rules verbatim). */
+header .t9-subnav{display:none!important}
+header .t9-dd{display:block!important}
+header .t9-dd>summary{list-style:none;min-height:46px;padding:0 16px;display:inline-flex;align-items:center;gap:10px;background:#0099FE;color:#0B1B3F;border-radius:12px;font-family:'Barlow Condensed',Inter,sans-serif;font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+header .t9-dd>summary::-webkit-details-marker{display:none}
+.t9-toolbox-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-left:auto;padding:0 14px;background:#FFD21F;border:2px solid #0B1B3F;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.35);color:#0B1B3F;text-decoration:none;font-family:'Barlow Condensed',Inter,sans-serif;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1;white-space:nowrap}
+.t9-toolbox-btn svg{width:18px;height:18px;flex:0 0 auto}
+.t9-toolbox-btn:hover{background:#FFE066}
+.t9-toolbox-btn .t9-tb-short{display:none}
+@media (max-width:600px){.t9-toolbox-btn{min-height:44px;padding:0 8px;gap:5px;font-size:12px}.t9-toolbox-btn svg{width:16px;height:16px}.t9-toolbox-btn .t9-tb-full{display:none}.t9-toolbox-btn .t9-tb-short{display:inline}header>div>a[aria-label="Triple 9 Careers — home"] img{height:32px!important}header .t9-dd>summary{min-height:44px;padding:0 10px;font-size:15px}}
+body{font-family:Inter,system-ui,sans-serif}
+.t9-panel,.t9-moved,main .card{font-family:Inter,system-ui,sans-serif}
+footer{background:linear-gradient(135deg,#050D1D,#0B1B3F)!important;border-top:5px solid #FFD21F}
+
+
+/* Triple 9 GROUP A premium body redesign — staging 16 Dec 2026.
+   Navy #050D1D/#0B1B3F, blue #0066FF/#38BDF8, gold #FFD21F, checker accent,
+   centred lower text, subtle Christmas snow. Content/links untouched. */
+html,body{overflow-x:clip}
+img{max-width:100%}
+section.t9-hero{background:
+ radial-gradient(circle at 12% 22%,rgba(255,255,255,.55) 0 1.5px,transparent 2.5px),
+ radial-gradient(circle at 84% 16%,rgba(255,255,255,.45) 0 1.5px,transparent 2.5px),
+ radial-gradient(circle at 68% 78%,rgba(255,255,255,.35) 0 1.5px,transparent 2.5px),
+ radial-gradient(circle at 26% 84%,rgba(255,210,31,.5) 0 1.5px,transparent 2.5px),
+ radial-gradient(900px 420px at 85% -10%,rgba(0,102,255,.5),transparent 60%),
+ linear-gradient(135deg,#050D1D 0%,#0B1B3F 55%,#12306E 100%)!important}
+.t9-band{border-bottom:5px solid #FFD21F}
+/* ---- body sections: deep navy stage, white premium cards on top ---- */
+section:not(.t9-hero){background:
+ radial-gradient(circle at 8% 6%,rgba(255,255,255,.4) 0 1.5px,transparent 2.5px),
+ radial-gradient(circle at 92% 12%,rgba(255,255,255,.32) 0 1.5px,transparent 2.5px),
+ radial-gradient(circle at 78% 88%,rgba(255,210,31,.35) 0 1.5px,transparent 2.5px),
+ radial-gradient(1000px 520px at 90% 0%,rgba(0,102,255,.38),transparent 62%),
+ radial-gradient(800px 520px at 0% 100%,rgba(56,189,248,.16),transparent 60%),
+ linear-gradient(180deg,#071633 0%,#050D1D 46%,#0B1B3F 100%)!important;
+ padding-top:56px!important;padding-bottom:72px!important}
+section:not(.t9-hero) div[style*="background: #FFFFFF"],
+section:not(.t9-hero) div[style*="background:#FFFFFF"]{
+ border-radius:22px!important;border:2px solid rgba(255,210,31,.55)!important;
+ box-shadow:inset 0 7px 0 #FFD21F,0 20px 44px rgba(0,0,0,.42)!important}
+section:not(.t9-hero) div[style*="background: #0B1B3F"]{
+ background:linear-gradient(140deg,#12306E,#0B1B3F 55%,#050D1D)!important;
+ border-radius:22px!important;border:2px solid rgba(255,210,31,.7)!important;
+ box-shadow:0 20px 44px rgba(0,0,0,.45)!important}
+section:not(.t9-hero) div[style*="background: #F2F4F8"]{
+ background:linear-gradient(180deg,#EFF6FF,#E2EDFC)!important;border-radius:16px!important;
+ border:2px solid rgba(0,102,255,.25)!important}
+section:not(.t9-hero) div[style*="background: #FFF4D6"]{
+ border-radius:16px!important;border:2px solid #FFD21F!important;
+ box-shadow:0 14px 32px rgba(0,0,0,.35)!important}
+/* loose section titles (44/40px) sit on navy: white, centred, gold bar */
+section:not(.t9-hero) h2[style*="font-size: 44px"],
+section:not(.t9-hero) h2[style*="font-size: 40px"],
+section:not(.t9-hero) h2[style*="font-size:40px"]{
+ color:#FFFFFF!important;text-align:center!important;letter-spacing:-.01em}
+section:not(.t9-hero) h2[style*="font-size: 44px"]::after,
+section:not(.t9-hero) h2[style*="font-size: 40px"]::after,
+section:not(.t9-hero) h2[style*="font-size:40px"]::after{
+ content:"";display:block;width:96px;height:6px;border-radius:99px;margin:14px auto 0;
+ background:linear-gradient(90deg,#0066FF,#38BDF8 55%,#FFD21F)}
+/* card headings: navy, gold tick */
+section:not(.t9-hero) div[style*="background: #FFFFFF"] h2,
+section:not(.t9-hero) div[style*="background:#FFFFFF"] h2{color:#0B1B3F}
+section:not(.t9-hero) h3{color:#0B1B3F;letter-spacing:-.01em}
+section:not(.t9-hero) div[style*="background: #0B1B3F"] h2,
+section:not(.t9-hero) div[style*="background: #0B1B3F"] h3{color:#FFFFFF!important}
+/* loose centred intro copy on navy */
+section:not(.t9-hero)>div>div[style*="text-align: center"]:not([style*="background"])>p,
+section:not(.t9-hero)>div>div[style*="text-align:center"]:not([style*="background"])>p,
+section:not(.t9-hero) p[style*="text-align: center"][style*="color: #3B4458"]{
+ color:#DCE9FF!important;text-align:center!important}
+/* bold gold CTAs (existing button-style links only) */
+section:not(.t9-hero) a[style*="padding: 13px 18px"],
+section:not(.t9-hero) a[style*="padding: 12px 16px"],
+section:not(.t9-hero) a[style*="padding:13px 18px"]{
+ background:linear-gradient(135deg,#FFD21F,#FFB800)!important;color:#050D1D!important;
+ border-radius:14px!important;font-weight:900!important;text-align:center;
+ box-shadow:0 10px 24px rgba(255,184,0,.35),inset 0 -3px 0 rgba(5,13,29,.25)!important}
+section:not(.t9-hero) a[style*="padding: 13px 18px"]:hover,
+section:not(.t9-hero) a[style*="padding: 12px 16px"]:hover{filter:brightness(1.06)}
+section:not(.t9-hero) button[style*="background: #0B1B3F"],
+section:not(.t9-hero) button[style*="background:#0B1B3F"],
+section:not(.t9-hero) button[style*="background: #1450D2"],
+section:not(.t9-hero) button[style*="background: #0099FE"]{
+ background:linear-gradient(135deg,#FFD21F,#FFB800)!important;color:#050D1D!important;
+ border:0!important;border-radius:14px!important;font-weight:900!important;
+ box-shadow:0 10px 24px rgba(255,184,0,.32)!important}
+section:not(.t9-hero) button{border-radius:12px}
+section:not(.t9-hero) input,section:not(.t9-hero) textarea,section:not(.t9-hero) select{
+ border:2px solid rgba(0,102,255,.45)!important;border-radius:14px!important;
+ padding:12px 14px!important;font-size:16px;max-width:100%;box-sizing:border-box}
+section:not(.t9-hero) input:focus,section:not(.t9-hero) textarea:focus,
+section:not(.t9-hero) select:focus{outline:3px solid #FFD21F;outline-offset:1px}
+/* FAQ / details + tables */
+section:not(.t9-hero) details{background:#FFFFFF;border:2px solid rgba(255,210,31,.55);
+ border-radius:18px;padding:18px 20px;box-shadow:inset 0 6px 0 #FFD21F,0 16px 36px rgba(0,0,0,.38)}
+section:not(.t9-hero) details summary{font-weight:900;color:#0B1B3F;cursor:pointer}
+section:not(.t9-hero) table{border-collapse:separate;border-spacing:0;overflow:hidden;
+ border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+section:not(.t9-hero) th{background:#0B1B3F!important;color:#FFD21F!important}
+section:not(.t9-hero) tr:nth-child(even) td{background:#EEF5FF}
+/* coloured stat tiles keep their colour, gain premium finish */
+section:not(.t9-hero) div[style*="background: #1450D2"],
+section:not(.t9-hero) div[style*="background: #00873E"],
+section:not(.t9-hero) div[style*="background: #C8201A"],
+section:not(.t9-hero) div[style*="background: #6B3FD0"]{
+ border-radius:18px!important;border:2px solid rgba(255,255,255,.35)!important;
+ box-shadow:0 16px 36px rgba(0,0,0,.4)!important}
+/* discounts featured-offers panel */
+.featured-offers{border:2px solid rgba(255,210,31,.65);border-radius:24px;overflow:hidden;
+ box-shadow:0 22px 48px rgba(0,0,0,.45)}
+.fo-card{border-radius:18px!important;box-shadow:inset 0 6px 0 #FFD21F,0 14px 30px rgba(0,0,0,.3)}
+.fo-card__link,.fo-contact__button{background:linear-gradient(135deg,#FFD21F,#FFB800)!important;
+ color:#050D1D!important;border-radius:14px!important;font-weight:900!important}
+/* footer */
+footer{background:linear-gradient(135deg,#050D1D,#0B1B3F)!important;border-top:5px solid #FFD21F}
+/* ---- back-soon / 404 / deals-moved premium panels ---- */
+.t9-panel{position:relative;max-width:880px;margin:0 auto;overflow:hidden;text-align:center;
+ background:radial-gradient(700px 340px at 85% -10%,rgba(0,102,255,.55),transparent 60%),
+  linear-gradient(150deg,#12306E,#0B1B3F 55%,#050D1D);
+ border:3px solid rgba(255,210,31,.8);border-radius:28px;
+ padding:56px 34px 48px;box-shadow:0 28px 60px rgba(0,0,0,.5);
+ display:flex;flex-direction:column;align-items:center;gap:18px;color:#FFFFFF}
+.t9-panel::before{content:"";position:absolute;inset:0 0 auto 0;height:14px;
+ background:repeating-conic-gradient(#FFFFFF 0% 25%,#050D1D 0% 50%) 0 0/28px 14px}
+.t9-panel h2{color:#FFFFFF!important;margin:6px 0 0!important}
+.t9-panel p{color:#DCE9FF!important;max-width:640px}
+.t9-panel p a{color:#FFD21F!important;font-weight:900}
+.t9-badge{display:inline-block;padding:7px 16px;border-radius:99px;background:#FFD21F;
+ color:#050D1D;font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+ box-shadow:0 8px 20px rgba(255,184,0,.4)}
+.t9-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:8px;width:100%}
+.t9-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:58px;padding:16px 28px;border-radius:16px;text-decoration:none;
+ font-size:17px;font-weight:900;text-align:center;box-sizing:border-box}
+.t9-cta-gold{background:linear-gradient(135deg,#FFD21F,#FFB800);color:#050D1D;
+ box-shadow:0 14px 30px rgba(255,184,0,.4),inset 0 -3px 0 rgba(5,13,29,.25)}
+.t9-cta-blue{background:linear-gradient(135deg,#0066FF,#38BDF8);color:#FFFFFF;
+ border:2px solid rgba(255,255,255,.5);box-shadow:0 14px 30px rgba(0,102,255,.4)}
+.t9-cta-white{background:#FFFFFF;color:#0B1B3F;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.t9-cta:hover{filter:brightness(1.07)}
+.t9-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%}
+.t9-stat{flex:1 1 180px;max-width:250px;background:rgba(255,255,255,.08);
+ border:2px solid rgba(56,189,248,.45);border-radius:18px;padding:18px 14px;text-align:center}
+.t9-stat b{display:block;font-size:34px;line-height:1;color:#FFD21F;font-weight:900}
+.t9-stat span{display:block;margin-top:6px;font-size:14px;font-weight:700;color:#DCE9FF}
+.t9-404{font-size:clamp(84px,16vw,150px);line-height:.9;font-weight:900;letter-spacing:-.02em;
+ color:transparent;-webkit-text-stroke:3px #38BDF8;text-shadow:0 18px 40px rgba(0,102,255,.35)}
+/* ---- moderate.html (plain admin, no hero/sections) ---- */
+main .card{background:#FFFFFF;border-radius:22px!important;padding:26px!important;
+ border:2px solid rgba(255,210,31,.55);box-shadow:inset 0 7px 0 #FFD21F,0 20px 44px rgba(0,0,0,.42)!important}
+main .card h2{color:#0B1B3F;font-size:26px;font-weight:900}
+main .card h2::after{content:"";display:block;width:72px;height:5px;border-radius:99px;
+ margin-top:10px;background:linear-gradient(90deg,#0066FF,#FFD21F)}
+main button.primary{background:linear-gradient(135deg,#FFD21F,#FFB800)!important;color:#050D1D!important;
+ border:0!important;border-radius:14px!important;font-weight:900;min-height:48px;padding:0 22px}
+main button{border-radius:12px!important;min-height:44px}
+main input{border:2px solid rgba(0,102,255,.45)!important;border-radius:14px!important;min-height:48px}
+main input:focus{outline:3px solid #FFD21F;outline-offset:1px}
+body:has(>main){background:radial-gradient(900px 460px at 90% 0%,rgba(0,102,255,.4),transparent 62%),
+ linear-gradient(180deg,#071633,#050D1D 55%,#0B1B3F)!important;min-height:100vh}
+body:has(>main) main{padding-top:36px;padding-bottom:56px}
+/* deals-moved stub */
+.t9-moved{padding:56px 20px 72px;background:radial-gradient(900px 460px at 90% 0%,rgba(0,102,255,.4),transparent 62%),
+ linear-gradient(180deg,#071633,#050D1D 55%,#0B1B3F)}
+@media(max-width:640px){
+ section:not(.t9-hero){padding:40px 14px 56px!important}
+ section:not(.t9-hero) h2[style*="font-size: 44px"],
+ section:not(.t9-hero) h2[style*="font-size: 40px"],
+ section:not(.t9-hero) h2[style*="font-size:40px"]{font-size:34px!important}
+ .t9-panel{padding:44px 20px 36px;border-radius:22px}
+ .t9-cta{width:100%}
+ .t9-stat{flex-basis:140px}
+ main .card{padding:20px!important}
+}
+
+
+/* safeguards for plain pages joining the navy stage */
+section:not(.t9-hero) h2[style*="font-size: 48px"],section:not(.t9-hero) h2[style*="font-size: 36px"],section:not(.t9-hero) h2[style*="font-size: 34px"]{color:#FFFFFF!important;text-align:center!important}
+section:not(.t9-hero) h2[style*="font-size: 48px"]::after,section:not(.t9-hero) h2[style*="font-size: 36px"]::after{content:"";display:block;width:96px;height:6px;border-radius:99px;margin:14px auto 0;background:linear-gradient(90deg,#0066FF,#38BDF8 55%,#FFD21F)}
+section:not(.t9-hero) div[style*="background: #FFFFFF"] h2,section:not(.t9-hero) div[style*="background:#FFFFFF"] h2,section:not(.t9-hero) details h2{color:#0B1B3F!important}
+section:not(.t9-hero) div[style*="background: #0B1B3F"] h2,section:not(.t9-hero) div[style*="background:#0B1B3F"] h2{color:#FFFFFF!important}
+section:not(.t9-hero) section[style*="background: #FFFFFF"]{background:#FFFFFF!important;border-radius:22px!important;border:2px solid rgba(255,210,31,.55)!important;box-shadow:inset 0 7px 0 #FFD21F,0 20px 44px rgba(0,0,0,.42)!important;padding:26px!important}
+section[style*="background:#0B1B3F"]{background:linear-gradient(140deg,#12306E,#0B1B3F 55%,#050D1D)!important;border-top:5px solid #FFD21F;border-bottom:5px solid #FFD21F;text-align:center}
+section[style*="background:#0B1B3F"] p,section[style*="background:#0B1B3F"] div{text-align:center}
+
+</style>
+</head>
 <body>
 <div id="t9-app">
 <div style="width: 100%; min-height: 100vh; background: #F2F4F8">
@@ -226,7 +417,7 @@ body{padding-bottom:74px}
 <a href="/support/" class="t9-sup">Support</a>
 <a href="/advertise/">Advertise</a>
 </nav>
-<details class="t9-dd"><summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20"></path><path d="M4 12 H20"></path><path d="M4 17 H20"></path></svg>Menu</summary><nav aria-label="Mobile" class="t9-pnav"><button type="button" class="t9-pnav-close" aria-label="Close menu">✕</button><div class="t9-pnav-head"><p class="t9-pnav-eyebrow">All five services · No sign-up</p><p class="t9-pnav-title">Where to, next?</p><label class="t9-pnav-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the menu…" aria-label="Search the menu" autocomplete="off"></label></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Jobs<span class="t9-pnav-count">5</span></h2><a class="t9-pnav-row t9-pnav-feat" href="/#feed"><span class="t9-pnav-ico" aria-hidden="true">F</span><span class="t9-pnav-txt"><strong>Find jobs</strong><small>Live roles, all services</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/international-jobs/"><span class="t9-pnav-ico" aria-hidden="true">I</span><span class="t9-pnav-txt"><strong>International Jobs</strong><small>Roles abroad</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/secondments/"><span class="t9-pnav-ico" aria-hidden="true">S</span><span class="t9-pnav-txt"><strong>Secondments</strong><small>Temporary moves</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/nca-jobs/"><span class="t9-pnav-ico" aria-hidden="true">N</span><span class="t9-pnav-txt"><strong>NCA Jobs</strong><small>National Crime Agency</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/fire-transferee-promotion/"><span class="t9-pnav-ico" aria-hidden="true">F</span><span class="t9-pnav-txt"><strong>Fire Transferee</strong><small>Move fire service</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Free Tools<span class="t9-pnav-count">6</span></h2><a class="t9-pnav-row t9-pnav-feat" href="/tools/"><span class="t9-pnav-ico" aria-hidden="true">F</span><span class="t9-pnav-txt"><strong>Free tools hub</strong><small>All 16 tools, no sign-up</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/can-i-join/"><span class="t9-pnav-ico" aria-hidden="true">C</span><span class="t9-pnav-txt"><strong>Can I join?</strong><small>60-second eligibility check</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/leaving-translator/"><span class="t9-pnav-ico" aria-hidden="true">L</span><span class="t9-pnav-txt"><strong>Leaving translator</strong><small>Skills into civilian jobs</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/pay-calculator/"><span class="t9-pnav-ico" aria-hidden="true">P</span><span class="t9-pnav-txt"><strong>Pay calculator</strong><small>Take-home pay</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/pension-calculator/"><span class="t9-pnav-ico" aria-hidden="true">P</span><span class="t9-pnav-txt"><strong>Pension calculator</strong><small>Estimate your pension</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/police-pay-scales/"><span class="t9-pnav-ico" aria-hidden="true">P</span><span class="t9-pnav-txt"><strong>Pay scales</strong><small>Rank by rank</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Exams &amp; Career<span class="t9-pnav-count">7</span></h2><a class="t9-pnav-row t9-pnav-feat" href="/exam-prep/"><span class="t9-pnav-ico" aria-hidden="true">E</span><span class="t9-pnav-txt"><strong>Exam Prep</strong><small>NIE, Sergeant, Inspector</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/police-promotion/"><span class="t9-pnav-ico" aria-hidden="true">P</span><span class="t9-pnav-txt"><strong>Promotion</strong><small>Routes and pay</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/cv-builder/"><span class="t9-pnav-ico" aria-hidden="true">C</span><span class="t9-pnav-txt"><strong>CV builder</strong><small>Build your CV</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/sergeants-toolbox/"><span class="t9-pnav-ico" aria-hidden="true">S</span><span class="t9-pnav-txt"><strong>Sergeant's Toolbox</strong><small>For supervisors</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/moving-into-security-door-supervisor/"><span class="t9-pnav-ico" aria-hidden="true">D</span><span class="t9-pnav-txt"><strong>Door supervisor</strong><small>SIA licence route</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/courses-and-franchises/"><span class="t9-pnav-ico" aria-hidden="true">C</span><span class="t9-pnav-txt"><strong>Courses</strong><small>Training and franchises</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/training-courses/"><span class="t9-pnav-ico" aria-hidden="true">T</span><span class="t9-pnav-txt"><strong>Training Courses</strong><small>Medical, driving, SIA</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Deals &amp; Discounts<span class="t9-pnav-count">2</span></h2><a class="t9-pnav-row t9-pnav-feat" href="/deals/"><span class="t9-pnav-ico" aria-hidden="true">B</span><span class="t9-pnav-txt"><strong>Blue Light Deals</strong><small>Today's bargains</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/discounts/"><span class="t9-pnav-ico" aria-hidden="true">D</span><span class="t9-pnav-txt"><strong>Discounts</strong><small>Codes and offers</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Help &amp; About<span class="t9-pnav-count">5</span></h2><a class="t9-pnav-row" href="/community/"><span class="t9-pnav-ico" aria-hidden="true">C</span><span class="t9-pnav-txt"><strong>Community</strong><small>Blue-light community</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/support/"><span class="t9-pnav-ico" aria-hidden="true">S</span><span class="t9-pnav-txt"><strong>Support</strong><small>Support &amp; wellbeing</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/advertise/"><span class="t9-pnav-ico" aria-hidden="true">A</span><span class="t9-pnav-txt"><strong>Advertise</strong><small>Work with us</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/about/"><span class="t9-pnav-ico" aria-hidden="true">A</span><span class="t9-pnav-txt"><strong>About &amp; contact</strong><small>Who we are</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/about/#app"><span class="t9-pnav-ico" aria-hidden="true">S</span><span class="t9-pnav-txt"><strong>Save as an app</strong><small>Add to home screen</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><p class="t9-pnav-none" hidden>No matches — try “jobs”, “pay” or “exam”.</p></nav></details>
+<a class="t9-toolbox-btn" href="/sergeants-toolbox/" aria-label="Sergeant's Toolbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.8 7.2 L12 10.4 L16.2 7.2"></path><path d="M7.8 11 L12 14.2 L16.2 11"></path><path d="M7.8 14.8 L12 18 L16.2 14.8"></path></svg><span class="t9-tb-full">Sergeant's Toolbox</span><span class="t9-tb-short">Toolbox</span></a><details class="t9-dd"><summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20"></path><path d="M4 12 H20"></path><path d="M4 17 H20"></path></svg>Menu</summary><nav aria-label="Mobile" class="t9-pnav"><button type="button" class="t9-pnav-close" aria-label="Close menu">✕</button><div class="t9-pnav-head"><p class="t9-pnav-eyebrow">All five services · No sign-up</p><p class="t9-pnav-title">Where to, next?</p><label class="t9-pnav-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the menu…" aria-label="Search the menu" autocomplete="off"></label></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Jobs<span class="t9-pnav-count">5</span></h2><a class="t9-pnav-row t9-pnav-feat" href="/#feed"><span class="t9-pnav-ico" aria-hidden="true">F</span><span class="t9-pnav-txt"><strong>Find jobs</strong><small>Live roles, all services</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/international-jobs/"><span class="t9-pnav-ico" aria-hidden="true">I</span><span class="t9-pnav-txt"><strong>International Jobs</strong><small>Roles abroad</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/secondments/"><span class="t9-pnav-ico" aria-hidden="true">S</span><span class="t9-pnav-txt"><strong>Secondments</strong><small>Temporary moves</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/nca-jobs/"><span class="t9-pnav-ico" aria-hidden="true">N</span><span class="t9-pnav-txt"><strong>NCA Jobs</strong><small>National Crime Agency</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/fire-transferee-promotion/"><span class="t9-pnav-ico" aria-hidden="true">F</span><span class="t9-pnav-txt"><strong>Fire Transferee</strong><small>Move fire service</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Free Tools<span class="t9-pnav-count">6</span></h2><a class="t9-pnav-row t9-pnav-feat" href="/tools/"><span class="t9-pnav-ico" aria-hidden="true">F</span><span class="t9-pnav-txt"><strong>Free tools hub</strong><small>All 16 tools, no sign-up</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/can-i-join/"><span class="t9-pnav-ico" aria-hidden="true">C</span><span class="t9-pnav-txt"><strong>Can I join?</strong><small>60-second eligibility check</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/leaving-translator/"><span class="t9-pnav-ico" aria-hidden="true">L</span><span class="t9-pnav-txt"><strong>Leaving translator</strong><small>Skills into civilian jobs</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/pay-calculator/"><span class="t9-pnav-ico" aria-hidden="true">P</span><span class="t9-pnav-txt"><strong>Pay calculator</strong><small>Take-home pay</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/pension-calculator/"><span class="t9-pnav-ico" aria-hidden="true">P</span><span class="t9-pnav-txt"><strong>Pension calculator</strong><small>Estimate your pension</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/police-pay-scales/"><span class="t9-pnav-ico" aria-hidden="true">P</span><span class="t9-pnav-txt"><strong>Pay scales</strong><small>Rank by rank</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Exams &amp; Career<span class="t9-pnav-count">7</span></h2><a class="t9-pnav-row t9-pnav-feat" href="/exam-prep/"><span class="t9-pnav-ico" aria-hidden="true">E</span><span class="t9-pnav-txt"><strong>Exam Prep</strong><small>NIE, Sergeant, Inspector</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/police-promotion/"><span class="t9-pnav-ico" aria-hidden="true">P</span><span class="t9-pnav-txt"><strong>Promotion</strong><small>Routes and pay</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/cv-builder/"><span class="t9-pnav-ico" aria-hidden="true">C</span><span class="t9-pnav-txt"><strong>CV builder</strong><small>Build your CV</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/sergeants-toolbox/"><span class="t9-pnav-ico" aria-hidden="true">S</span><span class="t9-pnav-txt"><strong>Sergeant's Toolbox</strong><small>For supervisors</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/moving-into-security-door-supervisor/"><span class="t9-pnav-ico" aria-hidden="true">D</span><span class="t9-pnav-txt"><strong>Door supervisor</strong><small>SIA licence route</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/courses-and-franchises/"><span class="t9-pnav-ico" aria-hidden="true">C</span><span class="t9-pnav-txt"><strong>Courses</strong><small>Training and franchises</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/training-courses/"><span class="t9-pnav-ico" aria-hidden="true">T</span><span class="t9-pnav-txt"><strong>Training Courses</strong><small>Medical, driving, SIA</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Deals &amp; Discounts<span class="t9-pnav-count">2</span></h2><a class="t9-pnav-row t9-pnav-feat" href="/deals/"><span class="t9-pnav-ico" aria-hidden="true">B</span><span class="t9-pnav-txt"><strong>Blue Light Deals</strong><small>Today's bargains</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/discounts/"><span class="t9-pnav-ico" aria-hidden="true">D</span><span class="t9-pnav-txt"><strong>Discounts</strong><small>Codes and offers</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><div class="t9-pnav-group"><h2 class="t9-pnav-gh">Help &amp; About<span class="t9-pnav-count">5</span></h2><a class="t9-pnav-row" href="/community/"><span class="t9-pnav-ico" aria-hidden="true">C</span><span class="t9-pnav-txt"><strong>Community</strong><small>Blue-light community</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/support/"><span class="t9-pnav-ico" aria-hidden="true">S</span><span class="t9-pnav-txt"><strong>Support</strong><small>Support &amp; wellbeing</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/advertise/"><span class="t9-pnav-ico" aria-hidden="true">A</span><span class="t9-pnav-txt"><strong>Advertise</strong><small>Work with us</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/about/"><span class="t9-pnav-ico" aria-hidden="true">A</span><span class="t9-pnav-txt"><strong>About &amp; contact</strong><small>Who we are</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a><a class="t9-pnav-row" href="/about/#app"><span class="t9-pnav-ico" aria-hidden="true">S</span><span class="t9-pnav-txt"><strong>Save as an app</strong><small>Add to home screen</small></span><span class="t9-pnav-chev" aria-hidden="true">›</span></a></div><p class="t9-pnav-none" hidden>No matches — try “jobs”, “pay” or “exam”.</p></nav></details>
 </div>
 </header>
 
