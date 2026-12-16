@@ -154,6 +154,62 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 .t9-dd>nav[aria-label="Mobile"] a.t9-tile-app::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22/%3E%3Cpolyline%20points=%227%2010%2012%2015%2017%2010%22/%3E%3Cline%20x1=%2212%22%20y1=%2215%22%20x2=%2212%22%20y2=%223%22/%3E%3C/svg%3E")!important}
 .t9-dd>nav a[aria-current="page"]{box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 -5px 0 rgba(0,0,0,.18),0 10px 22px rgba(11,27,63,.22)!important}
 </style>
+<style id="t9-groupc-listing">
+/* GROUP C force/role listing redesign — premium navy/gold.
+   Card rules key on the existing .t9-job structure so baked HTML, the
+   t9-tpl runtime copy and generator ARTICLE_BAKED output match exactly. */
+section.t9-hero{background:radial-gradient(1000px 440px at 50% -10%,#16407F 0%,transparent 60%),linear-gradient(160deg,#050D1D 0%,#0B1B3F 55%,#10275C 100%)!important;padding:32px 20px 38px!important;border-bottom:5px solid #FFD21F}
+section.t9-hero h1{font-size:clamp(36px,8vw,64px)!important;text-wrap:balance}
+section.t9-hero .t9-d2{font-size:16.5px!important;font-weight:600;color:#E7EEFC!important}
+section.t9-hero>svg{opacity:.07!important}
+section.t9c-nocar>svg{display:none!important}
+.t9c-listwrap{gap:14px!important}
+.t9c-listwrap>*{order:6}
+.t9c-listwrap>h2{order:1;font-size:clamp(28px,6vw,38px)!important;text-transform:uppercase}
+.t9c-listwrap>h2::after{content:"";display:block;width:72px;height:5px;border-radius:99px;margin:10px auto 0;background:linear-gradient(90deg,#0066FF,#FFD21F)}
+.t9c-listwrap>p[style*="font-size: 15px"]{order:2;margin:0!important;font-weight:900;color:#0B1B3F!important;font-size:16px!important}
+.t9c-listwrap>p[style*="font-size: 15px"]:empty{display:none}
+.t9c-search{order:3}
+.t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]{order:4}
+.t9c-listwrap>p{order:5}
+.t9c-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.t9c-searchbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:linear-gradient(150deg,#050D1D,#0B1B3F 60%,#10275C);border:2px solid rgba(255,210,31,.55);border-radius:18px;padding:14px;box-shadow:0 16px 36px rgba(5,13,29,.25)}
+.t9c-q{flex:1 1 220px;min-height:52px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-size:16px;font-weight:700;color:#0B1B3F;background:#FFFFFF}
+.t9c-q:focus-visible{outline:3px solid #FFD21F;outline-offset:2px}
+.t9c-clear{min-height:52px;padding:12px 20px;border:2px solid #FFD21F;border-radius:12px;background:transparent;color:#FFD21F;font:inherit;font-weight:900;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.t9c-count{flex:1 1 100%;margin:0;text-align:center;color:#D5DBE8;font-size:14px;font-weight:800}
+.t9c-count:empty{display:none}
+.t9c-noresults{margin-top:12px;background:#FFFFFF;border:2px dashed rgba(11,27,63,.35);border-radius:16px;padding:22px;text-align:center;font-size:16px;font-weight:700;color:#0B1B3F}
+.t9c-noresults button{margin-left:8px;padding:10px 16px;border:0;border-radius:10px;background:#FFD21F;color:#0B1B3F;font:inherit;font-weight:900;cursor:pointer}
+.t9c-search [hidden]{display:none!important}
+/* premium job cards */
+article.t9-job{background:linear-gradient(180deg,#FFFFFF,#F7FAFF)!important;border:2px solid rgba(0,102,255,.18)!important;border-radius:18px!important;padding:20px 22px!important;box-shadow:inset 6px 0 0 #FFD21F,0 10px 26px rgba(5,13,29,.1)!important;gap:14px 20px!important}
+article.t9-job:hover{border-color:#0066FF!important;box-shadow:inset 6px 0 0 #FFD21F,0 16px 34px rgba(5,13,29,.16)!important}
+article.t9-job h3{color:#0B1B3F;font-size:clamp(20px,4.6vw,25px)!important;line-height:1.12!important;text-wrap:balance}
+article.t9-job p[style*="#0B5C2E"]{align-self:flex-start;background:linear-gradient(180deg,#FFE14D,#FFD21F);color:#0B1B3F!important;font-weight:900!important;font-size:15px!important;line-height:1.35;text-align:center;padding:8px 14px;border-radius:18px;box-shadow:inset 0 -3px 0 rgba(11,27,63,.18)}
+.t9-jobact{gap:10px!important}
+.t9-jobact>span{border:2px solid rgba(11,27,63,.18);border-radius:999px;padding:7px 13px;color:#0B1B3F!important;background:#EAF1FB;text-align:center}
+.t9-jobact button{border:2px solid rgba(11,27,63,.3)!important;border-radius:11px!important;padding:11px 14px!important;color:#3B4458!important}
+.t9-jobact button:hover{border-color:#0B1B3F!important;color:#0B1B3F!important}
+.t9-jobact a{background:linear-gradient(180deg,#FFE14D,#FFD21F)!important;color:#0B1B3F!important;border-radius:11px!important;padding:14px 24px!important;font-size:15px!important;font-weight:900!important;box-shadow:0 8px 20px rgba(255,210,31,.35),inset 0 -3px 0 rgba(11,27,63,.22)}
+.t9-jobact a:hover,.t9-jobact a:focus-visible{background:linear-gradient(180deg,#FFF0A0,#FFE14D)!important}
+.t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]>h3{font-size:clamp(22px,5vw,28px)!important;text-transform:uppercase;margin:14px 0 2px!important}
+.t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]>h3::after{content:"";display:block;width:56px;height:5px;border-radius:99px;margin-top:7px;background:linear-gradient(90deg,#0066FF,#FFD21F)}
+.t9c-listwrap div.t9-reveal[style*="background: #FFFFFF"]{border:2px solid rgba(0,102,255,.16)!important;border-radius:20px!important;box-shadow:0 14px 34px rgba(5,13,29,.12)!important;position:relative;overflow:hidden}
+.t9c-listwrap div.t9-reveal[style*="background: #FFFFFF"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#0066FF,#38BDF8)}
+@media (min-width:900px){
+  .t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]{display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important;align-items:stretch}
+  .t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]>h3{grid-column:1/-1}
+  article.t9-job{align-content:center}
+}
+@media (max-width:600px){
+  section.t9-hero{padding:24px 16px 30px!important}
+  article.t9-job{padding:18px!important}
+  .t9-jobact{justify-content:flex-start!important;width:100%}
+  .t9-jobact a{flex:1 1 auto;text-align:center}
+  .t9c-searchbar{padding:12px}
+}
+</style>
 </head>
 <body>
 <div id="t9-app">
@@ -213,12 +269,21 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #FFFFFF 0 24px, #000000 24px 48px)"></div>
 </div>
 <section style="padding: 48px 24px 64px; background: #F2F4F8">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<div class="t9c-listwrap" style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
 <h2 class="t9-reveal" style="margin: 0; font-size: 40px; font-weight: 800; text-align: center">Civil Nuclear Constabulary jobs</h2>
 <!--t9:intro:start--><p style="margin: -6px 0 0; text-align: center; font-size: 16px; line-height: 1.6; color: #3B4458; max-width: 760px; align-self: center">The Civil Nuclear Constabulary is the armed police force that protects civil nuclear sites and material in transit across England and Scotland. Officers are firearms-trained from day one and based at sites from Sellafield to Sizewell. Every vacancy below is live on the CNC&#x27;s own careers site, with its closing date.</p><!--t9:intro:end-->
 <p style="margin: -10px 0 0; text-align: center; font-size: 15px; color: #3B4458"></p>
 <p style="margin: -10px 0 0; text-align: center; font-size: 13px; color: #4A5368">Showing saved listings, which may be out of date. Not every employer is checked automatically. Check availability and closing dates on the official advert.</p>
 <p style="margin: -10px 0 0; text-align: center; font-size: 13px; color: #4A5368">Vacancies last checked 16 Dec 2026.</p>
+<div class="t9c-search" role="search">
+<div class="t9c-searchbar">
+<label class="t9c-sr" for="t9c-q">Search these jobs</label>
+<input id="t9c-q" class="t9c-q" type="search" placeholder="Search title, place or employer..." autocomplete="off">
+<button type="button" class="t9c-clear" hidden>Clear</button>
+<p class="t9c-count" aria-live="polite"></p>
+</div>
+<div class="t9c-noresults" hidden>No jobs match your search.<button type="button" class="t9c-clear">Show all jobs</button></div>
+</div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <!--t9:vacancies-baked:start-->
 <h3 style="margin: 4px 0 0; font-size: 24px; font-weight: 700; line-height: 1.1; color: #0B1B3F">Police staff &amp; specialist roles</h3>
@@ -393,12 +458,21 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #FFFFFF 0 24px, #000000 24px 48px)"></div>
 </div>
 <section style="padding: 48px 24px 64px; background: #F2F4F8">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<div class="t9c-listwrap" style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
 <h2 class="t9-reveal" style="margin: 0; font-size: 40px; font-weight: 800; text-align: center">Civil Nuclear Constabulary jobs</h2>
 <!--t9:intro:start--><p style="margin: -6px 0 0; text-align: center; font-size: 16px; line-height: 1.6; color: #3B4458; max-width: 760px; align-self: center">The Civil Nuclear Constabulary is the armed police force that protects civil nuclear sites and material in transit across England and Scotland. Officers are firearms-trained from day one and based at sites from Sellafield to Sizewell. Every vacancy below is live on the CNC&#x27;s own careers site, with its closing date.</p><!--t9:intro:end-->
 <p style="margin: -10px 0 0; text-align: center; font-size: 15px; color: #3B4458">{{countText}}</p>
 <p style="margin: -10px 0 0; text-align: center; font-size: 13px; color: #4A5368">{{availabilityNotice}}</p>
 <p style="margin: -10px 0 0; text-align: center; font-size: 13px; color: #4A5368">Vacancies last checked 16 Dec 2026.</p>
+<div class="t9c-search" role="search">
+<div class="t9c-searchbar">
+<label class="t9c-sr" for="t9c-q">Search these jobs</label>
+<input id="t9c-q" class="t9c-q" type="search" placeholder="Search title, place or employer..." autocomplete="off">
+<button type="button" class="t9c-clear" hidden>Clear</button>
+<p class="t9c-count" aria-live="polite"></p>
+</div>
+<div class="t9c-noresults" hidden>No jobs match your search.<button type="button" class="t9c-clear">Show all jobs</button></div>
+</div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <!--t9:vacancies-template:start-->
 <sc-if value="{{hasOfficers}}">
@@ -493,6 +567,77 @@ class Component extends DCLogic {
     return { jobs: list, officerJobs: list.filter((j) => j.ptype === 'officer'), staffJobs: list.filter((j) => j.ptype !== 'officer'), hasOfficers: list.some((j) => j.ptype === 'officer'), hasStaff: list.some((j) => j.ptype !== 'officer'), availabilityNotice: this.state.remote === null ? 'Showing saved listings, which may be out of date. Not every employer is checked automatically. Check availability and closing dates on the official advert.' : 'Not every employer is checked automatically. Check availability and closing dates on the official advert.', noJobs: list.length === 0, countText: list.length ? list.length + (list.length === 1 ? ' job listed' : ' jobs listed') : '', emptyText: "No Civil Nuclear Constabulary jobs are listed on Triple 9 Careers. Check back soon or visit Civil Nuclear Constabulary\u2019s own careers pages." };
   }
 }
+</script>
+<script id="t9-groupc-search">
+/* GROUP C listing search: filters the rendered .t9-job cards in place.
+   Delegated listeners + MutationObserver survive the t9.js runtime patch
+   and the remote-feed re-render. No data leaves the page. */
+(function () {
+  'use strict';
+  var query = '', applying = false;
+  function apply() {
+    if (applying) return;
+    var app = document.getElementById('t9-app');
+    if (!app) return;
+    var cards = Array.prototype.slice.call(app.querySelectorAll('article.t9-job'));
+    if (!cards.length) return;
+    applying = true;
+    var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var text = card.textContent.toLowerCase();
+      var hit = terms.every(function (t) { return text.indexOf(t) !== -1; });
+      card.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    /* hide officer/staff section headings with no visible cards under them */
+    var heads = app.querySelectorAll('.t9c-listwrap > div > h3');
+    Array.prototype.forEach.call(heads, function (h) {
+      var any = false, el = h.nextElementSibling;
+      while (el && el.tagName !== 'H3') {
+        if (el.classList.contains('t9-job') && el.style.display !== 'none') any = true;
+        el = el.nextElementSibling;
+      }
+      h.style.display = any ? '' : 'none';
+    });
+    var input = app.querySelector('.t9c-q');
+    if (input && input.value !== query) input.value = query;
+    var clear = app.querySelector('.t9c-searchbar .t9c-clear');
+    if (clear) clear.hidden = !query;
+    var none = app.querySelector('.t9c-noresults');
+    if (none) none.hidden = shown !== 0;
+    var count = app.querySelector('.t9c-count');
+    if (count) count.textContent = query
+      ? 'Showing ' + shown + ' of ' + cards.length + ' jobs'
+      : 'Type to filter these jobs';
+    applying = false;
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target.classList && e.target.classList.contains('t9c-q')) {
+      query = e.target.value; apply();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.classList && e.target.classList.contains('t9c-clear')) {
+      query = ''; apply();
+      var input = document.querySelector('#t9-app .t9c-q');
+      if (input) input.focus();
+    }
+  });
+  function boot() {
+    apply();
+    var app = document.getElementById('t9-app');
+    if (app && window.MutationObserver) {
+      var timer = null;
+      new MutationObserver(function () {
+        if (applying) return;
+        clearTimeout(timer); timer = setTimeout(apply, 60);
+      }).observe(app, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
 </script>
 </body>
 </html>

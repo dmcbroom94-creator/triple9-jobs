@@ -330,7 +330,7 @@ def render_job_page(template, job, slug, first_seen, today, forces, closed_on=No
                 'flex-direction: column; gap: 8px; font-size: 16px; '
                 'line-height: 1.55; color: #3B4458">'
                 + "".join(f"<li>{esc(r)}</li>" for r in requirements) + "</ul>")
-    sub = f"{job['org']} · {job['place']} · {job['pay']}"
+    sub = f"{job['org']} · {job['place']}"
     if len(sub) > 150:
         sub = truncate_words(sub, 150)
     checked = long_date(today)

@@ -154,6 +154,62 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 .t9-dd>nav[aria-label="Mobile"] a.t9-tile-app::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d=%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22/%3E%3Cpolyline%20points=%227%2010%2012%2015%2017%2010%22/%3E%3Cline%20x1=%2212%22%20y1=%2215%22%20x2=%2212%22%20y2=%223%22/%3E%3C/svg%3E")!important}
 .t9-dd>nav a[aria-current="page"]{box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 -5px 0 rgba(0,0,0,.18),0 10px 22px rgba(11,27,63,.22)!important}
 </style>
+<style id="t9-groupc-listing">
+/* GROUP C force/role listing redesign — premium navy/gold.
+   Card rules key on the existing .t9-job structure so baked HTML, the
+   t9-tpl runtime copy and generator ARTICLE_BAKED output match exactly. */
+section.t9-hero{background:radial-gradient(1000px 440px at 50% -10%,#16407F 0%,transparent 60%),linear-gradient(160deg,#050D1D 0%,#0B1B3F 55%,#10275C 100%)!important;padding:32px 20px 38px!important;border-bottom:5px solid #FFD21F}
+section.t9-hero h1{font-size:clamp(36px,8vw,64px)!important;text-wrap:balance}
+section.t9-hero .t9-d2{font-size:16.5px!important;font-weight:600;color:#E7EEFC!important}
+section.t9-hero>svg{opacity:.07!important}
+section.t9c-nocar>svg{display:none!important}
+.t9c-listwrap{gap:14px!important}
+.t9c-listwrap>*{order:6}
+.t9c-listwrap>h2{order:1;font-size:clamp(28px,6vw,38px)!important;text-transform:uppercase}
+.t9c-listwrap>h2::after{content:"";display:block;width:72px;height:5px;border-radius:99px;margin:10px auto 0;background:linear-gradient(90deg,#0066FF,#FFD21F)}
+.t9c-listwrap>p[style*="font-size: 15px"]{order:2;margin:0!important;font-weight:900;color:#0B1B3F!important;font-size:16px!important}
+.t9c-listwrap>p[style*="font-size: 15px"]:empty{display:none}
+.t9c-search{order:3}
+.t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]{order:4}
+.t9c-listwrap>p{order:5}
+.t9c-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.t9c-searchbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:linear-gradient(150deg,#050D1D,#0B1B3F 60%,#10275C);border:2px solid rgba(255,210,31,.55);border-radius:18px;padding:14px;box-shadow:0 16px 36px rgba(5,13,29,.25)}
+.t9c-q{flex:1 1 220px;min-height:52px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-size:16px;font-weight:700;color:#0B1B3F;background:#FFFFFF}
+.t9c-q:focus-visible{outline:3px solid #FFD21F;outline-offset:2px}
+.t9c-clear{min-height:52px;padding:12px 20px;border:2px solid #FFD21F;border-radius:12px;background:transparent;color:#FFD21F;font:inherit;font-weight:900;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.t9c-count{flex:1 1 100%;margin:0;text-align:center;color:#D5DBE8;font-size:14px;font-weight:800}
+.t9c-count:empty{display:none}
+.t9c-noresults{margin-top:12px;background:#FFFFFF;border:2px dashed rgba(11,27,63,.35);border-radius:16px;padding:22px;text-align:center;font-size:16px;font-weight:700;color:#0B1B3F}
+.t9c-noresults button{margin-left:8px;padding:10px 16px;border:0;border-radius:10px;background:#FFD21F;color:#0B1B3F;font:inherit;font-weight:900;cursor:pointer}
+.t9c-search [hidden]{display:none!important}
+/* premium job cards */
+article.t9-job{background:linear-gradient(180deg,#FFFFFF,#F7FAFF)!important;border:2px solid rgba(0,102,255,.18)!important;border-radius:18px!important;padding:20px 22px!important;box-shadow:inset 6px 0 0 #FFD21F,0 10px 26px rgba(5,13,29,.1)!important;gap:14px 20px!important}
+article.t9-job:hover{border-color:#0066FF!important;box-shadow:inset 6px 0 0 #FFD21F,0 16px 34px rgba(5,13,29,.16)!important}
+article.t9-job h3{color:#0B1B3F;font-size:clamp(20px,4.6vw,25px)!important;line-height:1.12!important;text-wrap:balance}
+article.t9-job p[style*="#0B5C2E"]{align-self:flex-start;background:linear-gradient(180deg,#FFE14D,#FFD21F);color:#0B1B3F!important;font-weight:900!important;font-size:15px!important;line-height:1.35;text-align:center;padding:8px 14px;border-radius:18px;box-shadow:inset 0 -3px 0 rgba(11,27,63,.18)}
+.t9-jobact{gap:10px!important}
+.t9-jobact>span{border:2px solid rgba(11,27,63,.18);border-radius:999px;padding:7px 13px;color:#0B1B3F!important;background:#EAF1FB;text-align:center}
+.t9-jobact button{border:2px solid rgba(11,27,63,.3)!important;border-radius:11px!important;padding:11px 14px!important;color:#3B4458!important}
+.t9-jobact button:hover{border-color:#0B1B3F!important;color:#0B1B3F!important}
+.t9-jobact a{background:linear-gradient(180deg,#FFE14D,#FFD21F)!important;color:#0B1B3F!important;border-radius:11px!important;padding:14px 24px!important;font-size:15px!important;font-weight:900!important;box-shadow:0 8px 20px rgba(255,210,31,.35),inset 0 -3px 0 rgba(11,27,63,.22)}
+.t9-jobact a:hover,.t9-jobact a:focus-visible{background:linear-gradient(180deg,#FFF0A0,#FFE14D)!important}
+.t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]>h3{font-size:clamp(22px,5vw,28px)!important;text-transform:uppercase;margin:14px 0 2px!important}
+.t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]>h3::after{content:"";display:block;width:56px;height:5px;border-radius:99px;margin-top:7px;background:linear-gradient(90deg,#0066FF,#FFD21F)}
+.t9c-listwrap div.t9-reveal[style*="background: #FFFFFF"]{border:2px solid rgba(0,102,255,.16)!important;border-radius:20px!important;box-shadow:0 14px 34px rgba(5,13,29,.12)!important;position:relative;overflow:hidden}
+.t9c-listwrap div.t9-reveal[style*="background: #FFFFFF"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#0066FF,#38BDF8)}
+@media (min-width:900px){
+  .t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]{display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important;align-items:stretch}
+  .t9c-listwrap>div[style*="flex-direction: column; gap: 10px"]>h3{grid-column:1/-1}
+  article.t9-job{align-content:center}
+}
+@media (max-width:600px){
+  section.t9-hero{padding:24px 16px 30px!important}
+  article.t9-job{padding:18px!important}
+  .t9-jobact{justify-content:flex-start!important;width:100%}
+  .t9-jobact a{flex:1 1 auto;text-align:center}
+  .t9c-searchbar{padding:12px}
+}
+</style>
 </head>
 <body>
 <div id="t9-app">
@@ -182,7 +238,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </div>
 </header>
 
-<section class="t9-hero" style="background: #0B1B3F; color: #FFFFFF; padding: 48px 24px 72px; position: relative; overflow: hidden">
+<section class="t9-hero t9c-nocar" style="background: #0B1B3F; color: #FFFFFF; padding: 48px 24px 72px; position: relative; overflow: hidden">
 <svg aria-hidden="true" viewBox="0 0 800 280" style="position: absolute; right: -60px; bottom: 0; width: min(920px, 78%); height: auto; opacity: 0.13; pointer-events: none">
 <defs><pattern id="blcChq" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#0B1B3F"></rect><rect x="20" y="12" width="20" height="12" fill="#0B1B3F"></rect></pattern></defs>
 <g fill="#FFFFFF">
@@ -213,25 +269,22 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #FFFFFF 0 24px, #000000 24px 48px)"></div>
 </div>
 <section style="padding: 48px 24px 64px; background: #F2F4F8">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<div class="t9c-listwrap" style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
 <h2 class="t9-reveal" style="margin: 0; font-size: 40px; font-weight: 800; text-align: center">Job listings</h2>
-<p style="margin: -10px 0 0; text-align: center; font-size: 15px; color: #3B4458">14 jobs listed</p>
+<p style="margin: -10px 0 0; text-align: center; font-size: 15px; color: #3B4458">21 jobs listed</p>
 <p style="margin: -10px 0 0; text-align: center; font-size: 13px; color: #4A5368">Showing saved listings, which may be out of date. Not every employer is checked automatically. Check availability and closing dates on the official advert.</p>
-<p style="margin: -10px 0 0; text-align: center; font-size: 13px; color: #4A5368">Vacancies last checked 11 Dec 2026.</p>
+<p style="margin: -10px 0 0; text-align: center; font-size: 13px; color: #4A5368">Vacancies last checked 16 Dec 2026.</p>
+<div class="t9c-search" role="search">
+<div class="t9c-searchbar">
+<label class="t9c-sr" for="t9c-q">Search these jobs</label>
+<input id="t9c-q" class="t9c-q" type="search" placeholder="Search title, place or employer..." autocomplete="off">
+<button type="button" class="t9c-clear" hidden>Clear</button>
+<p class="t9c-count" aria-live="polite"></p>
+</div>
+<div class="t9c-noresults" hidden>No jobs match your search.<button type="button" class="t9c-clear">Show all jobs</button></div>
+</div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <!--t9:vacancies-baked:start-->
-<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
-<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">CAD Operator</h3>
-<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Scottish Fire and Rescue Service · SFRS Headquarters, Cambuslang</span></p>
-<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£36,754 – £38,592</p>
-</div>
-<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
-<span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 15 Dec 2026</span>
-<button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
-<a href="https://myjobscotland.gov.uk/emergency-services/scottish-fire-and-rescue-service/jobs/cad-operator-497819" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
-</div>
-</article>
 <article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
 <div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Expression of Interest - Control &amp; Contact Handler</h3>
@@ -246,8 +299,32 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </article>
 <article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
 <div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Call Handling &amp; Dispatch - Force-to-Force Entry Route</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>West Midlands Police · West Midlands</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£28,914 - £32,613</p>
+</div>
+<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 20 Dec 2026</span>
+<button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
+<a href="https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2830" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
+</div>
+</article>
+<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
+<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Service Improvement Team Officer - Force Contact</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>West Midlands Police · Birmingham, West Midlands</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£29,928 - £33,756</p>
+</div>
+<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 23 Dec 2026</span>
+<button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
+<a href="https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2853" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
+</div>
+</article>
+<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
+<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Force Contact Centre Operator</h3>
-<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Staffordshire Police · Staffordshire</span></p>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Staffordshire Police · Staffordshire Police Headquarters</span></p>
 <p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">Pay: See advert</p>
 </div>
 <div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
@@ -258,14 +335,26 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </article>
 <article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
 <div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">OCC Communications Officer (control room)</h3>
-<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Warwickshire Police · Warwickshire</span></p>
-<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£36,505 (Grade C: £27,204 basic + £9,301 allowances) rising to £40,703 (Grade D)</p>
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">OCC Communications Officer</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Warwickshire Police · Warwick</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">Pay: See advert</p>
 </div>
 <div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
 <span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 31 Dec 2026</span>
 <button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
 <a href="https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1082-OCC-Communications-Officer/en-GB" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
+</div>
+</article>
+<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
+<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Call Handling &amp; Dispatch</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>West Midlands Police · Birmingham, West Midlands</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£28,914 - £32,613</p>
+</div>
+<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 2 Jan 2027</span>
+<button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
+<a href="https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2729" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
 </div>
 </article>
 <article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
@@ -282,9 +371,21 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </article>
 <article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
 <div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Contact Officer - Office of the Police and Crime Commissioner</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Devon &amp; Cornwall Police and Dorset Police · Police Headquarters, Winfrith, Dorset</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">Pay: Scale E - Starts at £31,395 rising by yearly increments to a maximum of £35,877 per annum</p>
+</div>
+<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 5 Jan 2027</span>
+<button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
+<a href="https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7959-Contact-Officer-Office-of-the-Police-and-Crime-Commissioner/en-GB" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
+</div>
+</article>
+<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
+<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">DCM - Contact Officer</h3>
-<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Dorset Police · Dorset</span></p>
-<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">Pay: See advert</p>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Dorset Police · Bournemouth Police Station (OC)</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">Pay: Scale D - Starts at £28,158 rising by yearly increments to a maximum of £30,906 per annum</p>
 </div>
 <div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
 <span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 8 Jan 2027</span>
@@ -295,13 +396,37 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
 <div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Dispatch &amp; Contact Officer</h3>
-<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Dorset Police · Police HQ, Winfrith</span></p>
-<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£27,204 – £29,859 (Scale D); £32,644 – £35,830 incl. 20% shift allowance once on full shift pattern</p>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Dorset Police · Police Headquarters, Winfrith, Dorset</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">Pay: Scale D - Starts at £28,158 rising by yearly increments to a maximum of £30,906 per annum</p>
 </div>
 <div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
 <span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 8 Jan 2027</span>
 <button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
 <a href="https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7914-Dispatch-Contact-Officer/en-GB" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
+</div>
+</article>
+<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
+<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">999 Contact Management &amp; Dispatch Operator</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Derbyshire Constabulary · Force Headquarters</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£26,703 - £32,613</p>
+</div>
+<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 10 Jan 2027</span>
+<button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
+<a href="https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10407-999-Contact-Management-Dispatch-Operator/en-GB" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
+</div>
+</article>
+<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
+<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Call Handler &amp; Dispatch Operator (Dual Role)</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>South Yorkshire Police · South Yorkshire</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£29,928 - £32,862</p>
+</div>
+<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 10 Jan 2027</span>
+<button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
+<a href="https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11353" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
 </div>
 </article>
 <article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
@@ -318,9 +443,21 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </article>
 <article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
 <div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">OCC (Operations &amp; Communications Centre) Contact Handler</h3>
-<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>West Mercia Police · West Mercia</span></p>
-<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">Pay: See advert</p>
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Contact Officer</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Devon &amp; Cornwall Police · Plymouth, Crownhill, Police Headquarters, Exeter</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">Pay: Starts at £28,158 rising by yearly increments to a maximum of £30,906 per annum</p>
+</div>
+<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 28 Jan 2027</span>
+<button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
+<a href="https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7911-Contact-Officer/en-GB" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
+</div>
+</article>
+<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
+<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">OCC (Operations &amp; Communications Centre ) Contact Handler</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>West Mercia Police · Hindlip</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£31,337 (£23,395 basic salary based on 31.82 hours plus allowances from £7942)</p>
 </div>
 <div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
 <span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 31 Jan 2027</span>
@@ -331,8 +468,8 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
 <div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Communications Officer (999 Call Handler)</h3>
-<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Norfolk Constabulary · Wymondham (Norfolk OCC)</span></p>
-<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£30,897 – £34,662 (Band D) plus 14% or 20% shift allowance</p>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>Norfolk Constabulary · Norfolk Constabulary OCC (Uniform Norfolk)</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">£31,980 - £35,877</p>
 </div>
 <div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
 <span style="font-size: 14px; font-weight: 700; color: #3B4458">Closes 31 Mar 2027</span>
@@ -386,6 +523,18 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <span style="font-size: 14px; font-weight: 700; color: #3B4458">Open – see advert</span>
 <button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
 <a href="https://www.avonfire.gov.uk/careers/vacancies/reserve-fire-emergency-control-operators/" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
+</div>
+</article>
+<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
+<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.1">Transferee: Force Contact Dispatch Officer</h3>
+<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; align-items: center; gap: 8px"><span>West Midlands Police · West Midlands</span></p>
+<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">Pay: See advert</p>
+</div>
+<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700; color: #3B4458">Open – see advert</span>
+<button type="button" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share</button>
+<a href="https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2292" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
 </div>
 </article>
 <!--t9:vacancies-baked:end-->
@@ -444,7 +593,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </div>
 </header>
 
-<section class="t9-hero" style="background: #0B1B3F; color: #FFFFFF; padding: 48px 24px 72px; position: relative; overflow: hidden">
+<section class="t9-hero t9c-nocar" style="background: #0B1B3F; color: #FFFFFF; padding: 48px 24px 72px; position: relative; overflow: hidden">
 <svg aria-hidden="true" viewBox="0 0 800 280" style="position: absolute; right: -60px; bottom: 0; width: min(920px, 78%); height: auto; opacity: 0.13; pointer-events: none">
 <defs><pattern id="blcChq" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#0B1B3F"></rect><rect x="20" y="12" width="20" height="12" fill="#0B1B3F"></rect></pattern></defs>
 <g fill="#FFFFFF">
@@ -475,10 +624,19 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #FFFFFF 0 24px, #000000 24px 48px)"></div>
 </div>
 <section style="padding: 48px 24px 64px; background: #F2F4F8">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<div class="t9c-listwrap" style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
 <h2 class="t9-reveal" style="margin: 0; font-size: 40px; font-weight: 800; text-align: center">Job listings</h2>
 <p style="margin: -10px 0 0; text-align: center; font-size: 15px; color: #3B4458">{{countText}}</p>
 <p style="margin: -10px 0 0; text-align: center; font-size: 13px; color: #4A5368">{{availabilityNotice}}</p>
+<div class="t9c-search" role="search">
+<div class="t9c-searchbar">
+<label class="t9c-sr" for="t9c-q">Search these jobs</label>
+<input id="t9c-q" class="t9c-q" type="search" placeholder="Search title, place or employer..." autocomplete="off">
+<button type="button" class="t9c-clear" hidden>Clear</button>
+<p class="t9c-count" aria-live="polite"></p>
+</div>
+<div class="t9c-noresults" hidden>No jobs match your search.<button type="button" class="t9c-clear">Show all jobs</button></div>
+</div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <!--t9:vacancies-template:start-->
 <sc-for list="{{jobs}}" as="job" hint-placeholder-count="4">
@@ -529,7 +687,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 </div>
 </template>
 <script type="text/x-dc" data-dc-script>
-const BASE = [{"cat":"control","nations":["sco"],"hours":"shift","region":"sco","pmin":36754,"pmax":38592,"title":"CAD Operator","org":"Scottish Fire and Rescue Service","place":"SFRS Headquarters, Cambuslang","pay":"£36,754 – £38,592","closes":"Closes 15 Dec 2026","url":"https://myjobscotland.gov.uk/emergency-services/scottish-fire-and-rescue-service/jobs/cad-operator-497819"},{"cat":"control","nations":["eng"],"region":"se","title":"Expression of Interest - Control & Contact Handler","org":"Sussex Police","place":"Sussex","closes":"Closes 16-Dec-2026","url":"https://www.lumesse-engage.com/policejobssurreyandsussex/jobs/expression-of-interest-control-contact-handler-sysx-exp00089-8","source":"lumesse","sourceJobId":"sysx-exp00089-8","lastCheckedAt":"2026-12-10T09:51:00Z","hours":"shift","entry":"new","pay":"£30,897 starting, up to about £41,383 with unsocial hours allowance (≈ £30,897 – £41,383 a year full-time)","pmin":30897,"pmax":41383},{"cat":"control","hours":"shift","entry":"new","nations":["eng"],"region":"mid","title":"Force Contact Centre Operator","org":"Staffordshire Police","place":"Staffordshire","pay":"See advert","closes":"Closes 30 Dec 2026","url":"https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/3188-Force-Contact-Centre-Operator/en-GB","lastCheckedAt":"2026-11-24T00:00:00Z"},{"cat":"control","nations":["eng"],"hours":"shift","region":"mid","pmin":36505,"pmax":40703,"title":"OCC Communications Officer (control room)","org":"Warwickshire Police","place":"Warwickshire","pay":"£36,505 (Grade C: £27,204 basic + £9,301 allowances) rising to £40,703 (Grade D)","closes":"Closes 31 Dec 2026","url":"https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1082-OCC-Communications-Officer/en-GB","lastCheckedAt":"2026-11-24T00:00:00Z"},{"cat":"control","nations":["eng"],"hours":"shift","region":"mid","title":"First Contact Centre - Contact Handler","org":"British Transport Police","place":"Birmingham, United Kingdom","pay":"Starting salary of £42,050.48 per annum, which consists of a base salary of £33,792.07, plus 20% Shift Allowance and a £1,500 Market Supplement.","closes":"Closes 4 January, 2027","url":"https://vacancies.btp.police.uk/jobs/job/First-Contact-Centre-Contact-Handler/1917","source":"btp","sourceJobId":"1917","lastCheckedAt":"2026-12-11T06:59:18.649652Z"},{"title":"DCM - Contact Officer","org":"Dorset Police","place":"Dorset","pay":"See advert","closes":"Closes 8 Jan 2027","url":"https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7916-DCM-Contact-Officer/en-GB","region":"sw","cat":"control","nations":["eng"],"hours":"shift","entry":"new"},{"title":"Dispatch & Contact Officer","org":"Dorset Police","place":"Police HQ, Winfrith","pay":"£27,204 – £29,859 (Scale D); £32,644 – £35,830 incl. 20% shift allowance once on full shift pattern","closes":"Closes 8 Jan 2027","url":"https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7914-Dispatch-Contact-Officer/en-GB","region":"sw","cat":"control","nations":["eng"],"hours":"shift","entry":"new","pmin":27204,"pmax":35830,"lastCheckedAt":"2026-11-24T00:00:00Z"},{"title":"Emergency Call Handler / Dispatcher","org":"Avon and Somerset Police","place":"Portishead, Police Headquarters, Valley Road, Portishead- BS20 8QJ","pay":"£36,453 - £40,011 (inc. allowances)","closes":"Closes 11 Jan 2027","url":"https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/8420-Emergency-Call-Handler-Dispatcher/en-GB","region":"sw","cat":"control","nations":["eng"],"hours":"shift","entry":"new","source":"avon_oleeo","sourceJobId":"8420","lastCheckedAt":"2026-12-11T06:41:31Z"},{"cat":"control","nations":["eng"],"region":"mid","title":"OCC (Operations & Communications Centre) Contact Handler","org":"West Mercia Police","place":"West Mercia","closes":"Closes 31 Jan 2027","url":"https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6147-OCC-Operations-Communications-Centre-Contact-Handler/en-GB","pay":"See advert","hours":"shift","lastCheckedAt":"2026-11-24T00:00:00Z"},{"title":"Communications Officer (999 Call Handler)","org":"Norfolk Constabulary","place":"Wymondham (Norfolk OCC)","pay":"£30,897 – £34,662 (Band D) plus 14% or 20% shift allowance","closes":"Closes 31 Mar 2027","url":"https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2419-Communications-Officer-999-Call-Handler/en-GB","region":"east","cat":"control","nations":["eng"],"hours":"shift","pmin":30897,"pmax":34662,"entry":"new","lastCheckedAt":"2026-11-24T00:00:00Z"},{"title":"Contact Officer (999/101 call handler)","org":"Devon & Cornwall Police","place":"Devon & Cornwall","pay":"£32,644 rising to £35,830 including 20% shift allowance (plus up to ~£2,500 weekend allowance)","closes":"Open – see force website","url":"https://recruitment.devon-cornwall.police.uk/dc-contactofficer","region":"sw","cat":"control","nations":["eng"],"hours":"shift","entry":"new","pmin":32644,"pmax":35830,"lastCheckedAt":"2026-11-24T00:00:00Z"},{"cat":"control","nations":["eng"],"hours":"shift","title":"Control Firefighter – Transfer Process","org":"Avon Fire & Rescue Service","place":"Fire Control, Lansdown, Bath","pay":"See advert","closes":"Open – see advert","url":"https://www.avonfire.gov.uk/careers/vacancies/control-firefighter-transfer-process/","region":"sw","lastCheckedAt":"2026-11-24T00:00:00Z"},{"cat":"control","hours":"shift","entry":"new","nations":["eng"],"region":"nw","pmin":30960,"pmax":39048,"title":"Control Room Operator","org":"North West Fire Control","place":"Warrington","pay":"£30,960 (£33,798 after 13 weeks) up to £39,048","closes":"Open – see advert","url":"https://www.nwfirecontrol.com/vacancies/control-room-operator/","lastCheckedAt":"2026-11-24T00:00:00Z"},{"cat":"control","nations":["eng"],"hours":"shift","region":"sw","title":"Reserve Fire Emergency Control Operator (casual, zero hours)","org":"Avon Fire & Rescue Service","place":"Lansdown, Bath","pay":"£12.60 an hour in training, £15.00 an hour for resilience cover, plus retention payments","closes":"Open – see advert","url":"https://www.avonfire.gov.uk/careers/vacancies/reserve-fire-emergency-control-operators/","lastCheckedAt":"2026-11-24T00:00:00Z"}];
+const BASE = [{"cat":"control","nations":["eng"],"region":"se","title":"Expression of Interest - Control & Contact Handler","org":"Sussex Police","place":"Sussex","closes":"Closes 16-Dec-2026","url":"https://www.lumesse-engage.com/policejobssurreyandsussex/jobs/expression-of-interest-control-contact-handler-sysx-exp00089-8","source":"lumesse","sourceJobId":"sysx-exp00089-8","lastCheckedAt":"2026-12-10T09:51:00Z","hours":"shift","entry":"new","pay":"£30,897 starting, up to about £41,383 with unsocial hours allowance (≈ £30,897 – £41,383 a year full-time)","pmin":30897,"pmax":41383},{"cat":"control","title":"Call Handling & Dispatch - Force-to-Force Entry Route","org":"West Midlands Police","place":"West Midlands","pay":"£28,914 - £32,613","closes":"Closes 20 Dec 2026","url":"https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2830","region":"mid","source":"westmidlands_oracle","sourceJobId":"2830","lastCheckedAt":"2026-12-16T02:49:01Z"},{"cat":"control","title":"Service Improvement Team Officer - Force Contact","org":"West Midlands Police","place":"Birmingham, West Midlands","pay":"£29,928 - £33,756","closes":"Closes 23 Dec 2026","url":"https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2853","region":"mid","source":"westmidlands_oracle","sourceJobId":"2853","lastCheckedAt":"2026-12-16T02:43:51Z"},{"cat":"control","hours":"shift","entry":"new","nations":["eng"],"region":"mid","title":"Force Contact Centre Operator","org":"Staffordshire Police","place":"Staffordshire Police Headquarters","pay":"See advert","closes":"Closes 30 Dec 2026","url":"https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/3188-Force-Contact-Centre-Operator/en-GB","lastCheckedAt":"2026-12-16T02:02:58Z","source":"staffordshirepolice_oleeo","sourceJobId":"3188"},{"cat":"control","nations":["eng"],"hours":"shift","region":"mid","title":"OCC Communications Officer","org":"Warwickshire Police","place":"Warwick","pay":"See advert","closes":"Closes 31 Dec 2026","url":"https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1082-OCC-Communications-Officer/en-GB","lastCheckedAt":"2026-12-16T02:04:59Z","source":"warwickshirepolice_oleeo","sourceJobId":"1082"},{"cat":"control","title":"Call Handling & Dispatch","org":"West Midlands Police","place":"Birmingham, West Midlands","pay":"£28,914 - £32,613","closes":"Closes 2 Jan 2027","url":"https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2729","region":"mid","source":"westmidlands_oracle","sourceJobId":"2729","lastCheckedAt":"2026-12-16T02:48:41Z"},{"cat":"control","nations":["eng"],"hours":"shift","region":"mid","title":"First Contact Centre - Contact Handler","org":"British Transport Police","place":"Birmingham, United Kingdom","pay":"Starting salary of £42,050.48 per annum, which consists of a base salary of £33,792.07, plus 20% Shift Allowance and a £1,500 Market Supplement.","closes":"Closes 4 January, 2027","url":"https://vacancies.btp.police.uk/jobs/job/First-Contact-Centre-Contact-Handler/1917","source":"btp","sourceJobId":"1917","lastCheckedAt":"2026-12-16T02:53:06.005205Z"},{"cat":"control","title":"Contact Officer - Office of the Police and Crime Commissioner","org":"Devon & Cornwall Police and Dorset Police","place":"Police Headquarters, Winfrith, Dorset","pay":"Scale E - Starts at £31,395 rising by yearly increments to a maximum of £35,877 per annum","closes":"Closes 5 Jan 2027","url":"https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7959-Contact-Officer-Office-of-the-Police-and-Crime-Commissioner/en-GB","region":"sw","source":"dcpanddp-jobs_oleeo","sourceJobId":"7959","lastCheckedAt":"2026-12-16T02:09:59Z"},{"title":"DCM - Contact Officer","org":"Dorset Police","place":"Bournemouth Police Station (OC)","pay":"Scale D - Starts at £28,158 rising by yearly increments to a maximum of £30,906 per annum","closes":"Closes 8 Jan 2027","url":"https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7916-DCM-Contact-Officer/en-GB","region":"sw","cat":"control","nations":["eng"],"hours":"shift","entry":"new","source":"dcpanddp-jobs_oleeo","sourceJobId":"7916","lastCheckedAt":"2026-12-16T02:11:00Z"},{"title":"Dispatch & Contact Officer","org":"Dorset Police","place":"Police Headquarters, Winfrith, Dorset","pay":"Scale D - Starts at £28,158 rising by yearly increments to a maximum of £30,906 per annum","closes":"Closes 8 Jan 2027","url":"https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7914-Dispatch-Contact-Officer/en-GB","region":"sw","cat":"control","nations":["eng"],"hours":"shift","entry":"new","lastCheckedAt":"2026-12-16T02:10:49Z","source":"dcpanddp-jobs_oleeo","sourceJobId":"7914"},{"cat":"control","title":"999 Contact Management & Dispatch Operator","org":"Derbyshire Constabulary","place":"Force Headquarters","pay":"£26,703 - £32,613","closes":"Closes 10 Jan 2027","url":"https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10407-999-Contact-Management-Dispatch-Operator/en-GB","region":"mid","source":"shrsc_oleeo","sourceJobId":"10407","lastCheckedAt":"2026-12-16T02:02:48Z"},{"cat":"control","title":"Call Handler & Dispatch Operator (Dual Role)","org":"South Yorkshire Police","place":"South Yorkshire","pay":"£29,928 - £32,862","closes":"Closes 10 Jan 2027","url":"https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11353","region":"ne","source":"southyorkshire_oracle","sourceJobId":"11353","lastCheckedAt":"2026-12-16T02:44:01Z"},{"title":"Emergency Call Handler / Dispatcher","org":"Avon and Somerset Police","place":"Portishead, Police Headquarters, Valley Road, Portishead- BS20 8QJ","pay":"£36,453 - £40,011 (inc. allowances)","closes":"Closes 11 Jan 2027","url":"https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/8420-Emergency-Call-Handler-Dispatcher/en-GB","region":"sw","cat":"control","nations":["eng"],"hours":"shift","entry":"new","source":"avon_oleeo","sourceJobId":"8420","lastCheckedAt":"2026-12-16T02:04:18Z"},{"cat":"control","title":"Contact Officer","org":"Devon & Cornwall Police","place":"Plymouth, Crownhill, Police Headquarters, Exeter","pay":"Starts at £28,158 rising by yearly increments to a maximum of £30,906 per annum","closes":"Closes 28 Jan 2027","url":"https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7911-Contact-Officer/en-GB","region":"sw","source":"dcpanddp-jobs_oleeo","sourceJobId":"7911","lastCheckedAt":"2026-12-16T02:11:19Z"},{"cat":"control","nations":["eng"],"region":"mid","title":"OCC (Operations & Communications Centre ) Contact Handler","org":"West Mercia Police","place":"Hindlip","closes":"Closes 31 Jan 2027","url":"https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6147-OCC-Operations-Communications-Centre-Contact-Handler/en-GB","pay":"£31,337 (£23,395 basic salary based on 31.82 hours plus allowances from £7942)","hours":"shift","lastCheckedAt":"2026-12-16T02:05:28Z","source":"westmerciapolice_oleeo","sourceJobId":"6147"},{"title":"Communications Officer (999 Call Handler)","org":"Norfolk Constabulary","place":"Norfolk Constabulary OCC (Uniform Norfolk)","pay":"£31,980 - £35,877","closes":"Closes 31 Mar 2027","url":"https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2419-Communications-Officer-999-Call-Handler/en-GB","region":"east","cat":"control","nations":["eng"],"hours":"shift","entry":"new","lastCheckedAt":"2026-12-16T02:10:39Z","source":"norfolkandsuffolk_oleeo","sourceJobId":"2419"},{"title":"Contact Officer (999/101 call handler)","org":"Devon & Cornwall Police","place":"Devon & Cornwall","pay":"£32,644 rising to £35,830 including 20% shift allowance (plus up to ~£2,500 weekend allowance)","closes":"Open – see force website","url":"https://recruitment.devon-cornwall.police.uk/dc-contactofficer","region":"sw","cat":"control","nations":["eng"],"hours":"shift","entry":"new","pmin":32644,"pmax":35830,"lastCheckedAt":"2026-11-24T00:00:00Z"},{"cat":"control","nations":["eng"],"hours":"shift","title":"Control Firefighter – Transfer Process","org":"Avon Fire & Rescue Service","place":"Fire Control, Lansdown, Bath","pay":"See advert","closes":"Open – see advert","url":"https://www.avonfire.gov.uk/careers/vacancies/control-firefighter-transfer-process/","region":"sw","lastCheckedAt":"2026-11-24T00:00:00Z"},{"cat":"control","hours":"shift","entry":"new","nations":["eng"],"region":"nw","pmin":30960,"pmax":39048,"title":"Control Room Operator","org":"North West Fire Control","place":"Warrington","pay":"£30,960 (£33,798 after 13 weeks) up to £39,048","closes":"Open – see advert","url":"https://www.nwfirecontrol.com/vacancies/control-room-operator/","lastCheckedAt":"2026-11-24T00:00:00Z"},{"cat":"control","nations":["eng"],"hours":"shift","region":"sw","title":"Reserve Fire Emergency Control Operator (casual, zero hours)","org":"Avon Fire & Rescue Service","place":"Lansdown, Bath","pay":"£12.60 an hour in training, £15.00 an hour for resilience cover, plus retention payments","closes":"Open – see advert","url":"https://www.avonfire.gov.uk/careers/vacancies/reserve-fire-emergency-control-operators/","lastCheckedAt":"2026-11-24T00:00:00Z"},{"cat":"control","title":"Transferee: Force Contact Dispatch Officer","org":"West Midlands Police","place":"West Midlands","pay":"See advert","closes":"Open – see advert","url":"https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2292","region":"mid","source":"westmidlands_oracle","sourceJobId":"2292","lastCheckedAt":"2026-12-16T02:47:01Z"}];
 const JOB_PAGES = {};
 const MATCH = (j) => j.cat === 'control';
 class Component extends DCLogic {
@@ -554,6 +712,77 @@ class Component extends DCLogic {
     return { jobs: list, availabilityNotice: this.state.remote === null ? 'Showing saved listings, which may be out of date. Not every employer is checked automatically. Check availability and closing dates on the official advert.' : 'Not every employer is checked automatically. Check availability and closing dates on the official advert.', noJobs: list.length === 0, countText: list.length ? list.length + (list.length === 1 ? ' job listed' : ' jobs listed') : '', emptyText: "No jobs in this category are listed on Triple 9 Careers. Check back soon." };
   }
 }
+</script>
+<script id="t9-groupc-search">
+/* GROUP C listing search: filters the rendered .t9-job cards in place.
+   Delegated listeners + MutationObserver survive the t9.js runtime patch
+   and the remote-feed re-render. No data leaves the page. */
+(function () {
+  'use strict';
+  var query = '', applying = false;
+  function apply() {
+    if (applying) return;
+    var app = document.getElementById('t9-app');
+    if (!app) return;
+    var cards = Array.prototype.slice.call(app.querySelectorAll('article.t9-job'));
+    if (!cards.length) return;
+    applying = true;
+    var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var text = card.textContent.toLowerCase();
+      var hit = terms.every(function (t) { return text.indexOf(t) !== -1; });
+      card.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    /* hide officer/staff section headings with no visible cards under them */
+    var heads = app.querySelectorAll('.t9c-listwrap > div > h3');
+    Array.prototype.forEach.call(heads, function (h) {
+      var any = false, el = h.nextElementSibling;
+      while (el && el.tagName !== 'H3') {
+        if (el.classList.contains('t9-job') && el.style.display !== 'none') any = true;
+        el = el.nextElementSibling;
+      }
+      h.style.display = any ? '' : 'none';
+    });
+    var input = app.querySelector('.t9c-q');
+    if (input && input.value !== query) input.value = query;
+    var clear = app.querySelector('.t9c-searchbar .t9c-clear');
+    if (clear) clear.hidden = !query;
+    var none = app.querySelector('.t9c-noresults');
+    if (none) none.hidden = shown !== 0;
+    var count = app.querySelector('.t9c-count');
+    if (count) count.textContent = query
+      ? 'Showing ' + shown + ' of ' + cards.length + ' jobs'
+      : 'Type to filter these jobs';
+    applying = false;
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target.classList && e.target.classList.contains('t9c-q')) {
+      query = e.target.value; apply();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.classList && e.target.classList.contains('t9c-clear')) {
+      query = ''; apply();
+      var input = document.querySelector('#t9-app .t9c-q');
+      if (input) input.focus();
+    }
+  });
+  function boot() {
+    apply();
+    var app = document.getElementById('t9-app');
+    if (app && window.MutationObserver) {
+      var timer = null;
+      new MutationObserver(function () {
+        if (applying) return;
+        clearTimeout(timer); timer = setTimeout(apply, 60);
+      }).observe(app, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
 </script>
 </body>
 </html>
