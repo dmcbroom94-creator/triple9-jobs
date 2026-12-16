@@ -53,6 +53,17 @@ def btp_job(ident="123"):
                sourceJobId=ident, url=f"https://vacancies.btp.police.uk/jobs/job/constable/{ident}")
 
 
+class CategoryTests(unittest.TestCase):
+    def test_nca_category_accepted(self):
+        # NCA jobs have their own headed section (cat="nca", added
+        # 15 Dec 2026); the feed validator must accept them or the
+        # daily workflow deadlocks on its own published feed.
+        self.assertIn("nca", runner.CATEGORIES)
+        nca = legacy(cat="nca", title="Investigator",
+                     org="National Crime Agency")
+        runner.validate_feed(feed(nca), NOW)  # must not raise
+
+
 class MergeTests(unittest.TestCase):
     def test_curated_metadata_and_taxonomy_preserved(self):
         old = legacy(host="www.jobs.nhs.uk", cat="control", region="se|lon", pay="same",
