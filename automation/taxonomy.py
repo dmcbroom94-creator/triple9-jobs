@@ -39,6 +39,42 @@ _BTP_AMBIGUOUS = re.compile(
 # or equipment. Recognise abbreviations only in a parenthesised/label position.
 _PC = re.compile(r"\bpolice\s+constables?\b|[\[(]\s*pc\s*[\])]|^\s*pc\s*[-\u2013\u2014,:]", re.I)
 _DC = re.compile(r"\bdetective\s+(?:police\s+)?constables?\b|[\[(]\s*dc\s*[\])]|^\s*dc\s*[-\u2013\u2014,:]", re.I)
+# Detective/senior rank codes (Dan, 17 Dec 2026): DS/DI were coded only as
+# ps/insp and DCI/Detective Superintendent/DCS had no codes at all, so the
+# homepage rank filter could not surface them. Title-evidenced only;
+# abbreviations count only in label positions, as with PC/DC above.
+_RANK_PATTERNS = (
+    ("dcs", re.compile(r"\bdetective\s+chief\s+superintendents?\b", re.I)),
+    ("dsupt", re.compile(r"(?<!chief\s)\bdetective\s+superintendents?\b|\bdet\s+supt\b", re.I)),
+    ("dci", re.compile(r"\bdetective\s+chief\s+inspectors?\b|[\[(]\s*dci\s*[\])]|^\s*dci\s*[-\u2013\u2014,:]", re.I)),
+    ("di", re.compile(r"\bdetective\s+inspectors?\b|[\[(]\s*di\s*[\])]|^\s*di\s*[-\u2013\u2014,:]", re.I)),
+    ("ds", re.compile(r"\bdetective\s+sergeants?\b|[\[(]\s*ds\s*[\])]|^\s*ds\s*[-\u2013\u2014,:]", re.I)),
+    ("dc", _DC),
+    ("supt", re.compile(r"\bchief\s+superintendents?\b|(?<!detective\s)(?<!chief\s)\bsuperintendents?\b", re.I)),
+    ("ci", re.compile(r"(?<!detective\s)\bchief\s+inspectors?\b", re.I)),
+    ("insp", re.compile(r"(?<!detective\s)(?<!chief\s)\binspectors?\b", re.I)),
+    ("ps", re.compile(r"(?<!detective\s)\bsergeants?\b", re.I)),
+    ("pc", _PC),
+)
+
+
+def rank_codes(title):
+    """Title-evidenced rank codes, detective ranks before uniformed ones."""
+    codes = []
+    remaining = title
+    for code, pattern in _RANK_PATTERNS:
+        if pattern.search(remaining):
+            codes.append(code)
+            remaining = pattern.sub(" ", remaining)
+    # Keep the generic sergeant/inspector/superintendent codes alongside
+    # DS/DI/DSupt/DCS so existing rank filters still find detective adverts.
+    for detective, generic in (("ds", "ps"), ("di", "insp"),
+                               ("dsupt", "supt"), ("dcs", "supt")):
+        if detective in codes and generic not in codes:
+            codes.append(generic)
+    return codes
+
+
 _TRANSFEREE = re.compile(r"\btransferees?\b", re.I)
 _REJOINER = re.compile(r"\bre[\s\-\u2010-\u2015]?joiners?\b", re.I)
 
@@ -104,7 +140,12 @@ def annotate_job(candidate: dict) -> dict:
         if routes and "routes" not in out:
             out["routes"] = routes
 
-    elif source == "moj" and out.get("cat") == "justice":
+    if out.get("cat") == "police" and out.get("ptype") == "officer" and "ranks" not in out:
+        codes = rank_codes(title)
+        if codes:
+            out["ranks"] = codes
+
+    if source == "moj" and out.get("cat") == "justice":
         roles = []
         if _PROBATION.search(title):
             roles.append("probation")

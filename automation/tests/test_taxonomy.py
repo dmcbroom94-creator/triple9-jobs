@@ -258,5 +258,21 @@ class GeneralTests(unittest.TestCase):
                 self.assertEqual(clean, annotated)
 
 
+class DetectiveRankCodingTests(unittest.TestCase):
+    def test_rank_codes(self):
+        self.assertEqual(set(taxonomy.rank_codes("Transferee - Detective Sergeant")), {"ds", "ps"})
+        self.assertEqual(set(taxonomy.rank_codes("Transferee Detective Inspector")), {"di", "insp"})
+        self.assertEqual(set(taxonomy.rank_codes("Detective Chief Inspector, Deputy Head of Investigations")), {"dci"})
+        self.assertEqual(set(taxonomy.rank_codes("Detective Superintendent - Tarian ROCU")), {"dsupt", "supt"})
+        self.assertEqual(set(taxonomy.rank_codes("Chief Superintendent / Detective Chief Superintendent Promotions")), {"dcs", "supt"})
+        self.assertEqual(set(taxonomy.rank_codes("Transferee - Detective Constables and Detective Sergeants")), {"dc", "ds", "ps"})
+
+    def test_annotate_officer_ranks_any_source(self):
+        candidate = {"source": "shrsc_oleeo", "cat": "police", "ptype": "officer",
+                     "title": "Transferee - SOC Detective Inspector - East"}
+        annotated = taxonomy.annotate_job(candidate)
+        self.assertEqual(set(annotated["ranks"]), {"di", "insp"})
+
+
 if __name__ == "__main__":
     unittest.main()

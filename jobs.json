@@ -538,7 +538,8 @@
       "closes": "Closes 31 Dec 2026",
       "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-11/brand-3/candidate/so/pm/6/pl/16/opp/9961-Gwent-Police-Transferee-Police-Inspector-Detective-Inspector/en-GB",
       "ranks": [
-        "insp"
+        "insp",
+        "di"
       ],
       "routes": [
         "transferee"
@@ -2412,7 +2413,8 @@
         "eng"
       ],
       "ranks": [
-        "ps"
+        "ps",
+        "ds"
       ],
       "hours": "shift",
       "region": "se",
@@ -2459,7 +2461,8 @@
         "eng"
       ],
       "ranks": [
-        "insp"
+        "insp",
+        "di"
       ],
       "hours": "shift",
       "region": "se",
@@ -2505,7 +2508,8 @@
         "eng"
       ],
       "ranks": [
-        "ps"
+        "ps",
+        "ds"
       ],
       "hours": "shift",
       "region": "se",
@@ -2551,7 +2555,8 @@
         "eng"
       ],
       "ranks": [
-        "insp"
+        "insp",
+        "di"
       ],
       "hours": "shift",
       "region": "se",
@@ -2832,7 +2837,8 @@
       ],
       "ranks": [
         "ps",
-        "insp"
+        "insp",
+        "ds"
       ],
       "hours": "shift",
       "region": "east",
@@ -3122,7 +3128,8 @@
         "eng"
       ],
       "ranks": [
-        "ps"
+        "ps",
+        "ds"
       ],
       "hours": "shift",
       "routes": [
@@ -3314,7 +3321,8 @@
         "eng"
       ],
       "ranks": [
-        "ps"
+        "ps",
+        "ds"
       ],
       "hours": "shift",
       "routes": [
@@ -3954,7 +3962,8 @@
       ],
       "ranks": [
         "dc",
-        "ps"
+        "ps",
+        "ds"
       ],
       "hours": "shift",
       "routes": [
@@ -4014,7 +4023,8 @@
       ],
       "ranks": [
         "dc",
-        "ps"
+        "ps",
+        "ds"
       ],
       "hours": "shift",
       "pmin": 32255,
@@ -4374,7 +4384,8 @@
         "eng"
       ],
       "ranks": [
-        "insp"
+        "insp",
+        "di"
       ],
       "routes": [
         "transferee"
@@ -4404,7 +4415,8 @@
       "url": "https://lincs-police.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/wid-2/spa-1/candidate/so/pm/6/pl/24/opp/318-Transferee-Detective-Sergeant-Protecting-Vulnerable-Persons-Unit-PVP/en-GB",
       "ptype": "officer",
       "ranks": [
-        "ps"
+        "ps",
+        "ds"
       ],
       "pay": "See advert",
       "hours": "shift",
@@ -9697,7 +9709,8 @@
       "lastCheckedAt": "2026-12-10T09:51:00Z",
       "ptype": "officer",
       "ranks": [
-        "ps"
+        "ps",
+        "ds"
       ],
       "hours": "shift",
       "pay": "Home Office scale – Sergeant £55,443 – £58,175 (from 1 Sept 2026)",
@@ -10299,7 +10312,11 @@
       "source": "westyorkshirepolice_oleeo",
       "sourceJobId": "posting-3190",
       "lastCheckedAt": "2026-12-17T01:59:42Z",
-      "ptype": "officer"
+      "ptype": "officer",
+      "ranks": [
+        "ds",
+        "ps"
+      ]
     },
     {
       "cat": "police",
@@ -10313,7 +10330,11 @@
       "source": "westyorkshirepolice_oleeo",
       "sourceJobId": "posting-3191",
       "lastCheckedAt": "2026-12-17T01:59:52Z",
-      "ptype": "officer"
+      "ptype": "officer",
+      "ranks": [
+        "di",
+        "insp"
+      ]
     },
     {
       "cat": "ambulance",
@@ -10580,7 +10601,11 @@
       "source": "shrsc_oleeo",
       "sourceJobId": "10404",
       "lastCheckedAt": "2026-12-17T01:56:52Z",
-      "ptype": "officer"
+      "ptype": "officer",
+      "ranks": [
+        "di",
+        "insp"
+      ]
     },
     {
       "cat": "police",
@@ -10665,7 +10690,11 @@
       "source": "shrsc_oleeo",
       "sourceJobId": "10135",
       "lastCheckedAt": "2026-12-17T01:59:22Z",
-      "ptype": "officer"
+      "ptype": "officer",
+      "ranks": [
+        "ds",
+        "ps"
+      ]
     },
     {
       "cat": "police",
@@ -10749,7 +10778,11 @@
       "source": "staffordshirepolice_oleeo",
       "sourceJobId": "3186",
       "lastCheckedAt": "2026-12-17T01:57:01Z",
-      "ptype": "officer"
+      "ptype": "officer",
+      "ranks": [
+        "ds",
+        "ps"
+      ]
     },
     {
       "cat": "police",
@@ -14085,7 +14118,11 @@
       "source": "southyorkshire_oracle",
       "sourceJobId": "11347",
       "lastCheckedAt": "2026-12-17T02:40:16Z",
-      "ptype": "officer"
+      "ptype": "officer",
+      "ranks": [
+        "ds",
+        "ps"
+      ]
     },
     {
       "cat": "ambulance",
@@ -14747,21 +14784,6 @@
       "source": "shrsc_oleeo",
       "sourceJobId": "10194",
       "lastCheckedAt": "2026-12-17T01:58:11Z",
-      "ptype": "officer"
-    },
-    {
-      "cat": "police",
-      "title": "Detective Constable Degree Holder Entry Programme (DCDHEP)",
-      "org": "Staffordshire Police",
-      "place": "Other",
-      "pay": "See advert",
-      "closes": "Closes 11 Dec 2027",
-      "url": "https://staffordshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/3221-Detective-Constable-Degree-Holder-Entry-Programme-DCDHEP/en-GB",
-      "region": "mid",
-      "source": "staffordshirepolice_oleeo",
-      "sourceJobId": "3221",
-      "lastCheckedAt": "2026-12-17T01:57:51Z",
-      "entry": "new",
       "ptype": "officer"
     },
     {
@@ -15809,7 +15831,11 @@
       "source": "greatermanchesterpolice_oleeo",
       "sourceJobId": "1005",
       "lastCheckedAt": "2026-12-17T02:02:32Z",
-      "ptype": "officer"
+      "ptype": "officer",
+      "ranks": [
+        "ds",
+        "ps"
+      ]
     },
     {
       "cat": "police",
@@ -15893,7 +15919,11 @@
       "source": "southyorkshire_oracle",
       "sourceJobId": "11371",
       "lastCheckedAt": "2026-12-17T02:38:36Z",
-      "ptype": "officer"
+      "ptype": "officer",
+      "ranks": [
+        "dcs",
+        "supt"
+      ]
     },
     {
       "cat": "ambulance",

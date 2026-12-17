@@ -189,7 +189,7 @@ publish_ok
 pushes_after=$(grep -c 'push --quiet origin HEAD:refs/heads/main' "$AUDIT" || true)
 [ "$(remote_head)" = "$base" ] || fail 'unchanged candidate produced a commit'
 [ "$pushes_before" = "$pushes_after" ] || fail 'unchanged candidate attempted a push'
-grep -Fq 'No feed or leaving-snapshot change' "$d/output" || fail 'missing no-op message'
+grep -Fq 'No feed or snapshot change' "$d/output" || fail 'missing no-op message'
 pass 'identical candidate creates no commit and makes no push'
 
 make_fixture partial

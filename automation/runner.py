@@ -76,6 +76,17 @@ CLOSES_MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
 # Expiry in one run is date-driven, not source-driven, but wiping over half the
 # feed in a single run still means something is wrong with the dates; fail loudly.
 EXPIRY_GUARD_FRACTION = 0.5
+# Adverts verified closed whose source board still lists them with a wrong
+# future closing date (source, sourceJobId). Staffordshire DCDHEP opp/3221:
+# official advert closed 11 Dec 2026 12:00 but the board field reads
+# 11 Dec 2027, so collection kept re-adding it (checked 17 Dec 2026).
+KNOWN_CLOSED = frozenset((
+    ("staffordshirepolice_oleeo", "3221"),
+))
+
+
+def known_closed(job):
+    return (job.get("source"), str(job.get("sourceJobId"))) in KNOWN_CLOSED
 SENSITIVE_QUERY = frozenset(("password", "passwd", "token", "access_token", "refresh_token", "api_key", "apikey", "authorization", "auth", "signature", "sig", "session", "sessionid", "secret", "key"))
 
 
@@ -616,7 +627,7 @@ def merge_feed(base, results, now=None):
                 if item != old:
                     changed += 1
         closing = parse_closes(item.get("closes"))
-        if closing is not None and closing < today:
+        if known_closed(item) or (closing is not None and closing < today):
             expired += 1
             continue
         output_jobs.append(item)
@@ -624,7 +635,7 @@ def merge_feed(base, results, now=None):
     for key, (_, current) in selected.items():
         if key not in by_key and key not in closed:
             closing = parse_closes(current.get("closes"))
-            if closing is not None and closing < today:
+            if known_closed(current) or (closing is not None and closing < today):
                 expired += 1
                 continue
             output_jobs.append(copy.deepcopy(current))
