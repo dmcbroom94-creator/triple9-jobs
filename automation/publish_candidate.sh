@@ -108,26 +108,42 @@ git -c core.hooksPath=/dev/null merge --ff-only --quiet "$latest" >/dev/null 2>&
 [ "$(git rev-parse HEAD)" = "$latest" ] || fail 'checkout did not fast-forward'
 [ -z "$(git status --porcelain=v1 --untracked-files=all --ignored 2>/dev/null)" ] || fail 'worktree became dirty'
 
-if cmp -s -- "$scratch/candidate.json" jobs.json; then
-  outcome='No feed change; no commit or push.'
+# Refresh the 40k+ leaving-page static snapshot from the candidate feed so
+# the no-JS/Google snapshot never drifts from the live feed (Dan, 17 Dec 2026).
+leaving_page='site/leaving-police-civilian-jobs/index.html'
+if [ -f automation/refresh_leaving_snapshot.py ]; then
+  [ -f "$leaving_page" ] && [ -f site/sitemap.xml ] || fail 'leaving page or sitemap missing'
+  python3 -B automation/refresh_leaving_snapshot.py --feed "$scratch/candidate.json" \
+    --page "$leaving_page" --sitemap site/sitemap.xml >/dev/null 2>&1 \
+    || fail 'leaving snapshot refresh failed'
+fi
+
+feed_changed=0
+cmp -s -- "$scratch/candidate.json" jobs.json || feed_changed=1
+if [ "$feed_changed" = 0 ] && [ -z "$(git status --porcelain=v1 --untracked-files=all --ignored)" ]; then
+  outcome='No feed or leaving-snapshot change; no commit or push.'
 else
-  cp -- "$scratch/candidate.json" jobs.json || fail 'cannot stage candidate'
-  validate jobs.json || fail 'copied candidate rejected'
-  git add -- jobs.json >/dev/null 2>&1 || fail 'cannot add candidate'
-  [ "$(git diff --cached --name-only)" = jobs.json ] || fail 'index contains unexpected files'
+  if [ "$feed_changed" = 1 ]; then
+    cp -- "$scratch/candidate.json" jobs.json || fail 'cannot stage candidate'
+    validate jobs.json || fail 'copied candidate rejected'
+  fi
+  git add -- jobs.json "$leaving_page" site/sitemap.xml >/dev/null 2>&1 || fail 'cannot add candidate'
+  unexpected=$(git diff --cached --name-only | grep -vx -e jobs.json -e "$leaving_page" -e site/sitemap.xml || true)
+  [ -z "$unexpected" ] || fail 'index contains unexpected files'
   [ -z "$(git diff --name-only)" ] || fail 'other tracked files changed'
-  [ "$(git status --porcelain=v1 --untracked-files=all --ignored)" = 'M  jobs.json' ] || fail 'other work detected'
+  other=$(git status --porcelain=v1 --untracked-files=all --ignored | grep -v '^M  \(jobs\.json\|site/leaving-police-civilian-jobs/index\.html\|site/sitemap\.xml\)$' || true)
+  [ -z "$other" ] || fail 'other work detected'
   git show :jobs.json > "$scratch/index.json" 2>/dev/null || fail 'cannot inspect staged feed'
   cmp -s -- "$scratch/candidate.json" "$scratch/index.json" || fail 'Git filters changed candidate bytes'
   validate "$scratch/index.json" || fail 'staged candidate rejected'
   git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-    -c commit.gpgsign=false -c core.hooksPath=/dev/null commit --quiet -m 'Update Triple 9 jobs feed' >/dev/null 2>&1 || fail 'feed commit failed'
-  [ "$(git diff-tree --no-commit-id --name-only -r HEAD)" = jobs.json ] || fail 'commit includes unexpected paths'
+    -c commit.gpgsign=false -c core.hooksPath=/dev/null commit --quiet -m 'Update Triple 9 jobs feed and leaving-page snapshot' >/dev/null 2>&1 || fail 'feed commit failed'
+  unexpected=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -vx -e jobs.json -e "$leaving_page" -e site/sitemap.xml || true)
+  [ -z "$unexpected" ] || fail 'commit includes unexpected paths'
   remote_tip=$(git ls-remote --refs origin refs/heads/main 2>/dev/null | awk 'NR == 1 {print $1}') || fail 'cannot check remote tip'
   [ "$remote_tip" = "$latest" ] || fail 'remote moved after fetch; retry'
-  # No force or lease: a concurrent normal update causes a non-fast-forward rejection.
   git push --quiet origin HEAD:refs/heads/main >/dev/null 2>&1 || fail 'push rejected; remote may have moved; retry'
-  outcome='Feed published; bot commit contains only jobs.json.'
+  outcome='Feed published; bot commit contains jobs.json and the leaving-page snapshot.'
 fi
 printf 'Publisher: %s\n' "$outcome"
 # Source IDs are printed only when restricted to a safe character set. Never print

@@ -13,6 +13,7 @@ else
   echo 'Missing companion runner.py.' >&2; exit 1
 fi
 publisher="$script_dir/publish_candidate.sh"
+refresh_script="$script_dir/refresh_leaving_snapshot.py"
 [ -f "$publisher" ] || { echo 'Missing publisher.' >&2; exit 1; }
 source_taxonomy="$(dirname -- "$source_runner")/taxonomy.py"
 [ -f "$source_taxonomy" ] || { echo 'Missing companion taxonomy.py.' >&2; exit 1; }
@@ -62,6 +63,15 @@ make_fixture() {
   cp "$source_runner" "$d/seed/automation/runner.py"
   cp "$source_taxonomy" "$d/seed/automation/taxonomy.py"
   cp "$publisher" "$d/seed/automation/publish_candidate.sh"
+  cp "$refresh_script" "$d/seed/automation/refresh_leaving_snapshot.py"
+  mkdir -p "$d/seed/site/leaving-police-civilian-jobs"
+  cat > "$d/seed/site/leaving-police-civilian-jobs/index.html" <<'HTML'
+<p class="updated" id="feed-updated">Snapshot from the Triple 9 live jobs feed, updated 01 Jan 2025. 0 qualifying £40k+ civilian roles. This list refreshes from the feed when the page loads.</p>
+<p>Right now that still leaves 0 genuine options. We would rather show you those than pad the page with consultant posts.</p>
+<div id="job-list"></div>
+<p><a class="btn" href="/jobs-for-ex-police/">All</a></p>
+HTML
+  printf '<url><loc>https://triple9careers.co.uk/leaving-police-civilian-jobs/</loc><lastmod>2025-01-01</lastmod></url>\n' > "$d/seed/site/sitemap.xml"
   printf '# fixture collector\n' > "$d/seed/automation/collectors/fixture.py"
   printf 'name: fixture\n' > "$d/seed/.github/workflows/daily-jobs.yml"
   printf 'initial site\n' > "$d/seed/site.txt"
@@ -179,7 +189,7 @@ publish_ok
 pushes_after=$(grep -c 'push --quiet origin HEAD:refs/heads/main' "$AUDIT" || true)
 [ "$(remote_head)" = "$base" ] || fail 'unchanged candidate produced a commit'
 [ "$pushes_before" = "$pushes_after" ] || fail 'unchanged candidate attempted a push'
-grep -Fq 'No feed change' "$d/output" || fail 'missing no-op message'
+grep -Fq 'No feed or leaving-snapshot change' "$d/output" || fail 'missing no-op message'
 pass 'identical candidate creates no commit and makes no push'
 
 make_fixture partial
@@ -200,6 +210,19 @@ printf '{"jobs":' > "$d/candidate.json"
 publish_blocked
 [ "$(remote_head)" = "$base" ] || fail 'invalid JSON was published'
 pass 'invalid JSON is rejected before publication'
+
+make_fixture snapshot
+change_candidate
+python3 -B - "$d/candidate.json" <<'PYEOF'
+import json, sys
+with open(sys.argv[1], encoding='utf-8') as f: feed = json.load(f)
+feed['updated'] = '02 Jan 2025'
+with open(sys.argv[1], 'w', encoding='utf-8') as f: json.dump(feed, f); f.write('\n')
+PYEOF
+publish_ok
+git --git-dir="$d/origin.git" show refs/heads/main:site/leaving-police-civilian-jobs/index.html | grep -Fq 'updated 02 Jan 2025' || fail 'leaving snapshot not refreshed'
+git --git-dir="$d/origin.git" show refs/heads/main:site/sitemap.xml | grep -Fq '<lastmod>2025-01-02</lastmod>' || fail 'sitemap lastmod not refreshed'
+pass 'daily publish refreshes leaving-page snapshot and sitemap lastmod'
 
 make_fixture push-race
 change_candidate
