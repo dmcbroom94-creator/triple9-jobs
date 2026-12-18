@@ -14,6 +14,7 @@ else
 fi
 publisher="$script_dir/publish_candidate.sh"
 refresh_script="$script_dir/refresh_leaving_snapshot.py"
+specialist_script="$script_dir/refresh_specialist_snapshot.py"
 [ -f "$publisher" ] || { echo 'Missing publisher.' >&2; exit 1; }
 source_taxonomy="$(dirname -- "$source_runner")/taxonomy.py"
 [ -f "$source_taxonomy" ] || { echo 'Missing companion taxonomy.py.' >&2; exit 1; }
@@ -64,6 +65,7 @@ make_fixture() {
   cp "$source_taxonomy" "$d/seed/automation/taxonomy.py"
   cp "$publisher" "$d/seed/automation/publish_candidate.sh"
   cp "$refresh_script" "$d/seed/automation/refresh_leaving_snapshot.py"
+  cp "$specialist_script" "$d/seed/automation/refresh_specialist_snapshot.py"
   mkdir -p "$d/seed/site/leaving-police-civilian-jobs"
   cat > "$d/seed/site/leaving-police-civilian-jobs/index.html" <<'HTML'
 <p class="updated" id="feed-updated">Snapshot from the Triple 9 live jobs feed, updated 01 Jan 2025. 0 qualifying £40k+ civilian roles. This list refreshes from the feed when the page loads.</p>
@@ -71,14 +73,28 @@ make_fixture() {
 <div id="job-list"></div>
 <p><a class="btn" href="/jobs-for-ex-police/">All</a></p>
 HTML
-  printf '<url><loc>https://triple9careers.co.uk/leaving-police-civilian-jobs/</loc><lastmod>2025-01-01</lastmod></url>\n' > "$d/seed/site/sitemap.xml"
+  printf '<url><loc>https://triple9careers.co.uk/leaving-police-civilian-jobs/</loc><lastmod>2025-01-01</lastmod></url>\n<url><loc>https://triple9careers.co.uk/specialist-police-roles/</loc><lastmod>2025-01-01</lastmod></url>\n' > "$d/seed/site/sitemap.xml"
   printf '# fixture collector\n' > "$d/seed/automation/collectors/fixture.py"
   printf 'name: fixture\n' > "$d/seed/.github/workflows/daily-jobs.yml"
   printf 'initial site\n' > "$d/seed/site.txt"
   printf 'ignored.tmp\n' > "$d/seed/.gitignore"
   cat > "$d/seed/jobs.json" <<'JSON'
-{"updated":"01 Jan 2025","jobs":[],"sourceHealth":{"attemptedAt":"2025-01-01T00:00:00Z","sources":[{"adapter":"btp","id":"btp","status":"success","success":true,"verifiedJobs":0,"rejectedJobs":0}]}}
+{"updated":"01 Jan 2025","jobs":[{"title": "Transferee \u2013 Armed Response Vehicle Officer", "org": "Wiltshire Police", "place": "Wiltshire", "pay": "Police Constable \u00a332,255 \u2013 \u00a352,015 (Home Office scale from 1 Sept 2026)", "closes": "Closes 31 Jan 2027", "url": "https://wiltshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1610-Transferee-Armed-Response-Vehicle-Officer/en-GB", "region": "sw", "cat": "police", "ptype": "officer", "nations": ["eng"], "ranks": ["pc"], "hours": "shift", "pmin": 32255, "pmax": 52015, "routes": ["transferee"]}],"sourceHealth":{"attemptedAt":"2025-01-01T00:00:00Z","sources":[{"adapter":"btp","id":"btp","status":"success","success":true,"verifiedJobs":0,"rejectedJobs":0}]}}
 JSON
+  mkdir -p "$d/seed/site/specialist-police-roles"
+  python3 -B - "$d/seed/site/specialist-police-roles/index.html" <<'PYEOF'
+import sys
+slugs = ["summary", "cats", "firearms", "roads", "dogs", "npas",
+         "surveillance", "drones", "intelligence", "counter-terrorism",
+         "organised-crime", "proactive"]
+page = "".join(f"<!-- t9-specialist-{slug}:start -->old"
+               f"<!-- t9-specialist-{slug}:end -->" for slug in slugs)
+open(sys.argv[1], "w").write(page)
+PYEOF
+  python3 -B "$d/seed/automation/refresh_specialist_snapshot.py" \
+    --feed "$d/seed/jobs.json" \
+    --page "$d/seed/site/specialist-police-roles/index.html" \
+    --sitemap "$d/seed/site/sitemap.xml" --today 2025-01-01 >/dev/null
   git -C "$d/seed" add .
   commit_local "$d/seed" 'fixture baseline'
   git -C "$d/seed" push -q origin HEAD:refs/heads/main
@@ -222,7 +238,9 @@ PYEOF
 publish_ok
 git --git-dir="$d/origin.git" show refs/heads/main:site/leaving-police-civilian-jobs/index.html | grep -Fq 'updated 02 Jan 2025' || fail 'leaving snapshot not refreshed'
 git --git-dir="$d/origin.git" show refs/heads/main:site/sitemap.xml | grep -Fq '<lastmod>2025-01-02</lastmod>' || fail 'sitemap lastmod not refreshed'
-pass 'daily publish refreshes leaving-page snapshot and sitemap lastmod'
+git --git-dir="$d/origin.git" show refs/heads/main:site/specialist-police-roles/index.html | grep -Fq 'Updated <strong>02 Jan 2025</strong>' || fail 'specialist snapshot not refreshed'
+git --git-dir="$d/origin.git" show refs/heads/main:site/specialist-police-roles/index.html | grep -Fq '1 live specialist vacancies' || fail 'specialist count missing'
+pass 'daily publish refreshes leaving-page and specialist snapshots and sitemap lastmod'
 
 make_fixture push-race
 change_candidate

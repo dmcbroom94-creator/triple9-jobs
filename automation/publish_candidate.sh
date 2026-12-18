@@ -131,6 +131,17 @@ if [ -f automation/refresh_detective_snapshot.py ]; then
     || fail 'detective snapshot refresh failed'
 fi
 
+# Refresh specialist-roles vacancy snapshots + counts from the candidate feed
+# (Dan, 18 Dec 2026), same pattern as the detective snapshot above.
+specialist_page='site/specialist-police-roles/index.html'
+if [ -f automation/refresh_specialist_snapshot.py ]; then
+  [ -f "$specialist_page" ] && [ -f site/sitemap.xml ] \
+    || fail 'specialist page or sitemap missing'
+  python3 -B automation/refresh_specialist_snapshot.py --feed "$scratch/candidate.json" \
+    --page "$specialist_page" --sitemap site/sitemap.xml >/dev/null 2>&1 \
+    || fail 'specialist snapshot refresh failed'
+fi
+
 feed_changed=0
 cmp -s -- "$scratch/candidate.json" jobs.json || feed_changed=1
 if [ "$feed_changed" = 0 ] && [ -z "$(git status --porcelain=v1 --untracked-files=all --ignored)" ]; then
@@ -143,18 +154,19 @@ else
   add_paths=(jobs.json "$leaving_page" site/sitemap.xml)
   [ -f "$detective_page" ] && add_paths+=("$detective_page")
   [ -f "$joining_page" ] && add_paths+=("$joining_page")
+  [ -f "$specialist_page" ] && add_paths+=("$specialist_page")
   git add -- "${add_paths[@]}" >/dev/null 2>&1 || fail 'cannot add candidate'
-  unexpected=$(git diff --cached --name-only | grep -vx -e jobs.json -e "$leaving_page" -e "$detective_page" -e "$joining_page" -e site/sitemap.xml || true)
+  unexpected=$(git diff --cached --name-only | grep -vx -e jobs.json -e "$leaving_page" -e "$detective_page" -e "$joining_page" -e "$specialist_page" -e site/sitemap.xml || true)
   [ -z "$unexpected" ] || fail 'index contains unexpected files'
   [ -z "$(git diff --name-only)" ] || fail 'other tracked files changed'
-  other=$(git status --porcelain=v1 --untracked-files=all --ignored | grep -v '^M  \(jobs\.json\|site/leaving-police-civilian-jobs/index\.html\|site/how-to-become-a-detective/index\.html\|site/how-to-join-the-police\.html\|site/sitemap\.xml\)$' || true)
+  other=$(git status --porcelain=v1 --untracked-files=all --ignored | grep -v '^M  \(jobs\.json\|site/leaving-police-civilian-jobs/index\.html\|site/how-to-become-a-detective/index\.html\|site/how-to-join-the-police\.html\|site/specialist-police-roles/index\.html\|site/sitemap\.xml\)$' || true)
   [ -z "$other" ] || fail 'other work detected'
   git show :jobs.json > "$scratch/index.json" 2>/dev/null || fail 'cannot inspect staged feed'
   cmp -s -- "$scratch/candidate.json" "$scratch/index.json" || fail 'Git filters changed candidate bytes'
   validate "$scratch/index.json" || fail 'staged candidate rejected'
   git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
     -c commit.gpgsign=false -c core.hooksPath=/dev/null commit --quiet -m 'Update Triple 9 jobs feed and page snapshots' >/dev/null 2>&1 || fail 'feed commit failed'
-  unexpected=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -vx -e jobs.json -e "$leaving_page" -e "$detective_page" -e "$joining_page" -e site/sitemap.xml || true)
+  unexpected=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -vx -e jobs.json -e "$leaving_page" -e "$detective_page" -e "$joining_page" -e "$specialist_page" -e site/sitemap.xml || true)
   [ -z "$unexpected" ] || fail 'commit includes unexpected paths'
   remote_tip=$(git ls-remote --refs origin refs/heads/main 2>/dev/null | awk 'NR == 1 {print $1}') || fail 'cannot check remote tip'
   [ "$remote_tip" = "$latest" ] || fail 'remote moved after fetch; retry'
