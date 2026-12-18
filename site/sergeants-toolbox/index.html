@@ -35,7 +35,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--navy);color:var(--ink);
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 font-size:17px;line-height:1.6;font-weight:500}
-/* v6: the hub scrolls vertically like every other page (Dan, 9 Dec 08:03).
+/* v6: the hub scrolls vertically like every other page (9 Dec 08:03).
    HARD RULE — no horizontal scrolling anywhere: html/body clip x-overflow
    (clip keeps the sticky nav working; hidden is the fallback). */
 html,body{overflow-x:hidden;overflow-x:clip}
@@ -156,7 +156,7 @@ cursor:pointer;margin:8px 0;font-family:Inter,sans-serif}
 .flow-result{border:2px solid var(--gold);border-radius:var(--radius);background:#1A1405;
 padding:16px 18px;margin-top:12px}
 .flow-result h3{margin-top:0}
-/* --- "Am I charging this?" flow: visual separation (v8.4, Dan 9 Dec: "really dark and all
+/* --- "Am I charging this?" flow: visual separation (v8.4, 9 Dec: "really dark and all
    blend into one" on a phone). Scoped to #flow-box so the OOCD helper, which shares these
    classes, is untouched. Three elements, three unmistakably different fills:
    pale-blue question card (hub-tile Option C) / white answer buttons with navy border /
@@ -187,7 +187,7 @@ border:3px solid #0B1B3F;border-radius:12px;padding:18px 20px;margin:0 0 18px;
 box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #flow-box .flow-result h3{color:#0B1B3F;font-size:1.5rem}
 #flow-box .flow-result p{color:#111827}
-/* --- Tailored tree (v9, Dan 10 Dec 2026): offence picker + facts strip.
+/* --- Tailored tree (v9, 10 Dec 2026): offence picker + facts strip.
    Same visual language as the flow card: pale-blue fill, dark navy text,
    gold accents. Phone-first: full-width controls, 52px touch targets. --- */
 .flow-picker{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
@@ -238,7 +238,7 @@ letter-spacing:.04em;text-transform:uppercase}
 .oocd-tree .tree-notinforce{background:#E5E7EB;border:2px solid #9CA3AF;border-radius:10px;padding:12px 16px;margin:0 0 10px}
 .oocd-tree .tree-notinforce p{margin:0;color:#374151}
 .oocd-tree .tree-disc{margin:0;color:#33507A}
-/* --- OOCD decision tree, white (v10.2, Dan 10 Dec 2026: "make the decision
+/* --- OOCD decision tree, white (v10.2, 10 Dec 2026: "make the decision
    tree a different colour, maybe white so it stand out more"). The tree was
    pale blue on navy and blended into the page. Both halves now sit on white
    panels with the SAME treatment (2px navy border, 4px navy base, 14px
@@ -272,7 +272,7 @@ border:3px solid #0B1B3F;border-radius:12px;padding:18px 20px;margin:0 0 18px;
 box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #oocd-box .flow-result h3{color:#0B1B3F;font-size:1.5rem}
 #oocd-box .flow-result p{color:#111827}
-/* --- OOCD readability (v10.1, Dan 10 Dec 2026: eligibility first, easier
+/* --- OOCD readability (v10.1, 10 Dec 2026: eligibility first, easier
    to read). Scoped to #sec-oocd so no other section changes. The five
    disposal names are the anchor of the section — gold, larger. A little
    more air in the disposals table, and between a fold's intro text and
@@ -280,7 +280,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #sec-oocd table.disposals td[data-label="Disposal"] strong{color:var(--gold);font-size:1.15rem}
 #sec-oocd table.disposals th,#sec-oocd table.disposals td{padding:13px 14px}
 #sec-oocd .sub-body .table-scroll{margin-top:10px}
-/* --- Uniform folding (v10, Dan 10 Dec 2026): titled callouts fold with the
+/* --- Uniform folding (v10, 10 Dec 2026): titled callouts fold with the
    same sub-block title bar as the h3 blocks. The warning colour survives as
    a left border; safety warnings start open. --- */
 details.sub-block.callout-fold{border-left:5px solid var(--sky)}
@@ -400,7 +400,7 @@ font-size:17px;margin:0 0 10px}
 ul,ol{margin:.6em 0;padding-left:24px}
 li{margin:8px 0}
 @media (max-width:520px){.back-btn{display:block;width:100%;text-align:center}}
-/* --- v8.7: section rhythm (Dan 9 Dec: "way too chaotic, so much text, I can't
+/* --- v8.7: section rhythm (9 Dec: "way too chaotic, so much text, I can't
    tell the difference between the sections"). Every section gets an unmissable
    header block, a pale-blue intro panel, generous space between blocks, and
    long h3-led detail blocks behind tap-to-expand <details>. Content unchanged:
@@ -483,10 +483,10 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 }
 </style>
 <style id="t9-menu-tiles">
-/* Menu tiles — canonical 21-tile menu (8 Dec 2026, 9 Dec 2026: Sergeant's Toolbox added, 10 Dec 2026: Fire Transferee added. Dan: same category section on every page, Deals in the top half).
+/* Menu tiles — canonical 21-tile menu (8 Dec 2026, 9 Dec 2026: Sergeant's Toolbox added, 10 Dec 2026: Fire Transferee added. same category section on every page, Deals in the top half).
    Colour + icon are bound to each TILE (class), not its position — reordering can never mismatch them.
-   9 Dec 2026 (Dan: tiles too colourful): ALL tiles navy #0B1B3F; icons keep their own (white) colour, labels white.
-   10 Dec 2026 (Dan: Toolbox tile gold #FFD21F, navy text, inline sergeant chevrons — so it stands out from the navy tiles).
+   9 Dec 2026 (tiles too colourful): ALL tiles navy #0B1B3F; icons keep their own (white) colour, labels white.
+   10 Dec 2026 (Toolbox tile gold #FFD21F, navy text, inline sergeant chevrons — so it stands out from the navy tiles).
    Door supervisor used to be gold with a dark icon/text — now navy like the rest, so it uses the white shield icon.
    Base label/disc rules carry [aria-label="Mobile"] so they beat the homepage's stale positional 18th-tile gold rule
    (which set the Save-as-an-app tile navy text + navy disc — invisible once its background went navy).
@@ -543,7 +543,7 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 .t9-dd>nav a[aria-current="page"]{box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 -5px 0 rgba(0,0,0,.18),0 10px 22px rgba(11,27,63,.22)!important}
 </style>
 <style id="t9-premium-nav-css">
-/* Premium grouped mobile nav — Dan approved 16 Dec 2026. Uniform navy/gold/sky only. */
+/* Premium grouped mobile nav — Approved 16 Dec 2026. Uniform navy/gold/sky only. */
 .t9-dd>nav.t9-pnav{position:fixed!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:990!important;display:block!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#050D1D 0,#0B1B3F 340px,#050D1D 100%)!important;padding:26px 16px 96px!important;border-top:0!important;box-shadow:none!important}
 .t9-pnav-head{max-width:560px;margin:0 auto 6px}
 .t9-pnav-eyebrow{margin:0 0 4px;color:#38BDF8;font:700 12px/1.3 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
@@ -10399,9 +10399,7 @@ document.querySelectorAll('#sec-custody-handbook .cv-sec').forEach(function(c){
 <div style="background:#0B1B3F;border:1px solid #1e3a6e;border-radius:16px;padding:16px;margin:0 0 14px">
 <h4 style="color:#fff;margin:0 0 8px">🕵️ Cloned plates / ringers — roadside tells</h4>
 <p style="color:#fff">VIN plate rivets disturbed, windscreen VIN font/alignment off, stamped VIN ground/re-stamped, fresh underseal over stamp, plate supplier marks missing, tax/MOT/insurance keeper mismatch, model/colour/spec doesn't match DVLA, service stickers from distant dealer, keys/fobs mismatched. Photograph all VINs before recovery; compare stamped vs plate vs windscreen vs V5C.</p></div>
-<div style="background:#0B1B3F;border:1px solid #1e3a6e;border-radius:16px;padding:16px;margin:0 0 14px">
-<h4 style="color:#fff;margin:0 0 8px">📋 More helps — ideas for Dan to pick</h4>
-<p style="color:#fff">Load security &amp; weights · tachograph/drivers' hours basics · abnormal loads escort thresholds · DVLA tax/MOT/insurance check flow · catalytic converter marking/theft · mobile phone &amp; seatbelt FPN guide · prohibition (PG9) basics · trailer towing categories · foreign vehicle cabotage signs · drink/drug roadside script cards.</p></div>
+
 </div>
 <script>(function(){var i=document.getElementById('vin-search'),c=document.getElementById('vin-count'),cards=[].slice.call(document.querySelectorAll('.vin-card'));
 function f(){var q=i.value.toLowerCase().trim(),n=0;cards.forEach(function(el){var s=!q||el.dataset.search.indexOf(q)>-1;el.style.display=s?'':'none';if(s)n++});c.textContent=n+' model'+(n===1?'':'s')+' shown';}
@@ -10513,7 +10511,7 @@ var flowStep=0;
 var flowRoute=[];   /* [{q, a}] — answers taken on this run, shown on the outcome */
 var flowHist=[];    /* question indices visited, for the Back button */
 var flowOffence=null; /* the picked offence object, or null for the general tree */
-/* --- Tailored tree (v9, Dan 10 Dec 2026: "a bit basic" — the old tree never
+/* --- Tailored tree (v9, 10 Dec 2026: "a bit basic" — the old tree never
    asked what the offence was). Step 0 is an offence picker. When an offence is
    picked, its card facts are shown above the questions and the who-charges
    question answers itself from the card. "Not sure" runs the original generic
@@ -10749,7 +10747,7 @@ function flowAnswer(i,j){
   }
   showFlowOutcome(n);
 }
-/* --- OOCD decision tree (v10, Dan 10 Dec 2026: replace the 3-question
+/* --- OOCD decision tree (v10, 10 Dec 2026: replace the 3-question
    helper with a proper decision tree). Branches follow the order a
    supervisor actually decides: adult? evidence? eligibility? admission?
    seriousness? history? victim? which disposal? Every leaf states the
@@ -11237,7 +11235,7 @@ if(key){var a=document.querySelector('.t9-pnav-bottom [data-pnav="'+key+'"]');if
 })();
 </script>
 <style>
-/* Custody tables phone fix (Dan 17 Dec 2026): .cv-table was the only table
+/* Custody tables phone fix (17 Dec 2026): .cv-table was the only table
    type not stacking on mobile, so 3-column custody tables clipped right. */
 .cv-table{table-layout:fixed}
 .cv-table th,.cv-table td{overflow-wrap:break-word}
