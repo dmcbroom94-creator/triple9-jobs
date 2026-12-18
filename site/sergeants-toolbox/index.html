@@ -751,7 +751,7 @@ header .wrap{gap:8px!important}
 
 
 <style id="t9-vin-fix">
-.vin-card{max-width:780px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;overflow:hidden}
+.vin-card{background:#10275C!important;border:2px solid #FFD21F!important;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:780px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;overflow:hidden}
 .vin-card>div:first-child{flex-wrap:wrap}
 .vin-card>div:first-child span{flex:0 0 auto;white-space:nowrap}
 .vin-card svg{width:100%;height:auto;display:block}
@@ -817,6 +817,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 
+<a href="#roads" onclick="setTimeout(function(){var d=document.getElementById('vin-details');if(d){d.open=true;d.scrollIntoView({behavior:'smooth'})}},80)" style="display:block;background:linear-gradient(135deg,#FFD21F,#FF9F1C);border:3px solid #fff;border-radius:16px;padding:18px;margin:14px 0;text-align:center;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.5)"><span style="display:block;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#050D1D">🔎 VIN locations — 409 models</span><span style="display:block;color:#050D1D;font-weight:800;margin-top:4px">Cars · vans · motorcycles · Sur-Ron &amp; e-bikes — zoom diagram for every model. Search make/model →</span></a>
 <div class="hub">
 <div class="hub-row">
 <a href="#custody-handbook"><span class="icon">🔐</span><h3>Custody Officer's Handbook</h3><span class="blurb">Necessity, reviews, extensions, disputes, meals, solicitors, appropriate adults.</span><span class="count-pill">15 sections</span></a>
@@ -2276,7 +2277,7 @@ document.querySelectorAll('#sec-custody-handbook .cv-sec').forEach(function(c){
 <li>NIP 14-day clock and s.172 driver-identification requirement diarised on every non-stop collision.</li>
 <li>Pre-cons and driving record on file before first hearing — disqualification and totting-up depend on them.</li>
 </ul></div></details>
-<details class="sub-block callout-fold"><summary><span class="chev" aria-hidden="true">›</span><span class="sum-text"><span class="sum-title">Top tips — VIN number locations (searchable)</span><span class="gist">409 cars, vans, motorcycles &amp; e-bikes · zoom diagram for every model · search make/model</span></span></summary><div class="sub-body">
+<details id="vin-details" class="sub-block callout-fold"><summary><span class="chev" aria-hidden="true">›</span><span class="sum-text"><span class="sum-title">🔎 VIN number locations — 409 models (searchable)</span><span class="gist">409 cars, vans, motorcycles &amp; e-bikes · zoom diagram for every model · search make/model</span></span></summary><div class="sub-body">
 <div id="vin-locations-v4">
 <h3 style="color:#FFD21F">Top tips — VIN number locations (searchable, zoom diagrams)</h3>
 <p style="color:#fff"><b>409 models</b> (275 cars/vans · 134 motorcycles/scooters/e-motos · 277 verified). Badge <b>1</b> + red zoom inset = exact stamped-VIN spot. Trust stamped VIN over plate/windscreen — compare all, look for grinding/fresh underseal/disturbed rivets.</p>
