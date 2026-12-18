@@ -752,7 +752,7 @@ header .wrap{gap:8px!important}
 
 <style id="t9-layout-redesign">
 body{font-size:17px;line-height:1.6}
-.t9-find{position:sticky;top:0;z-index:80;background:#050D1D;padding:14px 16px 12px;border-bottom:4px solid #FFD21F;box-sizing:border-box}
+.t9-find{position:relative;z-index:1;background:#050D1D;padding:14px 16px 12px;border-bottom:4px solid #FFD21F;box-sizing:border-box}
 .t9-find h2{color:#fff;margin:0 0 8px;font-size:1.7rem;font-family:'Barlow Condensed',Inter,sans-serif;text-transform:uppercase}
 .t9-find input{width:100%;box-sizing:border-box;min-height:56px;font-size:18px;padding:14px 16px;border-radius:14px;border:3px solid #FFD21F}
 .t9-chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
@@ -774,32 +774,41 @@ p,li{max-width:70ch}
 </div>
 <div class="t9-results" id="t9-results" aria-live="polite"></div>
 </div>
-<nav class="t9-contents" aria-label="Toolbox contents">
-<a href="#sec-custody-handbook">1 Custody Handbook</a><a href="#sec-roads">2 Traffic &amp; Roads</a><a href="#sec-offences">Offences</a><a href="#sec-case-files">Case files &amp; MG</a><a href="#sec-bail">Bail</a><a href="#sec-charging">Charging</a><a href="#sec-orders">Orders</a><a href="#sec-leadership">Leadership</a>
-</nav>
 <script id="t9-global-search-js">
-(function(){
-var input=document.getElementById('t9-global-search'),box=document.getElementById('t9-results');
-function label(el){return (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,110)}
-var items=[];
-document.querySelectorAll('.tool-section h2, .tool-section h3, details.sub-block>summary .sum-title, .vin-card h3, .vin-card h4').forEach(function(el){
- var sec=el.closest('.tool-section'); if(!sec||!sec.id) return;
- var t=label(el); if(t.length<3) return;
- items.push({t:t,sec:sec.id,ctx:label(sec.querySelector('h2')||sec)});
+document.addEventListener('DOMContentLoaded',function(){
+ var input=document.getElementById('t9-global-search'),box=document.getElementById('t9-results');
+ if(!input||!box)return;
+ function label(el){return (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,110)}
+ var items=[];
+ document.querySelectorAll('.tool-section').forEach(function(sec){
+  var key=sec.id.replace(/^sec-/,'');
+  var ctx=label(sec.querySelector('h2')||sec);
+  items.push({t:ctx,sec:key,anchor:null,ctx:ctx,body:(sec.textContent||'').replace(/\s+/g,' ').toLowerCase().slice(0,8000)});
+  sec.querySelectorAll('h3, details.sub-block>summary .sum-title, .vin-card h3, .vin-card h4, .cv-acc-head').forEach(function(el){
+   var t=label(el); if(t.length<3)return;
+   var host=el.closest('details,.vin-card,.cv-sec')||el.parentElement;
+   items.push({t:t,sec:key,anchor:el.id||(host&&host.id)||null,ctx:ctx,body:((host?host.textContent:'')+' '+t).replace(/\s+/g,' ').toLowerCase().slice(0,3000)});
+  });
+ });
+ var seen={},uniq=items.filter(function(i){var k=i.t+i.sec;if(seen[k])return false;seen[k]=1;return true});
+ function run(q){
+  q=(q||'').trim().toLowerCase(); box.innerHTML=''; if(q.length<2)return;
+  function score(i){var t=(i.t+' '+i.ctx).toLowerCase();var sc=0;
+   if(t.indexOf(q)>-1)sc+=10; if(new RegExp('\\b'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(i.body))sc+=3;
+   if(q==='vin'&&i.sec==='roads')sc+=20; if(q==='custody'&&i.sec==='custody-handbook')sc+=20;
+   if(q==='traffic'&&i.sec==='roads')sc+=20; return sc}
+  var hits=uniq.map(function(i){return{i:i,sc:score(i)}}).filter(function(x){return x.sc>0})
+   .sort(function(a,b){return b.sc-a.sc}).slice(0,30).map(function(x){return x.i});
+  if(!hits.length){box.innerHTML='<a>No match — try a shorter word<small>e.g. bail, VIN, MG10, custody</small></a>';return}
+  hits.forEach(function(h){var a=document.createElement('a');a.href='#';a.textContent=h.t;var sm=document.createElement('small');sm.textContent=h.ctx;a.appendChild(sm);
+   a.addEventListener('click',function(e){e.preventDefault();box.innerHTML='';if(window.openSection)openSection(h.sec,h.anchor||undefined);});box.appendChild(a)});
+ }
+ input.addEventListener('input',function(){run(input.value)});
+ document.querySelectorAll('.t9-chips button').forEach(function(b){b.addEventListener('click',function(){input.value=b.dataset.q;run(b.dataset.q)})});
+ window.__t9SearchIndex=uniq;
 });
-var seen={},uniq=items.filter(function(i){var k=i.t+i.sec;if(seen[k])return false;seen[k]=1;return true});
-function run(q){
- q=(q||'').trim().toLowerCase(); box.innerHTML=''; if(q.length<2)return;
- var hits=uniq.filter(function(i){return (i.t+' '+i.ctx).toLowerCase().indexOf(q)>-1}).slice(0,30);
- if(!hits.length){box.innerHTML='<a>No match — try a shorter word<small>e.g. bail, VIN, MG10, custody</small></a>';return}
- hits.forEach(function(h){var a=document.createElement('a');a.href='#'+h.sec;a.innerHTML='';a.textContent=h.t;var s=document.createElement('small');s.textContent=h.ctx;a.appendChild(s);
- a.addEventListener('click',function(){var sec=document.getElementById(h.sec);document.querySelectorAll('.tool-section').forEach(function(x){x.style.display=''});if(sec){sec.scrollIntoView({behavior:'smooth'})}});box.appendChild(a)});
-}
-input.addEventListener('input',function(){run(input.value)});
-document.querySelectorAll('.t9-chips button').forEach(function(b){b.addEventListener('click',function(){input.value=b.dataset.q;run(b.dataset.q);input.focus()})});
-window.__t9SearchIndex=uniq;
-})();
 </script>
+
 <div class="hub">
 <div class="hub-row">
 <a href="#custody-handbook"><span class="icon">🔐</span><h3>Custody Officer's Handbook</h3><span class="blurb">Necessity, reviews, extensions, disputes, meals, solicitors, appropriate adults.</span><span class="count-pill">15 sections</span></a>
