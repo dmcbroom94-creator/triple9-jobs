@@ -48,7 +48,7 @@ footer{background:var(--navy);color:#C9D6F2;margin-top:44px;padding:28px 0}foote
 <script>
 (function(){
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  fetch('https://raw.githubusercontent.com/dmcbroom94-creator/triple9-jobs/main/jobs.json',{cache:'no-store'})
+  fetch('https://triple9careers.co.uk/feed.php?f=jobs.json',{cache:'no-store'})
    .then(function(r){return r.json()}).then(function(d){
     var jobs=d.jobs||[];
     document.querySelectorAll('[data-cat-count]').forEach(function(el){

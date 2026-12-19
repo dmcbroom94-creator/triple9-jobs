@@ -42,7 +42,7 @@
      so the product the key verifies against tells the app which tier and
      which expiry rule apply. No Gumroad products exist yet: the product_id
      values below are PLACEHOLDERS. Replace them with the real product IDs
-     (Gumroad product page > Content > License key block) once Dan creates
+     (Gumroad product page > Content > License key block) once created
      the products. Until then every real-key verification fails closed.
      Endpoint (researched 29 Nov 2026, verified live the same day):
      POST https://api.gumroad.com/v2/licenses/verify, form fields
@@ -68,7 +68,7 @@
      same-origin endpoint and allowlists the three real product IDs.
      The Worker needs NO secret at all — the verify response already
      carries the purchase date, so the old sale-date lookup is gone. */
-  /* Pricing (confirmed by Dan 29 Nov 2026): one-time payments only, three
+  /* Pricing (confirmed 29 Nov 2026): one-time payments only, three
      tiers, same for Sergeant, Inspector and NIE — 3 months £19.99,
      6 months £27.99, 12 months £39.99. Access runs from the purchase date. */
   var GUMROAD = {
@@ -80,7 +80,7 @@
     verifyUrl: 'https://nppf-exam-prep-verify.zolosmedia.workers.dev/verify', /* Worker proxy, deployed 29 Nov 2026. Empty = call api.gumroad.com directly. */
     verifyDirect: 'https://api.gumroad.com/v2/licenses/verify',
     maxUses: 10, /* Soft sharing cap on Gumroad's uses counter (see README). Re-checks never increment. */
-    /* KEY RELIABILITY — cache-first (29 Nov 2026, Dan's requirement):
+    /* KEY RELIABILITY — cache-first (29 Nov 2026, the requirement):
        after the FIRST successful verification the key, tier and expiry
        are cached in the buyer's browser and trusted WITHOUT calling
        Gumroad on every visit, so a genuine in-date key works offline and
@@ -255,7 +255,7 @@
   }
   function canAnswer() { return licenseStatus() === 'active' || state.freeUsed < FREE_LIMIT; }
   function freeRemaining() { return licenseStatus() === 'active' ? Infinity : Math.max(0, FREE_LIMIT - state.freeUsed); }
-  /* Free-sample session size (Dan, 2 Dec 2026): a free user gets at most
+  /* Free-sample session size (2 Dec 2026): a free user gets at most
      their remaining free questions in any one quiz / mock / review
      session — the 5 free questions are a complete sample with full
      results, then the licence prompt. Paid users are unaffected. */
@@ -473,7 +473,7 @@
   function showPaywall() { $('paywall').hidden = false; }
   function hidePaywall() { $('paywall').hidden = true; }
   $('paywall-close').addEventListener('click', function () { hidePaywall(); showView('dashboard'); });
-  /* Payment buttons are plain links to the Gumroad draft products
+  /* Payment buttons are plain links to the Gumroad products
      (one per tier). No JS interception — clicking goes to Gumroad. */
 
   /* ---------- shared single-question player (quiz + review) ---------- */
@@ -1107,7 +1107,7 @@
     });
   }
   /* Cache-first re-check of the stored key (increment=false, so it never
-     burns the uses counter). Runs once on load. Policy (Dan, 29 Nov 2026):
+     burns the uses counter). Runs once on load. Policy (29 Nov 2026):
      a genuine in-date key is accepted EVERY time without fail — after the
      first successful verification the cached key, tier and expiry are
      trusted and Gumroad is NOT contacted on every visit, so the app works
