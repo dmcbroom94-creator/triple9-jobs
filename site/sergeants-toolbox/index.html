@@ -6489,7 +6489,7 @@ document.querySelectorAll('#sec-custody-handbook .cv-sec').forEach(function(c){
 <p style="color:#fff;margin:6px 0"><b style="color:#38BDF8">3 · WINDSCREEN VIN</b><br>unknown</p>
 <p style="color:#cbd5e1;margin:6px 0">Make-level pattern only; not model-specific.</p>
 <p style="margin:8px 0 0"><a href="https://www.checkdenwagen.de/en/vin-check/vin-position/nissan" target="_blank" rel="noopener" style="color:#38BDF8">Source ↗</a></p>
-</article><article class="vin-card" data-search="peugeot 107 floor footwell seat crossmember jaecoo" style="background:#0B1B3F;border:1px solid #1e3a6e;border-radius:16px;padding:16px;margin:0 0 14px">
+</article><article class="vin-card" data-search="peugeot 107 floor footwell seat crossmember" style="background:#0B1B3F;border:1px solid #1e3a6e;border-radius:16px;padding:16px;margin:0 0 14px">
 <div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><h4 style="margin:0;color:#fff;font-size:20px">Peugeot 107</h4><span style="background:#14532d;color:#bbf7d0;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700">VERIFIED</span></div>
 <p style="color:#9FB3D9;margin:4px 0 10px">2005–2014 · 🚗 Car / van</p>
 <div style="background:#050D1D;border-radius:12px;padding:10px"><svg viewBox="0 0 440 128" role="img" aria-label="Car diagram with zoom inset, VIN at Floor / footwell" style="width:100%;height:auto;display:block">
@@ -11136,7 +11136,7 @@ document.querySelectorAll('#sec-custody-handbook .cv-sec').forEach(function(c){
 
 </div>
 <script>(function(){var i=document.getElementById('vin-search'),c=document.getElementById('vin-count'),cards=[].slice.call(document.querySelectorAll('.vin-card'));
-function f(){var q=i.value.toLowerCase().trim(),n=0;cards.forEach(function(el){var s=!q||el.dataset.search.indexOf(q)>-1;el.style.display=s?'':'none';if(s)n++});c.textContent=n+' model'+(n===1?'':'s')+' shown';}
+function f(){var terms=i.value.toLowerCase().trim().split(/\s+/).filter(Boolean),n=0;cards.forEach(function(el){var toks=(el.dataset.search||'').toLowerCase().split(/\s+/);var s=terms.every(function(term){return toks.some(function(tok){return tok===term||tok.indexOf(term)===0})});el.style.display=s?'':'none';if(s)n++});c.textContent=n+' model'+(n===1?'':'s')+' shown';}
 i.addEventListener('input',f);f();})();</script>
 </div></details>
 <button type="button" class="back-btn" onclick="showHub()">← All sections</button>
