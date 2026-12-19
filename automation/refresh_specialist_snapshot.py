@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Refresh specialist police roles snapshots from the candidate jobs feed.
+"""Refresh specialist department snapshots from the candidate jobs feed.
 
 Regenerates the marked summary, category-card and per-specialism vacancy
 regions on the specialist police roles page, so the static (no-JS/Google)
 snapshot never drifts from the live feed. Run by publish_candidate.sh on
-every daily feed publish (Dan, 18 Dec 2026). Same pattern as
+every daily feed publish. Same pattern as
 refresh_detective_snapshot.py / refresh_leaving_snapshot.py.
 
 Markers (must exist or the script fails loudly):
@@ -27,6 +27,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 # (slug, display name, title pattern) — order matches the page sections.
+# Police, ambulance, fire and prison specialisms; title-only, honest zeros.
 SPECS = [
     ("firearms", "Firearms & ARV",
      r"firearm|authorised firearms|\bAFO\b|\bARV\b|armed response|"
@@ -48,6 +49,27 @@ SPECS = [
      r"serious organised|county lines"),
     ("proactive", "Proactive & Tasking Teams",
      r"proactive|tasking team|disruption team"),
+    ("hart", "Ambulance · HART", r"\bHART\b|hazardous area response"),
+    ("critical-care", "Ambulance · Critical Care & Advanced Paramedic",
+     r"critical care paramedic|advanced paramedic|specialist paramedic|"
+     r"critical care.*paramedic|paramedic.*critical care"),
+    ("air-ambulance", "Ambulance · Air Ambulance / HEMS",
+     r"air ambulance|\bHEMS\b|helicopter emergency medical"),
+    ("sort", "Ambulance · SORT",
+     r"\bSORT\b|special operations response|specialist operations response"),
+    ("usar", "Fire · USAR & Technical Rescue",
+     r"\bUSAR\b|urban search and rescue|technical rescue"),
+    ("hazmat", "Fire · Hazmat", r"hazmat|hazardous materials|\bCBRN\b"),
+    ("rope-water", "Fire · Rope & Water Rescue",
+     r"rope rescue|water rescue|swift.?water|line rescue"),
+    ("aerial", "Fire · Aerial",
+     r"aerial ladder|turntable ladder|aerial platform|aerial appliance"),
+    ("fire-investigation", "Fire · Fire Investigation",
+     r"fire investigation|fire investigator"),
+    ("prison-dogs", "Prison · Search Dogs",
+     r"prison.*dog|dog.*prison"),
+    ("prison-tactical", "Prison · National Tactical Response",
+     r"\bNTRG\b|tornado team|national tactical response"),
 ]
 COMPILED = [(slug, name, re.compile(pat, re.I)) for slug, name, pat in SPECS]
 MAX_CARDS = 8
