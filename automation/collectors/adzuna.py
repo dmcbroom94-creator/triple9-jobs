@@ -34,12 +34,12 @@ API = "https://api.adzuna.com/v1/api/jobs/gb/search"
 HOSTS = {"www.adzuna.co.uk", "adzuna.co.uk"}
 PAGE_SIZE = 50
 MAX_AGE_DAYS = 14
-MAX_SEARCHES = 11
+MAX_SEARCHES = 15
 MAX_RESULTS = 300
 TIMEOUT = 15
 MAX_BYTES = 3_000_000
 MIN_INTERVAL = 2.5  # Adzuna allows 25 calls/minute; stay well inside it.
-MAX_CALLS = 11
+MAX_CALLS = 15
 
 # Pilot keyword searches: (source slug, API query, title filter, site areas).
 # Areas use the site's canonical area values (see site/index.html AREAS).
@@ -66,7 +66,34 @@ SEARCHES = (
      re.compile(r"\bambulance care assistant\b"), ["medical"]),
     ("emergency-care-assistant", "emergency care assistant",
      re.compile(r"\bemergency care assistant\b"), ["medical"]),
+    # Network Rail civilian roles (not British Transport Police). These
+    # searches are employer-filtered in _scan_search: only adverts whose
+    # employer is exactly Network Rail are emitted, as civilian transport
+    # jobs for the Leaving / rail pages -- never police / Other forces.
+    ("network-rail-signaller", "Network Rail signaller",
+     re.compile(r"\b(?:signaller|crossing keeper)\b"),
+     ["transport", "operations"]),
+    ("network-rail-operations", "Network Rail controller operations",
+     re.compile(r"\b(?:controller|operations supervisor|incident officer|"
+                r"route control|duty officer)\b"),
+     ["transport", "operations"]),
+    ("network-rail-station-maintenance",
+     "Network Rail station customer service maintenance operative",
+     re.compile(r"\b(?:customer service|station (?:assistant|staff|team)|"
+                r"maintenance operative|track operative|"
+                r"overhead line operative|points fitter)\b"),
+     ["transport", "customer", "operations"]),
+    ("network-rail-security-safety", "Network Rail security safety officer",
+     re.compile(r"\b(?:security officer|community safety|"
+                r"health (?:and|&) safety|risk (?:and|&) assurance)\b"),
+     ["transport", "security", "safety"]),
 )
+# Employer-exact searches: slug -> accepted employer display names.
+EMPLOYER_FILTERS = {
+    slug: {"network rail", "network rail limited"}
+    for slug, _query, _filter, _areas in SEARCHES
+    if slug.startswith("network-rail-")
+}
 _EXCLUDE = re.compile(
     r"\b(?:volunteer|intern(?:ship)?|apprentice(?:ship)?|manager|director|"
     r"administrator|secretary|recruiter|head of)\b")
@@ -151,7 +178,7 @@ def _job(result, slug, areas, now):
         raise SourceError("advert has no official Adzuna landing URL")
     return {
         # Medical searches (paramedic/ECA/ACA) are Ambulance & medical
-        # jobs, never Civilian (Dan, 15 Dec 2026).
+        # jobs, never Civilian.
         "cat": "ambulance" if "medical" in areas else "civilian",
         "title": title, "org": org,
         "place": place or "UK", "pay": _pay(result), "closes": "See advert",
@@ -228,6 +255,13 @@ def _scan_search(http, slug, query, title_filter, areas, now, seen):
                     continue
                 if not title_filter.search(title.casefold()):
                     continue
+                accepted = EMPLOYER_FILTERS.get(slug)
+                if accepted is not None:
+                    company = result.get("company") or {}
+                    org = _clean(company.get("display_name")) \
+                        if isinstance(company, dict) else ""
+                    if org.casefold() not in accepted:
+                        continue
                 if not _recent(result.get("created"), now):
                     continue
                 ident = str(result.get("id"))

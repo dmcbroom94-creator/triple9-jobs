@@ -44,6 +44,8 @@ class FakeHTTP:
 
 class AdzunaAdapterTest(unittest.TestCase):
     def run_fake(self, responses, **kwargs):
+        responses = list(responses)
+        responses += [payload()] * max(0, len(adzuna.SEARCHES) - len(responses))
         return adzuna.run(fetch=FakeHTTP(responses), app_id=APP_ID,
                            app_key=APP_KEY, now=NOW, **kwargs)
 
@@ -134,6 +136,31 @@ class AdzunaAdapterTest(unittest.TestCase):
             + [payload()] * 2)
         jobs = [j for s in result["sources"] for j in s["jobs"]]
         self.assertEqual([j["title"] for j in jobs], ["Paramedic Apprentice"])
+
+    def test_network_rail_civilian_searches_are_employer_exact(self):
+        # Network Rail civilian roles only: exact employer, civilian cat,
+        # transport area. British Transport Police / agency lookalikes and
+        # non-Network-Rail signallers must never be emitted by these searches.
+        result = self.run_fake([payload()] * 11 + [
+            payload(ad(1, title="Signaller", company="Network Rail"),
+                    ad(2, title="Signaller", company="British Transport Police"),
+                    ad(3, title="Trainee Signaller", company="Network Rail Limited")),
+            payload(ad(4, title="Incident Controller", company="Network Rail")),
+            payload(ad(5, title="Customer Service Assistant",
+                       company="Network Rail")),
+            payload(ad(6, title="Security Officer", company="Network Rail")),
+        ])
+        sources = {s["id"]: s for s in result["sources"]}
+        for slug in ("network-rail-signaller", "network-rail-operations",
+                     "network-rail-station-maintenance",
+                     "network-rail-security-safety"):
+            self.assertTrue(sources["adzuna_" + slug]["success"], slug)
+        jobs = [j for s in result["sources"] for j in s["jobs"]]
+        self.assertEqual([j["sourceJobId"] for j in jobs],
+                         ["1", "3", "4", "5", "6"])
+        self.assertTrue(all(j["cat"] == "civilian" for j in jobs))
+        self.assertTrue(all("transport" in j["areas"] for j in jobs))
+        self.assertTrue(all(j["org"].startswith("Network Rail") for j in jobs))
 
     def test_malformed_response_fails_closed(self):
         result = self.run_fake([b"not json"] + [payload()] * 10)
