@@ -1,7 +1,5 @@
 # Force https and the bare domain
 RewriteEngine On
-# Same-domain feed proxy (keeps upstream account name out of page source)
-RewriteRule ^feed/(.+)$ https://raw.githubusercontent.com/dmcbroom94-creator/triple9-jobs/main/$1 [P,L]
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://triple9careers.co.uk%{REQUEST_URI} [L,R=301]

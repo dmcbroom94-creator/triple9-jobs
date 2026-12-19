@@ -38,7 +38,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Triple 9 Careers", "url": "https://triple9careers.co.uk/", "sameAs": ["https://www.instagram.com/triple9careers/", "https://www.threads.com/@triple9careers", "https://www.facebook.com/share/1M7cD8dkyq/", "https://t.me/BlueLightDealsUK"], "logo": "https://triple9careers.co.uk/assets/icon-512.png", "email": "info@triple9careers.co.uk", "slogan": "Connect. Progress. Transition."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Triple 9 Careers", "url": "https://triple9careers.co.uk/", "inLanguage": "en-GB", "potentialAction": {"@type": "SearchAction", "target": "https://triple9careers.co.uk/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
 <script src="/config.js?v=20261121" defer></script>
-<link rel="preload" as="fetch" crossorigin="anonymous" href="https://triple9careers.co.uk/feed/jobs.json">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="https://triple9careers.co.uk/feed.php?f=jobs.json">
 <script src="/t9.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -497,7 +497,7 @@ body{padding-bottom:74px}
 <script>
 /* Feed date/count: fetch the live feed immediately so the badge never
    shows a stale date while t9.js renders (15 Dec 2026). */
-(function(){try{fetch('https://triple9careers.co.uk/feed/jobs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(!d||!Array.isArray(d.jobs))return;var b=document.getElementById('t9-feed-badge');if(b&&d.updated)b.textContent='Jobs feed updated '+d.updated+' \u00b7 '+d.jobs.length+' jobs';var n=document.getElementById('t9-feed-notice-date');if(n&&d.updated)n.textContent=d.updated;var c=document.getElementById('t9-feed-count');if(c)c.textContent=d.jobs.length;}).catch(function(){});}catch(e){}})();
+(function(){try{fetch('https://triple9careers.co.uk/feed.php?f=jobs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(!d||!Array.isArray(d.jobs))return;var b=document.getElementById('t9-feed-badge');if(b&&d.updated)b.textContent='Jobs feed updated '+d.updated+' \u00b7 '+d.jobs.length+' jobs';var n=document.getElementById('t9-feed-notice-date');if(n&&d.updated)n.textContent=d.updated;var c=document.getElementById('t9-feed-count');if(c)c.textContent=d.jobs.length;}).catch(function(){});}catch(e){}})();
 </script>
 <h1 class="t9-in t9-d3" style="margin: 0; font-family: 'Barlow Condensed', Inter, sans-serif; text-transform: uppercase; font-size: clamp(40px, 6vw, 76px); line-height: 0.95; font-weight: 800; max-width: 1000px">Your next shift <span style="color: #0099FE">starts here.</span><span style="display: block; margin-top: 10px; font-family: Inter, sans-serif; text-transform: none; font-size: clamp(17px, 2.2vw, 22px); line-height: 1.35; font-weight: 700; color: #D5DBE8">The one-stop careers hub for the emergency services</span></h1>
 <p class="t9-in t9-d4" style="margin: 0; font-size: 20px; line-height: 1.5; color: #D5DBE8; max-width: 640px">Jobs, transfers, promotion advice, a pension calculator and support for life after the job.</p>
@@ -1104,55 +1104,55 @@ body{padding-bottom:74px}
 <ul class="t9-board-grid" aria-label="Featured Instagram accounts">
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/worldwide.wanderlust/" target="_blank" rel="noopener noreferrer" aria-label="Visit Laura | Extra Income for Shift Workers, @worldwide.wanderlust, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/worldwide.wanderlust-snapshot.jpg" alt="Laura | Extra Income for Shift Workers — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/worldwide.wanderlust-avatar.jpg" alt="Laura | Extra Income for Shift Workers — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/worldwide.wanderlust-snapshot.jpg" alt="Laura | Extra Income for Shift Workers — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/worldwide.wanderlust-avatar.jpg" alt="Laura | Extra Income for Shift Workers — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@worldwide.wanderlust</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/fitfor_rescue/" target="_blank" rel="noopener noreferrer" aria-label="Visit Fit for Rescue, @fitfor_rescue, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/fitfor_rescue-snapshot.jpg" alt="Fit for Rescue — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/fitfor_rescue-avatar.jpg" alt="Fit for Rescue — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/fitfor_rescue-snapshot.jpg" alt="Fit for Rescue — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/fitfor_rescue-avatar.jpg" alt="Fit for Rescue — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@fitfor_rescue</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/rossdaviesfitness/" target="_blank" rel="noopener noreferrer" aria-label="Visit Ross Davies Fitness, @rossdaviesfitness, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/rossdaviesfitness-snapshot.jpg" alt="Ross Davies Fitness — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/rossdaviesfitness-avatar.jpg" alt="Ross Davies Fitness — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/rossdaviesfitness-snapshot.jpg" alt="Ross Davies Fitness — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/rossdaviesfitness-avatar.jpg" alt="Ross Davies Fitness — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@rossdaviesfitness</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/morris_on_the_beat/" target="_blank" rel="noopener noreferrer" aria-label="Visit Morris on the Beat, @morris_on_the_beat, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/morris_on_the_beat-snapshot.jpg" alt="Morris on the Beat — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/morris_on_the_beat-avatar.jpg" alt="Morris on the Beat — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/morris_on_the_beat-snapshot.jpg" alt="Morris on the Beat — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/morris_on_the_beat-avatar.jpg" alt="Morris on the Beat — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@morris_on_the_beat</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/emma_bluelightcoaching/" target="_blank" rel="noopener noreferrer" aria-label="Visit Emma | Blue Light Coaching, @emma_bluelightcoaching, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/emma_bluelightcoaching-snapshot.jpg" alt="Emma | Blue Light Coaching — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/emma_bluelightcoaching-avatar.jpg" alt="Emma | Blue Light Coaching — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/emma_bluelightcoaching-snapshot.jpg" alt="Emma | Blue Light Coaching — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/emma_bluelightcoaching-avatar.jpg" alt="Emma | Blue Light Coaching — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@emma_bluelightcoaching</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/james_bluelightcoaching/" target="_blank" rel="noopener noreferrer" aria-label="Visit James | Blue Light Coaching, @james_bluelightcoaching, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/james_bluelightcoaching-snapshot.jpg" alt="James | Blue Light Coaching — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/james_bluelightcoaching-avatar.jpg" alt="James | Blue Light Coaching — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/james_bluelightcoaching-snapshot.jpg" alt="James | Blue Light Coaching — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/james_bluelightcoaching-avatar.jpg" alt="James | Blue Light Coaching — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@james_bluelightcoaching</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/rhys.niemann/" target="_blank" rel="noopener noreferrer" aria-label="Visit Rhys Niemann | Online Fitness Coach, @rhys.niemann, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/rhys.niemann-snapshot.jpg" alt="Rhys Niemann | Online Fitness Coach — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/rhys.niemann-avatar.jpg" alt="Rhys Niemann | Online Fitness Coach — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/rhys.niemann-snapshot.jpg" alt="Rhys Niemann | Online Fitness Coach — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/rhys.niemann-avatar.jpg" alt="Rhys Niemann | Online Fitness Coach — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@rhys.niemann</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/brick_cop/" target="_blank" rel="noopener noreferrer" aria-label="Visit Brick Cop, @brick_cop, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/brick_cop-snapshot.svg" alt="Brick Cop — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/brick_cop-avatar.svg" alt="Brick Cop — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/brick_cop-snapshot.svg" alt="Brick Cop — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/brick_cop-avatar.svg" alt="Brick Cop — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@brick_cop</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/emergency_services_humour/" target="_blank" rel="noopener noreferrer" aria-label="Visit Emergency Services Humour, @emergency_services_humour, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/emergency_services_humour-snapshot.svg" alt="Emergency Services Humour — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/emergency_services_humour-avatar.svg" alt="Emergency Services Humour — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/emergency_services_humour-snapshot.svg" alt="Emergency Services Humour — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/emergency_services_humour-avatar.svg" alt="Emergency Services Humour — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@emergency_services_humour</span>
 </a>
 </li>
@@ -1736,55 +1736,55 @@ body{padding-bottom:74px}
 <ul class="t9-board-grid" aria-label="Featured Instagram accounts">
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/worldwide.wanderlust/" target="_blank" rel="noopener noreferrer" aria-label="Visit Laura | Extra Income for Shift Workers, @worldwide.wanderlust, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/worldwide.wanderlust-snapshot.jpg" alt="Laura | Extra Income for Shift Workers — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/worldwide.wanderlust-avatar.jpg" alt="Laura | Extra Income for Shift Workers — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/worldwide.wanderlust-snapshot.jpg" alt="Laura | Extra Income for Shift Workers — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/worldwide.wanderlust-avatar.jpg" alt="Laura | Extra Income for Shift Workers — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@worldwide.wanderlust</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/fitfor_rescue/" target="_blank" rel="noopener noreferrer" aria-label="Visit Fit for Rescue, @fitfor_rescue, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/fitfor_rescue-snapshot.jpg" alt="Fit for Rescue — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/fitfor_rescue-avatar.jpg" alt="Fit for Rescue — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/fitfor_rescue-snapshot.jpg" alt="Fit for Rescue — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/fitfor_rescue-avatar.jpg" alt="Fit for Rescue — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@fitfor_rescue</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/rossdaviesfitness/" target="_blank" rel="noopener noreferrer" aria-label="Visit Ross Davies Fitness, @rossdaviesfitness, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/rossdaviesfitness-snapshot.jpg" alt="Ross Davies Fitness — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/rossdaviesfitness-avatar.jpg" alt="Ross Davies Fitness — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/rossdaviesfitness-snapshot.jpg" alt="Ross Davies Fitness — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/rossdaviesfitness-avatar.jpg" alt="Ross Davies Fitness — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@rossdaviesfitness</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/morris_on_the_beat/" target="_blank" rel="noopener noreferrer" aria-label="Visit Morris on the Beat, @morris_on_the_beat, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/morris_on_the_beat-snapshot.jpg" alt="Morris on the Beat — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/morris_on_the_beat-avatar.jpg" alt="Morris on the Beat — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/morris_on_the_beat-snapshot.jpg" alt="Morris on the Beat — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/morris_on_the_beat-avatar.jpg" alt="Morris on the Beat — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@morris_on_the_beat</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/emma_bluelightcoaching/" target="_blank" rel="noopener noreferrer" aria-label="Visit Emma | Blue Light Coaching, @emma_bluelightcoaching, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/emma_bluelightcoaching-snapshot.jpg" alt="Emma | Blue Light Coaching — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/emma_bluelightcoaching-avatar.jpg" alt="Emma | Blue Light Coaching — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/emma_bluelightcoaching-snapshot.jpg" alt="Emma | Blue Light Coaching — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/emma_bluelightcoaching-avatar.jpg" alt="Emma | Blue Light Coaching — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@emma_bluelightcoaching</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/james_bluelightcoaching/" target="_blank" rel="noopener noreferrer" aria-label="Visit James | Blue Light Coaching, @james_bluelightcoaching, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/james_bluelightcoaching-snapshot.jpg" alt="James | Blue Light Coaching — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/james_bluelightcoaching-avatar.jpg" alt="James | Blue Light Coaching — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/james_bluelightcoaching-snapshot.jpg" alt="James | Blue Light Coaching — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/james_bluelightcoaching-avatar.jpg" alt="James | Blue Light Coaching — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@james_bluelightcoaching</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/rhys.niemann/" target="_blank" rel="noopener noreferrer" aria-label="Visit Rhys Niemann | Online Fitness Coach, @rhys.niemann, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/rhys.niemann-snapshot.jpg" alt="Rhys Niemann | Online Fitness Coach — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/rhys.niemann-avatar.jpg" alt="Rhys Niemann | Online Fitness Coach — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/rhys.niemann-snapshot.jpg" alt="Rhys Niemann | Online Fitness Coach — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/rhys.niemann-avatar.jpg" alt="Rhys Niemann | Online Fitness Coach — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@rhys.niemann</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/brick_cop/" target="_blank" rel="noopener noreferrer" aria-label="Visit Brick Cop, @brick_cop, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/brick_cop-snapshot.svg" alt="Brick Cop — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/brick_cop-avatar.svg" alt="Brick Cop — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/brick_cop-snapshot.svg" alt="Brick Cop — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/brick_cop-avatar.svg" alt="Brick Cop — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@brick_cop</span>
 </a>
 </li>
 <li class="t9-board-item">
 <a class="t9-board-card" href="https://www.instagram.com/emergency_services_humour/" target="_blank" rel="noopener noreferrer" aria-label="Visit Emergency Services Humour, @emergency_services_humour, on Instagram (opens in a new tab)">
-<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed/spotlight/emergency_services_humour-snapshot.svg" alt="Emergency Services Humour — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed/spotlight/emergency_services_humour-avatar.svg" alt="Emergency Services Humour — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
+<span class="t9-board-photo"><img class="t9-board-snapshot" src="https://triple9careers.co.uk/feed.php?f=spotlight/emergency_services_humour-snapshot.svg" alt="Emergency Services Humour — Blue Light Spotlight photo" width="720" height="720" loading="lazy" decoding="async"><img class="t9-board-avatar" src="https://triple9careers.co.uk/feed.php?f=spotlight/emergency_services_humour-avatar.svg" alt="Emergency Services Humour — Blue Light Spotlight logo" width="48" height="48" loading="lazy" decoding="async"></span>
 <span class="t9-board-name">@emergency_services_humour</span>
 </a>
 </li>

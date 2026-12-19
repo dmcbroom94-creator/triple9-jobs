@@ -1,6 +1,6 @@
 /* Where the live job list is loaded from. Jobs and courses are loaded from GitHub, which is updated automatically. */
-window.T9_JOBS_URL = 'https://triple9careers.co.uk/feed/jobs.json';
-window.T9_COURSES_URL = 'https://triple9careers.co.uk/feed/courses.json';
+window.T9_JOBS_URL = 'https://triple9careers.co.uk/feed.php?f=jobs.json';
+window.T9_COURSES_URL = 'https://triple9careers.co.uk/feed.php?f=courses.json';
 
 (function () {
   /* Format by named parts, not locale-dependent date ordering. */
