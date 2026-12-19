@@ -705,6 +705,8 @@ body{padding-bottom:74px}
 
 <button type="button" role="tab" style="min-height: 46px; padding: 0 18px; border-radius: 8px; font-size: 14px; font-weight: 800; font-family: Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; border: 2px solid #0B1B3F; background: #FFFFFF; color: #0B1B3F">Police &amp; staff</button>
 
+<a href="/specialist-police-roles/" style="min-height: 46px; padding: 0 18px; border-radius: 8px; font-size: 14px; font-weight: 800; font-family: Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; border: 2px solid #FFD21F; background: #0B1B3F; color: #FFD21F; text-decoration: none; display: inline-flex; align-items: center">Specialist departments</a>
+
 <button type="button" role="tab" style="min-height: 46px; padding: 0 18px; border-radius: 8px; font-size: 14px; font-weight: 800; font-family: Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; border: 2px solid #0B1B3F; background: #FFFFFF; color: #0B1B3F">Ambulance &amp; medical</button>
 
 <button type="button" role="tab" style="min-height: 46px; padding: 0 18px; border-radius: 8px; font-size: 14px; font-weight: 800; font-family: Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; border: 2px solid #0B1B3F; background: #FFFFFF; color: #0B1B3F">Fire</button>
@@ -1477,6 +1479,16 @@ body{padding-bottom:74px}
 <button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
 </sc-for>
 </div>
+<sc-if value="{{isSpecTab}}" hint-placeholder-val="{{ false }}">
+<div style="background: #0B1B3F; border: 2px solid #FFD21F; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<p style="margin: 0; text-align: center; color: #FFFFFF; font-size: 16px; line-height: 1.5; max-width: 760px"><strong>Specialist departments:</strong> pick a department to filter the live vacancies — firearms, traffic, dogs, NPAS and more. <a href="/specialist-police-roles/" style="color: #FFD21F; font-weight: 800">Open the specialist police roles hub →</a></p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<sc-for list="{{specChips}}" as="ch" hint-placeholder-count="11">
+<button type="button" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{isPolice}}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFFFFF; border: 2px solid #E4E7EE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px">
 <a href="/police-promotion/" style="padding: 10px 16px; border-radius: 999px; background: #0099FE; color: #0B1B3F; text-decoration: none; font-size: 14px; font-weight: 800">Going for promotion? Exams, CVF and transfer-on-promotion →</a>
@@ -1500,7 +1512,7 @@ body{padding-bottom:74px}
 </div>
 </div>
 <sc-if value="{{isSpecial}}" hint-placeholder-val="{{ false }}">
-<div style="max-width: 760px; margin: 0 auto; padding: 14px 18px; border-radius: 12px; background: #EAF0FF; border: 1px solid #C9D6F5; font-size: 14px; line-height: 1.55; color: #0B1B3F; text-align: left"><strong>Specialist forces:</strong> British Transport Police, Civil Nuclear Constabulary, MOD Police, port police (Tilbury, Felixstowe, Dover, Liverpool, Bristol, Teesport), Mersey Tunnels Police and cathedral constables (York Minster, Canterbury, Liverpool). The smaller ones recruit only now and then, often transferees or recent leavers only. Check their adverts for current opportunities.</div>
+<div style="max-width: 760px; margin: 0 auto; padding: 14px 18px; border-radius: 12px; background: #EAF0FF; border: 1px solid #C9D6F5; font-size: 14px; line-height: 1.55; color: #0B1B3F; text-align: left"><strong>Other forces:</strong> British Transport Police, Civil Nuclear Constabulary, MOD Police, port police (Tilbury, Felixstowe, Dover, Liverpool, Bristol, Teesport), Mersey Tunnels Police and cathedral constables (York Minster, Canterbury, Liverpool). The smaller ones recruit only now and then, often transferees or recent leavers only. Check their adverts for current opportunities.</div>
 </sc-if>
 <sc-if value="{{isOfficerView}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 40px">
@@ -1870,7 +1882,7 @@ function closesDate(job) {
 const TODAY0 = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
 const IN7D = (() => { const d = new Date(TODAY0); d.setDate(d.getDate() + 7); return d; })();
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { tab: 'all', closing: 'soonest', rank: 'any', route: 'any', skill: 'any', area: 'any', ptype: 'any', nation: 'any', forcet: 'any', jrole: 'any', region: 'any', paymin: 'any', hours: 'any', q: '', where: '', remote: null, feedState: 'failed', menuOpen: false, forces: [], forceOpen: false };
+  constructor(p) { super(p); this.state = { tab: 'all', closing: 'soonest', rank: 'any', route: 'any', skill: 'any', area: 'any', ptype: 'any', nation: 'any', forcet: 'any', jrole: 'any', spec: 'any', region: 'any', paymin: 'any', hours: 'any', q: '', where: '', remote: null, feedState: 'failed', menuOpen: false, forces: [], forceOpen: false };
     this.draftQ = ''; this.draftWhere = '';
     if (typeof window !== 'undefined' && typeof window.T9_scheduleReviewRefresh === 'function') window.T9_scheduleReviewRefresh(() => this.setState({}));
     this.sharedId = null;
@@ -1933,7 +1945,11 @@ class Component extends DCLogic {
     const REGIONS = { lon: 'London', se: 'South East', sw: 'South West', east: 'East of England', mid: 'Midlands', nw: 'North West', ne: 'North East & Yorkshire', wal: 'Wales', sco: 'Scotland', uk: 'Several locations' };
     const PAYS = { 25: '£25k+', 35: '£35k+', 45: '£45k+', 60: '£60k+', 80: '£80k+' };
     const JROLES = { prison: 'Prison officer', youth: 'Youth justice', border: 'Border Force & immigration', detention: 'Detention & escort', probation: 'Probation' };
-    const FORCETS = { home: 'Home Office forces', special: 'Specialist & non-Home Office' };
+    const FORCETS = { home: 'Home Office forces', special: 'Other forces' };
+    const SPECS = { firearms: 'Firearms & ARV', roads: 'Traffic & Roads Policing', dogs: 'Dog Section', npas: 'NPAS & Air Support', surveillance: 'Surveillance', drones: 'Drone-Trained Officers', intelligence: 'Police Intelligence', 'counter-terrorism': 'Counter Terrorism', 'organised-crime': 'Organised Crime Units', proactive: 'Proactive & Tasking Teams' };
+    const SPEC_PATTERNS = { firearms: /firearm|authorised firearms|\bAFO\b|\bARV\b|armed response|tactical firearms/i, roads: /roads policing|traffic officer|traffic polic|road policing|\bRPU\b/i, dogs: /dog section|dog handler|police dog|dog unit|tactical dog/i, npas: /\bNPAS\b|air support|helicopter|air observer|tactical flight/i, surveillance: /surveillance/i, drones: /drone|\bUAV\b|unmanned|\bRPAS\b/i, intelligence: /intelligence/i, 'counter-terrorism': /counter.?terror|\bCTP\b|prevent officer/i, 'organised-crime': /organised crime|organized crime|\bROCU\b|regional organised|serious organised|county lines/i, proactive: /proactive|tasking team|disruption team/i };
+    const inSpec = (j, slug) => SPEC_PATTERNS[slug].test(j.title || '');
+    const isSpecialistJob = (j) => Object.keys(SPEC_PATTERNS).some((slug) => inSpec(j, slug));
     const PTYPES = { officer: 'Officers', staff: 'Police staff' };
     const UPDATED = '17 Dec 2026';
     const FALLBACK_COUNT = 1085;
@@ -1995,10 +2011,11 @@ class Component extends DCLogic {
       id, closingSoon, share: () => this.shareJob(j, id), shareLabel: this.state.copied === id ? 'Link copied' : 'Share', shared: id === this.sharedId,
       badge: badge[j.ptype === 'staff' ? 'staff' : j.cat].t,
       badgeStyle: badge[j.ptype === 'staff' ? 'staff' : j.cat].s,
-      tags: [].concat(j.entry ? [ENTRY[j.entry]] : [], (j.routes || []).map((r) => ROUTES[r]), (j.ranks || []).map((r) => RANKS[r]), j.custodyHealthcare === true ? ['Custody healthcare'] : [], (j.skills || []).map((k) => SKILLS[k]), (j.areas || []).map((k) => AREAS[k]), j.ptype === 'staff' ? ['Police staff'] : [], (j.nations || []).map((k) => NATIONS[k]), (j.jroles || []).map((k) => JROLES[k]), j.force === 'special' ? ['Specialist force'] : [])
+      tags: [].concat(j.entry ? [ENTRY[j.entry]] : [], (j.routes || []).map((r) => ROUTES[r]), (j.ranks || []).map((r) => RANKS[r]), j.custodyHealthcare === true ? ['Custody healthcare'] : [], (j.skills || []).map((k) => SKILLS[k]), (j.areas || []).map((k) => AREAS[k]), j.ptype === 'staff' ? ['Police staff'] : [], (j.nations || []).map((k) => NATIONS[k]), (j.jroles || []).map((k) => JROLES[k]), j.force === 'special' ? ['Other forces'] : [])
     }; });
     const inCategory = (j, category) => j.cat === category;
-    let jobs = tab === 'all' ? all : tab === 'new' ? all.filter((j) => j.entry === 'new' || j.entry === 'oncall') : tab === 'volunteer' ? all.filter((j) => j.entry === 'volunteer') : all.filter((j) => inCategory(j, tab));
+    let jobs = tab === 'all' ? all : tab === 'specialist' ? all.filter(isSpecialistJob) : tab === 'new' ? all.filter((j) => j.entry === 'new' || j.entry === 'oncall') : tab === 'volunteer' ? all.filter((j) => j.entry === 'volunteer') : all.filter((j) => inCategory(j, tab));
+    if (tab === 'specialist' && this.state.spec !== 'any') jobs = jobs.filter((j) => inSpec(j, this.state.spec));
     if (tab === 'police') {
       if (this.state.ptype !== 'any') jobs = jobs.filter((j) => j.ptype === this.state.ptype);
       if (this.state.forcet !== 'any') jobs = jobs.filter((j) => (j.force || 'home') === this.state.forcet);
@@ -2022,20 +2039,21 @@ class Component extends DCLogic {
     if (fsel.length) jobs = jobs.filter((j) => fsel.includes(j.org));
     if (tab === 'civilian' && this.state.area !== 'any') jobs = jobs.filter((j) => (j.areas || []).includes(this.state.area));
     const tabDefs = [
-      { id: 'all', label: 'All' }, { id: 'police', label: 'Police & staff' }, { id: 'ambulance', label: 'Ambulance & medical' },
+      { id: 'all', label: 'All' }, { id: 'police', label: 'Police & staff' }, { id: 'specialist', label: 'Specialist departments' }, { id: 'ambulance', label: 'Ambulance & medical' },
       { id: 'fire', label: 'Fire' }, { id: 'control', label: 'Control room' }, { id: 'justice', label: 'Prison & border' }, { id: 'nca', label: 'National Crime Agency' }, { id: 'civilian', label: 'Civilian' },
       { id: 'new', label: 'New recruits & on-call' }, { id: 'volunteer', label: 'Volunteer' }
     ];
     const common = 'min-height: 46px; padding: 0 18px; border-radius: 8px; font-size: 14px; font-weight: 800; font-family: Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; ';
     const on = common + 'border: 2px solid #1450D2; background: #1450D2; color: #FFFFFF';
     const off = common + 'border: 2px solid #0B1B3F; background: #FFFFFF; color: #0B1B3F';
-    const tabs = tabDefs.map((t) => ({ ...t, style: t.id === tab ? on : off, pick: () => this.setState({ tab: t.id, rank: 'any', route: 'any', skill: 'any', area: 'any', ptype: 'any', nation: 'any', forcet: 'any', jrole: 'any' }) }));
+    const tabs = tabDefs.map((t) => ({ ...t, style: t.id === tab ? on : off, pick: () => this.setState({ tab: t.id, rank: 'any', route: 'any', skill: 'any', area: 'any', ptype: 'any', nation: 'any', forcet: 'any', jrole: 'any', spec: 'any' }) }));
     const pill = (sel) => 'min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 700; font-family: Inter, sans-serif; cursor: pointer; ' + (sel ? 'border: 2px solid #0B1B3F; background: #0B1B3F; color: #FFFFFF' : 'border: 2px solid #C9D0DE; background: #FFFFFF; color: #0B1B3F');
     const mk = (map, cur, key, allLabel) => [{ id: 'any', label: allLabel }].concat(Object.keys(map).map((k) => ({ id: k, label: map[k] })))
       .map((c) => ({ ...c, style: pill(c.id === cur), pick: () => this.setState({ [key]: c.id }) }));
     const rankChips = mk(RANKS, rank, 'rank', 'All ranks');
     const ptypeChips = mk(PTYPES, this.state.ptype, 'ptype', 'All');
     const forceChips = mk(FORCETS, this.state.forcet, 'forcet', 'All forces');
+    const specChips = [{ id: 'any', label: 'All specialist departments (' + all.filter(isSpecialistJob).length + ')' }].concat(Object.keys(SPECS).map((k) => ({ id: k, label: SPECS[k] + ' (' + all.filter((j) => inSpec(j, k)).length + ')' }))).map((c) => ({ ...c, style: pill(c.id === this.state.spec), pick: () => this.setState({ spec: c.id }) }));
     const jroleChips = mk(JROLES, this.state.jrole, 'jrole', 'All roles');
     const regionChips = mk(REGIONS, this.state.region, 'region', 'Anywhere');
     const fcount = {};
@@ -2077,7 +2095,7 @@ class Component extends DCLogic {
     ];
     return { partners, goPolice: go('police'), goAmb: go('ambulance'), goFire: go('fire'), goControl: go('control'), goCivilian: go('civilian'), goJustice: go('justice'), goNca: go('nca'), nJustice: cnt('justice'), nNca: cnt('nca'), nNcaWord: cnt('nca') === 1 ? 'job' : 'jobs',
       nPolice: cnt('police'), nAmb: cnt('ambulance'), nFire: cnt('fire'), nControl: cnt('control'), nCivilian: cnt('civilian'),
-      tabs, jobs, sectors, isPolice: tab === 'police', isAmb: tab === 'ambulance', isCiv: tab === 'civilian', isNca: tab === 'nca', areaChips, ptypeChips, forceChips, jroleChips, regionChips, payChips, hoursChips, closingChips, isJus: tab === 'justice', isSpecial: tab === 'police' && this.state.forcet === 'special', isOfficerView: this.state.ptype !== 'staff',
+      tabs, jobs, sectors, specChips, isSpecTab: tab === 'specialist', isPolice: tab === 'police', isAmb: tab === 'ambulance', isCiv: tab === 'civilian', isNca: tab === 'nca', areaChips, ptypeChips, forceChips, jroleChips, regionChips, payChips, hoursChips, closingChips, isJus: tab === 'justice', isSpecial: tab === 'police' && this.state.forcet === 'special', isOfficerView: this.state.ptype !== 'staff',
       menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close menu' : 'Open menu',
       toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }), closeMenu: () => this.setState({ menuOpen: false }),
       menuLinks: [
@@ -2103,7 +2121,7 @@ class Component extends DCLogic {
       toggleForceBox: () => this.setState({ forceOpen: !this.state.forceOpen }), clearForces: () => this.setState({ forces: [] }),
       hasSearch: !!(this.state.q || this.state.where),
       searchLabel: [this.state.q ? '“' + this.state.q + '”' : 'all jobs', this.state.where ? 'in ' + this.state.where : ''].join(' ').trim(),
-      resetFilters: () => this.setState({ q: '', where: '', tab: 'all', closing: 'soonest', rank: 'any', route: 'any', skill: 'any', area: 'any', ptype: 'any', nation: 'any', forcet: 'any', jrole: 'any', region: 'any', paymin: 'any' }) };
+      resetFilters: () => this.setState({ q: '', where: '', tab: 'all', closing: 'soonest', rank: 'any', route: 'any', skill: 'any', area: 'any', ptype: 'any', nation: 'any', forcet: 'any', jrole: 'any', spec: 'any', region: 'any', paymin: 'any' }) };
   }
 }
 </script>
