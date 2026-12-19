@@ -50,11 +50,11 @@ input:disabled{background:#33415E;color:#B9CBEA}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;justify-content:center}
 .presets button{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:9px 16px;min-height:44px}
 .presets button:hover,.presets button.on{background:var(--gold);color:var(--navy)}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
-.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,210,31,.45);border-radius:16px;padding:14px;text-align:center}
-.stat .v{font-size:clamp(23px,6.4vw,32px);white-space:nowrap;line-height:1.05;color:var(--gold);font-weight:900;word-break:break-word}
-.stat .k{color:#D7E4FA;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:5px}
-.stat.big{grid-column:span 2;background:var(--gold)}.stat.big .v{color:var(--navy);font-size:clamp(32px,9vw,42px)}.stat.big .k{color:#3A3200}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,210,31,.45);border-radius:16px;padding:16px 10px;text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.stat .v{font-size:clamp(20px,3.2vw,30px);white-space:nowrap;line-height:1.05;color:var(--gold);font-weight:900;letter-spacing:-.02em;text-align:center;width:100%}
+.stat .k{color:#D7E4FA;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:6px auto 0;text-align:center;max-width:22ch}
+.stat.big{background:var(--gold)}.stat.big .v{color:var(--navy);font-size:clamp(26px,4vw,40px)}.stat.big .k{color:#3A3200}
 .stat.neg .v{color:#FCA5A5}.stat.pos .v{color:#86EFAC}.stat.big.pos .v,.stat.big.neg .v{color:var(--navy)}
 .verdict{font-size:18px;font-weight:700;background:rgba(255,210,31,.14);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin-top:16px;text-align:center}
 .tablewrap{overflow-x:auto;border-radius:14px;margin-top:16px}
@@ -75,7 +75,7 @@ summary{font-weight:800;cursor:pointer;font-size:17px;color:#0B1B3F}
 footer{background:linear-gradient(135deg,#050D1D,#0B1B3F);color:#D7E4FA;margin-top:44px;padding:28px 0 36px;border-top:5px solid var(--gold)}
 footer a{color:#fff}footer .flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
 .small{font-size:14px;color:var(--muted)}
-@media(max-width:640px){.stat.big{grid-column:span 2}.tool{padding:18px 14px}.hero{padding:32px 18px 26px}nav{margin-left:0;width:100%}label span{min-height:0}}
+@media(max-width:640px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}.stat.big{grid-column:span 2;order:-1}.results .stat:last-child{grid-column:span 2}.stat{padding:14px 6px}.stat .v{font-size:clamp(19px,5.6vw,24px)}.stat.big .v{font-size:clamp(30px,9vw,40px)}.tool{padding:18px 14px}.hero{padding:32px 18px 26px}nav{margin-left:0;width:100%}label span{min-height:0}}
 </style><meta property="og:image" content="https://triple9careers.co.uk/assets/share.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Montserrat:wght@500;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap"><style id="t9-uniform-shell">
