@@ -2355,7 +2355,370 @@ document.querySelectorAll('#sec-custody-handbook .cv-sec').forEach(function(c){
 
 <nav class="tidy-nav" aria-label="Traffic index"><h3>Traffic — jump straight to…</h3><p>One tap opens the right part. VIN and Sur-Ron / e-bikes have their own big buttons.</p><div class="tidy-grid">
 <button onclick="tidyOpenRoads(0)">MG DD forms</button><button onclick="tidyOpenRoads(1)">Drink / drug drive</button><button onclick="tidyOpenRoads(2)">Collisions</button><button onclick="tidyOpenRoads(3)">File assembly GAP/NGAP</button><button onclick="tidyOpenRoads(4)">Supervisor tips</button><button onclick="tidyVin('')">🔎 VIN locations</button><button onclick="tidyVin('Sur-Ron')">⚡ Sur-Ron</button><button onclick="tidyVin('Talaria')">⚡ Talaria</button><button onclick="tidyVin('e-bike')">🚲 E-bikes</button><button onclick="tidyLegal()">⚖️ Is it legal? / seizure</button></div></nav>
-<section class="tidy-surron" id="surron-ebikes"><h3>⚡ Sur-Ron, Talaria, e-bikes &amp; e-scooters</h3><p><b>Frame-number locations, legal test and seizure powers — no scrolling through 409 cars.</b> Sur-Ron Light Bee and Talaria Sting: frame number on the right of the steering head tube. Generic e-bike: start under the bottom bracket.</p><div class="tidy-grid"><button onclick="tidyVin('Sur-Ron')">Sur-Ron locations</button><button onclick="tidyVin('Talaria')">Talaria locations</button><button onclick="tidyVin('e-bike')">E-bike frame numbers</button><button onclick="tidyLegal()">Legal? EAPC / seizure</button></div></section><details class="sub-block callout-fold" open><summary><span class="chev" aria-hidden="true">›</span><span class="sum-text"><span class="sum-title">MG DD forms — official GOV.UK copies</span><span class="gist">A station breath · B blood/urine · C hospital · D back calculation · E lab submissions · F roadside impairment</span></span></summary><div class="sub-body">
+<section class="tidy-surron" id="surron-ebikes"><h3>⚡ Sur-Ron, Talaria, e-bikes &amp; e-scooters</h3><p><b>Frame-number locations, legal test and seizure powers — no scrolling through 409 cars.</b> Sur-Ron Light Bee and Talaria Sting: frame number on the right of the steering head tube. Generic e-bike: start under the bottom bracket.</p><style>
+.surron-diagram-live{margin:18px 0 6px;text-align:left}
+.surron-diagram-live .sr-panel{background:#0b1e3a;border:1px solid #24507f;border-radius:20px;padding:10px}
+.surron-diagram-live .sr-panel svg{width:100%;height:auto;display:block}
+.surron-diagram-live .sr-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}
+.surron-diagram-live .sr-card{background:#0b1e3a;border:1px solid #24507f;border-radius:18px;padding:16px;color:#eaf2fb}
+.surron-diagram-live .sr-card h4{margin:0 0 10px;font-size:20px;color:#fff}
+.surron-diagram-live .sr-card svg{width:100%;height:auto;display:block}
+.surron-diagram-live .item{display:flex;gap:12px;padding:12px 0;border-top:1px solid #1d3d68}
+.surron-diagram-live .item:first-of-type{border-top:0}
+.surron-diagram-live .num{flex:0 0 38px;height:38px;border-radius:50%;background:#e8a81c;color:#0b1e3a;font-weight:800;font-size:19px;display:grid;place-items:center;border:3px solid #fff}
+.surron-diagram-live .num.sky{background:#4db8e8}
+.surron-diagram-live .item b{display:block;font-size:16px;margin-bottom:3px;color:#fff}
+.surron-diagram-live .item p{margin:0;color:#a9c2dc;line-height:1.5;font-size:15px}
+.surron-diagram-live .sr-models{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.surron-diagram-live .model{border-radius:14px;padding:14px 15px;line-height:1.45;font-size:15px;color:#eaf2fb}
+.surron-diagram-live .ok{background:#0e2c56;border:1px solid #4db8e8}
+.surron-diagram-live .check{background:#2a2110;border:1px solid #e8a81c}
+.surron-diagram-live .model b{display:block;font-size:16px;margin-bottom:4px}
+.surron-diagram-live .ok b{color:#4db8e8}.surron-diagram-live .check b{color:#f6c453}
+.surron-diagram-live .sr-note{color:#d7e6f5;font-size:14px;line-height:1.55;margin:14px 0 4px}
+@media(max-width:700px){.surron-diagram-live .sr-grid,.surron-diagram-live .sr-models{grid-template-columns:1fr}.surron-diagram-live .sr-panel{padding:6px;border-radius:16px}}
+</style>
+<div class="surron-diagram-live" id="surron-vin-diagram">
+<p style="color:#fff;font-size:17px;line-height:1.5;margin:0 0 12px"><b>Sur-Ron VIN locations — right-hand side view.</b> Where to find the stamped frame number, VIN label and motor number.</p>
+<div class="sr-panel">
+<svg viewBox="0 0 1200 780" role="img" aria-label="Sur-Ron electric motorcycle side profile showing VIN locations" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sr-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102a52"/><stop offset="1" stop-color="#081630"/></linearGradient>
+ <radialGradient id="sr-tyre" cx=".38" cy=".34" r=".85"><stop offset="0" stop-color="#39424d"/><stop offset=".65" stop-color="#1d242e"/><stop offset="1" stop-color="#0d1219"/></radialGradient>
+ <linearGradient id="sr-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6edf3"/><stop offset=".5" stop-color="#8d99a6"/><stop offset="1" stop-color="#d3dce4"/></linearGradient>
+ <radialGradient id="sr-disc" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#dbe3ea"/><stop offset="1" stop-color="#7c8793"/></radialGradient>
+ <radialGradient id="sr-hub" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#cdd7e0"/><stop offset="1" stop-color="#4d5864"/></radialGradient>
+ <linearGradient id="sr-frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4d8f"/><stop offset=".45" stop-color="#123a70"/><stop offset="1" stop-color="#0a2450"/></linearGradient>
+ <linearGradient id="sr-battery" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b5f9e"/><stop offset=".55" stop-color="#163c6b"/><stop offset="1" stop-color="#0c2850"/></linearGradient>
+ <linearGradient id="sr-goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c453"/><stop offset="1" stop-color="#c9850d"/></linearGradient>
+ <linearGradient id="sr-chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2f6f9"/><stop offset=".5" stop-color="#9fb0be"/><stop offset="1" stop-color="#e2eaf0"/></linearGradient>
+ <linearGradient id="sr-seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3542"/><stop offset="1" stop-color="#121922"/></linearGradient>
+</defs>
+<rect width="1200" height="780" rx="24" fill="url(#sr-bg)"/>
+<g stroke="#ffffff" opacity=".05"><line x1="0" y1="0" x2="-180" y2="780"/><line x1="90" y1="0" x2="-90" y2="780"/><line x1="180" y1="0" x2="0" y2="780"/><line x1="270" y1="0" x2="90" y2="780"/><line x1="360" y1="0" x2="180" y2="780"/><line x1="450" y1="0" x2="270" y2="780"/><line x1="540" y1="0" x2="360" y2="780"/><line x1="630" y1="0" x2="450" y2="780"/><line x1="720" y1="0" x2="540" y2="780"/><line x1="810" y1="0" x2="630" y2="780"/><line x1="900" y1="0" x2="720" y2="780"/><line x1="990" y1="0" x2="810" y2="780"/><line x1="1080" y1="0" x2="900" y2="780"/><line x1="1170" y1="0" x2="990" y2="780"/><line x1="1260" y1="0" x2="1080" y2="780"/><line x1="1350" y1="0" x2="1170" y2="780"/></g>
+<ellipse cx="600" cy="716" rx="520" ry="26" fill="#000" opacity=".35"/>
+<line x1="60" y1="712" x2="1140" y2="712" stroke="#4db8e8" stroke-width="3" opacity=".55"/>
+<line x1="60" y1="720" x2="1140" y2="720" stroke="#e8a81c" stroke-width="2" opacity=".7"/>
+
+<circle cx="300" cy="560" r="152" fill="url(#sr-tyre)"/>
+<circle cx="300" cy="560" r="148" fill="none" stroke="#2c3540" stroke-width="3"/>
+<rect x="436.0" y="554.0" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(90 445.0 560.0)"/>
+<rect x="433.8" y="579.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(100 442.8 585.2)"/>
+<rect x="427.3" y="603.6" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(110 436.3 609.6)"/>
+<rect x="416.6" y="626.5" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(120 425.6 632.5)"/>
+<rect x="402.1" y="647.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(130 411.1 653.2)"/>
+<rect x="384.2" y="665.1" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(140 393.2 671.1)"/>
+<rect x="363.5" y="679.6" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(150 372.5 685.6)"/>
+<rect x="340.6" y="690.3" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(160 349.6 696.3)"/>
+<rect x="316.2" y="696.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(170 325.2 702.8)"/>
+<rect x="291.0" y="699.0" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(180 300.0 705.0)"/>
+<rect x="265.8" y="696.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(190 274.8 702.8)"/>
+<rect x="241.4" y="690.3" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(200 250.4 696.3)"/>
+<rect x="218.5" y="679.6" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(210 227.5 685.6)"/>
+<rect x="197.8" y="665.1" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(220 206.8 671.1)"/>
+<rect x="179.9" y="647.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(230 188.9 653.2)"/>
+<rect x="165.4" y="626.5" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(240 174.4 632.5)"/>
+<rect x="154.7" y="603.6" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(250 163.7 609.6)"/>
+<rect x="148.2" y="579.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(260 157.2 585.2)"/>
+<rect x="146.0" y="554.0" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(270 155.0 560.0)"/>
+<rect x="148.2" y="528.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(280 157.2 534.8)"/>
+<rect x="154.7" y="504.4" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(290 163.7 510.4)"/>
+<rect x="165.4" y="481.5" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(300 174.4 487.5)"/>
+<rect x="179.9" y="460.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(310 188.9 466.8)"/>
+<rect x="197.8" y="442.9" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(320 206.8 448.9)"/>
+<rect x="218.5" y="428.4" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(330 227.5 434.4)"/>
+<rect x="241.4" y="417.7" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(340 250.4 423.7)"/>
+<rect x="265.8" y="411.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(350 274.8 417.2)"/>
+<rect x="291.0" y="409.0" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(360 300.0 415.0)"/>
+<rect x="316.2" y="411.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(370 325.2 417.2)"/>
+<rect x="340.6" y="417.7" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(380 349.6 423.7)"/>
+<rect x="363.5" y="428.4" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(390 372.5 434.4)"/>
+<rect x="384.2" y="442.9" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(400 393.2 448.9)"/>
+<rect x="402.1" y="460.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(410 411.1 466.8)"/>
+<rect x="416.6" y="481.5" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(420 425.6 487.5)"/>
+<rect x="427.3" y="504.4" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(430 436.3 510.4)"/>
+<rect x="433.8" y="528.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(440 442.8 534.8)"/>
+<circle cx="300" cy="560" r="126" fill="#10161f"/>
+<circle cx="300" cy="560" r="126" fill="none" stroke="#39434f" stroke-width="2"/>
+<circle cx="300" cy="560" r="118" fill="none" stroke="url(#sr-metal)" stroke-width="11"/>
+<circle cx="300" cy="560" r="111" fill="none" stroke="#5b6672" stroke-width="2"/>
+<circle cx="300" cy="560" r="124" fill="none" stroke="#78838e" stroke-width="2"/>
+<line x1="318.5" y1="552.5" x2="412.0" y2="560.0" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="316.4" y1="571.4" x2="409.2" y2="584.9" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="320.0" y1="561.3" x2="400.9" y2="608.6" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="309.8" y1="577.4" x2="387.6" y2="629.8" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="317.4" y1="569.8" x2="369.8" y2="647.6" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="301.3" y1="580.0" x2="348.6" y2="660.9" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="311.4" y1="576.4" x2="324.9" y2="669.2" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="292.5" y1="578.5" x2="300.0" y2="672.0" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="303.2" y1="579.7" x2="275.1" y2="669.2" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="285.2" y1="573.5" x2="251.4" y2="660.9" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="294.3" y1="579.2" x2="230.2" y2="647.6" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="280.8" y1="565.7" x2="212.4" y2="629.8" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="286.5" y1="574.8" x2="199.1" y2="608.6" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="280.3" y1="556.8" x2="190.8" y2="584.9" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="281.5" y1="567.5" x2="188.0" y2="560.0" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="283.6" y1="548.6" x2="190.8" y2="535.1" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="280.0" y1="558.7" x2="199.1" y2="511.4" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="290.2" y1="542.6" x2="212.4" y2="490.2" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="282.6" y1="550.2" x2="230.2" y2="472.4" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="298.7" y1="540.0" x2="251.4" y2="459.1" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="288.6" y1="543.6" x2="275.1" y2="450.8" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="307.5" y1="541.5" x2="300.0" y2="448.0" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="296.8" y1="540.3" x2="324.9" y2="450.8" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="314.8" y1="546.5" x2="348.6" y2="459.1" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="305.7" y1="540.8" x2="369.8" y2="472.4" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="319.2" y1="554.3" x2="387.6" y2="490.2" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="313.5" y1="545.2" x2="400.9" y2="511.4" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="319.7" y1="563.2" x2="409.2" y2="535.1" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<circle cx="300" cy="560" r="46" fill="url(#sr-disc)" stroke="#6d7884" stroke-width="2"/>
+<circle cx="335.0" cy="560.0" r="4.5" fill="#202833"/>
+<circle cx="330.3" cy="577.5" r="4.5" fill="#202833"/>
+<circle cx="317.5" cy="590.3" r="4.5" fill="#202833"/>
+<circle cx="300.0" cy="595.0" r="4.5" fill="#202833"/>
+<circle cx="282.5" cy="590.3" r="4.5" fill="#202833"/>
+<circle cx="269.7" cy="577.5" r="4.5" fill="#202833"/>
+<circle cx="265.0" cy="560.0" r="4.5" fill="#202833"/>
+<circle cx="269.7" cy="542.5" r="4.5" fill="#202833"/>
+<circle cx="282.5" cy="529.7" r="4.5" fill="#202833"/>
+<circle cx="300.0" cy="525.0" r="4.5" fill="#202833"/>
+<circle cx="317.5" cy="529.7" r="4.5" fill="#202833"/>
+<circle cx="330.3" cy="542.5" r="4.5" fill="#202833"/>
+<circle cx="300" cy="560" r="22" fill="none" stroke="#78838e" stroke-width="3" stroke-dasharray="7 6"/>
+<circle cx="300" cy="560" r="21" fill="url(#sr-hub)" stroke="#59636e" stroke-width="2"/>
+<circle cx="300" cy="560" r="8" fill="#1a222d" stroke="#9aa6b2" stroke-width="2"/>
+<circle cx="888" cy="560" r="152" fill="url(#sr-tyre)"/>
+<circle cx="888" cy="560" r="148" fill="none" stroke="#2c3540" stroke-width="3"/>
+<rect x="1024.0" y="554.0" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(90 1033.0 560.0)"/>
+<rect x="1021.8" y="579.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(100 1030.8 585.2)"/>
+<rect x="1015.3" y="603.6" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(110 1024.3 609.6)"/>
+<rect x="1004.6" y="626.5" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(120 1013.6 632.5)"/>
+<rect x="990.1" y="647.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(130 999.1 653.2)"/>
+<rect x="972.2" y="665.1" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(140 981.2 671.1)"/>
+<rect x="951.5" y="679.6" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(150 960.5 685.6)"/>
+<rect x="928.6" y="690.3" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(160 937.6 696.3)"/>
+<rect x="904.2" y="696.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(170 913.2 702.8)"/>
+<rect x="879.0" y="699.0" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(180 888.0 705.0)"/>
+<rect x="853.8" y="696.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(190 862.8 702.8)"/>
+<rect x="829.4" y="690.3" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(200 838.4 696.3)"/>
+<rect x="806.5" y="679.6" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(210 815.5 685.6)"/>
+<rect x="785.8" y="665.1" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(220 794.8 671.1)"/>
+<rect x="767.9" y="647.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(230 776.9 653.2)"/>
+<rect x="753.4" y="626.5" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(240 762.4 632.5)"/>
+<rect x="742.7" y="603.6" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(250 751.7 609.6)"/>
+<rect x="736.2" y="579.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(260 745.2 585.2)"/>
+<rect x="734.0" y="554.0" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(270 743.0 560.0)"/>
+<rect x="736.2" y="528.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(280 745.2 534.8)"/>
+<rect x="742.7" y="504.4" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(290 751.7 510.4)"/>
+<rect x="753.4" y="481.5" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(300 762.4 487.5)"/>
+<rect x="767.9" y="460.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(310 776.9 466.8)"/>
+<rect x="785.8" y="442.9" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(320 794.8 448.9)"/>
+<rect x="806.5" y="428.4" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(330 815.5 434.4)"/>
+<rect x="829.4" y="417.7" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(340 838.4 423.7)"/>
+<rect x="853.8" y="411.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(350 862.8 417.2)"/>
+<rect x="879.0" y="409.0" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(360 888.0 415.0)"/>
+<rect x="904.2" y="411.2" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(370 913.2 417.2)"/>
+<rect x="928.6" y="417.7" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(380 937.6 423.7)"/>
+<rect x="951.5" y="428.4" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(390 960.5 434.4)"/>
+<rect x="972.2" y="442.9" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(400 981.2 448.9)"/>
+<rect x="990.1" y="460.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(410 999.1 466.8)"/>
+<rect x="1004.6" y="481.5" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(420 1013.6 487.5)"/>
+<rect x="1015.3" y="504.4" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(430 1024.3 510.4)"/>
+<rect x="1021.8" y="528.8" width="18" height="12" rx="3" fill="#232a33" stroke="#3a4450" stroke-width="1" transform="rotate(440 1030.8 534.8)"/>
+<circle cx="888" cy="560" r="126" fill="#10161f"/>
+<circle cx="888" cy="560" r="126" fill="none" stroke="#39434f" stroke-width="2"/>
+<circle cx="888" cy="560" r="118" fill="none" stroke="url(#sr-metal)" stroke-width="11"/>
+<circle cx="888" cy="560" r="111" fill="none" stroke="#5b6672" stroke-width="2"/>
+<circle cx="888" cy="560" r="124" fill="none" stroke="#78838e" stroke-width="2"/>
+<line x1="906.5" y1="552.5" x2="1000.0" y2="560.0" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="904.4" y1="571.4" x2="997.2" y2="584.9" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="908.0" y1="561.3" x2="988.9" y2="608.6" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="897.8" y1="577.4" x2="975.6" y2="629.8" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="905.4" y1="569.8" x2="957.8" y2="647.6" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="889.3" y1="580.0" x2="936.6" y2="660.9" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="899.4" y1="576.4" x2="912.9" y2="669.2" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="880.5" y1="578.5" x2="888.0" y2="672.0" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="891.2" y1="579.7" x2="863.1" y2="669.2" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="873.2" y1="573.5" x2="839.4" y2="660.9" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="882.3" y1="579.2" x2="818.2" y2="647.6" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="868.8" y1="565.7" x2="800.4" y2="629.8" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="874.5" y1="574.8" x2="787.1" y2="608.6" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="868.3" y1="556.8" x2="778.8" y2="584.9" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="869.5" y1="567.5" x2="776.0" y2="560.0" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="871.6" y1="548.6" x2="778.8" y2="535.1" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="868.0" y1="558.7" x2="787.1" y2="511.4" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="878.2" y1="542.6" x2="800.4" y2="490.2" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="870.6" y1="550.2" x2="818.2" y2="472.4" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="886.7" y1="540.0" x2="839.4" y2="459.1" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="876.6" y1="543.6" x2="863.1" y2="450.8" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="895.5" y1="541.5" x2="888.0" y2="448.0" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="884.8" y1="540.3" x2="912.9" y2="450.8" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="902.8" y1="546.5" x2="936.6" y2="459.1" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="893.7" y1="540.8" x2="957.8" y2="472.4" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="907.2" y1="554.3" x2="975.6" y2="490.2" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="901.5" y1="545.2" x2="988.9" y2="511.4" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<line x1="907.7" y1="563.2" x2="997.2" y2="535.1" stroke="#aeb9c4" stroke-width="2.2" opacity=".85"/>
+<circle cx="888" cy="560" r="52" fill="url(#sr-disc)" stroke="#6d7884" stroke-width="2"/>
+<circle cx="929.0" cy="560.0" r="4.5" fill="#202833"/>
+<circle cx="923.5" cy="580.5" r="4.5" fill="#202833"/>
+<circle cx="908.5" cy="595.5" r="4.5" fill="#202833"/>
+<circle cx="888.0" cy="601.0" r="4.5" fill="#202833"/>
+<circle cx="867.5" cy="595.5" r="4.5" fill="#202833"/>
+<circle cx="852.5" cy="580.5" r="4.5" fill="#202833"/>
+<circle cx="847.0" cy="560.0" r="4.5" fill="#202833"/>
+<circle cx="852.5" cy="539.5" r="4.5" fill="#202833"/>
+<circle cx="867.5" cy="524.5" r="4.5" fill="#202833"/>
+<circle cx="888.0" cy="519.0" r="4.5" fill="#202833"/>
+<circle cx="908.5" cy="524.5" r="4.5" fill="#202833"/>
+<circle cx="923.5" cy="539.5" r="4.5" fill="#202833"/>
+<circle cx="888" cy="560" r="28" fill="none" stroke="#78838e" stroke-width="3" stroke-dasharray="7 6"/>
+<circle cx="888" cy="560" r="21" fill="url(#sr-hub)" stroke="#59636e" stroke-width="2"/>
+<circle cx="888" cy="560" r="8" fill="#1a222d" stroke="#9aa6b2" stroke-width="2"/>
+
+<!-- swingarm + chain -->
+<path d="M492 528 L306 548 L300 576 L488 574 Z" fill="#1b2c47" stroke="#3f6ea6" stroke-width="3"/>
+<path d="M486 540 L318 556" stroke="#4db8e8" stroke-width="4" opacity=".8"/>
+
+    <path d="M512 556 L306 528" stroke="#39424d" stroke-width="9" stroke-linecap="round"/>
+    <path d="M512 556 L306 528" stroke="#98a4b0" stroke-width="9" stroke-dasharray="8 7" stroke-linecap="round"/>
+    <path d="M514 600 L308 592" stroke="#39424d" stroke-width="9" stroke-linecap="round"/>
+    <path d="M514 600 L308 592" stroke="#98a4b0" stroke-width="9" stroke-dasharray="8 7" stroke-linecap="round"/>
+    <circle cx="300" cy="560" r="36" fill="none" stroke="#7d8894" stroke-width="7" stroke-dasharray="6 5"/>
+    <circle cx="512" cy="578" r="21" fill="#2a333e" stroke="#8b96a2" stroke-width="5" stroke-dasharray="5 4"/>
+<!-- rear shock -->
+<line x1="438" y1="388" x2="486" y2="534" stroke="#202833" stroke-width="17" stroke-linecap="round"/>
+<path d="M444 406 l26 14 l-24 16 l26 14 l-24 16 l26 14 l-24 16 l26 14" fill="none" stroke="#e8a81c" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="438" cy="388" r="11" fill="url(#sr-hub)" stroke="#59636e" stroke-width="2"/>
+
+<!-- frame spine / down tube -->
+<path d="M748 322 L560 368 L452 396" fill="none" stroke="url(#sr-frame)" stroke-width="30" stroke-linecap="round"/>
+<path d="M748 322 L560 368 L452 396" fill="none" stroke="#4db8e8" stroke-width="4" opacity=".65"/>
+<path d="M742 348 L640 520 L560 600" fill="none" stroke="url(#sr-frame)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466 402 L500 540" stroke="url(#sr-frame)" stroke-width="24" stroke-linecap="round"/>
+<path d="M452 396 L640 520" stroke="#0e2c56" stroke-width="14" opacity=".9"/>
+<!-- subframe -->
+<path d="M470 398 L330 372 L262 386" fill="none" stroke="#26548c" stroke-width="15" stroke-linecap="round"/>
+<path d="M470 410 L360 470" stroke="#1a406e" stroke-width="12" stroke-linecap="round"/>
+
+<!-- battery / tank bodywork -->
+<path d="M742 330 L646 352 L606 452 L622 540 L520 560 L470 470 L486 386 L596 356 Z" fill="url(#sr-battery)" stroke="#4db8e8" stroke-width="3"/>
+<path d="M742 330 L660 350 L646 402 L706 392 L742 360 Z" fill="#e8a81c" opacity=".95"/>
+<path d="M646 352 L606 452 L622 540 L566 550 L540 430 L596 356 Z" fill="#ffffff" opacity=".10"/>
+<path d="M500 500 L612 486" stroke="#4db8e8" stroke-width="4" opacity=".7"/>
+<g fill="#0a1c38" opacity=".8"><circle cx="520" cy="410" r="6"/><circle cx="600" cy="520" r="6"/><circle cx="500" cy="530" r="6"/></g>
+<text x="548" y="452" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="800" letter-spacing="3" fill="#ffffff" transform="rotate(-4 548 452)">SUR-RON</text>
+<text x="552" y="478" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="4" fill="#f6c453">ELECTRIC</text>
+
+<!-- seat + tail -->
+<path d="M268 366 L452 340 L612 344 L688 330 L700 350 L618 372 L438 376 L300 388 L258 382 Z" fill="url(#sr-seat)" stroke="#465364" stroke-width="3"/>
+<path d="M306 366 L606 352" stroke="#5a6878" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M268 366 L214 392 L244 414 L312 390 Z" fill="url(#sr-goldg)" stroke="#8a5c06" stroke-width="2"/>
+<!-- rear fender -->
+<path d="M220 398 Q182 466 192 540 L216 534 Q208 464 252 412 Z" fill="#163c6b" stroke="#4db8e8" stroke-width="3"/>
+
+<!-- motor + skid plate + peg -->
+<path d="M468 550 L632 540 L652 604 L616 648 L484 648 L452 604 Z" fill="#22344e" stroke="#4a739e" stroke-width="3"/>
+<circle cx="552" cy="596" r="47" fill="url(#sr-hub)" stroke="#39434f" stroke-width="4"/>
+<circle cx="552" cy="596" r="47" fill="none" stroke="#e8a81c" stroke-width="3" stroke-dasharray="4 7"/>
+<circle cx="552" cy="596" r="30" fill="#2b3644" stroke="#7d8894" stroke-width="3"/>
+<g stroke="#8b96a2" stroke-width="4"><line x1="566" y1="596" x2="579" y2="596"/><line x1="562" y1="606" x2="571" y2="615"/><line x1="552" y1="610" x2="552" y2="623"/><line x1="542" y1="606" x2="533" y2="615"/><line x1="538" y1="596" x2="525" y2="596"/><line x1="542" y1="586" x2="533" y2="577"/><line x1="552" y1="582" x2="552" y2="569"/><line x1="562" y1="586" x2="571" y2="577"/></g>
+<circle cx="552" cy="596" r="11" fill="#141c26" stroke="#c3ced8" stroke-width="3"/>
+<path d="M452 650 L646 650 L624 672 L476 672 Z" fill="url(#sr-metal)" stroke="#59636e" stroke-width="2"/>
+<path d="M470 634 L414 646" stroke="#39434f" stroke-width="10" stroke-linecap="round"/>
+<rect x="382" y="638" width="46" height="13" rx="4" fill="#202833" stroke="#78838e" stroke-width="2"/>
+<g stroke="#78838e" stroke-width="2"><line x1="390" y1="639" x2="390" y2="650"/><line x1="398" y1="639" x2="398" y2="650"/><line x1="406" y1="639" x2="406" y2="650"/><line x1="414" y1="639" x2="414" y2="650"/><line x1="422" y1="639" x2="422" y2="650"/></g>
+<!-- side stand -->
+<line x1="470" y1="630" x2="408" y2="708" stroke="#8b96a2" stroke-width="9" stroke-linecap="round"/>
+<line x1="388" y1="710" x2="428" y2="710" stroke="#8b96a2" stroke-width="8" stroke-linecap="round"/>
+
+<!-- forks -->
+<line x1="756" y1="300" x2="850" y2="486" stroke="url(#sr-chrome)" stroke-width="17" stroke-linecap="round"/>
+<line x1="780" y1="312" x2="866" y2="486" stroke="#7d8b99" stroke-width="11" stroke-linecap="round"/>
+<path d="M842 452 L886 552 L908 542 L868 440 Z" fill="#163c6b" stroke="#4db8e8" stroke-width="3"/>
+<path d="M848 462 L884 536" stroke="#e8a81c" stroke-width="6"/>
+<!-- triple clamps + head tube -->
+<path d="M716 286 L792 306 L782 334 L706 314 Z" fill="url(#sr-metal)" stroke="#59636e" stroke-width="2"/>
+<path d="M730 330 L798 348 L788 374 L720 356 Z" fill="url(#sr-metal)" stroke="#59636e" stroke-width="2"/>
+<path d="M742 300 L776 308 L758 362 L724 352 Z" fill="url(#sr-frame)" stroke="#e8a81c" stroke-width="3"/>
+<!-- handlebar -->
+<path d="M748 292 L710 226 L652 210" fill="none" stroke="url(#sr-chrome)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M652 210 L600 220" stroke="#141c26" stroke-width="17" stroke-linecap="round"/>
+<g stroke="#465364" stroke-width="3"><line x1="610" y1="210" x2="614" y2="228"/><line x1="619" y1="210" x2="623" y2="228"/><line x1="628" y1="210" x2="632" y2="228"/><line x1="637" y1="210" x2="641" y2="228"/><line x1="646" y1="210" x2="650" y2="228"/></g>
+<path d="M692 234 L636 276" stroke="#c3ced8" stroke-width="6" stroke-linecap="round"/>
+<path d="M724 252 Q700 330 716 410" fill="none" stroke="#0d141e" stroke-width="5"/>
+<path d="M742 262 Q742 350 700 430" fill="none" stroke="#0d141e" stroke-width="4"/>
+<!-- headlight / number plate -->
+<path d="M792 292 L844 310 L834 382 L784 362 Z" fill="#f2f6f9" stroke="#4db8e8" stroke-width="4"/>
+<path d="M792 292 L844 310 L840 338 L788 320 Z" fill="#e8a81c"/>
+<circle cx="814" cy="352" r="14" fill="#fff7d6" stroke="#c9850d" stroke-width="4"/>
+<circle cx="816" cy="352" r="7" fill="#f6c453"/>
+<!-- front fender -->
+<path d="M756 468 Q888 392 1012 470 L1000 492 Q888 424 772 490 Z" fill="url(#sr-goldg)" stroke="#8a5c06" stroke-width="3"/>
+<path d="M778 476 Q888 414 996 478" fill="none" stroke="#ffffff" stroke-width="4" opacity=".65"/>
+<!-- front caliper -->
+<rect x="838" y="512" width="34" height="52" rx="9" fill="#e8a81c" stroke="#8a5c06" stroke-width="2" transform="rotate(18 855 538)"/>
+
+<!-- callout leaders -->
+<g fill="none" stroke="#e8a81c" stroke-width="4">
+ <path d="M750 330 L690 250 L610 250"/>
+ <path d="M762 352 L824 250 L904 250"/>
+ <path d="M580 622 L660 668 L740 668"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="800" text-anchor="middle">
+ <circle cx="750" cy="330" r="11" fill="#e8a81c" stroke="#fff" stroke-width="3"/>
+ <circle cx="762" cy="352" r="11" fill="#4db8e8" stroke="#fff" stroke-width="3"/>
+ <circle cx="580" cy="622" r="11" fill="#e8a81c" stroke="#fff" stroke-width="3"/>
+ <circle cx="586" cy="250" r="25" fill="#e8a81c" stroke="#fff" stroke-width="4"/><text x="586" y="260" font-size="28" fill="#0b1e3a">1</text>
+ <circle cx="928" cy="250" r="25" fill="#4db8e8" stroke="#fff" stroke-width="4"/><text x="928" y="260" font-size="28" fill="#0b1e3a">2</text>
+ <circle cx="764" cy="668" r="25" fill="#e8a81c" stroke="#fff" stroke-width="4"/><text x="764" y="678" font-size="28" fill="#0b1e3a">3</text>
+</g>
+</svg></div>
+<div class="sr-grid">
+ <section class="sr-card"><h2>What to check</h2>
+  <div class="item"><div class="num">1</div><div><b>Stamped frame number</b><p>Stamped into the right-hand side of the steering head tube, behind the forks. Turn the bars and use a torch — it can be faint under paint or dirt.</p></div></div>
+  <div class="item"><div class="num sky">2</div><div><b>VIN label</b><p>Manufacturer's label on the steering tube. It should match the stamped frame number — a label alone is not proof.</p></div></div>
+  <div class="item"><div class="num">3</div><div><b>Motor number</b><p>Stamped / labelled on the motor body, low in the centre of the frame. Record it separately from the frame number.</p></div></div>
+ </section>
+ <section class="sr-card"><h2>Zoom — head tube</h2>
+<svg viewBox="0 0 420 300" role="img" aria-label="Zoom inset of steering head tube stamp and VIN label" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sr-zframe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b5f9e"/><stop offset=".5" stop-color="#123a70"/><stop offset="1" stop-color="#0a2450"/></linearGradient>
+<linearGradient id="sr-zmetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6edf3"/><stop offset="1" stop-color="#8d99a6"/></linearGradient></defs>
+<rect width="420" height="300" rx="18" fill="#0d2650"/>
+<g transform="rotate(14 210 150)">
+ <rect x="150" y="18" width="118" height="264" rx="26" fill="url(#sr-zframe)" stroke="#e8a81c" stroke-width="4"/>
+ <rect x="168" y="18" width="20" height="264" fill="#fff" opacity=".14"/>
+ <rect x="128" y="34" width="162" height="34" rx="8" fill="url(#sr-zmetal)" stroke="#59636e" stroke-width="2"/>
+ <rect x="128" y="232" width="162" height="34" rx="8" fill="url(#sr-zmetal)" stroke="#59636e" stroke-width="2"/>
+ <!-- stamped characters down tube -->
+ <g font-family="Courier New,monospace" font-size="27" font-weight="700" fill="#dcebf7" text-anchor="middle" opacity=".95">
+  <text x="222" y="104">L X</text><text x="222" y="136">• • •</text><text x="222" y="168">1 2 3</text><text x="222" y="200">4 5 6</text>
+ </g>
+ <g font-family="Courier New,monospace" font-size="27" font-weight="700" fill="#061426" text-anchor="middle" opacity=".55">
+  <text x="224" y="106">L X</text><text x="224" y="138">• • •</text><text x="224" y="170">1 2 3</text><text x="224" y="202">4 5 6</text>
+ </g>
+</g>
+<!-- VIN label plate -->
+<g transform="rotate(-4 322 150)">
+ <rect x="262" y="82" width="128" height="136" rx="10" fill="#f4f7fa" stroke="#4db8e8" stroke-width="4"/>
+ <rect x="262" y="82" width="128" height="30" rx="10" fill="#0b1e3a"/>
+ <text x="326" y="103" font-family="Arial" font-size="16" font-weight="800" letter-spacing="2" fill="#f6c453" text-anchor="middle">VIN LABEL</text>
+ <g stroke="#22344e" stroke-width="3"><line x1="278" y1="126" x2="278" y2="168" stroke-width="5"/><line x1="287" y1="126" x2="287" y2="168" stroke-width="2"/><line x1="296" y1="126" x2="296" y2="168" stroke-width="2"/><line x1="305" y1="126" x2="305" y2="168" stroke-width="5"/><line x1="314" y1="126" x2="314" y2="168" stroke-width="2"/><line x1="323" y1="126" x2="323" y2="168" stroke-width="2"/><line x1="332" y1="126" x2="332" y2="168" stroke-width="5"/><line x1="341" y1="126" x2="341" y2="168" stroke-width="2"/><line x1="350" y1="126" x2="350" y2="168" stroke-width="2"/><line x1="359" y1="126" x2="359" y2="168" stroke-width="5"/><line x1="368" y1="126" x2="368" y2="168" stroke-width="2"/><line x1="377" y1="126" x2="377" y2="168" stroke-width="2"/></g>
+ <text x="326" y="196" font-family="Courier New,monospace" font-size="15" font-weight="700" fill="#22344e" text-anchor="middle">LX•••123456</text>
+</g>
+<circle cx="86" cy="58" r="24" fill="#e8a81c" stroke="#fff" stroke-width="4"/>
+<text x="86" y="68" font-family="Arial" font-size="27" font-weight="800" fill="#0b1e3a" text-anchor="middle">1</text>
+<circle cx="366" cy="58" r="24" fill="#4db8e8" stroke="#fff" stroke-width="4"/>
+<text x="366" y="68" font-family="Arial" font-size="27" font-weight="800" fill="#0b1e3a" text-anchor="middle">2</text>
+<text x="210" y="288" font-family="Arial" font-size="15" font-weight="700" letter-spacing="2" fill="#a9c2dc" text-anchor="middle">STEERING HEAD TUBE — RIGHT SIDE</text>
+</svg></section>
+</div>
+<div class="sr-models">
+ <div class="model ok"><b>Light Bee / Light Bee X — verified</b>Locations shown above are verified for these models.</div>
+ <div class="model check"><b>Ultra Bee / Storm Bee — check the handbook</b>Do not assume the same positions. Confirm against the owner's handbook for the exact model and year before recording.</div>
+</div>
+<p class="sr-note">Illustrative side profile; always verify numbers against the machine itself and its documents. If numbers are missing, altered or do not match, treat it as a red flag and follow force procedure.</p>
+</div>
+<div class="tidy-grid"><button onclick="tidyVin('Sur-Ron')">Sur-Ron locations</button><button onclick="tidyVin('Talaria')">Talaria locations</button><button onclick="tidyVin('e-bike')">E-bike frame numbers</button><button onclick="tidyLegal()">Legal? EAPC / seizure</button></div></section><details class="sub-block callout-fold" open><summary><span class="chev" aria-hidden="true">›</span><span class="sum-text"><span class="sum-title">MG DD forms — official GOV.UK copies</span><span class="gist">A station breath · B blood/urine · C hospital · D back calculation · E lab submissions · F roadside impairment</span></span></summary><div class="sub-body">
 <ul><li><a href="https://assets.publishing.service.gov.uk/media/5a81d8b2ed915d74e62346f3/MGDD_A_Ver_8.5_Nov_2017.pdf" target="_blank" rel="noopener"><strong>MG DD/A</strong></a> — Drink/drugs station procedure — evidential breath procedure at the station (v8.5 Nov 2017) <span class="small muted">(GOV.UK PDF)</span></li><li><a href="https://assets.publishing.service.gov.uk/media/5a823552e5274a2e8ab58103/MGDD_B_Ver_8.5_Nov_2017.pdf" target="_blank" rel="noopener"><strong>MG DD/B</strong></a> — Procedure general Part B, police station only — blood/urine specimen procedure, used with MG DD/A (v8.5 Nov 2017) <span class="small muted">(GOV.UK PDF)</span></li><li><a href="https://assets.publishing.service.gov.uk/media/5a82e43a40f0b6230269d3f0/MGDD_C_Ver_8.4_Sept_2017.pdf" target="_blank" rel="noopener"><strong>MG DD/C</strong></a> — Drink/drugs hospital procedure (v8.4 Sept 2017) <span class="small muted">(GOV.UK PDF)</span></li><li><a href="https://assets.publishing.service.gov.uk/media/5a73355b40f0b646ce8d9a95/MGDD_D_Ver_4.2_Jan_2018.pdf" target="_blank" rel="noopener"><strong>MG DD/D</strong></a> — Alcohol technical defence and back calculation — 'hip flask' claims (v4.2 Jan 2018) <span class="small muted">(GOV.UK PDF)</span></li><li><a href="https://assets.publishing.service.gov.uk/media/5a7f712fe5274a2e8ab4c34c/MGDD_E_Ver_7_0_Feb_2015.pdf" target="_blank" rel="noopener"><strong>MG DD/E</strong></a> — Drug drive laboratory submissions (v7.0 Feb 2015) <span class="small muted">(GOV.UK PDF)</span></li><li><a href="https://assets.publishing.service.gov.uk/media/5a75149bed915d6faf2b2193/MGDDF_Ver_6.0_March_2016.pdf" target="_blank" rel="noopener"><strong>MG DD/F</strong></a> — Roadside impairment testing / FIT (v6.0 Mar 2016) <span class="small muted">(GOV.UK PDF)</span></li></ul>
 <p class="small">Source hub: <a href="https://www.gov.uk/government/publications/manual-of-guidance-drink-and-drug-driving-mgdd" target="_blank" rel="noopener">GOV.UK — Manual of guidance drink and drug driving (MGDD)</a>. CPS procedure summary: <a href="https://www.cps.gov.uk/prosecution-guidance/road-traffic-drink-and-drug-driving" target="_blank" rel="noopener">CPS Road Traffic – Drink and Drug Driving</a>. The forms are a 'plain man's guide' (DPP v Smith [2000]) — failure to follow the form is not fatal if the law itself is complied with, but every departure will be picked over in court, so record why.</p>
 </div></details>
