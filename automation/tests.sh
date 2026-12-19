@@ -82,11 +82,18 @@ HTML
 {"updated":"01 Jan 2025","jobs":[{"title": "Transferee \u2013 Armed Response Vehicle Officer", "org": "Wiltshire Police", "place": "Wiltshire", "pay": "Police Constable \u00a332,255 \u2013 \u00a352,015 (Home Office scale from 1 Sept 2026)", "closes": "Closes 31 Jan 2027", "url": "https://wiltshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1610-Transferee-Armed-Response-Vehicle-Officer/en-GB", "region": "sw", "cat": "police", "ptype": "officer", "nations": ["eng"], "ranks": ["pc"], "hours": "shift", "pmin": 32255, "pmax": 52015, "routes": ["transferee"]}],"sourceHealth":{"attemptedAt":"2025-01-01T00:00:00Z","sources":[{"adapter":"btp","id":"btp","status":"success","success":true,"verifiedJobs":0,"rejectedJobs":0}]}}
 JSON
   mkdir -p "$d/seed/site/specialist-police-roles"
-  python3 -B - "$d/seed/site/specialist-police-roles/index.html" <<'PYEOF'
-import sys
-slugs = ["summary", "cats", "firearms", "roads", "dogs", "npas",
-         "surveillance", "drones", "intelligence", "counter-terrorism",
-         "organised-crime", "proactive"]
+  python3 -B - "$d/seed/site/specialist-police-roles/index.html" \
+    "$d/seed/automation/refresh_specialist_snapshot.py" <<'PYEOF'
+import ast, sys
+# Derive fixture markers from the snapshot script's SPECS so adding a
+# specialism can never silently break this fixture (19 Dec 2026: the
+# all-services expansion added 11 markers the hardcoded list lacked,
+# failing the daily workflow in its offline tests).
+tree = ast.parse(open(sys.argv[2], encoding="utf-8").read())
+specs = next(node.value for node in tree.body
+             if isinstance(node, ast.Assign)
+             and getattr(node.targets[0], "id", "") == "SPECS")
+slugs = ["summary", "cats"] + [elt.elts[0].value for elt in specs.elts]
 page = "".join(f"<!-- t9-specialist-{slug}:start -->old"
                f"<!-- t9-specialist-{slug}:end -->" for slug in slugs)
 open(sys.argv[1], "w").write(page)
