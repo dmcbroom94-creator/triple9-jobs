@@ -2122,7 +2122,72 @@ document.querySelectorAll('#sec-custody-handbook .cv-sec').forEach(function(c){
 <section class="tool-section" id="sec-case-files">
 <button type="button" class="back-btn" onclick="showHub()">← All sections</button>
 <p class="crumb"><a href="#" onclick="showHub();return false;">⌂ Home</a> <span aria-hidden="true">›</span> <strong>Case files & MG forms</strong></p>
-<div class="sec-head"><span class="sec-num">15</span><div class="sec-head-text"><h2 id="case-files">Case files &amp; MG forms</h2><p class="sec-kicker">Which file, which MG forms.</p></div></div><div class="sec-intro"><p>A case file is built when a case is charged, or referred to the CPS for a charging decision — not for every offence, and not when a case is dealt with by an out-of-court disposal. This section says which file, and which MG forms, for each stage, each offence, and each breach of an order. England and Wales only.</p></div><details class="sub-block callout-fold warn" open><summary><span class="chev" aria-hidden="true">›</span><span class="sum-text"><span class="sum-title">⚠ Not yet in force — DG7's second file-standard table</span><span class="gist">DG7 (in force 17 November 2026) contains the National File Standard in Annex 2.</span></span></summary><div class="sub-body">
+<div class="sec-head"><span class="sec-num">15</span><div class="sec-head-text"><h2 id="case-files">Case files &amp; MG forms</h2><p class="sec-kicker">Which file, which MG forms.</p></div></div><div class="sec-intro"><p>A case file is built when a case is charged, or referred to the CPS for a charging decision — not for every offence, and not when a case is dealt with by an out-of-court disposal. This section says which file, and which MG forms, for each stage, each offence, and each breach of an order. England and Wales only.</p></div>
+<!-- MG offence search: insert inside #sec-case-files after .sec-intro. Reads the existing
+     "File route for every offence" table, so it never drifts from the table below. -->
+<div id="mg-search" style="margin:16px 0">
+  <label for="mg-q" style="font-weight:800;display:block;margin-bottom:8px">🔎 Search an offence — get the full file</label>
+  <input id="mg-q" type="search" autocomplete="off" placeholder="Offence, statute or form… e.g. affray, ABH, MG10"
+    style="width:100%;padding:15px;font-size:17px;border-radius:14px;border:2px solid #38BDF8">
+  <div id="mg-chips" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"></div>
+  <p id="mg-count" class="small muted"></p>
+  <div id="mg-results" style="display:grid;gap:8px"></div>
+  <div id="mg-detail"></div>
+</div>
+<script>
+(function(){ function init(){
+  var sec=document.getElementById('sec-case-files'); if(!sec) return;
+  var rows=[].slice.call(sec.querySelectorAll('table tbody tr')).filter(function(r){
+    return r.querySelector('.mg-gap')&&r.querySelector('.mg-ngap');});
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+  function lis(el){return el?[].slice.call(el.querySelectorAll('li')).map(txt):[]}
+  var data=rows.map(function(r){var c=r.querySelectorAll('td');
+    var note=r.querySelector('.mg-note');
+    return {name:txt(c[0].querySelector('strong')),statute:txt(c[0].querySelector('.statute')),
+      who:txt(c[1]),route:txt(c[2]),gap:lis(r.querySelector('.mg-gap')),
+      ngap:lis(r.querySelector('.mg-ngap')),note:txt(note),must:txt(c[4]),
+      clock:txt(c[5]).split('Case files & MG forms ·')[0].trim()};});
+  var q=document.getElementById('mg-q'),res=document.getElementById('mg-results'),
+      det=document.getElementById('mg-detail'),cnt=document.getElementById('mg-count'),who='';
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  ['','Police','Police if GAP, else CPS','CPS'].forEach(function(w){
+    var b=document.createElement('button');b.type='button';b.className='chip'+(w===''?' on':'');
+    b.textContent=w===''?'All offences':(w==='CPS'?'CPS charge':w.replace(', else CPS','')+' charge');
+    b.onclick=function(){who=w;[].forEach.call(document.querySelectorAll('#mg-chips .chip'),
+      function(x){x.classList.remove('on')});b.classList.add('on');render()};
+    document.getElementById('mg-chips').appendChild(b);});
+  function checklist(items){return items.map(function(x){
+    return '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;line-height:1.45;cursor:pointer">'
+      +'<input type="checkbox" style="width:20px;height:20px;flex:0 0 auto"><span>'+esc(x)+'</span></label>'}).join('')}
+  function show(d){
+    det.innerHTML='<div style="margin-top:16px;border:2px solid #38BDF8;border-radius:16px;padding:18px">'
+      +'<h3 style="margin:0 0 4px">'+esc(d.name)+'</h3><p class="small muted">'+esc(d.statute)+'</p>'
+      +'<p><strong>'+esc(d.who)+' charges.</strong> '+esc(d.route)+'</p>'
+      +'<h4>🟢 GAP — guilty plea expected</h4>'+checklist(d.gap)
+      +'<h4>🟠 NGAP — not guilty plea expected</h4>'+checklist(d.ngap)
+      +(d.note?'<p class="small">'+esc(d.note)+'</p>':'')
+      +'<p><strong>File must also contain:</strong> '+esc(d.must)+'</p>'
+      +'<p><strong>⏰ Court clock:</strong> '+esc(d.clock)+'</p></div>';
+    det.scrollIntoView({behavior:'smooth',block:'start'});}
+  function render(){
+    var term=q.value.trim().toLowerCase();
+    var list=data.filter(function(d){return(!who||d.who===who)&&(!term||
+      (d.name+' '+d.statute+' '+d.who+' '+d.route+' '+d.gap.join(' ')+' '+d.ngap.join(' '))
+      .toLowerCase().indexOf(term)>-1)});
+    cnt.textContent=list.length+' of '+data.length+' offences';
+    res.innerHTML=list.length?list.map(function(d,i){
+      return '<button type="button" class="mg-hit" data-i="'+data.indexOf(d)+'" '
+        +'style="text-align:left;padding:13px;border-radius:13px;cursor:pointer;width:100%">'
+        +'<strong>'+esc(d.name)+'</strong><br><span class="small">'+esc(d.statute)
+        +' · '+esc(d.who)+' charges</span></button>'}).join('')
+      :'<p class="small muted">No offence matches — try a shorter word.</p>';
+    [].forEach.call(res.querySelectorAll('.mg-hit'),function(b){
+      b.onclick=function(){show(data[+b.dataset.i])}});}
+  q.addEventListener('input',render);render();}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+<details class="sub-block callout-fold warn" open><summary><span class="chev" aria-hidden="true">›</span><span class="sum-text"><span class="sum-title">⚠ Not yet in force — DG7's second file-standard table</span><span class="gist">DG7 (in force 17 November 2026) contains the National File Standard in Annex 2.</span></span></summary><div class="sub-body">
 <p>DG7 (in force 17 November 2026) contains the National File Standard in Annex 2. But its second table — “case build requirements by stage, plea and venue” — is published in advance and is <strong>NOT YET IN FORCE</strong>. Until it takes effect, DG7 makes no change to the current magistrates' court pre-charge frontloading requirements — so the stage contents in this section rest on the DG6-era National File Standard. Check the change-watch before relying on this section.</p>
 </div></details><details class="sub-block callout-fold" open><summary><span class="chev" aria-hidden="true">›</span><span class="sum-text"><span class="sum-title">How the per-offence routes were worked out</span><span class="gist">The file route for each offence is derived from the charging route already in this tool (DG7 §4.2–4.3): police-charge means a straight charge (MG4 + MG5 file);…</span></span></summary><div class="sub-body">
 <p>The file route for each offence is <strong>derived from the charging route already in this tool</strong> (DG7 §4.2–4.3): police-charge means a straight charge (MG4 + MG5 file); CPS-charge means an MG3 referral first; GAP means a GAP file. These routes have <strong>not been separately verified for every offence</strong> — the statute/CPS guidance should be checked for the specific offence before relying on a route. <span class="flag">⚠ Verify before relying on this</span></p>
