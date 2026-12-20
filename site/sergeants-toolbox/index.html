@@ -2605,18 +2605,19 @@ document.querySelectorAll('#sec-custody-handbook .cv-sec').forEach(function(c){
     b.onclick=function(){who=w;[].forEach.call(document.querySelectorAll('#mg-chips .chip'),
       function(x){x.classList.remove('on')});b.classList.add('on');render()};
     document.getElementById('mg-chips').appendChild(b);});
-  function checklist(items){return items.map(function(x){
-    return '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;line-height:1.45;cursor:pointer">'
-      +'<input type="checkbox" style="width:20px;height:20px;flex:0 0 auto"><span>'+esc(x)+'</span></label>'}).join('')}
+  function checklist(items){return items}
   function show(d){
     det.innerHTML='<div style="margin-top:16px;border:2px solid #38BDF8;border-radius:16px;padding:18px">'
       +'<h3 style="margin:0 0 4px">'+esc(d.name)+'</h3><p class="small muted">'+esc(d.statute)+'</p>'
       +'<p><strong>'+esc(d.who)+' charges.</strong> '+esc(d.route)+'</p>'
-      +'<h4>🟢 GAP — guilty plea expected</h4>'+checklist(d.gap)
-      +'<h4>🟠 NGAP — not guilty plea expected</h4>'+checklist(d.ngap)
+      +window.t9GnCard('gap','🟢 GAP — guilty plea expected',d.gap,esc)
+      +window.t9GnCard('ngap','🟠 NGAP — not guilty plea expected',d.ngap,esc)
+      +'<p class="small muted" style="text-align:center">Tick each form off as you complete it — ticks are saved on this phone.</p>'
       +(d.note?'<p class="small">'+esc(d.note)+'</p>':'')
       +'<p><strong>File must also contain:</strong> '+esc(d.must)+'</p>'
       +'<p><strong>⏰ Court clock:</strong> '+esc(d.clock)+'</p></div>';
+    var slug=d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    [].forEach.call(det.querySelectorAll('.gn-card'),function(c){window.t9GnWire(c,'t9-casefile-'+slug+'-'+c.dataset.gn)});
     det.scrollIntoView({behavior:'smooth',block:'start'});}
   function render(){
     var term=q.value.trim().toLowerCase();
@@ -12087,6 +12088,65 @@ document.querySelectorAll('.t9-chips button').forEach(function(b){
  input.addEventListener('focus',function(){syncTop();if(sec)sec.classList.add('cjs-typing');});
  input.addEventListener('blur',function(){if(sec&&!input.value.trim())sec.classList.remove('cjs-typing');});
  syncTop();
+})();
+</script>
+
+<style id="t9-gapngap">
+.gn-card{border:2px solid #2A4A7A;border-radius:16px;padding:14px;margin:14px 0;background:#0A1B38}
+.gn-card.gn-gap{border-color:#22C55E}.gn-card.gn-ngap{border-color:#F59E0B}
+.gn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gn-head h4{margin:0;font-size:19px;text-align:center;flex:1 1 100%}
+.gn-prog{flex:1;text-align:center;font-weight:800;color:#FFD21F;background:#12325E;border-radius:999px;padding:7px 12px;min-height:36px;display:flex;align-items:center;justify-content:center}
+.gn-reset{min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid #38BDF8;background:transparent;color:#EAF2FF;font-weight:800;font-size:15px;cursor:pointer}
+.gn-bar{height:10px;border-radius:999px;background:#12325E;overflow:hidden;margin:10px 0 4px}
+.gn-bar i{display:block;height:100%;width:0;background:#FFD21F;border-radius:999px;transition:width .2s}
+.gn-item{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 8px;border-bottom:1px solid #1E3A66;cursor:pointer;line-height:1.45;font-size:16px}
+.gn-item:last-child{border-bottom:none}
+.gn-item input{width:28px;height:28px;flex:0 0 auto;accent-color:#22C55E;cursor:pointer}
+.gn-ngap .gn-item input{accent-color:#F59E0B}
+.gn-item.done span{text-decoration:line-through;opacity:.55}
+.gn-alldone{text-align:center;font-weight:800;color:#22C55E;padding:8px 0 2px;display:none}
+</style>
+<script id="t9-gapngap-js">
+(function(){
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+window.t9GnWire=function(card,key){
+  var boxes=[].slice.call(card.querySelectorAll('.gn-item input'));
+  var prog=card.querySelector('.gn-prog'),bar=card.querySelector('.gn-bar i'),done=card.querySelector('.gn-alldone');
+  function upd(){var n=0;boxes.forEach(function(b,i){b.closest('.gn-item').classList.toggle('done',b.checked);if(b.checked)n++;store(key+':'+i,b.checked?'1':'0')});
+    prog.textContent=n+' of '+boxes.length+' done';bar.style.width=(boxes.length?n/boxes.length*100:0)+'%';
+    done.style.display=(boxes.length&&n===boxes.length)?'block':'none';}
+  boxes.forEach(function(b,i){b.checked=store(key+':'+i)==='1';b.addEventListener('change',upd)});
+  var r=card.querySelector('.gn-reset');if(r)r.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});upd()});
+  upd();
+};
+function cardHTML(kind,title,items,esc){
+  return '<div class="gn-card gn-'+kind+'" data-gn="'+kind+'"><div class="gn-head"><h4>'+title+'</h4>'
+   +'<span class="gn-prog"></span><button type="button" class="gn-reset">Reset ticks</button></div>'
+   +'<div class="gn-bar"><i></i></div>'
+   +items.map(function(x){return '<label class="gn-item"><input type="checkbox"><span>'+esc(x)+'</span></label>'}).join('')
+   +'<p class="gn-alldone">All ticked — file complete for this route.</p></div>';
+}
+window.t9GnCard=cardHTML;
+function initTraffic(){
+  var panel=document.getElementById('panel-casefile');if(!panel||panel.dataset.gn)return;panel.dataset.gn='1';
+  var body=panel.querySelector('.sub-body');if(!body)return;
+  var esc=function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+  var heads=[].slice.call(body.querySelectorAll('p')).filter(function(p){return /^(GAP|NGAP)\b/.test(p.textContent.trim())});
+  heads.forEach(function(h){
+    var kind=/^GAP/.test(h.textContent.trim())?'gap':'ngap';
+    var ul=h.nextElementSibling;if(!ul||ul.tagName!=='UL')return;
+    var items=[].slice.call(ul.querySelectorAll('li')).map(function(li){return li.textContent.replace(/\s+/g,' ').trim()});
+    var wrap=document.createElement('div');
+    wrap.innerHTML=cardHTML(kind,kind==='gap'?'🟢 GAP — guilty plea expected':'🟠 NGAP — not guilty plea expected',items,esc);
+    var card=wrap.firstChild;h.replaceWith(card);ul.remove();
+    window.t9GnWire(card,'t9-casefile-traffic-'+kind);
+  });
+  var note=document.createElement('p');note.className='small muted';note.style.textAlign='center';
+  note.textContent='Tick each form off as you complete it — ticks are saved on this phone.';
+  body.insertBefore(note,body.firstChild);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTraffic);else initTraffic();
 })();
 </script>
 </body>
