@@ -212,7 +212,7 @@ main{flex:1 1 auto;min-height:0;max-width:1100px;width:100%;margin:0 auto;displa
 .footer-links{font-size:14px;line-height:1.9;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
 .license-status .btn{margin-top:10px}
-/* ---- Fixed exam players (2 Dec 2026, Dan: the exam must not move) ----
+/* ---- Fixed exam players (2 Dec 2026, the exam must not move) ----
    When a quiz / mock / review player is showing, the screen is a real app
    screen: the view itself never scrolls, the player card fills the view as
    a flex column, and only the answer list can slide internally — and only
@@ -278,10 +278,10 @@ body:has(.player:not([hidden])) .header-inner{flex-wrap:nowrap}
 .review-item .source{font-size:13px;color:var(--faint);margin-top:4px}
 
 /* ============================================================================
-   ONE-SCREEN MOCK PLAYER — redesign, Dec 2026 (live 3 Dec 21:26, Dan approved v2).
+   ONE-SCREEN MOCK PLAYER — redesign, Dec 2026 (live 3 Dec 21:26, Approved v2).
    v1 (3 Dec ~20:25): drawer gone, numbered grid always visible inside the
    player, Finish/Quit in the grid's header row.
-   v2 (3 Dec ~21:04, Dan: the question numbers don't matter to him — what
+   v2 (3 Dec ~21:04, the question numbers don't matter to him — what
    matters is the ANSWERS, all four fully readable on one page, no scroll,
    like a phone app): the number grid is GONE entirely. No drawer, no grid.
    Navigation is Previous / Next only, plus End Exam in a pinned bottom
@@ -348,3 +348,26 @@ body:has(#mock-player:not([hidden])) .tabbar{display:none}
 #mock-player.fit-tight{padding:8px 10px}
 #mock-player.fit-tight .question-text{font-size:16px}
 #mock-player.fit-tight .option{font-size:13px;padding:7px 10px}
+
+/* ---- audit-fix 2026-12-20: pane height / blank / clipped answers ----
+   The app shell assumed it owned the whole viewport, but the standard
+   site header sits above it and the SEO link strip + site bottom nav
+   below it, so the 100dvh flex column squeezed main: the quiz pane
+   shrank, answer A was sliced mid-text and a blank strip sat under
+   the tab bar. The page now scrolls normally: every answer keeps its
+   full height, nothing is clipped, and the exam tab bar sticks just
+   above the site bottom nav. */
+html{height:auto;overflow-y:auto}
+body{height:auto;min-height:100dvh;overflow:visible;padding-bottom:88px!important}
+main{flex:0 0 auto;overflow:visible}
+.view{flex:0 0 auto;overflow:visible}
+.view:has(> .player:not([hidden])){overflow:visible}
+.view:has(> .player:not([hidden])) > .player{flex:0 0 auto;overflow:visible}
+.player .options{flex:0 0 auto;overflow:visible}
+#mock-player .options{flex:0 0 auto;overflow:visible}
+#mock-player .options.is-scrollable::after{display:none}
+.player .feedback{max-height:none;overflow:visible}
+.view > *{flex-shrink:0}
+.tabbar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:50}
+html{scroll-padding-bottom:160px}
+#cta-quiz,.topic-btn,.player .option{scroll-margin-bottom:160px}

@@ -369,7 +369,7 @@
       if (a.getAttribute('data-nav') === name) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    window.scrollTo(0, 0);
+    var mainEl=document.getElementById('main'); window.scrollTo(0, mainEl?Math.max(0,mainEl.getBoundingClientRect().top+window.scrollY-8):0); /* audit-fix: land on the pane, not the site header */
     var activeEl = $('view-' + name);
     if (activeEl) activeEl.scrollTop = 0; /* app shell: reset the panel scroll, the page itself never scrolls */
     updateHeader();
