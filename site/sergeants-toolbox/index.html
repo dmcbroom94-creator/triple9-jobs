@@ -11963,5 +11963,36 @@ document.querySelectorAll('.t9-chips button').forEach(function(b){
 </script>
 
 <style id="t9-section-open-fix">/* Sections live inside #hub-view: keep container visible, hide hub cards when a section is open */ #hub-view{display:flex!important;flex-direction:column!important} body:not([data-view="hub"]) #hub-view>*:not(.tool-section.active){display:none!important}</style>
+<style id="t9-cjs-phone-fix">
+/* CJS search jiggle 20 Dec: search sticks, results sit right under it */
+#sec-cjs-codes .back-btn{position:static}
+#sec-cjs-codes.cjs-typing .sec-head,#sec-cjs-codes.cjs-typing .crumb,#sec-cjs-codes.cjs-typing .back-btn{display:none}
+#sec-cjs-codes .cjs-tools{position:sticky;top:66px;z-index:40;background:#050D1D;padding:8px 0 6px;margin:0 0 8px;box-shadow:0 10px 14px -10px rgba(0,0,0,.75)}
+#sec-cjs-codes .cjs-label{margin:0 0 5px;font-size:.95rem}
+#sec-cjs-codes .cjs-input{padding:11px 14px}
+#sec-cjs-codes .cjs-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;margin:8px 0 0;padding-bottom:2px}
+#sec-cjs-codes .cjs-chips::-webkit-scrollbar{display:none}
+#sec-cjs-codes .cjs-chip{flex:0 0 auto;white-space:nowrap;padding:6px 12px;min-height:36px;font-size:.92rem}
+#sec-cjs-codes .cjs-count{margin:6px 0 0;font-size:.92rem}
+#sec-cjs-codes .cjs-list{gap:7px}
+@media (max-width:560px){
+#sec-cjs-codes .cjs-tools{top:66px}
+#sec-cjs-codes .cjs-row{flex-direction:row;gap:9px;padding:9px 10px;border-radius:10px}
+#sec-cjs-codes .cjs-code{align-self:flex-start;font-size:13px;padding:4px 6px}
+#sec-cjs-codes .cjs-main strong{font-size:.98rem;line-height:1.3}
+#sec-cjs-codes .cjs-leg{font-size:13px;line-height:1.35}
+#sec-cjs-codes .cjs-tb{font-size:12px}
+}
+</style>
+<script id="t9-cjs-phone-fix-js">
+(function(){
+ var input=document.getElementById('cjs-q');if(!input)return;
+ var sec=document.getElementById('sec-cjs-codes'),tools=input.closest('.cjs-tools');
+ function syncTop(){var nav=document.querySelector('nav.sticky');if(tools&&nav)tools.style.top=(nav.offsetHeight+2)+'px';}
+ input.addEventListener('focus',function(){syncTop();if(sec)sec.classList.add('cjs-typing');});
+ input.addEventListener('blur',function(){if(sec&&!input.value.trim())sec.classList.remove('cjs-typing');});
+ syncTop();
+})();
+</script>
 </body>
 </html>
