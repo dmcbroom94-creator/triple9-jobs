@@ -1,0 +1,384 @@
+/* NPPF Exam Prep — Triple 9 Careers. Navy #0B1B3F / blue #0099FE.
+   Headings: Barlow Condensed. Body: Inter. Mobile-first, single column.
+   APP SHELL (30 Nov 2026): fixed viewport, no page scroll. The page is a
+   real app shell — html/body never scroll; only the active view's content
+   panel scrolls internally. Layout: fixed header / scrolling view /
+   fixed bottom tab bar, filling 100dvh (100svh, 100vh fallback). */
+:root{
+  --navy:#0B1B3F; --navy2:#16295A; --blue:#0099FE; --blue-dark:#1450D2;
+  --gold:#F2A900; --gold-dark:#B87E00;
+  --bg:#EDF1F7; --card:#FFFFFF; --text:#0B1B3F; --muted:#3B4458; --faint:#4A5368;
+  --line:#D9DEE8; --green:#0B5C2E; --green-bg:#DFF3E6; --red:#C0392B; --red-bg:#FDECEA;
+  --amber:#F2A900; --amber-bg:#FFF4D6; --radius:16px;
+  --header-h:60px; --tabbar-h:64px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;height:100%;overflow:hidden}
+body{
+  margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);font-size:17px;line-height:1.55;
+  height:100%;height:100vh;height:100svh;height:100dvh;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+h1,h2,h3,h4{font-family:"Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0}
+p{margin:0}
+a{color:var(--blue-dark)}
+button{font-family:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ---- App shell: fixed header / scrolling view / fixed tab bar ---- */
+.site-header{background:var(--navy);color:#fff;flex:0 0 auto;min-height:var(--header-h);border-bottom:3px solid var(--gold)}
+.header-inner{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;min-height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:0 0 auto;min-height:44px}
+.brand img{display:block;height:40px;width:auto}
+.brand span{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.header-meta{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
+.header-chip{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+.header-chip--rank{background:var(--gold);color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+.header-chip--count{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.35)}
+@media(max-width:560px){
+  .brand span{font-size:17px}
+  .header-chip--count{font-size:12px;padding:4px 10px}
+  .header-inner{flex-wrap:wrap;row-gap:6px;padding-top:10px;padding-bottom:10px}
+  .header-meta{margin-left:0;width:100%}
+}
+
+/* Hero lives INSIDE the dashboard scroll panel (not a page section) */
+.hero{background:var(--navy);color:#fff;padding:24px 20px 28px;text-align:center;border-radius:var(--radius);border-bottom:6px solid var(--gold)}
+.hero h1{font-size:clamp(44px,11vw,72px);font-weight:800}
+.hero h1 .accent{color:var(--blue)}
+.hero p{color:#D5DBE8;max-width:640px;margin:12px auto 0;font-size:17px}
+.hero p strong{color:#fff}
+.hero .pill{display:inline-block;margin-top:16px;background:var(--gold);color:var(--navy);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding:10px 16px;border-radius:999px}
+.hero .no-sub{color:var(--gold);font-weight:800;font-size:clamp(18px,4.5vw,22px);margin:14px auto 0;letter-spacing:.01em}
+.no-sub--banner{display:block;background:var(--gold);color:var(--navy);border-radius:10px;padding:12px 16px;font-size:17px;text-align:center;margin-top:14px}
+
+/* Main fills the space between header and tab bar; it never scrolls itself.
+   Each .view is the one scrollable content panel. */
+main{flex:1 1 auto;min-height:0;max-width:1100px;width:100%;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
+.view{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;gap:20px;padding:20px 16px 24px;-webkit-overflow-scrolling:touch}
+.view[hidden]{display:none}
+
+/* Fixed bottom tab bar — the only navigation. 5 tabs, each >= 60px tall. */
+.tabbar{flex:0 0 auto;background:var(--navy);border-top:3px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabbar a{display:flex;align-items:center;justify-content:center;min-height:var(--tabbar-h);padding:8px 4px;color:#D5DBE8;text-decoration:none;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.03em;text-align:center}
+.tabbar a:hover{background:rgba(255,255,255,.08);color:#fff}
+.tabbar a[aria-current="page"]{background:var(--navy2);color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
+
+.card{background:var(--card);border-radius:var(--radius);padding:24px 20px;box-shadow:0 8px 22px rgba(11,27,63,.10);border-top:5px solid var(--blue);flex:0 0 auto}
+.card h2{font-size:36px;font-weight:800}
+.card h3{font-size:26px;font-weight:700}
+.lede{color:var(--muted);font-size:17px;margin-top:10px}
+.eyebrow{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--blue-dark);margin-bottom:8px}
+.muted{color:var(--muted);font-size:15px}
+.small{font-size:14px;color:var(--faint);line-height:1.5}
+
+/* Buttons — big tap targets, min 52px, bold uppercase */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:15px 22px;border-radius:12px;border:3px solid transparent;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;text-align:center;width:100%}
+.btn-primary{background:var(--blue);color:var(--navy);box-shadow:0 4px 0 var(--blue-dark)}
+.btn-primary:hover{background:#33ADFF}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 4px 0 #000}
+.btn-outline{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+@media(min-width:640px){.btn-row{flex-direction:row}.btn-row .btn{width:auto;flex:1}}
+
+/* Rank selector */
+.rank-toggle{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+@media(min-width:640px){.rank-toggle{grid-template-columns:1fr 1fr 1fr}}
+.rank-btn{min-height:64px;border-radius:12px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:18px;color:var(--navy);padding:12px}
+.rank-btn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.rank-btn small{display:block;font-weight:600;font-size:13px;opacity:.8}
+
+/* Countdowns */
+.count-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:640px){.count-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.count-grid{grid-template-columns:1fr 1fr 1fr}}
+.count-box{background:var(--navy);color:#fff;border-radius:12px;padding:18px;border-left:6px solid var(--gold)}
+.count-box h3{color:#fff;font-size:24px}
+.count-box .days{font-family:"Barlow Condensed",sans-serif;font-size:52px;font-weight:800;line-height:1;color:var(--blue);margin:6px 0 2px}
+.count-box p{color:#D5DBE8;font-size:14px}
+
+/* Readiness dial */
+.dial-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px}
+.dial{width:132px;height:132px;flex:0 0 auto}
+.dial text{font-family:"Barlow Condensed",sans-serif;font-weight:800;fill:var(--navy)}
+.dial-legend{flex:1;min-width:180px}
+.dial-legend p{font-size:15px;color:var(--muted);margin-top:6px}
+
+/* Progress bars */
+.topic-row{margin-top:14px}
+.topic-row .topic-head{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.bar{height:12px;background:#E6EAF1;border-radius:999px;overflow:hidden;margin-top:6px}
+.bar > span{display:block;height:100%;background:var(--blue);border-radius:999px;transition:width .3s ease}
+
+/* Free-tier meter */
+.free-meter{margin-top:14px;border:3px solid var(--line);border-radius:12px;padding:14px 16px}
+.free-meter .free-head{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.free-meter .bar > span{background:var(--gold)}
+
+/* Topic grid */
+.topic-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:640px){.topic-grid{grid-template-columns:1fr 1fr}}
+.topic-btn{text-align:left;background:#fff;border:3px solid var(--line);border-radius:12px;padding:18px;min-height:72px}
+.topic-btn:hover{border-color:var(--blue)}
+.topic-btn strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px;text-transform:uppercase;color:var(--navy)}
+.topic-btn span{font-size:14px;color:var(--muted)}
+
+/* Pricing — prices big and unmissable, full access first and featured */
+.price-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:640px){.price-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:640px){.price-card--wide{grid-column:1 / -1}}
+@media(min-width:900px){.price-grid--3{grid-template-columns:repeat(3,1fr)}.price-grid--3 .price-card--wide{grid-column:auto}}
+@media(min-width:900px){.price-grid--2{grid-template-columns:1.15fr 1fr}}
+.price-card{border:3px solid var(--line);border-radius:var(--radius);padding:24px 20px;display:flex;flex-direction:column;gap:10px}
+.price-card.featured{border-color:var(--navy);background:var(--navy);color:#fff}
+.price-card.featured ul{color:#D5DBE8}
+.price-card.featured .price-sub{color:#D5DBE8}
+.price-card.featured .small{color:#D5DBE8}
+.price-card .price{font-family:"Barlow Condensed",sans-serif;font-size:60px;font-weight:800;line-height:1;color:var(--navy)}
+.price-card.featured .price{color:#fff}
+.price-card .price span{font-size:22px;font-weight:700}
+.price-card .price-sub{font-weight:700;font-size:15px;color:var(--muted);margin-top:-6px}
+.price-card ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:6px}
+.badge{display:inline-block;background:var(--blue);color:var(--navy);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding:6px 12px;border-radius:999px;align-self:flex-start}
+.badge--gold{background:var(--gold);color:var(--navy)}
+
+/* Quiz */
+.quiz-meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--muted);flex-wrap:wrap}
+.progress-track{height:10px;background:#E6EAF1;border-radius:999px;overflow:hidden;margin:12px 0 0}
+.progress-track > span{display:block;height:100%;background:var(--blue)}
+.question-text{font-size:21px;font-weight:700;line-height:1.4;margin-top:16px}
+.options{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.option{text-align:left;min-height:60px;padding:16px;border:3px solid var(--line);border-radius:12px;background:#fff;font-size:17px;line-height:1.4;color:var(--text);font-weight:600}
+.option:hover{border-color:var(--blue)}
+.option:disabled{opacity:1;cursor:default}
+.option.correct{border-color:var(--green);background:var(--green-bg)}
+.option.selected{border-color:var(--blue);background:#EAF6FF}
+.option.wrong{border-color:var(--red);background:var(--red-bg)}
+.option.dim{opacity:.6}
+.feedback{margin-top:16px;border-radius:12px;padding:16px;font-size:15px}
+.feedback.correct{background:var(--green-bg);border:2px solid var(--green)}
+.feedback.wrong{background:var(--red-bg);border:2px solid var(--red)}
+.feedback strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;text-transform:uppercase}
+.feedback .source{font-size:13px;color:var(--faint);margin-top:8px}
+.timer{font-family:"Barlow Condensed",sans-serif;font-size:28px;font-weight:800;color:var(--navy)}
+.timer.low{color:var(--red)}
+
+/* Mock setup picker */
+.mock-setup{margin-top:18px;border:3px solid var(--line);border-radius:12px;padding:18px}
+.mock-setup h3{font-size:24px}
+.setup-label{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:14px}
+.setup-options{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.setup-btn{min-height:52px;padding:10px 18px;border-radius:999px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:16px;color:var(--navy)}
+.setup-btn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.setup-btn small{display:block;font-weight:600;font-size:12px;opacity:.8}
+.results-score{font-family:"Barlow Condensed",sans-serif;font-size:68px;font-weight:800;line-height:1;text-align:center;margin-top:10px}
+.pass-pill{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.pass-pill.pass{background:var(--green-bg);color:var(--green)}
+.pass-pill.fail{background:var(--red-bg);color:var(--red)}
+
+/* Paywall — fixed overlay; only its card scrolls internally */
+.paywall{position:fixed;inset:0;z-index:100;background:rgba(11,27,63,.82);display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.paywall{align-items:center;padding:24px}}
+.paywall-card{background:#fff;border-radius:20px 20px 0 0;max-width:560px;width:100%;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:28px 20px 32px;border-top:6px solid var(--gold)}
+@media(min-width:640px){.paywall-card{border-radius:20px;max-height:calc(100dvh - 48px)}}
+.paywall-card h2{font-size:40px}
+.paywall-card .price{font-size:52px}
+
+/* License key unlock */
+.license-box{margin-top:18px;border:3px solid var(--navy);border-radius:var(--radius);padding:20px;background:#F7F9FD}
+.license-box h3{font-size:24px}
+.license-box p{font-size:15px;color:var(--muted);margin-top:6px}
+.license-row{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+@media(min-width:640px){.license-row{flex-direction:row}}
+.license-row input{flex:1;min-height:56px;padding:12px 14px;border:3px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;color:var(--text);text-transform:uppercase}
+.license-row input:focus{border-color:var(--blue);outline:none}
+.license-row .btn{width:100%}
+@media(min-width:640px){.license-row .btn{width:auto;flex:0 0 auto}}
+.license-msg{margin-top:10px;font-weight:700;font-size:15px}
+.license-msg.ok{color:var(--green)}
+.license-msg.err{color:var(--red)}
+.license-status{margin-top:12px;border:3px solid var(--green);background:var(--green-bg);border-radius:12px;padding:14px 16px;font-size:15px;font-weight:600}
+.license-status.test{border-color:var(--gold);background:var(--amber-bg)}
+.license-status.expired{border-color:var(--gold);background:var(--amber-bg)}
+.license-test-note{margin-top:10px;font-size:14px;font-weight:700;color:var(--gold);border:2px dashed var(--gold);border-radius:8px;padding:8px 10px}
+.faq{margin-top:22px;border-top:3px solid var(--line);padding-top:18px}
+.faq h2{font-size:30px}
+.faq h3{font-size:21px;margin-top:16px}
+.faq p{margin-top:6px;color:var(--muted);font-size:15px}
+.footer-links{font-size:14px;line-height:1.9;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+.license-status .btn{margin-top:10px}
+/* ---- Fixed exam players (2 Dec 2026, the exam must not move) ----
+   When a quiz / mock / review player is showing, the screen is a real app
+   screen: the view itself never scrolls, the player card fills the view as
+   a flex column, and only the answer list can slide internally — and only
+   if a question genuinely does not fit. Question, timer, progress and
+   buttons stay pinned. Dashboard / pricing / results keep scrolling. */
+.view:has(> .player:not([hidden])){overflow:hidden}
+.view:has(> .player:not([hidden])) > .disclaimer{display:none}
+.view:has(> .player:not([hidden])) > .player{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.player .quiz-meta{flex:0 0 auto}
+.player .progress-track{flex:0 0 auto}
+.player .question-text{flex:0 0 auto}
+.player .options{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+/* Answer buttons must never squash: a long option keeps its full height and
+   the list scrolls instead (3 Dec 2026 — the fixed player was shrinking
+   every option to its 60px minimum, slicing the second line of text through
+   the button border). Applies to quiz, mock and review alike. */
+.player .options .option{flex:0 0 auto}
+.player .feedback{flex:0 0 auto;max-height:38%;overflow-y:auto;overscroll-behavior:contain}
+.player .btn-row{flex:0 0 auto;flex-direction:row}
+.player .btn-row .btn{flex:1;min-width:0;width:auto}
+/* Compact header while an exam is in progress: no countdown chip, no wrap. */
+body:has(.player:not([hidden])) .header-chip--count{display:none}
+body:has(.player:not([hidden])) .header-inner{flex-wrap:nowrap}
+/* Short screens: tighten the exam so it still fits on one screen. */
+@media(max-height:700px){
+  .player .question-text{font-size:19px}
+  .player .option{min-height:52px;padding:12px 14px}
+  .player .feedback{padding:12px}
+  .player .btn{min-height:52px}
+}
+
+[hidden]{display:none!important}
+
+/* Views */
+.view[hidden]{display:none}
+.view-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.view-nav .btn{width:auto;flex:1;min-width:140px}
+
+/* Footer + disclaimer — footer lives inside the dashboard scroll panel */
+.disclaimer{background:#FFF4D6;border:2px solid var(--amber);border-radius:12px;padding:14px 16px;font-size:14px;font-weight:600;color:#3D2E00;flex:0 0 auto}
+.site-footer{background:var(--navy);color:#D5DBE8;padding:28px 20px 32px;border-radius:var(--radius);flex:0 0 auto}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.site-footer a{color:#7CC8FF}
+.site-footer img{height:36px;width:auto}
+.status{font-size:14px;color:var(--muted)}
+.error{background:var(--red-bg);border:2px solid var(--red);border-radius:12px;padding:16px;font-size:15px}
+
+/* Full results review — shown on the quiz / mock results screens so a
+   free user sees the score, their answers, the correct answers and the
+   explanations for their 5 free questions before the licence prompt. */
+.results-review{margin-top:18px;text-align:left}
+.results-review h3{font-size:19px;margin-bottom:10px}
+.review-item{border-top:2px solid var(--line);padding:14px 0}
+.review-item:first-of-type{border-top:none;padding-top:0}
+.review-q{font-size:16px;line-height:1.45;margin-bottom:6px}
+.review-a{font-size:15px;line-height:1.45;color:var(--muted)}
+.review-mark{font-weight:800}
+.review-item.correct .review-mark{color:var(--green)}
+.review-item.wrong .review-mark{color:var(--red)}
+.review-item.unanswered .review-mark{color:var(--faint)}
+.review-correct{font-size:15px;line-height:1.45;font-weight:700;color:var(--green);margin-top:4px}
+.review-exp{font-size:15px;line-height:1.5;color:var(--muted);margin-top:6px}
+.review-item .source{font-size:13px;color:var(--faint);margin-top:4px}
+
+/* ============================================================================
+   ONE-SCREEN MOCK PLAYER — redesign, Dec 2026 (live 3 Dec 21:26, Approved v2).
+   v1 (3 Dec ~20:25): drawer gone, numbered grid always visible inside the
+   player, Finish/Quit in the grid's header row.
+   v2 (3 Dec ~21:04, the question numbers don't matter to him — what
+   matters is the ANSWERS, all four fully readable on one page, no scroll,
+   like a phone app): the number grid is GONE entirely. No drawer, no grid.
+   Navigation is Previous / Next only, plus End Exam in a pinned bottom
+   bar. The freed vertical space goes to the answers.
+   SCOPE: everything in this block is scoped to #mock-player (and to
+   the shell *while the mock player is showing*). The topic-quiz and review
+   players keep their existing styles.
+   ----------------------------------------------------------------------------
+   Layout, phones (~390x844, also 360x800): compact header (logo only, no
+   brand text — this also fixes the SERGEANT chip being cut off at 390px),
+   no bottom tab bar while a mock is running (tapping a tab mid-mock
+   abandons the mock + timer anyway, so it was a mis-tap risk, not an exit),
+   compact meta row (small "12 / 50" progress text, flag chip, timer, and a
+   quiet Quit text button — Quit stays reachable, away from the bottom bar),
+   thin progress bar, question row (question text + small flag icon button),
+   answer boxes, then a pinned bottom bar: Previous | Next | End Exam.
+   No page scroll.
+   Auto-fit (see fitMockPlayer in app.js): if a question's content still
+   overflows, the player steps the type down twice (compact, then tight);
+   only if it STILL overflows does the answer list alone slide internally
+   — question and bottom bar stay pinned and reachable. That last fallback
+   exists because a handful of questions have 300+ character legal options
+   that cannot fit on one phone screen at any readable size (see
+   DESIGN-NOTES.md for the measured fit rate).
+   ========================================================================== */
+
+/* --- Shell while a mock is running: compact header, no tab bar --- */
+body:has(#mock-player:not([hidden])) .site-header{min-height:48px}
+body:has(#mock-player:not([hidden])) .header-inner{min-height:48px;padding:4px 16px}
+body:has(#mock-player:not([hidden])) .brand img{height:32px}
+body:has(#mock-player:not([hidden])) .brand span{display:none} /* logo stays; the text + rank chip no longer overflow at 390px */
+body:has(#mock-player:not([hidden])) .header-chip{min-height:32px;padding:3px 10px}
+body:has(#mock-player:not([hidden])) .tabbar{display:none}
+
+/* --- The player itself: a fixed-height column, nothing scrolls the page --- */
+.view:has(> #mock-player:not([hidden])){padding:8px 16px} /* the card already pads itself; the view's 20/24px gutters waste one-screen space */
+#mock-player{padding:10px 12px}
+#mock-player .quiz-meta{align-items:center;font-size:13px}
+#mock-player .timer{font-size:24px;line-height:1.1}
+#mock-player .mock-flag-chip{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border-radius:999px;background:var(--amber-bg);border:2px solid var(--amber);color:var(--navy);font-weight:800;font-size:12px;white-space:nowrap}
+/* Quiet Quit in the meta row: abandoning stays reachable, but it is a small
+   text button, not a big target next to Next. */
+#mock-player .mock-quit-link{flex:0 0 auto;background:none;border:none;padding:4px 2px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+#mock-player .progress-track{height:8px;margin-top:8px}
+/* Question row: text on the left, small flag icon button on the right. */
+#mock-player .question-row{flex:0 0 auto;display:flex;gap:8px;align-items:flex-start;margin-top:10px}
+#mock-player .question-text{flex:1 1 auto;min-width:0;font-size:18px;line-height:1.35;margin-top:0}
+#mock-player .flag-icon{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:19px;line-height:1;color:var(--muted);margin-top:2px}
+#mock-player .flag-icon.flagged{border-color:var(--amber);background:var(--amber-bg);color:var(--navy)}
+#mock-player .options{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:8px;gap:8px}
+/* Scroll hint: when only the answers slide, a small pill sticks to the bottom
+   of the list saying there's more below. It is pointer-events:none so it
+   never blocks an option tap, and JS removes it at the bottom of the list. */
+#mock-player .options.is-scrollable::after{content:"More answers below \2193";position:sticky;bottom:4px;width:max-content;max-width:100%;margin:-24px auto 0;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(11,27,63,.12);color:var(--muted);font-size:11px;font-weight:700;pointer-events:none;z-index:1}
+#mock-player .option{min-height:48px;padding:9px 12px;font-size:15px;line-height:1.35}
+/* Pinned bottom bar: three small thumb-friendly buttons. End Exam is navy
+   so it reads as the deliberate, terminal action — not a tap-next-to-Next. */
+#mock-player .mock-bottombar{flex:0 0 auto;display:flex;gap:8px;margin-top:10px}
+#mock-player .mock-bottombar .btn{flex:1;min-width:0;width:auto;min-height:48px;font-size:13px;white-space:nowrap;padding:12px 4px} /* 13px + nowrap: "END EXAM" stays on one line even at 360px, where 14px wrapped */
+
+/* --- Auto-fit steps (added by fitMockPlayer when content overflows) --- */
+#mock-player.fit-compact .question-text{font-size:17px}
+#mock-player.fit-compact .option{font-size:14px;padding:8px 12px}
+#mock-player.fit-tight{padding:8px 10px}
+#mock-player.fit-tight .question-text{font-size:16px}
+#mock-player.fit-tight .option{font-size:13px;padding:7px 10px}
+
+/* ---- audit-fix 2026-12-20: pane height / blank / clipped answers ----
+   The app shell assumed it owned the whole viewport, but the standard
+   site header sits above it and the SEO link strip + site bottom nav
+   below it, so the 100dvh flex column squeezed main: the quiz pane
+   shrank, answer A was sliced mid-text and a blank strip sat under
+   the tab bar. The page now scrolls normally: every answer keeps its
+   full height, nothing is clipped, and the exam tab bar sticks just
+   above the site bottom nav. */
+html{height:auto;overflow-y:auto}
+body{height:auto;min-height:100dvh;overflow:visible;padding-bottom:88px!important}
+main{flex:0 0 auto;overflow:visible}
+.view{flex:0 0 auto;overflow:visible}
+.view:has(> .player:not([hidden])){overflow:visible}
+.view:has(> .player:not([hidden])) > .player{flex:0 0 auto;overflow:visible}
+.player .options{flex:0 0 auto;overflow:visible}
+#mock-player .options{flex:0 0 auto;overflow:visible}
+#mock-player .options.is-scrollable::after{display:none}
+.player .feedback{max-height:none;overflow:visible}
+.view > *{flex-shrink:0}
+.tabbar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:50}
+html{scroll-padding-bottom:160px}
+#cta-quiz,.topic-btn,.player .option{scroll-margin-bottom:160px}
+
+/* ---- footer/overflow fix 2026-12-21: footer after tabbar, no sideways slide ---- */
+html,body{overflow-x:clip;max-width:100%}
+body{padding-bottom:76px!important}
+footer[data-t9-footer-c]{padding:32px 20px 28px!important;box-sizing:border-box;max-width:100%}
+.tabbar{max-width:100%;box-sizing:border-box}
+.tabbar-inner{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabbar a{min-width:0;padding:8px 2px}
+.view,.card,main{max-width:100%;box-sizing:border-box}
+img,svg,video,iframe{max-width:100%}
+@media(max-width:480px){.tabbar a{font-size:13px;letter-spacing:0}.view{padding:16px 12px 20px}}
