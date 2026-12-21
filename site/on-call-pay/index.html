@@ -1,0 +1,116 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On-Call Pay Calculator by Service, Role & Employer | Triple 9 Careers</title><meta name="description" content="Work out on-call retainer and call-out pay for police, retained fire, ambulance/NHS and prison — rates split by service, role and force, brigade, trust or establishment."><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://triple9careers.co.uk/on-call-pay/"><meta property="og:title" content="On-Call Pay Calculator by Service, Role & Employer | Triple 9 Careers"><meta property="og:description" content="Work out on-call retainer and call-out pay for police, retained fire, ambulance/NHS and prison — rates split by service, role and force, brigade, trust or establishment."><meta property="og:url" content="https://triple9careers.co.uk/on-call-pay/"><meta property="og:image" content="https://triple9careers.co.uk/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="On-Call Pay Calculator by Service, Role & Employer | Triple 9 Careers"><meta name="twitter:description" content="Work out on-call retainer and call-out pay for police, retained fire, ambulance/NHS and prison — rates split by service, role and force, brigade, trust or establishment."><meta name="twitter:image" content="https://triple9careers.co.uk/assets/share.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"On-Call Pay Calculator by Service, Role & Employer","url":"https://triple9careers.co.uk/on-call-pay/","description":"Work out on-call retainer and call-out pay for police, retained fire, ambulance/NHS and prison — rates split by service, role and force, brigade, trust or establishment."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#050D1D;color:#0B1B3F}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,rgba(0,120,255,.35),transparent 55%),radial-gradient(ellipse at 90% 30%,rgba(0,120,255,.22),transparent 50%),#020F26;padding-bottom:96px;position:relative}
+.topbar{display:flex;align-items:center;gap:8px;padding:14px 14px 10px;background:rgba(2,15,38,.92)}
+.topbar img{height:30px;width:auto;display:block}
+.topbar .sp{flex:1}
+.pillbtn{display:inline-flex;align-items:center;gap:6px;font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;letter-spacing:.06em;font-size:16px;padding:9px 14px;border-radius:10px;text-decoration:none;line-height:1}
+.pillbtn.yellow{background:#FFD21F;color:#0B1B3F}
+.pillbtn.blue{background:#0099FE;color:#fff}
+.hero{padding:22px 20px 8px;text-align:center}
+.pill{display:inline-block;background:rgba(20,80,210,.45);color:#fff;font-weight:800;font-size:11px;letter-spacing:.12em;padding:7px 14px;border-radius:8px;margin-bottom:14px}
+.pill .dot{color:#0099FE}
+.pill.gold{background:#FFD21F;color:#0B1B3F}
+h1{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;font-size:46px;line-height:1.02;text-transform:uppercase;color:#fff;letter-spacing:.01em;text-align:center}
+h1 .blue{color:#0099FE}
+.sub{text-align:center;color:#fff;font-weight:700;font-size:17px;margin-top:12px;line-height:1.45}
+.sub2{text-align:center;color:#D5DBE8;font-size:15px;margin-top:8px;line-height:1.5}
+.wrap{padding:18px 16px 0}
+.card{background:#fff;border:2px solid #0099FE;border-radius:16px;padding:18px;margin-bottom:14px}
+.card.plain{border-color:#1450D2}
+h2{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;text-transform:uppercase;font-size:26px;text-align:center;margin-bottom:12px;color:#0B1B3F;line-height:1.1}
+label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3B4458;display:block;margin:14px 0 6px;text-align:center}
+input,select,textarea{width:100%;padding:14px;border:2px solid #C9D0DE;border-radius:10px;font-size:16px;font-family:Inter,sans-serif;text-align:center;background:#fff;color:#0B1B3F}
+textarea{text-align:left;min-height:110px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{border:2px solid #C9D0DE;background:#fff;padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px;font-family:Inter,sans-serif;color:#0B1B3F;cursor:pointer}
+.chip.on{background:#0B1B3F;color:#FFD21F;border-color:#0B1B3F}
+.btn{display:block;width:100%;background:#FFD21F;color:#0B1B3F;border:0;padding:16px;border-radius:10px;font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:20px;text-align:center;cursor:pointer;margin-top:16px;text-decoration:none}
+.btn.blue{background:#1450D2;color:#fff}
+.btn.white{background:#fff;color:#0B1B3F}
+.result{background:#0B1B3F;border:2px solid #0099FE;color:#fff;border-radius:16px;padding:20px;text-align:center;margin-bottom:14px}
+.result .lab{font-size:12px;font-weight:800;letter-spacing:.14em;color:#D5DBE8}
+.result .big{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;font-size:52px;color:#FFD21F;line-height:1.1;margin:4px 0}
+.result p{color:#D5DBE8;line-height:1.5;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #E4E7EE;font-size:15px;text-align:left}
+.row:last-child{border:0}.row b{text-align:right;white-space:nowrap}
+.row small{color:#4A5368}
+.tag{background:#EAF0FF;color:#1450D2;font-weight:800;font-size:11px;padding:5px 10px;border-radius:999px;letter-spacing:.05em;white-space:nowrap}
+.tag.gold{background:#FFF3B0;color:#7A5B00}.tag.green{background:#D9F5E5;color:#0B5C2E}.tag.red{background:#FFE0DE;color:#C8201A}
+.bar{height:14px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#0099FE;border-radius:999px}
+.small{text-align:center;color:#4A5368;font-size:13px;line-height:1.55}
+.small.light{color:#D5DBE8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#0B1B3F;border:2px solid #1450D2;border-radius:16px;padding:18px 12px;text-align:center;text-decoration:none;color:#fff;display:block}
+.tile .ic{font-size:32px}
+.tile b{display:block;margin:8px 0 4px;font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;text-transform:uppercase;font-size:20px;line-height:1.1}
+.tile span{font-size:13px;color:#D5DBE8;line-height:1.4;display:block}
+.tile .st{display:inline-block;margin-top:10px;background:#FFD21F;color:#0B1B3F;font-weight:800;font-size:10px;letter-spacing:.08em;padding:4px 9px;border-radius:999px}
+.course h3,.qa h3{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;text-transform:uppercase;font-size:24px;text-align:center;line-height:1.15}
+.price{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;font-size:36px;text-align:center;color:#1450D2;margin:8px 0}
+.foot{text-align:center;color:#8A94A8;font-size:12px;padding:10px 24px 4px;line-height:1.5}
+a.back{display:block;text-align:center;color:#38BDF8;font-weight:800;text-decoration:none;margin:6px 0 2px;font-size:15px}
+.note{background:#EAF0FF;border-radius:10px;padding:12px;margin-top:12px;text-align:center;color:#0B1B3F;font-size:13px;line-height:1.55}
+.check{text-align:left;font-size:15px;line-height:1.5;padding:10px 0;border-bottom:1px solid #E4E7EE}
+.check:last-child{border:0}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#050D1D;border-top:2px solid #FFD21F;display:flex;z-index:10}
+.bottomnav a{flex:1;text-align:center;color:#D5DBE8;text-decoration:none;font-size:12px;font-weight:700;padding:9px 0 11px;line-height:1.25}
+.bottomnav a .ic{display:block;font-size:19px;line-height:1.2}
+.bottomnav a.on{color:#FFD21F}
+.phone{max-width:760px}.bottomnav{max-width:760px}@media(min-width:821px){.bottomnav{display:none}.phone{padding-bottom:30px}} .card p{line-height:1.55;text-align:center} .src{font-size:12px;color:#4A5368;text-align:center;line-height:1.5;margin-top:10px} .src a{color:#1450D2}</style></head><body><div class="phone">
+<header class="topbar"><a href="/"><img src="/assets/triple9-logo.jpg" alt="Triple 9 Careers" height="30"></a><span class="sp"></span><a class="pillbtn yellow" href="/sergeants-toolbox/">TOOLBOX</a><a class="pillbtn blue" href="/tools/">MENU</a></header>
+<section class="hero"><span class="pill"><span class="dot">●</span> FREE · NO SIGN-UP · ALL FOUR SERVICES</span><h1>On-call <span class='blue'>pay</span></h1><p class="sub">Retainer plus call-outs — split by service, role and employer, because every one pays differently.</p></section>
+<main class="wrap">
+<div class="card"><h2>Your on-call</h2>
+<label>Service</label><select id="svc"><option value="police">Police</option><option value="fire">Fire — retained / on-call</option><option value="ambulance">Ambulance / NHS</option><option value="prison">Prison</option></select>
+<label>Role</label><select id="role"></select>
+<label>Force / brigade / trust / establishment</label><input id="emp" placeholder="e.g. your force, brigade or trust">
+<div class="note" id="rule"></div>
+<label>Retainer / availability pay (£)</label><input id="ret" type="number" step="0.01" value="35">
+<label>Per</label><select id="per"><option value="day">day on call</option><option value="week">week</option><option value="month">month</option><option value="year">year</option></select>
+<label>How many of those?</label><input id="qty" type="number" step="0.5" value="7">
+<label>Call-outs</label><input id="calls" type="number" value="2">
+<label>Hours worked when called out</label><input id="chrs" type="number" step="0.25" value="3">
+<label>Call-out hourly rate (£)</label><input id="crate" type="number" step="0.01" value="20">
+<label>Call-out multiplier</label><select id="mult"><option value="1">Plain time</option><option value="1.333">Time + a third</option><option value="1.5" selected>Time and a half</option><option value="2">Double time</option></select>
+<label>Disturbance payment per call-out (£)</label><input id="dist" type="number" step="0.01" value="0"></div>
+<div class="result"><div class="lab">ON-CALL TOTAL (BEFORE TAX)</div><div class="big" id="out">—</div><p id="outSub"></p></div>
+<div class="card plain"><h2>Why rates differ</h2>
+<p><strong>Police:</strong> £35 for each day you spend any time on call (constable to chief superintendent, England &amp; Wales). Work done is paid under the normal overtime rules for that day type.</p>
+<p><strong>Fire retained:</strong> annual retainer is a percentage of wholetime basic by availability — 15% at 120+ hrs/week down to 5% at 30 hrs or less (day-crewing 5%). Activity rate plus £5.31 disturbance per call-out; overtime rates only after 42 hrs in 7 days.</p>
+<p><strong>Ambulance/NHS:</strong> no national retainer — availability pay is agreed locally by each trust, so enter yours from your payslip. Work done on call: time-and-a-half, double on general public holidays.</p>
+<p><strong>Prison:</strong> arrangements vary by establishment and band; Payment Plus £23/hr covers qualifying duties only. Enter your local retainer.</p>
+<p class="src">Sources checked 21 Dec 2026: Police Regulations Annex U; NJC Grey Book &amp; pay circular; NHS Employers on-call guidance (Annex 29 principles); HMPPS evidence to the Prison Service Pay Review Body.</p></div>
+
+<div class="grid">
+<a class="tile" href="/owed-money/"><b>Am I owed money?</b><span>Rest days, overtime &amp; TOIL</span></a>
+<a class="tile" href="/on-call-pay/"><b>On-call pay</b><span>By service, role &amp; employer</span></a>
+<a class="tile" href="/hcpc-cpd/"><b>HCPC CPD organiser</b><span>Paramedic audit-ready log</span></a>
+<a class="tile" href="/ask/"><b>Ask Triple 9</b><span>Rota, pay, joining, leaving</span></a>
+<a class="tile" href="/job-alerts/"><b>Job alerts</b><span>New matching jobs by email</span></a>
+<a class="tile" href="/training-courses/"><b>Training courses</b><span>First aid, SIA &amp; blue-light</span></a>
+</div></main>
+<p class="foot">Triple 9 Careers. General information only, not financial, legal or medical advice. Sources checked 21 December 2026; your contract, payslip and official guidance always win.</p>
+<nav class="bottomnav"><a href="/"><span class="ic">⌂</span>Home</a><a href="/#feed"><span class="ic">⌕</span>Jobs</a><a href="/tools/" class="on"><span class="ic">⚒</span>Tools</a><a href="/deals/"><span class="ic">🏷</span>Deals</a><a href="/community/"><span class="ic">☰</span>Menu</a></nav>
+</div><script>
+const P={police:{roles:['Constable','Sergeant','Inspector','Detective','Firearms / specialist'],ret:35,per:'day',dist:0,mult:'1.333',rule:'Police: £35 per on-call day pre-filled. Call-out work uses overtime rules for the day type.'},
+fire:{roles:['Retained firefighter','Retained crew manager','Retained watch manager','Day-crewing'],ret:6054,per:'year',dist:5.31,mult:'1',rule:'Fire retained: retainer pre-filled at full-availability example for a competent firefighter (£6,054/yr from 1 Jul 2026). Change it to your availability band. £5.31 disturbance per call-out.'},
+ambulance:{roles:['Paramedic','Technician','ECA / ACA','Control / dispatch','Manager'],ret:'',per:'month',dist:0,mult:'1.5',rule:'NHS: no national retainer — enter your trust availability pay from your payslip. Call-out work time-and-a-half, double on public holidays.'},
+prison:{roles:['Prison officer Band 3-5','OSG Band 2','Custodial manager','Specialist'],ret:'',per:'month',dist:0,mult:'1',rule:'Prison: enter your establishment retainer. Payment Plus is £23/hr for qualifying duties — set call-out rate to 23, plain time.'}};
+const $=id=>document.getElementById(id),money=n=>'£'+n.toFixed(2);
+function fill(){const p=P[$('svc').value];$('role').innerHTML=p.roles.map(r=>`<option>${r}</option>`).join('');
+$('ret').value=p.ret;$('per').value=p.per;$('dist').value=p.dist;$('mult').value=p.mult;$('rule').textContent=p.rule;calc()}
+function calc(){const ret=(+$('ret').value||0)*(+$('qty').value||0);
+const call=(+$('calls').value||0)*(+$('dist').value||0)+(+$('chrs').value||0)*(+$('crate').value||0)*(+$('mult').value||1);
+$('out').textContent=money(ret+call);
+$('outSub').textContent=`Retainer ${money(ret)} + call-outs ${money(call)}${$('emp').value?' · '+$('emp').value:''} · ${$('role').value}. Before tax, NI and pension.`}
+$('svc').addEventListener('change',fill);
+['role','emp','ret','per','qty','calls','chrs','crate','mult','dist'].forEach(id=>$(id).addEventListener('input',calc));fill();
+</script></body></html>
