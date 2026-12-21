@@ -22,9 +22,11 @@ What it does, from the published feed (jobs.json):
 - Description text is a factual summary built from feed fields (employer,
   location, pay, closing date, hours, entry route) — the honest fallback
   shape approved in staging. Advert text is never copied.
-- Closed jobs (in state, no longer in the feed) flip to a "vacancy
-  closed" page with no JobPosting markup, leave sitemap-jobs.xml at once,
-  and are deleted after 30 days.
+- Closed jobs (in state, no longer in the feed, or still in the feed
+  with a closing date already past) flip to a "vacancy closed" page
+  with no JobPosting markup and a noindex robots tag, leave
+  sitemap-jobs.xml at once, and are deleted after 30 days. Expired
+  jobs are also dropped from force/category page snapshots.
 - site/sitemap-jobs.xml lists live job pages only (lastmod = run date).
 - All 48 force pages are regenerated from the feed: baked vacancy
   snapshot, BASE fallback array, template list, intro/hero/meta from
@@ -154,23 +156,38 @@ def long_date(d):
 def truncate_words(text, limit):
     if len(text) <= limit:
         return text
+    if limit < 2:
+        return text[:max(limit, 0)]
     cut = text[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    if len(cut) < 2:  # one long word: hard cut so callers always progress
+        cut = text[:limit - 1]
     return cut + "…"
 
 
-def page_title(job):
+def page_title(job, suffix=None):
+    # Always keep the employer: truncating the title alone made different
+    # forces' identical roles share one <title> (52 duplicate groups in
+    # the 21 Dec 2026 SEO audit). A disambiguating suffix (place/ref) is
+    # kept whole; the role, then the employer, give up space first.
     budget = 60 - len(" | Triple 9")
-    both = f"{job['title']} – {job['org']}"
+    title, org = job["title"], job["org"]
+    tail = f", {suffix}" if suffix else ""
+    both = f"{title} – {org}{tail}"
     if len(esc(both)) <= budget:
-        short = both
-    elif len(esc(job["title"])) <= budget:
-        short = job["title"]
-    else:
-        short = job["title"]
-        while len(esc(short)) > budget:
-            short = truncate_words(short, len(short) - 8)
-    return short + " | Triple 9"
-
+        return both + " | Triple 9"
+    room = budget - len(esc(org)) - len(esc(tail)) - 3  # " – "
+    if room >= 12:
+        while len(esc(title)) > room:
+            title = truncate_words(title, len(title) - 4)
+        return f"{title} – {org}{tail} | Triple 9"
+    # Long employer + suffix: shrink employer, keep suffix intact.
+    org_room = budget - len(esc(tail)) - 3 - 12
+    while len(esc(org)) > org_room and len(org) > 8:
+        org = truncate_words(org, len(org) - 4)
+    room = max(budget - len(esc(org)) - len(esc(tail)) - 3, 0)
+    while title and len(esc(title)) > room:
+        title = truncate_words(title, len(title) - 4)
+    return f"{title} – {org}{tail} | Triple 9"
 
 def meta_description(job):
     bits = [f"{job['title']} job at {job['org']}, {job['place']}."]
@@ -265,7 +282,7 @@ def back_link(job, forces):
     return "/firefighter-jobs/", "Firefighter jobs"
 
 
-def render_job_page(template, job, slug, first_seen, today, forces, closed_on=None):
+def render_job_page(template, job, slug, first_seen, today, forces, closed_on=None, title_suffix=None):
     url = f"{SITE_URL}/jobs/{slug}/"
     back, back_label = back_link(job, forces)
     intro, duties, requirements = factual_copy(job)
@@ -287,7 +304,7 @@ def render_job_page(template, job, slug, first_seen, today, forces, closed_on=No
         ]}
     if closed_on:
         second = {"@context": "https://schema.org", "@type": "WebPage",
-                  "name": page_title(job), "url": url,
+                  "name": page_title(job, title_suffix), "url": url,
                   "description": meta_description(job)}
     else:
         address = {"@type": "PostalAddress", "addressCountry": "GB",
@@ -335,7 +352,9 @@ def render_job_page(template, job, slug, first_seen, today, forces, closed_on=No
         sub = truncate_words(sub, 150)
     checked = long_date(today)
     values = {
-        "{{page_title}}": esc(page_title(job)),
+        "{{robots}}": ("noindex, follow" if closed_on else
+                       "index, follow, max-image-preview:large"),
+        "{{page_title}}": esc(page_title(job, title_suffix)),
         "{{meta_description}}": esc(meta_description(job)),
         "{{canonical}}": url,
         "{{breadcrumb_jsonld}}": json.dumps(breadcrumb, ensure_ascii=False),
@@ -367,7 +386,7 @@ def render_job_page(template, job, slug, first_seen, today, forces, closed_on=No
     return page
 
 
-def validate_job_page(page, slug, closed=False):
+def validate_job_page(page, slug, closed=False, today=None):
     errs = []
     m = re.search(r"<title>([^<]*)</title>", page)
     if not m or len(m.group(1)) > 60:
@@ -380,6 +399,11 @@ def validate_job_page(page, slug, closed=False):
         errs.append("bad canonical")
     if "<h1" not in page:
         errs.append("no H1")
+    robots = re.search(r'<meta name="robots" content="([^"]*)">', page)
+    if closed and not (robots and "noindex" in robots.group(1)):
+        errs.append("closed page not noindex")
+    if not closed and robots and "noindex" in robots.group(1):
+        errs.append("live page noindexed")
     if "t9-tpl" in page or "data-dc-script" in page:
         errs.append("template machinery leaked")
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
@@ -407,7 +431,9 @@ def validate_job_page(page, slug, closed=False):
         errs.append("datePosted not ISO")
     if second.get("validThrough"):
         try:
-            datetime.fromisoformat(second["validThrough"])
+            vt = datetime.fromisoformat(second["validThrough"])
+            if today and vt.date() < today:
+                errs.append("validThrough already past on a live page")
         except ValueError:
             errs.append("validThrough not ISO")
     sal = second.get("baseSalary", {}).get("value", {})
@@ -838,7 +864,17 @@ def main():
     today = (date.fromisoformat(args.today) if args.today
              else datetime.now(LONDON).date())
     feed = json.loads(Path(args.feed).read_text(encoding="utf-8"))
-    jobs = feed["jobs"]
+    # A job whose closing date has passed is expired even if a collector
+    # left it in the feed: it must not keep a live JobPosting, a sitemap
+    # entry, or a card on force/category snapshots (21 Dec 2026 audit:
+    # 64 past-validThrough postings, dead Justice URLs on static pages).
+    def _expired(job):
+        closes, _ = parse_closes(job)
+        return closes is not None and closes < today
+    jobs = [j for j in feed["jobs"] if not _expired(j)]
+    expired_in_feed = len(feed["jobs"]) - len(jobs)
+    if expired_in_feed:
+        print(f"dropped {expired_in_feed} expired jobs still in feed")
     in_scope = [j for j in jobs if j.get("cat") in SCOPE_CATS]
     print(f"feed: {len(jobs)} jobs ({len(in_scope)} police/fire), "
           f"updated {feed.get('updated')}; today {today.isoformat()}")
@@ -860,6 +896,31 @@ def main():
             return 1
         by_slug[slug] = job
 
+    # Title disambiguation: same role + same employer reposted (or live
+    # alongside its closed predecessor) still duplicates. Add place,
+    # then the advert reference, only where titles actually collide.
+    from collections import Counter
+    _all = [(slug, job) for slug, job in by_slug.items()]
+    _all += [(slug, prev["job"]) for slug, prev in state.items()
+             if slug not in by_slug]
+    _counts = Counter(page_title(job) for _, job in _all)
+    title_suffix = {}
+    for slug, job in _all:
+        if _counts[page_title(job)] > 1:
+            title_suffix[slug] = truncate_words(locality(job["place"]), 24)
+    _counts2 = Counter(page_title(job, title_suffix.get(slug))
+                       for slug, job in _all)
+    for slug, job in _all:
+        if _counts2[page_title(job, title_suffix.get(slug))] > 1:
+            title_suffix[slug] = f"ref {stable_id(job)[-8:]}"
+    _counts3 = Counter(page_title(job, title_suffix.get(slug))
+                       for slug, job in _all)
+    for slug, job in _all:
+        # Same advert, title changed: closed predecessor vs live page.
+        if (_counts3[page_title(job, title_suffix.get(slug))] > 1
+                and state.get(slug, {}).get("closed")):
+            title_suffix[slug] = (f"closed {state[slug]['closed']} " f"ref {stable_id(job)[-6:]}")
+
     errors = []
     writes = {}    # path -> content
     deletes = []   # paths
@@ -872,13 +933,14 @@ def main():
         else:
             first_seen = today  # new, or returned after closing: fresh posting
         try:
-            page = render_job_page(template, job, slug, first_seen, today, forces)
+            page = render_job_page(template, job, slug, first_seen, today, forces,
+                                   title_suffix=title_suffix.get(slug))
         except ValueError as e:
             errors.append(f"{slug}: {e}")
             if prev:
                 new_state[slug] = prev
             continue
-        errs = validate_job_page(page, slug)
+        errs = validate_job_page(page, slug, today=today)
         if errs:
             errors.append(f"{slug}: " + "; ".join(errs))
             if prev:
@@ -908,12 +970,13 @@ def main():
         first_seen = date.fromisoformat(prev["first_seen"])
         try:
             page = render_job_page(template, job, slug, first_seen, today,
-                                   forces, closed_on=closed_on)
+                                   forces, closed_on=closed_on,
+                                   title_suffix=title_suffix.get(slug))
         except ValueError as e:
             errors.append(f"{slug} (closed): {e}")
             new_state[slug] = prev
             continue
-        errs = validate_job_page(page, slug, closed=True)
+        errs = validate_job_page(page, slug, closed=True, today=today)
         if errs:
             errors.append(f"{slug} (closed): " + "; ".join(errs))
             new_state[slug] = prev

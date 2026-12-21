@@ -175,5 +175,47 @@ class CategoryRegenerationTests(unittest.TestCase):
         self.assertNotIn('class="t9-job"', baked)
 
 
+class JobPageExpiryTests(unittest.TestCase):
+    """21 Dec 2026 audit: closed pages were indexable, titles duplicated
+    across forces, expired postings kept past validThrough."""
+
+    def render(self, j, closed_on=None):
+        template = (SEO / "job-page-template.html").read_text(encoding="utf-8")
+        slug = gen.job_slug(j)
+        page = gen.render_job_page(template, j, slug, TODAY, TODAY, {},
+                                   closed_on=closed_on)
+        return slug, page
+
+    def test_closed_page_is_noindex_without_jobposting(self):
+        slug, page = self.render(job(), closed_on=TODAY)
+        self.assertIn('<meta name="robots" content="noindex, follow">', page)
+        self.assertNotIn('"@type": "JobPosting"', page)
+        self.assertEqual(gen.validate_job_page(page, slug, closed=True,
+                                               today=TODAY), [])
+
+    def test_live_page_is_indexable(self):
+        slug, page = self.render(job())
+        self.assertIn('content="index, follow', page)
+        self.assertEqual(gen.validate_job_page(page, slug, today=TODAY), [])
+
+    def test_title_keeps_employer_so_forces_differ(self):
+        a = gen.page_title(job(
+            title="Transferee and Re-Joiner Police Constables",
+            org="Kent Police"))
+        b = gen.page_title(job(
+            title="Transferee and Re-Joiner Police Constables",
+            org="Essex Police"))
+        self.assertNotEqual(a, b)
+        self.assertIn("Kent Police", a)
+        self.assertLessEqual(len(a), 60)
+        self.assertLessEqual(len(b), 60)
+
+    def test_past_valid_through_fails_validation(self):
+        j = job(closes="Closes 1 Dec 2026")
+        slug, page = self.render(j)
+        errs = gen.validate_job_page(page, slug, today=TODAY)
+        self.assertTrue(any("validThrough" in e for e in errs), errs)
+
+
 if __name__ == "__main__":
     unittest.main()
