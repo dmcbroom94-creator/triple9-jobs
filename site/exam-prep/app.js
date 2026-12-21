@@ -378,7 +378,13 @@
     if (name === 'mock') renderMockIntro();
     if (name === 'review') renderReviewIntro();
     if (name === 'pricing') renderPricing();
+    try { history.replaceState(null, '', name === 'dashboard' ? location.pathname : '#' + name); } catch (e) {}
   }
+  function viewFromHash() {
+    var h = (location.hash || '').replace('#', '');
+    return VIEWS.indexOf(h) >= 0 ? h : 'dashboard';
+  }
+  window.addEventListener('hashchange', function () { showView(viewFromHash()); });
   document.querySelectorAll('[data-nav]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1266,7 +1272,7 @@
   }
   function init() {
     showTestModeNotes();
-    renderDashboard();
+    showView(viewFromHash());
     loadBankSoon();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
