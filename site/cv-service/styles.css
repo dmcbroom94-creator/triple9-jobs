@@ -1,0 +1,241 @@
+/* Triple 9 Careers — Done-for-you CV service
+   Brand: navy #0B1B3F / blue #0099FE, Barlow Condensed headings, Inter body.
+   Mobile-first. */
+:root{
+  --navy:#0B1B3F;
+  --navy-2:#16295A;
+  --blue:#0099FE;
+  --blue-dark:#0A7ED6;
+  --ink:#0B1B3F;
+  --muted:#3B4458;
+  --faint:#4A5368;
+  --bg:#F2F4F8;
+  --card:#FFFFFF;
+  --line:#E4E7EE;
+  --green:#0B5C2E;
+  --gold:#FFB700;
+  --gold-dark:#8A6400;
+  --gold-bg:#FFF3C4;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-text-size-adjust:100%;overflow-x:clip}
+img{max-width:100%;height:auto}
+a{color:#1450D2}
+a:hover{color:#0A3D91}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0}
+p{margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+
+/* Header */
+.site-header{background:var(--navy);color:#fff}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.brand img{display:block;height:40px;width:auto}
+.brand span{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.header-note{font-size:13px;color:#B9C1D3;margin:0}
+.header-note a{color:#7CC8FF}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;padding:52px 0 64px;text-align:center}
+.hero .eyebrow{display:inline-block;background:var(--blue);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(46px,9vw,84px);font-weight:800}
+.hero h1 .accent{color:var(--blue)}
+.hero .lede{margin:16px auto 0;max-width:680px;font-size:18px;line-height:1.5;color:#D5DBE8}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{display:inline-block;padding:16px 26px;border-radius:10px;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:Inter,sans-serif;box-shadow:0 4px 14px rgba(11,27,63,.25)}
+.btn-primary{background:var(--blue);color:var(--navy)}
+.btn-primary:hover{background:#33ADFF;color:var(--navy)}
+.btn-ghost{border-color:#fff;color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+.hero .trust{margin-top:18px;font-size:14px;color:#B9C1D3}
+.hero .trust strong{color:#fff}
+.hero .offer{margin-top:16px;font-size:15px;color:#D5DBE8}
+.hero .offer strong{color:#fff}
+
+/* Launch-offer banner — prices big, bold, impossible to miss */
+.offer-banner{background:var(--gold);color:var(--navy);padding:18px 0;border-bottom:4px solid var(--navy)}
+.offer-banner .wrap{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.offer-banner-tag{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.offer-banner-prices{font-family:"Barlow Condensed",Inter,sans-serif;font-size:clamp(26px,6.5vw,40px);font-weight:800;line-height:1.1;text-transform:uppercase}
+.offer-banner-sep{margin:0 10px;color:var(--gold-dark)}
+.offer-banner-sub{font-size:14px;font-weight:600;color:#4A3A00;max-width:640px}
+
+/* Hero price strip */
+.hero-prices{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.hero-price{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.08);border:2px solid var(--blue);border-radius:14px;padding:16px 22px;min-width:220px}
+.hero-price-label{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7CC8FF}
+.hero-price-amount{font-family:"Barlow Condensed",Inter,sans-serif;font-size:clamp(44px,11vw,60px);font-weight:800;line-height:1;color:#fff}
+.hero-price-note{font-size:13px;font-weight:600;color:var(--gold)}
+
+/* Section headings */
+.section-head{text-align:center;max-width:720px;margin:0 auto 30px}
+.section-head h2{font-size:clamp(36px,7vw,52px);font-weight:800}
+.section-head h2::after{content:"";display:block;width:72px;height:5px;background:var(--gold);border-radius:3px;margin:12px auto 0}
+.section-head p{margin-top:12px;font-size:16px;color:var(--muted)}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--card);border-radius:var(--radius);padding:22px 24px;box-shadow:0 6px 18px rgba(11,27,63,.08);border-top:5px solid var(--blue)}
+.card h3{font-size:26px;font-weight:700;margin-bottom:8px}
+.card p{font-size:15px;color:var(--muted)}
+.card p strong{color:var(--ink)}
+.tick-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--muted)}
+.tick-list li{padding-left:30px;position:relative}
+.tick-list li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--blue);color:var(--navy);font-weight:800;font-size:13px;line-height:22px;text-align:center}
+.tick-list li strong{color:var(--ink)}
+
+/* How it works */
+.steps{counter-reset:step;display:grid;grid-template-columns:1fr;gap:14px}
+.step{background:var(--card);border-radius:var(--radius);padding:22px 24px;box-shadow:0 6px 18px rgba(11,27,63,.08);border-top:5px solid var(--gold)}
+.step h3{font-size:26px;font-weight:700;display:flex;align-items:flex-start;gap:10px}
+.step h3::before{counter-increment:step;content:counter(step);display:inline-flex;flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:Inter,sans-serif;font-size:18px;font-weight:800;align-items:center;justify-content:center;vertical-align:middle}
+.step p{margin-top:8px;font-size:15px;color:var(--muted)}
+
+/* Rules box */
+.rules{background:var(--navy);color:#fff;border-radius:var(--radius);padding:26px 28px;border-left:6px solid var(--gold)}
+.rules h2{font-size:36px;font-weight:800}
+.rules ul{margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.55;color:#D5DBE8}
+.rules ul strong{color:#fff}
+.rules .fine{margin-top:14px;font-size:14px;color:#B9C1D3}
+
+/* Pricing — navy band, featured card in navy with gold prices */
+.pricing-section{background:var(--navy);color:#fff}
+.pricing-section .section-head h2{color:#fff}
+.pricing-section .section-head h2::after{background:var(--blue)}
+.pricing-section .section-head p{color:#D5DBE8}
+.pricing-section .section-head p strong{color:#fff}
+.pricing{display:grid;grid-template-columns:1fr;gap:16px;align-items:stretch}
+.price-card{background:var(--card);border-radius:var(--radius);padding:28px 24px;box-shadow:0 6px 18px rgba(11,27,63,.08);display:flex;flex-direction:column;gap:12px;border:3px solid var(--line)}
+.price-card.featured{background:var(--navy-2);border-color:var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.price-card.featured h3{color:#fff}
+.price-card.featured .price{color:var(--gold)}
+.price-card.featured .price small{color:#D5DBE8}
+.price-card.featured .standard-price{color:#B9C1D3}
+.price-card.featured .save-line{color:#fff}
+.price-card.featured ul{color:#D5DBE8}
+.price-card.featured ul li strong{color:#fff}
+.price-card.featured ul li::before{color:var(--gold)}
+.price-card.featured .placeholder-note{background:rgba(255,183,0,.15);color:#FFE9A8}
+.price-card .badge{align-self:flex-start;background:var(--blue);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.price-card.featured .badge{background:var(--gold);color:var(--navy)}
+.price-card h3{font-size:30px;font-weight:800}
+.price-card .price{font-family:"Barlow Condensed",Inter,sans-serif;font-size:clamp(64px,16vw,84px);font-weight:800;line-height:1;color:var(--navy)}
+.price-card .price small{font-size:20px;font-weight:700;color:var(--faint);font-family:Inter,sans-serif}
+.save-line{display:inline-block;align-self:flex-start;background:var(--gold-bg);color:var(--gold-dark);font-weight:800;font-size:14px;padding:5px 10px;border-radius:999px}
+.price-card.featured .save-line{background:var(--gold);color:var(--navy)}
+.price-card .standard-price{font-size:14px;color:var(--faint)}
+.price-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15px;color:var(--muted)}
+.price-card ul li{padding-left:26px;position:relative}
+.price-card ul li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:800}
+.price-card ul li strong{color:var(--ink)}
+.price-card .btn{margin-top:auto;text-align:center}
+.price-note{font-size:13px;color:#B9C1D3;text-align:center;margin-top:16px}
+.placeholder-note{font-size:13px;color:var(--gold-dark);background:var(--gold-bg);border-radius:8px;padding:10px 12px;margin-top:10px}
+
+/* Sample */
+.sample-box{background:var(--card);border-radius:var(--radius);padding:22px 24px;box-shadow:0 6px 18px rgba(11,27,63,.08)}
+.sample-box h3{font-size:24px;font-weight:700}
+.sample-box p{margin-top:8px;font-size:15px;color:var(--muted)}
+.sample-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{display:inline-block;padding:12px 16px;border:1.5px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px}
+.chip:hover{background:var(--navy);color:#fff}
+
+/* Form */
+.form-card{background:var(--card);border-radius:var(--radius);padding:26px 24px;box-shadow:0 6px 18px rgba(11,27,63,.08)}
+.form-card h2{font-size:clamp(34px,7vw,46px);font-weight:800}
+.form-card>p{margin-top:8px;font-size:15px;color:var(--muted)}
+form{margin-top:20px;display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:15px}
+.field label .req{color:#B42318}
+.field .hint{font-size:13px;color:var(--faint);font-weight:400}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #C6CDDB;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(0,153,254,.35);border-color:var(--blue)}
+.field textarea{min-height:110px;resize:vertical}
+.field-row{display:grid;grid-template-columns:1fr;gap:16px}
+.plan-picker{display:grid;grid-template-columns:1fr;gap:10px}
+.plan-option{display:flex;gap:12px;align-items:flex-start;border:2px solid #C6CDDB;border-radius:12px;padding:14px;cursor:pointer}
+.plan-option:has(input:checked){border-color:var(--blue);background:#F0F8FF;box-shadow:0 0 0 2px var(--blue)}
+.plan-option input{margin-top:4px;width:20px;height:20px;flex-shrink:0;accent-color:var(--blue)}
+.consent input{margin-top:4px;width:20px;height:20px;accent-color:var(--blue);flex-shrink:0}
+.plan-option strong{display:block;font-size:16px}
+.plan-option span{font-size:14px;color:var(--muted)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--muted)}
+.consent strong{color:var(--ink)}
+.form-error{display:none;background:#FDECEA;color:#7A1F1A;border-radius:8px;padding:12px 14px;font-size:15px;font-weight:600}
+.form-error.show{display:block}
+.submit-btn{width:100%;font-size:16px}
+.form-fine{font-size:13px;color:var(--faint);text-align:center}
+
+/* Confirmation state */
+.confirmation{display:none;background:#EAF7EF;border:2px solid #2BB673;border-radius:var(--radius);padding:26px 24px;margin-top:20px}
+.confirmation.show{display:block}
+.confirmation h3{font-size:28px;font-weight:800;color:var(--green)}
+.confirmation p{margin-top:10px;font-size:15px;color:var(--ink)}
+.confirmation .next-steps{margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.confirmation .order-summary{margin-top:14px;background:#fff;border-radius:8px;padding:14px 16px;font-size:15px}
+.confirmation .order-summary dt{font-weight:700}
+.confirmation .order-summary dd{margin:0 0 6px;overflow-wrap:anywhere}
+
+/* Pay buttons — locked until the order form is submitted */
+.pay-note{font-size:14px;font-weight:700;color:var(--gold-dark);background:var(--gold-bg);border-radius:8px;padding:10px 12px}
+.price-card.featured .pay-note{background:rgba(255,183,0,.15);color:#FFE9A8}
+.pay-note-unlocked{color:var(--green);background:#EAF7EF}
+.price-card.featured .pay-note-unlocked{background:rgba(43,182,115,.22);color:#BDEFD2}
+.pay-note-flash{outline:3px solid var(--gold);outline-offset:2px}
+.pay-btn.pay-locked{opacity:.55;cursor:not-allowed;box-shadow:none}
+.pay-btn.pay-recommended{outline:3px solid var(--gold);outline-offset:3px}
+.confirmation .pay-now-row{margin-top:18px}
+.confirmation .pay-now-row .btn{display:inline-block}
+
+/* FAQ */
+.faq details{background:var(--card);border-radius:12px;padding:18px 20px;box-shadow:0 6px 18px rgba(11,27,63,.06);margin-bottom:10px}
+.faq summary{font-weight:700;font-size:16px;cursor:pointer}
+.faq p{margin-top:10px;font-size:15px;color:var(--muted)}
+
+/* More from Triple 9 — related internal links */
+.related-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.related-card{display:block;background:var(--card);border-radius:var(--radius);padding:22px 24px;box-shadow:0 6px 18px rgba(11,27,63,.08);border-top:5px solid var(--blue);text-decoration:none}
+.related-card:hover{border-top-color:var(--gold)}
+.related-card h3{font-size:26px;font-weight:700;color:var(--ink)}
+.related-card p{margin-top:8px;font-size:15px;color:var(--muted)}
+.related-card:hover h3{color:#0A3D91}
+
+/* Footer */
+.site-footer{background:var(--navy);color:#B9C1D3;padding:28px 0;font-size:14px;text-align:center}
+.site-footer .wrap{display:flex;flex-direction:column;gap:10px;align-items:center}
+.site-footer a{color:#fff}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center}
+.site-footer nav a{padding:8px 4px}
+.site-footer .disclaimer{font-size:12px;color:#CBD4E6;max-width:760px}
+
+@media (min-width:700px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .related-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .pricing{grid-template-columns:repeat(2,1fr)}
+  .field-row{grid-template-columns:1fr 1fr}
+  .plan-picker{grid-template-columns:1fr 1fr}
+  section{padding:56px 0}
+}
+/* Small phones (<=400px): the header brand (logo + "Triple 9 Careers"
+   ~300px wide) overflowed viewports under ~340px at the default 20px
+   gutters, and card padding ate too much of the 350px content width. */
+@media (max-width:400px){
+  .wrap{padding:0 16px}
+  .brand img{height:34px}
+  .brand span{font-size:18px}
+  section{padding:36px 0}
+  .hero{padding:44px 0 52px}
+  .price-card{padding:24px 20px}
+  .form-card{padding:22px 20px}
+  .rules{padding:22px 20px}
+  .sample-box{padding:20px}
+  .confirmation{padding:22px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto}
+}
