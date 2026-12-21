@@ -1162,6 +1162,7 @@
       box.innerHTML = '<strong>' + esc(licensePlanLabel(lic)) + ' — unlocked.</strong>' +
         (lic.test ? ' <strong>TEST MODE — preview testing only, no real purchase.</strong>' : '') +
         '<br>Valid until ' + esc(fmtDate(licenseExpiry(lic))) + '.' +
+        (lic.plan === '12-month' ? '<br><strong>Your free revision guide:</strong> the 51-page Triple 9 guide (worth £7.99) is included with 12-month access.<br><button type="button" class="btn btn-primary" id="guide-download-btn" style="width:auto;min-height:44px;padding:8px 16px">Download the revision guide (PDF)</button>' : '') +
         '<br><button type="button" class="btn btn-ghost" id="license-remove-btn" style="width:auto;min-height:44px;padding:8px 16px">Remove my license key from this device</button>';
     } else if (st === 'expired') {
       box.className = 'license-status expired';
@@ -1172,6 +1173,25 @@
       box.innerHTML = '<strong>This key has been used on too many devices.</strong><br>Contact Triple 9 Careers if you think this is a mistake.' +
         '<br><button type="button" class="btn btn-ghost" id="license-remove-btn" style="width:auto;min-height:44px;padding:8px 16px">Remove my license key from this device</button>';
     }
+    var gd = $('guide-download-btn');
+    if (gd) gd.addEventListener('click', function () {
+      gd.disabled = true; gd.textContent = 'Preparing your guide…';
+      var sc = document.createElement('script'); sc.src = 'guide-pdf.js';
+      sc.onload = function () {
+        try {
+          var bin = atob(window.T9_GUIDE_B64), bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          var url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+          var a = document.createElement('a'); a.href = url; a.download = 'triple9-revision-guide.pdf';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          gd.textContent = 'Download the revision guide (PDF)';
+        } catch (e) { gd.textContent = 'Download failed — try again'; }
+        gd.disabled = false;
+      };
+      sc.onerror = function () { gd.disabled = false; gd.textContent = 'Download failed — try again'; };
+      document.body.appendChild(sc);
+    });
     var rm = $('license-remove-btn');
     if (rm) rm.addEventListener('click', function () {
       state.license = null; saveState(); renderDashboard();
