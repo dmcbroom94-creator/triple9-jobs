@@ -38,7 +38,7 @@
   }
  },
  "6521-external-communications-team-leader-gloucestershire-constabulary-1295": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -619,6 +619,44 @@
    "url": "https://vacancies.btp.police.uk/jobs/job/BTP-Returners-Police-Constable/991"
   }
  },
+ "business-administration-manager-derbyshire-constabulary-10291": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 3 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Derbyshire Constabulary",
+   "pay": "£32,862 - £40,653",
+   "place": "Force Headquarters",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10291",
+   "title": "Business Administration Manager",
+   "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10291-Business-Administration-Manager/en-GB"
+  }
+ },
+ "business-intelligence-developer-devon-cornwall-police-7880": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 11 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Devon & Cornwall Police",
+   "pay": "Grade 7 - Starts at £39,507 rising by yearly increments to a maximum of £44,106 per annum",
+   "place": "Police Headquarters, Exeter",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "7880",
+   "title": "Business Intelligence Developer",
+   "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7880-Business-Intelligence-Developer/en-GB"
+  }
+ },
  "business-operations-services-co-ordinator-warwickshire-police-1655": {
   "closed": null,
   "first_seen": "2026-12-17",
@@ -943,7 +981,7 @@
   }
  },
  "caseworker-wrsu-warwickshire-police-1646": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1371,6 +1409,25 @@
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-3/candidate/so/pm/6/pl/15/opp/10227-Clerical-Officer/en-GB"
   }
  },
+ "commercial-specialist-civil-nuclear-constabulary-764": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 10 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Civil Nuclear Constabulary",
+   "pay": "£50,066",
+   "place": "Harwell, Oxfordshire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "764",
+   "title": "Commercial Specialist",
+   "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/764"
+  }
+ },
  "communications-and-engagement-specialist-gwent-police-10228": {
   "closed": null,
   "first_seen": "2026-12-12",
@@ -1391,7 +1448,7 @@
   }
  },
  "communications-and-marketing-officer-go-safe-cross-hands-dyfed-powys-police-10215": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1485,6 +1542,25 @@
    "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/7897-Community-SpeedWatch-Roadside-Trainer-Volunteer/en-GB"
   }
  },
+ "complaints-manager-norfolk-constabulary-2490": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 17 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Norfolk Constabulary",
+   "pay": "£50,157 - £56,613",
+   "place": "Norfolk Constabulary OCC (NonUniform Norfolk)",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2490",
+   "title": "Complaints Manager",
+   "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2490-Complaints-Manager/en-GB"
+  }
+ },
  "constable-sergeant-inspector-chief-inspector-chief-superintendent-transferee-rejoiners-south-yorkshire-police-10754": {
   "closed": null,
   "first_seen": "2026-12-17",
@@ -1558,6 +1634,25 @@
    "sourceJobId": "11283",
    "title": "Counter Corruption Unit Researcher Supervisor",
    "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11283"
+  }
+ },
+ "counter-terrorism-security-advisor-counter-terrorism-policing-west-midlands-police-2902": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 10 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "West Midlands Police",
+   "pay": "£46,266 - £52,734",
+   "place": "Birmingham, West Midlands",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2902",
+   "title": "Counter Terrorism Security Advisor - Counter Terrorism Policing",
+   "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2902"
   }
  },
  "crime-intelligence-analyst-west-mercia-police-6189": {
@@ -1788,12 +1883,31 @@
    "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/980-CTPNW-Ports-Officer-Constable-Borders-Unit-980/en-GB"
   }
  },
+ "ctpnw-senior-human-resources-officer-grade-g-business-services-unit-1020-greater-manchester-police-1020": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 17 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Greater Manchester Police",
+   "pay": "Grade G - £38,316 - £40,653",
+   "place": "GMP Force Headquarters, Central Park Complex, Northampton Road, Manchester, M40 5BP",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "1020",
+   "title": "CTPNW - Senior Human Resources Officer - Grade G - Business Services Unit - 1020",
+   "url": "https://greatermanchesterpolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1020-CTPNW-Senior-Human-Resources-Officer-Grade-G-Business-Services-Unit-1020/en-GB"
+  }
+ },
  "custody-detention-officer-derbyshire-constabulary-10359": {
   "closed": null,
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 23 Dec 2026",
+   "closes": "Closes 21 Jan 2027",
    "entry": null,
    "hours": null,
    "org": "Derbyshire Constabulary",
@@ -1938,6 +2052,25 @@
    "sourceJobId": "366",
    "title": "Data Architect",
    "url": "https://lincs-police.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/366-Data-Architect/en-GB"
+  }
+ },
+ "data-engineer-west-mercia-police-6206": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 11 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "West Mercia Police",
+   "pay": "£45,198 - £51,459",
+   "place": "Hindlip",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "6206",
+   "title": "Data Engineer",
+   "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6206-Data-Engineer/en-GB"
   }
  },
  "data-forensic-compliance-officer-wiltshire-police-2644": {
@@ -2305,6 +2438,25 @@
    "sourceJobId": "477949",
    "title": "Deputy Chief Constable",
    "url": "https://northyorkshirepolice.engageats.co.uk/Vacancies/W/7239/0/477949/21992/deputy-chief-constable"
+  }
+ },
+ "designated-decision-maker-force-crime-incident-registrar-unit-fciru-north-wales-police-10234": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 7 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "North Wales Police",
+   "pay": "£31,395 - £33,756",
+   "place": "St. Asaph Fcc",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10234",
+   "title": "Designated Decision Maker – Force Crime Incident Registrar Unit (FCIRU)",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/10234-Designated-Decision-Maker-Force-Crime-Incident-Registrar-Unit-FCIRU/en-GB"
   }
  },
  "detective-constable-degree-holder-entry-programme-dcdhep-staffordshire-police-3221": {
@@ -2747,6 +2899,25 @@
    "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2494-Digital-Investigations-Download-Assistant/en-GB"
   }
  },
+ "digital-quality-and-research-officer-west-midlands-police-2900": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 18 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "West Midlands Police",
+   "pay": "£39,507",
+   "place": "West Midlands",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2900",
+   "title": "Digital Quality and Research Officer",
+   "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2900"
+  }
+ },
  "direct-entry-detective-constable-programme-hiowc583-hampshire-isle-of-wight-constabulary-583": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -2821,6 +2992,44 @@
    "sourceJobId": "7719",
    "title": "Disclosure Exhibits Officer - MIR",
    "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7719-Disclosure-Exhibits-Officer-MIR/en-GB"
+  }
+ },
+ "disclosure-officer-dbs-full-time-dyfed-powys-police-10269": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 14 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Dyfed-Powys Police",
+   "pay": "£33,756 - £37,026",
+   "place": "Headquarters",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10269",
+   "title": "Disclosure Officer (DBS) - Full-time",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-3/spa-1/candidate/so/pm/6/pl/17/opp/10269-Disclosure-Officer-DBS-Full-time/en-GB"
+  }
+ },
+ "disclosure-officer-dbs-part-time-dyfed-powys-police-10270": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 14 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Dyfed-Powys Police",
+   "pay": "£33,756 - £37,026",
+   "place": "Carmarthen, Headquarters",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10270",
+   "title": "Disclosure Officer (DBS) - part-time",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-3/spa-1/candidate/so/pm/6/pl/17/opp/10270-Disclosure-Officer-DBS-part-time/en-GB"
   }
  },
  "disruptions-and-performance-analyst-south-wales-police-10219": {
@@ -3104,22 +3313,22 @@
   }
  },
  "drive-independent-domestic-violence-advisor-voice-ftc-to-31-03-2028-northamptonshire-police-3258": {
-  "closed": "2026-12-21",
-  "first_seen": "2026-12-16",
+  "closed": null,
+  "first_seen": "2026-12-22",
   "job": {
    "cat": "police",
-   "closes": "Closes 20 Dec 2026",
+   "closes": "Closes 15 Jan 2027",
    "entry": null,
    "hours": null,
    "org": "Northamptonshire Police",
    "pay": "£34,782 - £37,026",
    "place": "Northampton, Warwick House - NN1 5BE",
-   "ptype": null,
+   "ptype": "staff",
    "ranks": null,
    "routes": null,
    "sourceJobId": "3258",
    "title": "DRIVE Independent Domestic Violence Advisor VOICE FTC to 31.03.2028",
-   "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/3258-DRIVE-Independent-Domestic-Violence-Advisor-VOICE-FTC-to-31-03-2028/en-GB"
+   "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/3258-DRIVE-Independent-Domestic-Violence-Advisor-VOICE-FTC-to-31-03-2028/en-GB"
   }
  },
  "employee-resourcing-manager-counter-terrorism-policing-west-midlands-police-2865": {
@@ -3199,7 +3408,7 @@
   }
  },
  "evidential-property-officer-wiltshire-police-2661": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3680,7 +3889,7 @@
   }
  },
  "forensic-collision-investigation-manager-dyfed-powys-police-10204": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3717,8 +3926,29 @@
    "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10423-Forensic-Collision-Investigation-Multimedia-Forensic-Manager/en-GB"
   }
  },
- "forensic-collision-investigator-dyfed-powys-police-10214": {
+ "forensic-collision-investigation-multimedia-forensic-manager-sergeant-derbyshire-constabulary-10440": {
   "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 11 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Derbyshire Constabulary",
+   "pay": "See advert",
+   "place": "Derbyshire",
+   "ptype": "officer",
+   "ranks": [
+    "ps"
+   ],
+   "routes": null,
+   "sourceJobId": "10440",
+   "title": "Forensic Collision Investigation & Multimedia Forensic Manager - Sergeant",
+   "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10440-Forensic-Collision-Investigation-Multimedia-Forensic-Manager-Sergeant/en-GB"
+  }
+ },
+ "forensic-collision-investigator-dyfed-powys-police-10214": {
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3812,8 +4042,27 @@
    "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7931-Forensic-Submissions-Support-Officer/en-GB"
   }
  },
- "gap-team-gap-case-worker-suffolk-constabulary-2496": {
+ "gap-team-gap-case-worker-norfolk-constabulary-and-suffolk-constabulary-2496": {
   "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 10 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Norfolk Constabulary and Suffolk Constabulary",
+   "pay": "£28,158 - £31,395",
+   "place": "Bethel Street Police Station (NonUniform Norfolk), Ipswich Landmark House (NonUniform Suffolk)",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2496",
+   "title": "GAP Team - GAP Case Worker",
+   "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2496-GAP-Team-GAP-Case-Worker/en-GB"
+  }
+ },
+ "gap-team-gap-case-worker-suffolk-constabulary-2496": {
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4487,6 +4736,25 @@
    "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/8313-Information-and-Disclosure-Manager-Hybrid-Working/en-GB"
   }
  },
+ "information-disclosure-officer-police-scotland-5886": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 13 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Police Scotland",
+   "pay": "£34,750",
+   "place": "Flexible",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "5886",
+   "title": "Information Disclosure Officer",
+   "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5886-Information-Disclosure-Officer/en-GB"
+  }
+ },
  "information-security-officer-south-yorkshire-police-10934": {
   "closed": "2026-12-15",
   "first_seen": "2026-12-11",
@@ -4544,6 +4812,25 @@
    "sourceJobId": "2882",
    "title": "Intelligence Analyst",
    "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2882"
+  }
+ },
+ "intelligence-development-assessment-officer-south-wales-police-10233": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 4 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "South Wales Police",
+   "pay": "£34,782.00-£40,653.00",
+   "place": "Bridgend",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10233",
+   "title": "Intelligence Development & Assessment Officer",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-3/candidate/so/pm/6/pl/15/opp/10233-Intelligence-Development-Assessment-Officer/en-GB"
   }
  },
  "intelligence-development-officer-non-designated-south-west-regional-organised-crime-unit-swrocu-avon-and-somerset-police-8449": {
@@ -4642,7 +4929,7 @@
   }
  },
  "internal-communications-business-partner-hiowc595-hampshire-isle-of-wight-constabulary-595": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4981,6 +5268,25 @@
    "sourceJobId": null,
    "title": "Lead Developer",
    "url": "https://wiltshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/2345-Lead-Developer/en-GB"
+  }
+ },
+ "lead-information-disclosure-officer-police-scotland-5887": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 13 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Police Scotland",
+   "pay": "£45,214",
+   "place": "Flexible",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "5887",
+   "title": "Lead Information Disclosure Officer",
+   "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5887-Lead-Information-Disclosure-Officer/en-GB"
   }
  },
  "lead-infrastructure-engineer-networks-wiltshire-police-2347": {
@@ -5616,11 +5922,11 @@
   }
  },
  "network-engineer-warwickshire-police-1627": {
-  "closed": "2026-12-12",
-  "first_seen": "2026-12-11",
+  "closed": null,
+  "first_seen": "2026-12-22",
   "job": {
    "cat": "police",
-   "closes": "Closes 11 Dec 2026",
+   "closes": "Closes 8 Jan 2027",
    "entry": null,
    "hours": null,
    "org": "Warwickshire Police",
@@ -5914,6 +6220,25 @@
    "sourceJobId": "8132",
    "title": "NPAS XP356A Base Manager Bournemouth (Police Staff) **External**",
    "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8132-NPAS-XP356A-Base-Manager-Bournemouth-Police-Staff-External/en-GB"
+  }
+ },
+ "npcc-personal-assistant-to-assistant-chief-constable-north-wales-police-10264": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 7 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "North Wales Police",
+   "pay": "£34,782 - £37,026",
+   "place": "Colwyn Bay Force Headquarters",
+   "ptype": "officer",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10264",
+   "title": "NPCC Personal Assistant to Assistant Chief Constable",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/10264-NPCC-Personal-Assistant-to-Assistant-Chief-Constable/en-GB"
   }
  },
  "npcc-police-dog-instructor-operations-west-midlands-police-2861": {
@@ -8315,7 +8640,7 @@
   }
  },
  "police-constable-entry-programme-pcep-north-powys-dyfed-powys-police-10173": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -8964,6 +9289,25 @@
    "sourceJobId": "7897",
    "title": "Police Enquiry Officer (Part time) (Front Counter Team)",
    "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7897-Police-Enquiry-Officer-Part-time-Front-Counter-Team/en-GB"
+  }
+ },
+ "police-human-intelligence-targeting-officer-south-wales-police-10232": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 4 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "South Wales Police",
+   "pay": "£41,799.00 - £44,106.00",
+   "place": "Bridgend",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10232",
+   "title": "Police Human Intelligence Targeting Officer",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-3/candidate/so/pm/6/pl/15/opp/10232-Police-Human-Intelligence-Targeting-Officer/en-GB"
   }
  },
  "police-lawyer-hybrid-working-avon-and-somerset-police-8413": {
@@ -9947,6 +10291,25 @@
    "url": "https://careers.northumbria.police.uk/jobs/promotion-opportunities-external-applicants/"
   }
  },
+ "property-warehouse-assistant-and-driver-south-wales-police-10223": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 11 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "South Wales Police",
+   "pay": "£27,203.00 - £27,639.00",
+   "place": "Ty Richard Thomas",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10223",
+   "title": "Property Warehouse Assistant and Driver",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-3/candidate/so/pm/6/pl/15/opp/10223-Property-Warehouse-Assistant-and-Driver/en-GB"
+  }
+ },
  "prosecution-caseworker-supervisor-staffordshire-police-3264": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -9983,6 +10346,25 @@
    "sourceJobId": "11262",
    "title": "Protect Officer (Financial)",
    "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11262"
+  }
+ },
+ "protecting-vulnerable-people-pvp-investigation-officer-powys-dyfed-powys-police-10268": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 6 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Dyfed-Powys Police",
+   "pay": "£33,756 - £37,026",
+   "place": "Newtown",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10268",
+   "title": "Protecting Vulnerable People (PVP) Investigation Officer - Powys",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-3/spa-1/candidate/so/pm/6/pl/17/opp/10268-Protecting-Vulnerable-People-PVP-Investigation-Officer-Powys/en-GB"
   }
  },
  "ps-ds-transferee-opportunities-2026-27-cheshire-constabulary-815d729c44": {
@@ -10143,6 +10525,25 @@
    "sourceJobId": null,
    "title": "Raneem's Law Domestic Abuse Specialist Team Leader (OPFCC)",
    "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/3146-Staff-Raneem-s-Law-Domestic-Abuse-Specialist-Team-Leader-OPFCC/en-GB"
+  }
+ },
+ "range-warden-civil-nuclear-constabulary-774": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 10 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Civil Nuclear Constabulary",
+   "pay": "£25,042",
+   "place": "Griffin Park, Cumbria",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "774",
+   "title": "Range Warden",
+   "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/774"
   }
  },
  "rc8154-yhrocu-technical-surveillance-unit-officer-external-7-forces-west-yorkshire-police-8154": {
@@ -10745,6 +11146,25 @@
    "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2834"
   }
  },
+ "rostering-and-planning-officer-south-wales-police-10241": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 4 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "South Wales Police",
+   "pay": "£34,782.00 - £40,653.00",
+   "place": "HQ, Bridgend",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10241",
+   "title": "Rostering and Planning Officer",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-3/candidate/so/pm/6/pl/15/opp/10241-Rostering-and-Planning-Officer/en-GB"
+  }
+ },
  "roving-team-assistant-west-midlands-police-2819": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -10933,6 +11353,25 @@
    "sourceJobId": "7940",
    "title": "- S26-492 Customer Complaints Officer (LC5-6)",
    "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7940-S26-492-Customer-Complaints-Officer-LC5-6/en-GB"
+  }
+ },
+ "s3-it-customer-support-administrator-cheshire-constabulary-3918": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 11 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Cheshire Constabulary",
+   "pay": "£27,204-£27,639",
+   "place": "Force Headquarters, Winsford",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "3918",
+   "title": "S3 - IT Customer Support Administrator",
+   "url": "https://cheshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/3918-S3-IT-Customer-Support-Administrator/en-GB"
   }
  },
  "s4-duty-planning-assistant-cheshire-constabulary-3890": {
@@ -11164,7 +11603,7 @@
   }
  },
  "secondment-ctpnw-sgt-dshu-merseyside-lancashire-constabulary-7919": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-18",
   "job": {
    "cat": "police",
@@ -12591,7 +13030,7 @@
   }
  },
  "specialist-technical-support-level-2-critical-safe-support-west-mercia-police-6173": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13318,6 +13757,25 @@
    "url": "https://fa-euhj-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/804"
   }
  },
+ "technical-manager-forensic-collision-investigation-unit-fciu-north-wales-police-10260": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 21 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "North Wales Police",
+   "pay": "£47,367 - £51,459",
+   "place": "Llandygai, St. Asaph Ssu",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10260",
+   "title": "Technical Manager - Forensic Collision Investigation Unit (FCIU)",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/10260-Technical-Manager-Forensic-Collision-Investigation-Unit-FCIU/en-GB"
+  }
+ },
  "technical-manager-hiowc590-hampshire-isle-of-wight-constabulary-590": {
   "closed": "2026-12-17",
   "first_seen": "2026-12-11",
@@ -13819,7 +14277,7 @@
   }
  },
  "transferee-and-re-joiner-police-constables-crewe-british-transport-police-1962": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13840,6 +14298,30 @@
    "sourceJobId": "1962",
    "title": "Transferee and Re-Joiner Police Constables - Crewe",
    "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Crewe/1962"
+  }
+ },
+ "transferee-and-re-joiner-police-constables-darlington-british-transport-police-1993": {
+  "closed": null,
+  "first_seen": "2026-12-22",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 8 January, 2027",
+   "entry": null,
+   "hours": null,
+   "org": "British Transport Police",
+   "pay": "Constable Rank",
+   "place": "Darlington, United Kingdom",
+   "ptype": "officer",
+   "ranks": [
+    "pc"
+   ],
+   "routes": [
+    "transferee",
+    "rejoiner"
+   ],
+   "sourceJobId": "1993",
+   "title": "Transferee and Re-Joiner Police Constables - Darlington",
+   "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-and-ReJoiner-Police-Constables-Darlington/1993"
   }
  },
  "transferee-and-re-joiner-police-constables-doncaster-british-transport-police-1934": {
@@ -17791,7 +18273,7 @@
   }
  },
  "yp8188-prosecution-team-administrator-external-west-yorkshire-police-8188": {
-  "closed": null,
+  "closed": "2026-12-22",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
