@@ -13036,5 +13036,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:640px){.t9-mu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-b{grid-template-columns:1fr!important}.hub-b .hub-card{min-height:210px!important}}
 @media(min-width:641px) and (max-width:1023px){.hub-b{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(min-width:1024px){.hub-b{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hub-b .hub-card{min-height:300px!important}}
+/* Phone hub compactness (23 Dec 2026): search/quick-find took too much
+   room and the sticky search clipped VIN/CJS card titles on scroll. */
+@media(max-width:640px){
+nav.sticky{padding:5px 8px!important}
+nav.sticky a,nav.sticky .nav-search{min-height:42px!important;padding:6px 12px!important}
+.t9-find{position:relative!important;top:auto!important;padding:6px 10px!important;border-bottom-width:2px!important;box-shadow:none!important}
+.t9-find h2{font-size:1rem!important;line-height:1!important;margin:0 0 4px!important}
+.t9-find-sub{display:none!important}
+.t9-find input{min-height:42px!important;height:42px!important;padding:6px 14px!important}
+.t9-find .t9-chips{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;gap:5px!important;padding:5px 0 0!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.t9-find .t9-chips::-webkit-scrollbar{display:none}
+.t9-find .t9-chips button{flex:0 0 auto!important;min-height:32px!important;height:32px!important;padding:4px 10px!important;font-size:13px!important}
+.t9-mostused{margin:8px 0 2px!important}
+.t9-hub-label{margin:8px 0 5px!important;font-size:.7rem!important}
+.t9-mu-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+.t9-mu-grid a{min-height:46px!important;padding:6px 4px!important;border-radius:10px!important;font-size:.82rem!important;line-height:1.1!important}
+.t9-direct{gap:6px!important;margin-top:6px!important}
+.t9-direct a{padding:9px 7px!important;min-height:0!important;border-radius:11px!important;border-width:2px!important}
+.t9-direct span{font-size:1.25rem!important;line-height:1.05!important}
+.t9-direct small{font-size:.76rem!important;line-height:1.2!important;margin-top:2px!important}
+.hub-b .hub-card{min-height:175px!important}
+}
 </style></body>
 </html>
