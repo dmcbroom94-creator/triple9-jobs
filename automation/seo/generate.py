@@ -157,13 +157,9 @@ def valid_through_iso(job, today=None):
     """
     d, t = parse_closes(job)
     if not d:
-        until = job.get("manualReviewUntil")
-        if until:
-            try:
-                d = date.fromisoformat(str(until)[:10])
-                t = "23:59:00"
-            except ValueError:
-                d = None
+        d = parse_manual_review_until(job.get("manualReviewUntil"))
+        if d:
+            t = "23:59:00"
     if not d:
         base = today or datetime.now(LONDON).date()
         d = base + timedelta(days=OPEN_ENDED_VALID_DAYS)
@@ -676,16 +672,37 @@ def _any_in(job, field, values):
     return any(v in values for v in (job.get(field) or []))
 
 
+def parse_manual_review_until(value):
+    """Manual review date in ISO ("2027-01-08") or human ("8 Jan 2027")
+    form; None when absent/unparseable. Mirrors site/config.js."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", text)
+    if m:
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return None
+    m = re.fullmatch(r"(\d{1,2})[ -]([A-Za-z]+),?[ -](\d{4})", text)
+    if not m:
+        return None
+    month = MONTHS.get(m.group(2).lower()) or MONTHS.get(m.group(2)[:3].lower())
+    if not month:
+        return None
+    try:
+        return date(int(m.group(3)), month, int(m.group(1)))
+    except ValueError:
+        return None
+
+
 def _within_review(job, today):
     """Mirror the pages' withinReview JS: manually-checked listings are
     hidden once their review date has passed."""
-    until = job.get("manualReviewUntil")
-    if not until:
+    if "manualReviewUntil" not in job:
         return True
-    try:
-        return date.fromisoformat(str(until)[:10]) >= today
-    except ValueError:
-        return False
+    parsed = parse_manual_review_until(job.get("manualReviewUntil"))
+    return parsed is not None and parsed >= today
 
 
 # Python mirrors of each page's JS `const MATCH = ...` filter. If a page's

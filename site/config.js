@@ -22,16 +22,27 @@ window.T9_COURSES_URL = 'https://triple9careers.co.uk/feed.php?f=courses.json';
     if (!job || typeof job !== 'object') return false;
     if (!Object.prototype.hasOwnProperty.call(job, 'manualReviewUntil')) return true;
 
-    const value = job.manualReviewUntil;
-    const match = typeof value === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-    if (!match) return false;
-    const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+    /* Manual listings carry manualReviewUntil in two forms: ISO
+       ("2027-01-08") and human ("8 Jan 2027"). Parse both (23 Dec 2026:
+       ISO-only parsing hid 97 civilian jobs); anything else hides it. */
+    const value = typeof job.manualReviewUntil === 'string' ? job.manualReviewUntil.trim() : '';
+    const months = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+    let match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    let year, month, day;
+    if (match) {
+      year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
+    } else if ((match = /^(\d{1,2})[ -]([A-Za-z]+),?[ -](\d{4})$/.exec(value))) {
+      month = months[match[2].slice(0, 3).toLowerCase()];
+      if (month === undefined) return false;
+      day = Number(match[1]); year = Number(match[3]);
+    } else return false;
     const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
     const daysInMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     if (year < 1 || month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1]) return false;
 
+    const iso = String(year).padStart(4, '0') + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
     try {
-      return value >= ukDay(now === undefined ? new Date() : now);
+      return iso >= ukDay(now === undefined ? new Date() : now);
     } catch (e) {
       /* If the current UK date cannot be determined, hide manual listings. */
       return false;

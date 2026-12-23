@@ -209,13 +209,18 @@ class ReviewDateTests(unittest.TestCase):
         cases.extend([
             {"job": {"manualReviewUntil": "2026-12-16"}, "now": "2026-12-15T12:00:00Z", "expected": True},
             {"job": {"manualReviewUntil": "2024-02-29"}, "now": "2024-02-29T12:00:00Z", "expected": True},
+            # Human form written by manual hunts (23 Dec 2026).
+            {"job": {"manualReviewUntil": "8 Jan 2027"}, "now": "2026-12-23T12:00:00Z", "expected": True},
+            {"job": {"manualReviewUntil": "8 January 2027"}, "now": "2027-01-08T23:59:59.999Z", "expected": True},
+            {"job": {"manualReviewUntil": "8 Jan 2027"}, "now": "2027-01-09T00:00:00Z", "expected": False},
+            {"job": {"manualReviewUntil": "1 Dec 2026"}, "now": "2026-12-23T12:00:00Z", "expected": False},
         ])
         self.check_cases(cases)
 
     def test_invalid_review_dates_and_invalid_current_date_fail_closed(self):
         invalid = (None, "", True, 20261215, [], {}, "2026-2-01", "2026-12-15T00:00:00Z",
-                   " 2026-12-15", "2026-02-29", "2024-02-30", "2026-04-31", "0000-01-01",
-                   "2026-00-01", "2026-13-01", "2026-01-00", "2026-01-32")
+                   "2026-02-29", "2024-02-30", "2026-04-31", "0000-01-01",
+                   "2026-00-01", "2026-13-01", "2026-01-00", "2026-01-32", "31 Feb 2027", "8 Foo 2027", "Jan 8 2027")
         cases = [{"job": {"manualReviewUntil": value}, "now": "2026-01-01T12:00:00Z", "expected": False}
                  for value in invalid]
         cases.append({"job": {"manualReviewUntil": "2026-12-15"}, "now": "invalid", "expected": False})

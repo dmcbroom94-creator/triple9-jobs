@@ -108,6 +108,35 @@ def parse_timestamp(value, now):
     return utc
 
 
+def parse_manual_review_until(value):
+    """Return a manual listing's review date, or None if unparseable.
+
+    Manual entries have been written in two forms: ISO ("2027-01-08") and
+    human ("8 Jan 2027"). Both must parse everywhere (23 Dec 2026: the
+    human form was hidden by ISO-only page helpers). merge_feed rewrites
+    the field to ISO so the published feed converges on one form.
+    """
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", text)
+    if match:
+        try:
+            return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+        except ValueError:
+            return None
+    match = re.fullmatch(r"(\d{1,2})[ -]([A-Za-z]+),?[ -](\d{4})", text)
+    if not match:
+        return None
+    month = CLOSES_MONTHS.get(match.group(2)[:3].lower())
+    if month is None:
+        return None
+    try:
+        return date(int(match.group(3)), month, int(match.group(1)))
+    except ValueError:
+        return None
+
+
 def parse_closes(value):
     """Return a job's closing date, or None when it has no dated closing.
 
@@ -395,6 +424,8 @@ def validate_feed(feed, now):
                 raise ValueError("invalid source")
             if "sourceJobId" in job and not valid_text(job["sourceJobId"], 256):
                 raise ValueError("invalid ID")
+            if "manualReviewUntil" in job and parse_manual_review_until(job["manualReviewUntil"]) is None:
+                raise ValueError("invalid manualReviewUntil")
             key = _base_key(job)
             if key in seen:
                 raise ValueError("duplicate ID")
@@ -645,6 +676,13 @@ def merge_feed(base, results, now=None):
     # Open-ended listings are kept, but counted so they can be reviewed
     # periodically instead of sitting in the feed unnoticed.
     open_ended = sum(1 for job in output_jobs if parse_closes(job.get("closes")) is None)
+    # Normalise manual review dates to ISO in the published feed, so
+    # human-form entries from manual hunts converge on one form.
+    for job in output_jobs:
+        if "manualReviewUntil" in job:
+            parsed = parse_manual_review_until(job["manualReviewUntil"])
+            if parsed is not None:
+                job["manualReviewUntil"] = parsed.isoformat()
     out["jobs"] = output_jobs
     verified_complete = sum(record["verifiedJobs"] for record in groups if record["status"] == "success")
     stamp = now.isoformat(timespec="seconds").replace("+00:00", "Z")
