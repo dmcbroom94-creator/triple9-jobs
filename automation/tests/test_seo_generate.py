@@ -210,6 +210,20 @@ class JobPageExpiryTests(unittest.TestCase):
         self.assertLessEqual(len(a), 60)
         self.assertLessEqual(len(b), 60)
 
+    def test_open_ended_job_gets_rolling_valid_through(self):
+        # Search Console 23 Dec 2026: missing validThrough on open-ended
+        # adverts. No employer deadline is invented; the listing gets a
+        # rolling today+30d validity horizon, refreshed by the daily run.
+        j = job(closes="Open – see advert")
+        slug, page = self.render(j)
+        self.assertIn('"validThrough": "2027-01-10T23:59:00+00:00"', page)
+        self.assertEqual(gen.validate_job_page(page, slug, today=TODAY), [])
+
+    def test_dated_job_valid_through_is_closing_date(self):
+        j = job(closes="Closes 4 Jan 2027")
+        slug, page = self.render(j)
+        self.assertIn('"validThrough": "2027-01-04T23:59:00+00:00"', page)
+
     def test_past_valid_through_fails_validation(self):
         j = job(closes="Closes 1 Dec 2026")
         slug, page = self.render(j)

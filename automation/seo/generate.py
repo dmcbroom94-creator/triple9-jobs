@@ -140,10 +140,34 @@ def parse_closes(job):
     return d, t
 
 
-def valid_through_iso(job):
+OPEN_ENDED_VALID_DAYS = 30
+
+
+def valid_through_iso(job, today=None):
+    """JobPosting validThrough (Google Search Console, 23 Dec 2026).
+
+    Dated adverts: the employer's real closing date, end of that day
+    Europe/London. Open-ended adverts (no closing date in the feed) must
+    not invent an employer deadline, so the listing itself is given a
+    rolling validity horizon: today + OPEN_ENDED_VALID_DAYS. The generator
+    runs daily and flips a page to "vacancy closed" (schema removed) as
+    soon as the job leaves the feed, so an open-ended posting is never
+    presented as valid beyond its last daily revalidation + 30 days.
+    Page copy still honestly says the advert is open-ended.
+    """
     d, t = parse_closes(job)
     if not d:
-        return None
+        until = job.get("manualReviewUntil")
+        if until:
+            try:
+                d = date.fromisoformat(str(until)[:10])
+                t = "23:59:00"
+            except ValueError:
+                d = None
+    if not d:
+        base = today or datetime.now(LONDON).date()
+        d = base + timedelta(days=OPEN_ENDED_VALID_DAYS)
+        t = "23:59:00"
     hh, mm, ss = (int(x) for x in t.split(":"))
     dt = datetime(d.year, d.month, d.day, hh, mm, ss, tzinfo=LONDON)
     return dt.isoformat()
@@ -323,7 +347,7 @@ def render_job_page(template, job, slug, first_seen, today, forces, closed_on=No
                            "name": "Triple 9 reference", "value": stable_id(job)},
             "url": url,
         }
-        vt = valid_through_iso(job)
+        vt = valid_through_iso(job, today)
         if vt:
             posting["validThrough"] = vt
         if job.get("entry") == "volunteer":
@@ -422,7 +446,7 @@ def validate_job_page(page, slug, closed=False, today=None):
     if second.get("@type") != "JobPosting":
         errs.append("second block not JobPosting")
         return errs
-    for f in ("title", "description", "datePosted", "hiringOrganization", "jobLocation"):
+    for f in ("title", "description", "datePosted", "validThrough", "hiringOrganization", "jobLocation"):
         if not second.get(f):
             errs.append(f"JobPosting missing {f}")
     try:
