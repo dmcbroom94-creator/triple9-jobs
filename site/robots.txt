@@ -6,3 +6,4 @@ Disallow: /exam-prep/questions.json
 
 Sitemap: https://triple9careers.co.uk/sitemap.xml
 Sitemap: https://triple9careers.co.uk/sitemap-jobs.xml
+Sitemap: https://triple9careers.co.uk/news-sitemap.xml
