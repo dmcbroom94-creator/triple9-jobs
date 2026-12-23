@@ -1629,35 +1629,6 @@ body{padding-bottom:74px}
 <button type="button" onClick="{{clearSearch}}" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: 2px solid #0B1B3F; background: #FFFFFF; color: #0B1B3F; font-weight: 800; font-family: Inter, sans-serif; cursor: pointer">Clear search ✕</button>
 </div>
 </sc-if>
-<sc-if value="{{hasShared}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #E3F5EA; border: 2px solid #0B5C2E; border-radius: 14px">
-<h3 style="margin: 0; text-align: center; font-size: 18px; font-weight: 800; color: #0B5C2E; text-transform: uppercase; letter-spacing: 0.04em">Shared with you</h3>
-<p style="margin: 0; text-align: center; font-size: 14px; color: #0B5C2E">Someone sent you this job. It sits here separately and does not affect the filters below.</p>
-<sc-for list="{{sharedJobs}}" as="job" hint-placeholder-count="6">
-<article class="t9-job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px; background: #FFFFFF; border-radius: 12px; border: 2px solid #E4E7EE">
-<sc-if value="{{job.shared}}"><div style="flex: 1 1 100%; padding: 8px 12px; background: #E3F5EA; color: #0B5C2E; border-radius: 8px; font-size: 14px; font-weight: 800">Shared with you – this job is still on Triple 9 Careers</div></sc-if>
-<div style="{{job.badgeStyle}}">{{job.badge}}</div>
-<div style="flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.05">{{job.title}}</h3>
-<p style="margin: 0; color: #3B4458; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px"><span>{{job.org}} · {{job.place}}</span><sc-if value="{{job.hasHours}}"><span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: #FFF4D6; color: #6B4E00; font-size: 12px; font-weight: 800; white-space: nowrap"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{job.hoursLabel}}</span></sc-if></p>
-<p style="margin: 0; font-size: 15px; font-weight: 800; color: #0B5C2E">{{job.payLabel}}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{job.tags}}" as="tg" hint-placeholder-count="2">
-<span style="padding: 3px 9px; border-radius: 6px; background: #EAF0FF; color: #0A3D91; font-size: 12px; font-weight: 700">{{tg}}</span>
-</sc-for>
-<sc-if value="{{job.closingSoon}}"><span style="padding: 3px 9px; border-radius: 6px; background: #F59E0B; color: #231303; font-size: 12px; font-weight: 800">Closing soon</span></sc-if>
-</div>
-<sc-if value="{{job.isAdzuna}}"><p style="margin: 0; font-size: 12px; color: #4A5368"><a href="https://www.adzuna.co.uk" target="_blank" rel="noopener" style="color: #1450D2; text-decoration: underline">Jobs by Adzuna</a></p></sc-if>
-</div>
-<div class="t9-jobact" style="display: flex; align-items: center; gap: 12px 16px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap">
-<span style="font-size: 14px; font-weight: 700; color: #3B4458">{{job.closes}}</span>
-<button type="button" onClick="{{job.share}}" aria-label="Share this job" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; background: #FFFFFF; color: #0B1B3F; border: 2px solid #0B1B3F; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>{{job.shareLabel}}</button>
-<a href="{{job.url}}" target="_blank" rel="noopener" style="padding: 13px 18px; background: #0B1B3F; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em">View job</a>
-</div>
-</article>
-</sc-for>
-</div>
-</sc-if>
 <p style="margin: 0; text-align: center; font-size: 14px; font-weight: 700; color: #3B4458">{{countText}}</p>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{shownJobs}}" as="job" hint-placeholder-count="6">
@@ -2101,8 +2072,7 @@ class Component extends DCLogic {
     const lim = this._limit || 8;
     let shownJobs = jobs.slice(0, lim);
     const pinned = this.sharedId ? all.find((j) => j.id === this.sharedId) : null;
-    const sharedJobs = pinned && !jobs.some((j) => j.id === pinned.id) ? [pinned] : [];
-    if (pinned && !sharedJobs.length) shownJobs = [pinned].concat(shownJobs.filter((j) => j.id !== pinned.id));
+    if (pinned && jobs.some((j) => j.id === pinned.id)) shownJobs = [pinned].concat(shownJobs.filter((j) => j.id !== pinned.id));
     const rest = Math.max(0, n - lim);
     const activeFilt = (this.state.region !== 'any' ? 1 : 0) + (this.state.paymin !== 'any' ? 1 : 0) + (this.state.hours !== 'any' ? 1 : 0) + (fsel.length ? 1 : 0);
     const countText = (n === 1 ? 'Showing 1 job' : 'Showing ' + n + ' jobs') + (this.state.paymin !== 'any' ? ' · jobs that don\'t state pay are hidden' : '') + (this.state.region !== 'any' ? ' · includes jobs in several locations' : '') + (this.state.closing === 'soon' ? ' · closing in the next 7 days' : '');
@@ -2138,7 +2108,7 @@ class Component extends DCLogic {
       feedDateLabel: this.state.remote ? (typeof this.state.remote.updated === 'string' && this.state.remote.updated.trim() && !isNaN(Date.parse(this.state.remote.updated)) ? 'Jobs feed updated ' + this.state.remote.updated.trim() + ' \u00b7 ' + this.state.remote.jobs.length + ' jobs' : 'Jobs feed update date unavailable') : 'Jobs feed updated ' + UPDATED + ' \u00b7 ' + FALLBACK_COUNT + ' jobs',
       showFeedNotice: this.state.feedState !== 'ready',
       feedNotice: (this.state.feedState === 'loading' ? 'Loading the latest jobs feed. ' : 'We could not load the latest jobs feed. ') + 'Showing saved jobs from ' + UPDATED + '; they may be out of date.',
-      shownJobs, sharedJobs, hasShared: sharedJobs.length > 0, hasMore: rest > 0, canLess: lim > 8 && n > 8, totalJobs: n,
+      shownJobs, hasMore: rest > 0, canLess: lim > 8 && n > 8, totalJobs: n,
       moreText: 'Showing ' + Math.min(lim, n) + ' of ' + n + ' jobs',
       moreLabel: 'Show ' + Math.min(10, rest) + ' more',
       showMore: () => { this._limit = lim + 10; this.setState({ tick: Date.now() }); },
