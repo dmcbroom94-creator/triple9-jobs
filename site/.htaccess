@@ -3,6 +3,10 @@ RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://triple9careers.co.uk%{REQUEST_URI} [L,R=301]
+# Missing brand assets -> live equivalents (sweep 23 Dec 2026: favicon/apple-touch/logo 404)
+RewriteRule ^assets/favicon\.png$ /assets/push-icon.svg [L,R=302]
+RewriteRule ^assets/apple-touch-icon\.png$ /assets/push-icon.svg [L,R=302]
+RewriteRule ^assets/triple9-logo\.jpg$ /assets/share.jpg [L,R=302]
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \s/index\.html [NC]
 RewriteRule ^index\.html$ / [L,R=301]
