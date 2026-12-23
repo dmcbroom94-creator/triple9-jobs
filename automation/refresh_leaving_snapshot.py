@@ -75,13 +75,14 @@ def refresh_page(page, feed):
 
     def _copy(match):
         suffix = match.groupdict().get("suffix") or ""
-        return (f"Right now that leaves {n} genuine options{suffix}. "
+        still = match.groupdict().get("still") or ""
+        return (f"Right now that {still}leaves {n} genuine options{suffix}. "
                 f"We would rather show you those than pad the page with "
                 f"consultant posts.")
     page, count = re.subn(
         r"(?:That means the list is sometimes short\. We would rather show you "
         r"\w+ genuine options than pad the page with consultant posts\.|"
-        r"Right now that (?:still )?leaves \d+ genuine options"
+        r"Right now that (?P<still>still )?leaves \d+ genuine options"
         r"(?P<suffix> across [^.]+)?\. We would rather "
         r"show you those than pad the page with consultant posts\.)",
         _copy, page)
