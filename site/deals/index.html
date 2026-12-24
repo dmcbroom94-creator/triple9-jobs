@@ -797,6 +797,9 @@ main.wrap>.deal-tools{width:100%;max-width:760px;margin:10px auto 0;box-sizing:b
 .t9-load-more button:hover{background:#ffe14d}
 .t9-load-more-note{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--muted)}
 #today .christmas-banner{margin:22px 0 0;padding:12px 16px;background:#0B1B3F;color:#FFD23F;border:2px solid #FFD23F;border-radius:12px;font-weight:800;text-align:center}
+.seasonal-sale-banner{margin:18px 0 0;padding:16px 18px;background:linear-gradient(135deg,#0B1B3F,#12306e);color:#fff;border:2px solid #FFD23F;border-radius:16px;text-align:center;box-shadow:0 12px 28px rgba(6,26,58,.25)}
+.seasonal-sale-banner b{display:block;color:#FFD23F;font-size:clamp(22px,4.5vw,34px);letter-spacing:.02em;line-height:1.1}
+.seasonal-sale-banner span{display:block;margin-top:6px;font-size:15px;font-weight:700}
 #today .deal-note{margin:14px 2px 0}
 #today .t9-dir{max-width:100%;margin:20px 0 0;box-sizing:border-box}
 #itf-promo,#simbye-promo,#telegram{width:100%;max-width:760px;margin-left:auto;margin-right:auto;box-sizing:border-box}
@@ -951,6 +954,7 @@ main.wrap>.deal-tools{width:100%;max-width:760px;margin:10px auto 0;box-sizing:b
         </div>
       </div>
 
+  <div class="seasonal-sale-banner" id="seasonalSaleBanner" hidden><b id="seasonalSaleTitle"></b><span id="seasonalSaleLine"></span></div>
   <section id="dotd" style="padding-top:20px">
     <div class="dod">
       <div>
@@ -5150,15 +5154,15 @@ function t9Match(query,text){var q=t9Norm(query);if(!q)return true;q=T9_ALIASES[
 </script>
 
 <script id="t9-christmas-countdown-js">
-(function(){var now=new Date(),banner=document.getElementById('christmasBanner'),tag=document.getElementById('christmasCountdownTag');
-if(now.getMonth()!==11){if(banner)banner.style.display='none';if(tag)tag.style.display='none';return;}
-var d=now.getDate(),left=25-d,label;
-if(left>1)label=left+' days to Christmas';
-else if(left===1)label='1 day to Christmas — Christmas Eve';
-else if(left===0)label='Merry Christmas';
-else label='Boxing Day deals';
-if(banner)banner.textContent='🎄 '+label+(left>0?' — a featured gift every day until Christmas Eve':'');
-if(tag)tag.textContent=(d===24?'🎄 Day 11 of 12 · ':'🎄 ')+label;})();
+(function(){var now=new Date(),banner=document.getElementById('christmasBanner'),tag=document.getElementById('christmasCountdownTag'),sale=document.getElementById('seasonalSaleBanner'),saleTitle=document.getElementById('seasonalSaleTitle'),saleLine=document.getElementById('seasonalSaleLine');
+var m=now.getMonth(),d=now.getDate(),label=null,saleT=null,saleL=null;
+if(m===11&&d<25){var left=25-d;label=left>1?left+' days to Christmas':'1 day to Christmas — Christmas Eve';}
+else if(m===11&&d===25){label='Merry Christmas';saleT='🎄 MERRY CHRISTMAS';saleL='Thank you to everyone working it. Boxing Day hot deals land tomorrow.';}
+else if(m===11&&d>=26){label='Boxing Day hot deals';saleT='🥊 BOXING DAY HOT DEALS';saleL="Leftovers for dinner, bargains for pudding. Snap 'em up before they're gone!";}
+else if(m===0){label='January sale bargains';saleT='🛍️ JANUARY SALE BARGAINS';saleL='New year, same shift pattern, much better prices.';}
+if(banner){if(label)banner.textContent=(m===11?'🎄 ':'🛍️ ')+label+(m===11&&d<25?' — a featured gift every day until Christmas Eve':'');else banner.style.display='none';}
+if(tag){if(label)tag.textContent=(m===11&&d===24?'🎄 Day 11 of 12 · ':'')+label;else tag.style.display='none';}
+if(sale&&saleT){saleTitle.textContent=saleT;saleLine.textContent=saleL;sale.hidden=false;}})();
 </script>
 <script id="t9-best-carousel-js">
 (function(){
@@ -5290,5 +5294,5 @@ if(key){var a=document.querySelector('.t9-pnav-bottom [data-pnav="'+key+'"]');if
   render();
 })();
 </script>
-</body>
+<script src="/t9-search.js" defer></script></body>
 </html>
