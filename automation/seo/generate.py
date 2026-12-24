@@ -15,10 +15,16 @@ What it does, from the published feed (jobs.json):
   has no firstSeenAt stamp — that pipeline change needs Dan's say-so).
   Never backdated. A job that returns after closing is treated as a new
   posting (fresh datePosted).
-- baseSalary is emitted only for honest annual figures (feed pmin/pmax or
-  a pay string whose first figures are annual-sized). Hourly rates,
-  'See advert', rank-only and volunteer pay get no baseSalary. Nothing is
-  estimated or invented.
+- baseSalary is emitted only for honest verified figures (feed pmin/pmax
+  or a pay string with explicit GBP amounts): annual figures as
+  unitText YEAR, explicit hourly rates as unitText HOUR. Mixed
+  retainer-plus-hourly, 'See advert', rank-only and volunteer pay get no
+  baseSalary. Nothing is estimated or invented (Search Console
+  missing-baseSalary warning, 24 Dec 2026).
+- employmentType is emitted only where the feed/title states it
+  explicitly (volunteer, part/full-time, fixed-term/temporary, casual/
+  zero-hours/on-call). directApply is false: applications happen on the
+  employer's official advert, never on Triple 9.
 - Description text is a factual summary built from feed fields (employer,
   location, pay, closing date, hours, entry route) — the honest fallback
   shape approved in staging. Advert text is never copied.
@@ -105,25 +111,63 @@ def job_slug(job):
 
 
 def parse_pay(job):
-    """(min, max) annual ints or None. Never invent a figure."""
+    """(min, max, unitText) verified GBP figures or None.
+
+    Never invent a figure: only feed pmin/pmax (annual) or explicit
+    amounts in the pay string are used. Hourly rates are emitted as
+    HOUR, not converted to a guessed annual salary. Mixed
+    retainer-plus-hourly pay is left out rather than misrepresented.
+    """
     pmin, pmax = job.get("pmin"), job.get("pmax")
     if pmin is not None:
         lo = int(pmin)
         hi = int(pmax) if pmax is not None else lo
         if lo >= 1000 and hi >= lo:
-            return lo, hi
+            return lo, hi, "YEAR"
         return None
     pay = job.get("pay", "")
-    figs = [float(x.replace(",", "")) for x in re.findall(r"£([\d,]+(?:\.\d+)?)", pay)]
+    figs = [float(x.replace(",", ""))
+            for x in re.findall(r"£\s*([\d,]+(?:\.\d+)?)", pay)]
     if not figs:
         return None
+    if "hour" in pay.lower():
+        # Explicit hourly rate(s) only; a figure >= 1000 alongside means
+        # a mixed retainer/allowance package, not a plain hourly rate.
+        if any(f >= 1000 for f in figs):
+            return None
+        lo, hi = min(figs), max(figs)
+        if lo <= 0:
+            return None
+        num = lambda v: int(v) if float(v).is_integer() else v
+        return num(lo), num(hi), "HOUR"
     lo = int(figs[0])
     hi = int(figs[1]) if len(figs) > 1 else lo
     if lo < 1000 or hi < lo:
         return None
-    if "hour" in pay.lower() and lo < 10000:
-        return None  # hourly rate, not an annual salary
-    return lo, hi
+    return lo, hi, "YEAR"
+
+
+def employment_types(job):
+    """Google employmentType values stated explicitly, else [].
+
+    Only volunteer status (feed entry) and wording in the title/pay
+    string are trusted; full-time is never assumed for officer/staff
+    roles whose hours the feed does not state.
+    """
+    if job.get("entry") == "volunteer":
+        return ["VOLUNTEER"]
+    text = (job.get("title", "") + " " + job.get("pay", "")).lower()
+    types = []
+    if re.search(r"part[- ]time", text):
+        types.append("PART_TIME")
+    elif re.search(r"full[- ]time", text):
+        types.append("FULL_TIME")
+    if re.search(r"fixed[- ]term|maternity cover|temporary|secondment", text):
+        types.append("TEMPORARY")
+    if not types and (job.get("entry") == "oncall"
+                      or re.search(r"casual|zero[- ]hours|on[- ]call", text)):
+        types.append("OTHER")
+    return types
 
 
 def parse_closes(job):
@@ -346,15 +390,19 @@ def render_job_page(template, job, slug, first_seen, today, forces, closed_on=No
         vt = valid_through_iso(job, today)
         if vt:
             posting["validThrough"] = vt
-        if job.get("entry") == "volunteer":
-            posting["employmentType"] = "VOLUNTEER"
+        etypes = employment_types(job)
+        if etypes:
+            posting["employmentType"] = etypes[0] if len(etypes) == 1 else etypes
+        # Applications are made on the employer's official advert,
+        # never directly on Triple 9.
+        posting["directApply"] = False
         pay_range = parse_pay(job)
         if pay_range:
             posting["baseSalary"] = {
                 "@type": "MonetaryAmount", "currency": "GBP",
                 "value": {"@type": "QuantitativeValue",
                           "minValue": pay_range[0], "maxValue": pay_range[1],
-                          "unitText": "YEAR"}}
+                          "unitText": pay_range[2]}}
         second = posting
 
     duties_html = ('<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3B4458">'
@@ -456,14 +504,21 @@ def validate_job_page(page, slug, closed=False, today=None):
                 errs.append("validThrough already past on a live page")
         except ValueError:
             errs.append("validThrough not ISO")
+    if second.get("directApply") is not False:
+        errs.append("directApply must be false (official advert applies)")
     sal = second.get("baseSalary", {}).get("value", {})
     if sal:
-        if not (isinstance(sal.get("minValue"), int) and isinstance(sal.get("maxValue"), int)):
-            errs.append("baseSalary not ints")
-        elif sal["minValue"] > sal["maxValue"] or sal["minValue"] < 1000:
+        lo, hi, unit = sal.get("minValue"), sal.get("maxValue"), sal.get("unitText")
+        if not (isinstance(lo, (int, float)) and isinstance(hi, (int, float))):
+            errs.append("baseSalary not numbers")
+        elif unit == "YEAR" and (lo > hi or lo < 1000):
             errs.append("baseSalary nonsense")
-        if sal.get("unitText") != "YEAR":
+        elif unit == "HOUR" and (lo > hi or lo <= 0 or hi >= 1000):
+            errs.append("baseSalary hourly nonsense")
+        if unit not in ("YEAR", "HOUR"):
             errs.append("baseSalary unitText")
+        if second.get("baseSalary", {}).get("currency") != "GBP":
+            errs.append("baseSalary currency")
     if len(second.get("description", "")) < 100:
         errs.append("description too short")
     if second.get("url") != f"{SITE_URL}/jobs/{slug}/":
