@@ -7,6 +7,230 @@
     "operations",
     "management"
    ],
+   "hours": "shift",
+   "region": "mid",
+   "title": "Operations Manager, FC Operations",
+   "org": "Amazon",
+   "place": "Coventry fulfilment centre \u2014 permanent, full-time, lead shifts and manage Area Managers; salary not stated on advert",
+   "pay": "See advert (salary not stated)",
+   "closes": "Open \u2013 see advert",
+   "url": "https://www.amazon.jobs/en/jobs/10628429/operations-manager-fc-operations",
+   "source": "manual",
+   "sourceJobId": "operations-manager-fc-operations",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2027-01-07"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management"
+   ],
+   "hours": "shift",
+   "region": "se",
+   "title": "Area Manager",
+   "org": "Amazon",
+   "place": "Crawley \u2014 permanent, full-time, shifts at operational site; degree required, salary not stated on advert",
+   "pay": "See advert (salary not stated)",
+   "closes": "Open \u2013 see advert",
+   "url": "https://www.amazon.jobs/en/jobs/10634145/area-manager",
+   "source": "manual",
+   "sourceJobId": "area-manager",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2027-01-07"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management",
+    "safety"
+   ],
+   "hours": "shift",
+   "region": "mid",
+   "title": "Operations Manager",
+   "org": "DPD UK",
+   "place": "Nottingham \u2014 permanent, full-time, any 5 shifts incl. some weekends; extensive logistics/warehouse experience required",
+   "pay": "Circa \u00a354,500 a year + bonus + company car or cash allowance",
+   "closes": "Open \u2013 see advert",
+   "url": "https://jobs.smartrecruiters.com/DPDGroupUK1/744000038786156-operations-manager-nottingham",
+   "source": "manual",
+   "sourceJobId": "744000038786156-operations-manager-nottingham",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2027-01-07",
+   "pmin": 54500,
+   "pmax": 54500
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management"
+   ],
+   "hours": "mf",
+   "region": "mid",
+   "title": "Plant Operations Manager",
+   "org": "DPD UK",
+   "place": "DPD Hub 5, Hinckley \u2014 permanent, 40 hrs/week, Mon\u2013Fri 08:00\u201316:30; extensive logistics/warehouse experience required",
+   "pay": "Circa \u00a353,500 a year + company car + bonus",
+   "closes": "Open \u2013 see advert",
+   "url": "https://jobs.smartrecruiters.com/DPDGroupUK1/744000140394764-plant-operations-manager",
+   "source": "manual",
+   "sourceJobId": "744000140394764-plant-operations-manager",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2027-01-07",
+   "pmin": 53500,
+   "pmax": 53500
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management",
+    "safety"
+   ],
+   "hours": "shift",
+   "region": "mid",
+   "title": "Lead Customer Operations Manager",
+   "org": "Royal Mail",
+   "place": "Newcastle-under-Lyme Delivery Office \u2014 permanent, full-time, Mon\u2013Sat rolling day off",
+   "pay": "\u00a345,888 \u2013 \u00a350,476 a year + \u00a32,164 allowance + 10% bonus potential",
+   "closes": "Closes 3 Jan 2027",
+   "url": "https://careers.royalmailgroup.com/gb/en/job/RMGRMGGB345976EXTERNALENGB/Lead-Customer-Operations-Manager",
+   "source": "manual",
+   "sourceJobId": "Lead-Customer-Operations-Manager",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2027-01-03",
+   "pmin": 45888,
+   "pmax": 50476
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management",
+    "safety"
+   ],
+   "hours": "mf",
+   "region": "se",
+   "title": "Operations Manager",
+   "org": "Evri",
+   "place": "Brooklands depot, Weybridge \u2014 permanent, Mon\u2013Fri; CPC National and IOSH Managing Safely or equivalent required",
+   "pay": "\u00a348,000 \u2013 \u00a354,000 a year + bonus",
+   "closes": "Open \u2013 see advert",
+   "url": "https://jobs.dayforcehcm.com/en-GB/evri/candidateportal/jobs/10907",
+   "source": "manual",
+   "sourceJobId": "10907",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2027-01-07",
+   "pmin": 48000,
+   "pmax": 54000
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management",
+    "safety"
+   ],
+   "hours": "shift",
+   "region": "mid",
+   "title": "Hub Transport Operations Manager",
+   "org": "Evri Premium",
+   "place": "Coventry \u2014 permanent, full-time, AM shift; CPC National qualification required",
+   "pay": "\u00a350,000 a year + benefits",
+   "closes": "Open \u2013 see advert",
+   "url": "https://jobs.dayforcehcm.com/en-GB/evri/CANDIDATEPORTAL/jobs/8339",
+   "source": "manual",
+   "sourceJobId": "8339",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2027-01-07",
+   "pmin": 50000,
+   "pmax": 50000
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "security",
+    "investigation",
+    "management"
+   ],
+   "hours": "flex",
+   "region": "ne",
+   "title": "Security & Partnerships Manager (Central Loss Prevention Manager)",
+   "org": "Asda",
+   "place": "Asda House, Leeds \u2014 permanent, full-time, hybrid, store/depot visits; loss prevention/security/investigations experience required, salary not stated",
+   "pay": "Competitive salary + \u00a35,700 car allowance (see advert)",
+   "closes": "Closes 30 Dec 2026",
+   "url": "https://www.asda.jobs/jobs/security-partnerships-manager-in-leeds.41726",
+   "source": "manual",
+   "sourceJobId": "security-partnerships-manager-in-leeds.41726",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2026-12-30"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "investigation",
+    "security"
+   ],
+   "hours": "flex",
+   "region": "ne",
+   "title": "Fraud Investigator Manager",
+   "org": "Asda",
+   "place": "Asda House, Leeds \u2014 permanent, full-time, hybrid; complex fraud/corporate investigations, salary not stated",
+   "pay": "Competitive salary (see advert)",
+   "closes": "Closes 31 Dec 2026",
+   "url": "https://www.asda.jobs/jobs/fraud-investigator-1-in-leeds.41782",
+   "source": "manual",
+   "sourceJobId": "fraud-investigator-1-in-leeds.41782",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2026-12-31"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "investigation",
+    "security"
+   ],
+   "hours": "flex",
+   "region": "ne",
+   "title": "Fraud Investigator Manager",
+   "org": "Asda",
+   "place": "Asda House, Leeds \u2014 permanent, full-time, hybrid; complex fraud/corporate investigations, salary not stated",
+   "pay": "Competitive salary + \u00a35,700 car allowance (see advert)",
+   "closes": "Closes 31 Dec 2026",
+   "url": "https://www.asda.jobs/jobs/fraud-investigator-2-in-leeds.41781",
+   "source": "manual",
+   "sourceJobId": "fraud-investigator-2-in-leeds.41781",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2026-12-31"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management"
+   ],
+   "hours": "shift",
+   "region": "mid",
+   "title": "Shift Manager \u2013 Fresh (Distribution)",
+   "org": "Morrisons",
+   "place": "Burton Latimer, Kettering distribution \u2014 permanent logistics; warehouse/distribution shift-manager experience required, salary not stated",
+   "pay": "See advert (salary not stated)",
+   "closes": "Open \u2013 see advert",
+   "url": "https://www.morrisons.jobs/jobs/shift-manager-fresh-in-kettering.7787",
+   "source": "manual",
+   "sourceJobId": "shift-manager-fresh-in-kettering.7787",
+   "lastCheckedAt": "2026-12-24T11:50:00Z",
+   "manualReviewUntil": "2027-01-07"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management"
+   ],
    "hours": "mf",
    "region": "lon",
    "pmin": 45000,
