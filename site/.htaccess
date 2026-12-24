@@ -25,7 +25,7 @@ RewriteRule ^(.+?)\.html$ /$1/ [L,R=301]
 # Job pages: /jobs/<slug>/ -> jobs/<slug>.html (generated daily from the feed)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^jobs/([a-z0-9-]+)/?$ jobs/$1.html [L]
-RewriteRule ^jobs/?$ /#feed [L,R=302]
+RewriteRule ^jobs/?$ /emergency-services-jobs/ [L,R=301]
 # Pretty addresses: /community -> community.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
