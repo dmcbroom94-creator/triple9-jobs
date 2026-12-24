@@ -498,7 +498,7 @@ body{padding-bottom:74px}
 
 <div style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px">
 <div class="t9-logo" style="margin: 0; width: 100%; max-width: 860px"><img fetchpriority="high" src="assets/triple9-logo.jpg" alt="Triple 9 Careers – Connect, Progress, Transition" width="1600" height="533" style="display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(0,153,254,0.35), 0 28px 70px rgba(0,0,0,0.5)"></div>
-<span class="t9-in t9-d2" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; background: #1A2C5A; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap"><span style="width: 10px; height: 10px; border-radius: 50%; background: #0099FE; animation: blpulse 1.6s infinite"></span><span id="t9-feed-badge">Jobs feed updated 17 Dec 2026 &middot; 1085 jobs</span></span>
+<span class="t9-in t9-d2" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; background: #1A2C5A; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap"><span style="width: 10px; height: 10px; border-radius: 50%; background: #0099FE; animation: blpulse 1.6s infinite"></span><span id="t9-feed-badge">Loading latest jobs feed&hellip;</span></span>
 <script>
 /* Feed date/count: fetch the live feed immediately so the badge never
    shows a stale date while t9.js renders (15 Dec 2026). */
@@ -629,7 +629,7 @@ body{padding-bottom:74px}
 <h2 class="t9-reveal" style="margin: 0; font-size: 48px; font-weight: 800; line-height: 1">Jobs</h2>
 <p style="margin: 0; color: #3B4458; font-size: 16px">Jobs from force and employer sites.</p>
 </div>
-<p style="margin: 0; padding: 14px 16px; border: 1px solid #D9AE39; border-radius: 10px; background: #FFF6DA; color: #4A3500; font-size: 15px; line-height: 1.5; text-align: center"><strong>Showing saved jobs from <span id="t9-feed-notice-date">17 Dec 2026</span>.</strong> This copy may be out of date. Enable JavaScript to load the latest jobs feed.</p>
+<p style="margin: 0; padding: 14px 16px; border: 1px solid #D9AE39; border-radius: 10px; background: #FFF6DA; color: #4A3500; font-size: 15px; line-height: 1.5; text-align: center"><strong>Loading the latest jobs feed.</strong> Enable JavaScript to load the latest jobs.</p>
 <form  style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 22px 20px; background: #0B1B3F; border: 3px solid #FFD21F; border-radius: 16px">
 <strong style="font-size: 24px; font-weight: 800; color: #FFFFFF; line-height: 1.1">🔎 Find your job</strong>
 <span style="font-size: 15px; color: #D5DBE8; line-height: 1.5">What job, and where — town, county, force or postcode. A postcode puts the jobs nearest you first, with the distance on each job.</span>
@@ -958,7 +958,7 @@ body{padding-bottom:74px}
 <noscript>
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #FFFFFF; border: 2px solid #E4E7EE; border-radius: 14px">
 <p style="margin: 0; font-size: 16px; font-weight: 800; color: #0B1B3F">Latest jobs — 13 December 2026</p>
-<p style="margin: 0; font-size: 14px; color: #3B4458">A snapshot of the newest listings from the live jobs feed. Turn JavaScript on to search, filter and see all <span id="t9-feed-count">1085</span> jobs.</p>
+<p style="margin: 0; font-size: 14px; color: #3B4458">A snapshot of the newest listings from the live jobs feed. Turn JavaScript on to search, filter and see all <span id="t9-feed-count">the latest</span> jobs.</p>
 <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6">
 <li><a href="https://uk.indeed.com/viewjob?jk=8aa1263d83aab0f5" target="_blank" rel="noopener">Incident Command Trainer</a> — Babcock · Beckton Training Centre, London · From £44,941 + benefits · Closes 3 Jan 2027</li>
 <li><a href="https://uk.indeed.com/viewjob?jk=d44c518d156df73a" target="_blank" rel="noopener">Public Space Officer</a> — Leicester City Council · Leicester (York House) · £36,581 - £39,481 per year · Closes 3 Jan 2027</li>
@@ -1897,8 +1897,6 @@ class Component extends DCLogic {
     const inSpec = (j, slug) => SPEC_PATTERNS[slug].test(j.title || '');
     const isSpecialistJob = (j) => Object.keys(SPEC_PATTERNS).some((slug) => inSpec(j, slug));
     const PTYPES = { officer: 'Officers', staff: 'Police staff' };
-    const UPDATED = '17 Dec 2026';
-    const FALLBACK_COUNT = 1085;
     const listed = [
       { cat: 'police', ptype: 'officer', nations: ['eng'], ranks: ['pc'], routes: ['transferee'], hours: 'shift', region: 'mid', pmin: 32255, pmax: 52015, title: 'Transferee Constable – Response 24/7 (forcewide)', org: 'West Mercia Police', place: 'Herefordshire, Shropshire, Telford & Worcestershire', pay: '£32,255 – £52,015 (PC scale)', closes: 'Closes 31 Dec 2026', url: 'https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6014-Transferee-Constable-Response-24-7-Force-Wide/en-GB' },
       { cat: 'police', ptype: 'officer', nations: ['eng'], ranks: ['dc'], routes: ['transferee'], hours: 'shift', region: 'mid', pmin: 32255, pmax: 52015, title: 'Transferee – Detective Constable Pathways', org: 'West Mercia Police', place: 'Forcewide', pay: '£32,255 – £52,015 (PC scale)', closes: 'Closes 31 Dec 2026', url: 'https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/5853-Transferee-Detective-Constable-Pathways/en-GB' },
@@ -2063,9 +2061,9 @@ class Component extends DCLogic {
       pcRadiusChips: [['any', 'Any distance'], ['10', 'Within 10 miles'], ['25', 'Within 25 miles'], ['50', 'Within 50 miles'], ['100', 'Within 100 miles']].map(([id, label]) => ({ id, label, style: 'min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 800; font-family: Inter, sans-serif; cursor: pointer; ' + (this.state.pcRadius === id ? 'border: 2px solid #FFD21F; background: #FFD21F; color: #0B1B3F' : 'border: 2px solid #FFFFFF; background: #FFFFFF; color: #0B1B3F'), pick: () => this.setState({ pcRadius: id }) })),
       doSearch: (e) => { if (e && e.preventDefault) e.preventDefault(); const w = this.draftWhere.trim(); if (/^[A-Za-z]{1,2}\d{1,2}[A-Za-z]?\s?\d[A-Za-z]{2}$/.test(w)) { this.draftPc = w; this.setState({ q: this.draftQ.trim(), where: '', tab: 'all' }); this.lookupPostcode(w); return; } this.setState({ q: this.draftQ.trim(), where: w, tab: 'all', rank: 'any', route: 'any', skill: 'any', area: 'any', ptype: 'any', forcet: 'any', jrole: 'any', region: 'any', paymin: 'any' }); if (typeof document !== 'undefined') { const f = document.getElementById('feed'); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth' }); } },
       clearSearch: () => { this.draftQ = ''; this.draftWhere = ''; this.draftPc = ''; this.setState({ q: '', where: '', pcOrigin: null, pcLabel: '', pcRadius: 'any', pcMsg: '' }); if (typeof document !== 'undefined') document.querySelectorAll('input[type=search]').forEach((i) => { i.value = ''; }); },
-      feedDateLabel: this.state.remote ? (typeof this.state.remote.updated === 'string' && this.state.remote.updated.trim() && !isNaN(Date.parse(this.state.remote.updated)) ? 'Jobs feed updated ' + this.state.remote.updated.trim() + ' \u00b7 ' + this.state.remote.jobs.length + ' jobs' : 'Jobs feed update date unavailable') : 'Jobs feed updated ' + UPDATED + ' \u00b7 ' + FALLBACK_COUNT + ' jobs',
+      feedDateLabel: this.state.remote ? (typeof this.state.remote.updated === 'string' && this.state.remote.updated.trim() && !isNaN(Date.parse(this.state.remote.updated)) ? 'Jobs feed updated ' + this.state.remote.updated.trim() + ' \u00b7 ' + this.state.remote.jobs.length + ' jobs' : 'Jobs feed update date unavailable') : (this.state.feedState === 'loading' ? 'Loading latest jobs feed\u2026' : 'Jobs feed update date unavailable'),
       showFeedNotice: this.state.feedState !== 'ready',
-      feedNotice: (this.state.feedState === 'loading' ? 'Loading the latest jobs feed. ' : 'We could not load the latest jobs feed. ') + 'Showing saved jobs from ' + UPDATED + '; they may be out of date.',
+      feedNotice: this.state.feedState === 'loading' ? 'Loading the latest jobs feed.' : 'We could not load the latest jobs feed. Showing saved jobs; they may be out of date.',
       shownJobs, hasMore: rest > 0, canLess: lim > 8 && n > 8, totalJobs: n,
       moreText: 'Showing ' + Math.min(lim, n) + ' of ' + n + ' jobs',
       moreLabel: 'Show ' + Math.min(10, rest) + ' more',
