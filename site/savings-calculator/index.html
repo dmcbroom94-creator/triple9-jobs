@@ -6,190 +6,124 @@
 <meta name="description" content="Free savings calculator for police, fire, ambulance, prison and NHS shift workers: house deposit goal, 1p challenge, overtime saved and packed-lunch swaps.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#10203c;background:#eef3fb}
-h1,h2,h3,.cond{font-family:'Barlow Condensed',Inter,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:.95;margin:0}
-a{color:#1450d2}.wrap{max-width:1120px;margin:auto;padding:0 16px}
-.top{background:#050d1d;color:#fff;padding:14px 0}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-family:'Barlow Condensed';font-size:30px;font-weight:800;line-height:.85}.logo span{display:block;color:#ffd21f;font-size:15px;letter-spacing:.42em}
-.nav{display:flex;gap:18px;font-weight:700;font-size:14px}.nav a{color:#fff;text-decoration:none}
-.hero{background:linear-gradient(135deg,#050d1d,#0b1b3f 55%,#0a2a6b);color:#fff;padding:42px 0 34px}
-.eyebrow{display:inline-block;background:#ffd21f;color:#071633;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
-.hero h1{font-size:clamp(44px,8vw,78px);margin:16px 0 12px;max-width:820px}.hero h1 em{color:#ffd21f;font-style:normal}
-.hero p{font-size:18px;line-height:1.55;max-width:760px;color:#dbe7ff;margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:820px}
-.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px}.stat b{display:block;font-family:'Barlow Condensed';font-size:36px;color:#ffd21f}.stat span{font-size:13px;color:#dbe7ff}
-main{padding:26px 0 10px}.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(5,20,50,.08);margin-bottom:20px}
-.card h2{font-size:38px;color:#0b1b3f}.card h2 em{color:#1450d2;font-style:normal}.sub{color:#52637d;line-height:1.55}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.preset{border:2px solid #d7e3f7;background:#f4f8ff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;color:#0b1b3f}.preset.on{background:#ffd21f;border-color:#ffd21f}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
-.field{margin:16px 0}.field label{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:7px}.field label output{color:#1450d2}
-input[type=range]{width:100%;accent-color:#1450d2;height:28px}
-.toggles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.tog{border:2px solid #d7e3f7;border-radius:14px;padding:13px;font-size:14px;line-height:1.4}.tog b{display:block}.tog input{width:20px;height:20px;accent-color:#1450d2;vertical-align:-4px}
-.result{background:#0b1b3f;color:#fff;border-radius:18px;padding:22px;align-self:start;position:sticky;top:14px}
-.result .when{font-family:'Barlow Condensed';font-size:52px;color:#ffd21f;line-height:.95}.result p{color:#dbe7ff;line-height:1.5}
-.bar{height:14px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:#ffd21f;width:0;transition:width .3s}
-.rows{border-top:1px solid rgba(255,255,255,.18);margin-top:14px;padding-top:12px;font-size:14px}.rows div{display:flex;justify-content:space-between;padding:5px 0}.rows b{color:#ffd21f}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mini{border:2px solid #e2ebfa;border-radius:16px;padding:18px}.mini h3{font-size:26px;color:#0b1b3f}.mini p,.mini li{color:#52637d;line-height:1.55;font-size:15px}.big{font-family:'Barlow Condensed';font-size:44px;color:#1450d2}
-ul{padding-left:20px}li{margin:7px 0}
-.recipe{border:2px solid #e2ebfa;border-radius:16px;padding:18px}.recipe h3{font-size:27px}.price{display:inline-block;background:#e8f7ee;color:#08733a;font-weight:800;border-radius:999px;padding:5px 10px;margin:9px 0;font-size:13px}
-.recipe p{color:#52637d;line-height:1.55;font-size:15px}.recipe .meta{font-weight:700;color:#0b1b3f;font-size:13px}
-.note{background:#fff8d6;border-left:6px solid #ffd21f;border-radius:12px;padding:16px 18px;line-height:1.55;color:#4a3f08}
-.faq details{border-top:1px solid #e2ebfa;padding:15px 0}.faq summary{font-weight:800;cursor:pointer}.faq p{color:#52637d;line-height:1.6}
-footer{background:#050d1d;color:#b9c9e6;padding:28px 0 92px;line-height:1.6;font-size:14px}
-.bottomnav{display:none}
-@media(max-width:760px){.nav{display:none}.grid,.cols3,.cols2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:11px}.stat b{font-size:27px}.stat span{font-size:11px}.card{padding:19px}.result{position:static}.toggles{grid-template-columns:1fr}
-.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#050d1d;z-index:9;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-.bottomnav a{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:11px;font-weight:800;padding:7px 2px;border-radius:10px}.bottomnav a.on{background:#ffd21f;color:#071633}}
-</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://triple9careers.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://triple9careers.co.uk/tools/"}, {"@type": "ListItem", "position": 3, "name": "Savings Calculator", "item": "https://triple9careers.co.uk/savings-calculator/"}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Shift-Worker Savings Calculator", "url": "https://triple9careers.co.uk/savings-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does the 1p saving challenge save?", "acceptedAnswer": {"@type": "Answer", "text": "Saving 1p on day one, 2p on day two and so on to \u00a33.65 on day 365 saves \u00a3667.95 in a year."}}, {"@type": "Question", "name": "How long does it take to save a house deposit on shift pay?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your goal and monthly saving. As an example, saving \u00a3542 a month towards a \u00a320,000 goal with \u00a31,000 already saved takes about three years, before any interest or Lifetime ISA bonus."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. This calculator is general information to help you plan. It does not recommend savings products. If debt is the priority, MoneyHelper and StepChange offer free guidance."}}]}]</script><style>.cluster{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cluster a{display:block;background:#0b1b3f;color:#fff;border-radius:16px;padding:20px;text-decoration:none}.cluster a b{font-family:'Barlow Condensed';font-size:30px;text-transform:uppercase;color:#ffd21f;display:block}.cluster a span{color:#dbe7ff;line-height:1.5}@media(max-width:700px){.cluster{grid-template-columns:1fr}.nav{display:none}}</style><style>
-.jar-wrap{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
-.jar{position:relative;width:64px;height:82px;flex:0 0 64px;border:3px solid rgba(255,255,255,.75);border-top:none;border-radius:6px 6px 16px 16px;overflow:hidden;background:rgba(255,255,255,.08)}
-.jar:before{content:"";position:absolute;top:0;left:-3px;right:-3px;height:8px;background:rgba(255,255,255,.35);border-radius:4px}
-.jar-fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,#ffe45c,#ffb800);transition:height .6s ease;opacity:.92}
-.jar-fill:before{content:"";position:absolute;top:-6px;left:4px;right:4px;height:12px;border-radius:50%;background:#ffd21f;box-shadow:inset 0 -3px 0 rgba(146,96,0,.35)}
-.coin{position:absolute;top:-14px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a6,#ffd21f 55%,#c98a00);color:#7a5200;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:coin-drop 2.6s ease-in infinite;opacity:0;z-index:2}
-.coin.c1{left:10px}.coin.c2{left:26px;animation-delay:.85s}.coin.c3{left:42px;animation-delay:1.7s}
-@keyframes coin-drop{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}72%{transform:translateY(58px) rotate(160deg);opacity:1}88%,100%{transform:translateY(66px) rotate(190deg);opacity:0}}
-.jar-label{font-size:13px;color:#dbe7ff;line-height:1.45}.jar-label b{color:#ffd21f;display:block;font-size:15px}
-@media(prefers-reduced-motion:reduce){.coin{animation:none;opacity:0}.jar-fill{transition:none}}
-</style></head><body>
-<header class="top"><div class="wrap"><div class="logo">TRIPLE 9<span>CAREERS</span></div><nav class="nav"><a href="/jobs/">Jobs</a><a href="/tools/">Tools</a><a href="/deals/">Deals</a><a href="/news/">News</a></nav></div></header>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:#EEF3FB;color:#0B1B3F;padding-bottom:84px}
+.hero{background:linear-gradient(160deg,#050D1D,#0B1B3F 55%,#0A2A6B);color:#fff;padding:22px 18px 26px;text-align:center;border-radius:0 0 28px 28px}
+.eyebrow{display:inline-block;background:#FFD21F;color:#050D1D;font-weight:800;font-size:11px;letter-spacing:.14em;padding:6px 12px;border-radius:999px}
+h1{font-family:"Barlow Condensed";font-size:52px;line-height:.95;margin:12px 0 6px;text-transform:uppercase}h1 em{color:#FFD21F;font-style:normal}
+.sub{color:#C7D3EA;margin:0 auto;max-width:340px;font-size:15px}
+.jarwrap{margin:18px auto 4px;width:150px;height:190px;position:relative}
+.jar{position:absolute;inset:18px 8px 0;border:4px solid rgba(255,255,255,.75);border-top:0;border-radius:12px 12px 34px 34px;overflow:hidden;background:rgba(255,255,255,.08)}
+.lid{position:absolute;top:4px;left:22px;right:22px;height:16px;background:#FFD21F;border-radius:6px;z-index:3}
+.fill{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,#FFE873,#F5B301);transition:height .6s}
+.coin{position:absolute;top:-6px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3A6,#FFD21F 60%,#D99A00);color:#7A5800;font-weight:800;display:grid;place-items:center;animation:drop 2.4s infinite;z-index:2}
+.coin:nth-child(2){left:34px}.coin:nth-child(3){left:66px;animation-delay:.8s}.coin:nth-child(4){left:96px;animation-delay:1.6s}
+@keyframes drop{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}70%{transform:translateY(118px) rotate(300deg);opacity:1}100%{transform:translateY(128px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.coin{animation:none;opacity:0}.fill{transition:none}}
+.big{font-family:"Barlow Condensed";font-size:40px;color:#FFD21F;line-height:1}.big small{font-size:18px;color:#fff}
+main{max-width:760px;margin:0 auto;padding:16px 14px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 8px 24px rgba(11,27,63,.08)}
+h2{font-family:"Barlow Condensed";font-size:32px;margin:0 0 10px;text-transform:uppercase}
+label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin:14px 0 6px}label output{color:#1450D2}
+input[type=range]{width:100%;accent-color:#1450D2;height:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:2px solid #D7E2F5;background:#F4F8FF;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer}.chip.on{background:#0B1B3F;color:#FFD21F;border-color:#0B1B3F}
+.result{background:#0B1B3F;color:#fff;text-align:center}.result .big{font-size:54px}
+.bar{height:14px;background:#22365F;border-radius:999px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,#FFD21F,#38BDF8);transition:width .6s}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:#EEF3FB;padding:10px 0;z-index:5}
+.tab{flex:1;border:0;border-radius:14px;padding:13px 4px;font-weight:800;background:#fff;color:#0B1B3F;cursor:pointer;box-shadow:0 4px 14px rgba(11,27,63,.08)}.tab.on{background:#FFD21F}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#F4F8FF;border-radius:16px;padding:14px}.tile b{display:block;font-size:15px;margin:6px 0 4px}.tile p{margin:0;font-size:13px;color:#44557A}.ico{font-size:26px}
+details{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 10px}summary{font-weight:800;cursor:pointer}details p{color:#44557A;font-size:14px}
+.sandwich{background:linear-gradient(135deg,#FFD21F,#FFB703);text-align:center}.sandwich .big{color:#0B1B3F}
+.cta{display:block;text-align:center;background:#1450D2;color:#fff;font-weight:800;padding:16px;border-radius:16px;text-decoration:none}
+.note{font-size:12px;color:#66779C;text-align:center}
+@media(min-width:821px){body{padding-bottom:0}h1{font-size:72px}.grid{grid-template-columns:repeat(3,1fr)}}
+.t9-pnav-bottom{display:none}
+@media(max-width:820px){
+.t9-pnav-bottom{position:fixed;left:0;right:0;bottom:0;z-index:995;display:flex;background:rgba(5,13,29,.97);border-top:2px solid #FFD21F;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.t9-pnav-bottom a,.t9-pnav-bottom button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;background:none;border:0;color:#C7D3EA;font:700 11px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.t9-pnav-bottom svg{width:22px;height:22px}
+.t9-pnav-bottom .t9-pnav-on{color:#FFD21F}
+body{padding-bottom:74px}
+}
 
-<section class="hero"><div class="wrap">
-<span class="eyebrow">Money · Shift-worker savings hub</span>
-<h1>Save for the deposit, <em>one shift at a time</em></h1>
-<p>Built for police, fire, ambulance, prison and NHS rotas. See what a house deposit, emergency fund or big goal really takes when you add payday saving, a slice of overtime, the 1p challenge and swapping the petrol-station sandwich for a packed lunch.</p>
-<div class="stats">
-<div class="stat"><b>£667.95</b><span>1p challenge over 365 days</span></div>
-<div class="stat"><b>£1,040</b><span>a year saved swapping 4 bought lunches a week*</span></div>
-<div class="stat"><b>25%</b><span>Lifetime ISA bonus, up to £1,000 a year†</span></div>
-</div></div></section>
+.top{background:#050D1D;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.top .logo{font-family:"Barlow Condensed";font-size:28px;font-weight:800;line-height:.85;color:#fff;text-decoration:none}
+.top .logo span{display:block;color:#FFD21F;font-size:13px;letter-spacing:.42em}
+.top nav{margin-left:auto;display:flex;gap:16px;font-weight:700;font-size:14px}.top nav a{color:#fff;text-decoration:none}
+.toolbox{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:#FFD21F;color:#0B1B3F;border-radius:12px;padding:9px 12px;font-weight:800;text-decoration:none;font-size:14px}
+.toolbox svg{width:18px;height:18px}
+@media(max-width:760px){.top nav{display:none}}
+.faq details{box-shadow:none;border:2px solid #E2EBFA}.faq p{line-height:1.55}
+.cluster{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cluster a{display:block;background:#0B1B3F;color:#fff;border-radius:16px;padding:18px;text-decoration:none}.cluster a b{font-family:"Barlow Condensed";font-size:28px;text-transform:uppercase;color:#FFD21F;display:block}.cluster a span{color:#DBE7FF;line-height:1.45;font-size:14px}
+@media(max-width:700px){.cluster{grid-template-columns:1fr}}
+footer{background:#050D1D;color:#B9C9E6;padding:24px 18px 34px;line-height:1.6;font-size:14px;text-align:center}
+.deposit-links a{font-weight:800}
+</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://triple9careers.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://triple9careers.co.uk/tools/"}, {"@type": "ListItem", "position": 3, "name": "Savings Calculator", "item": "https://triple9careers.co.uk/savings-calculator/"}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Shift-Worker Savings Calculator", "url": "https://triple9careers.co.uk/savings-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does the 1p saving challenge save?", "acceptedAnswer": {"@type": "Answer", "text": "Saving 1p on day one, 2p on day two and so on to \u00a33.65 on day 365 saves \u00a3667.95 in a year."}}, {"@type": "Question", "name": "How long does it take to save a house deposit on shift pay?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your goal and monthly saving. As an example, saving \u00a3542 a month towards a \u00a320,000 goal with \u00a31,000 already saved takes about three years, before any interest or Lifetime ISA bonus."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. This calculator is general information to help you plan. It does not recommend savings products. If debt is the priority, MoneyHelper and StepChange offer free guidance."}}]}]</script></head><body>
+<header class="top"><a class="logo" href="/" aria-label="Triple 9 Careers — home">TRIPLE 9<span>CAREERS</span></a><nav aria-label="Main"><a href="/jobs/">Jobs</a><a href="/tools/">Tools</a><a href="/deals/">Deals</a><a href="/news/">News</a></nav><a class="toolbox" href="/sergeants-toolbox/" aria-label="Police Toolbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Toolbox</a></header>
 
-<main class="wrap">
-<section class="card" id="calculator">
-<h2>Savings <em>calculator</em></h2>
-<p class="sub">Move the sliders. Nothing is sent anywhere — it works on your phone. Interest is set to 0% by default so the date is honest, not flattering.</p>
-<div class="presets">
-<button class="preset on" data-goal="20000">House deposit £20,000</button>
-<button class="preset" data-goal="10000">Deposit starter £10,000</button>
-<button class="preset" data-goal="3000">Emergency fund £3,000</button>
-<button class="preset" data-goal="5000">Car / course £5,000</button>
-</div>
-<div class="grid"><div>
-<div class="field"><label>Your goal <output id="o-goal"></output></label><input type="range" id="goal" min="500" max="60000" step="500" value="20000"></div>
-<div class="field"><label>Already saved <output id="o-saved"></output></label><input type="range" id="saved" min="0" max="30000" step="100" value="1000"></div>
-<div class="field"><label>Saved every payday <output id="o-monthly"></output></label><input type="range" id="monthly" min="0" max="1000" step="10" value="250"></div>
-<div class="field"><label>Overtime / extra shifts a month <output id="o-otn"></output></label><input type="range" id="otn" min="0" max="8" step="1" value="2"></div>
-<div class="field"><label>Take-home per extra shift <output id="o-otp"></output></label><input type="range" id="otp" min="0" max="400" step="10" value="150"></div>
-<div class="field"><label>Share of overtime you save <output id="o-ots"></output></label><input type="range" id="ots" min="0" max="100" step="5" value="50"></div>
-<div class="field"><label>Packed-lunch swaps a week <output id="o-swaps"></output></label><input type="range" id="swaps" min="0" max="7" step="1" value="4"></div>
-<div class="field"><label>Saving per swap <output id="o-swapv"></output></label><input type="range" id="swapv" min="0" max="10" step="0.5" value="5"></div>
-<div class="field"><label>Interest rate (optional) <output id="o-rate"></output></label><input type="range" id="rate" min="0" max="6" step="0.25" value="0"></div>
-<div class="toggles">
-<label class="tog"><input type="checkbox" id="penny" checked> <b>1p challenge</b>£667.95 a year, averaged monthly. Day 365 is £3.65 — the back end bites, so reverse it if December is tight.</label>
-<label class="tog"><input type="checkbox" id="lisa"> <b>Lifetime ISA bonus</b>First-home goals only. Models the 25% government bonus on up to £4,000 a year, first home £450,000 or under. Rules below.</label>
-</div>
-</div>
-<aside class="result" aria-live="polite">
-<div class="cond" style="color:#9fc2ff">You hit your goal in</div>
-<div class="when" id="when">—</div>
-<p id="dateline"></p>
-<div class="bar"><i id="bar"></i></div><div class="jar-wrap" aria-hidden="true"><div class="jar"><span class="coin c1">£</span><span class="coin c2">£</span><span class="coin c3">£</span><div class="jar-fill" id="jar-fill"></div></div><div class="jar-label"><b id="jar-pct">0% of goal</b><span>after year one at this pace</span></div></div>
-<div class="rows" id="rows"></div>
-<p style="font-size:12px">Illustration only, not financial advice. Overtime take-home varies with tax, pension and student loan — check your payslip or our take-home calculator.</p>
-</aside></div>
-</section>
-
-<section class="card">
-<h2>The petrol-station <em>sandwich tax</em></h2>
-<p class="sub">*Example maths: a £6.50 bought lunch, drink and snack swapped for a £1.50 packed lunch saves £5. Swap four shifts a week and that is about £86.67 a month, £1,040 a year — before overtime even enters the chat. Your numbers will differ; use the slider above with your real spend.</p>
-<div class="cols3">
-<div class="mini"><div class="big">£5</div><h3>One swap</h3><p>One shift, one packed lunch instead of the forecourt run.</p></div>
-<div class="mini"><div class="big">£260</div><h3>One swap a week</h3><p>Over a year. That is a solicitor's search fees, roughly, from one lunch a week.</p></div>
-<div class="mini"><div class="big">£1,040</div><h3>Four swaps a week</h3><p>Over a year. Add the 1p challenge and you are past £1,700 without touching payday.</p></div>
-</div></section>
-
-<section class="card">
-<h2>Shift-worker <em>top tips</em></h2>
-<div class="cols2">
-<div class="mini"><h3>Pay yourself on payday</h3><ul>
-<li>Move savings the day pay lands, not with what is left at month end. On shifts, month end is a rumour.</li>
-<li>Give overtime a job before you work it: “half of every extra shift goes to the deposit.” Decided in advance, it actually happens.</li>
-<li>Keep the deposit in a separate account you do not have a card for. Friction is a feature.</li>
-<li>Rest days are where rotas leak money — plan one cheap rest-day ritual so tired-you does not order your way through days off.</li></ul></div>
-<div class="mini"><h3>Make the rota pay</h3><ul>
-<li>Batch-cook on a rest day for the whole set of shifts. Future tired-you says thanks.</li>
-<li>Night-shift rule: food from home, one bought treat a set — not one a night.</li>
-<li>Check you are claiming what you are owed: uniform laundry tax relief, professional fees, mileage. Small, annual, yours.</li>
-<li>Review subscriptions on a rest day, not at 3am. Cancel one and redirect it the same day.</li></ul></div>
-</div>
-<div class="note" style="margin-top:16px"><b>Honest bit:</b> saving is slower on a starting salary, with rent, debt or kids in the mix — that is maths, not failure. If debts are costing more in interest than savings earn, clearing expensive debt usually comes first. Free, impartial help: MoneyHelper and StepChange. This page is general information, not personal financial advice.</div>
-</section>
-
-<section class="card">
-<h2>Cheap shift food, <em>proper portions</em></h2>
-<p class="sub">Original Triple 9 recipes, costed approximately from supermarket own-brand prices, December 2026 — your shop will vary. All reheat or travel well; chill promptly and reheat until piping hot.</p>
-<div class="cols3" id="recipes"></div>
-</section>
-
-<section class="card">
-<h2>House deposit: <em>the honest route</em></h2>
-<div class="cols2">
-<div class="mini"><h3>Lifetime ISA, in plain English</h3>
-<p>†Open aged 18–39, save up to £4,000 a tax year, government adds 25% — up to £1,000 a year. Use it for a first home costing £450,000 or less, bought with a mortgage at least 12 months after your first payment, or charges can apply. Check the current rules on GOV.UK before opening or withdrawing.</p>
-<p><a href="https://www.gov.uk/lifetime-isa">GOV.UK Lifetime ISA rules</a></p></div>
-<div class="mini"><h3>Deposit is not the whole bill</h3>
-<p>Budget on top for legal fees, searches, survey, moving and the first month of bills. A bigger deposit can mean a better mortgage rate, but emptying every account to zero on completion day is its own risk — keep a small emergency buffer back.</p>
-<p><a href="/key-worker-housing/">Key Worker Housing Finder</a> · <a href="/second-income-checker/">Second Income Checker</a> · <a href="/tools/">All Triple 9 tools</a></p></div>
-</div></section>
-
+<header class="hero"><span class="eyebrow">SHIFT-WORKER SAVINGS</span>
+<h1>Fill the jar.<br><em>Get the keys.</em></h1>
+<p class="sub">Shift-worker savings calculator for police, fire, ambulance, prison and NHS staff — see your deposit date in 30 seconds.</p>
+<div class="jarwrap" aria-hidden="true"><div class="lid"></div><div class="jar"><span class="coin">£</span><span class="coin">£</span><span class="coin">£</span><div class="fill" id="fill"></div></div></div>
+<div class="big" id="heroBig">£542<small>/month</small></div><p class="sub" id="heroSub">£20k deposit by Dec 2029</p></header>
+<main>
+<section class="card" id="calculator"><h2>🎯 Your goal</h2>
+<div class="chips" id="goals"><button class="chip on" data-v="20000">🏠 £20k deposit</button><button class="chip" data-v="10000">£10k starter</button><button class="chip" data-v="3000">🛟 £3k buffer</button><button class="chip" data-v="5000">🚗 £5k car / course</button></div>
+<label>Already saved <output id="o0">£1,000</output></label><input type="range" id="r0" min="0" max="30000" step="100" value="1000">
+<label>Payday saving <output id="o1">£250</output></label><input type="range" id="r1" min="0" max="1000" step="25" value="250">
+<label>Overtime saved <output id="o2">£150</output></label><input type="range" id="r2" min="0" max="600" step="25" value="150">
+<label>Packed-lunch swaps / week <output id="o3">4</output></label><input type="range" id="r3" min="0" max="7" step="1" value="4">
+<label><span>🪙 1p challenge</span><input type="checkbox" id="penny" checked></label>
+<label><span>🏠 Lifetime ISA bonus</span><input type="checkbox" id="lisa"></label></section>
+<section class="card result"><div>YOU COULD SAVE</div><div class="big" id="monthly">£542/mo</div>
+<div class="bar"><i id="bar"></i></div><div id="when">Goal reached Dec 2029 · 38% after year one</div></section>
+<section class="card sandwich"><h2>🥪 The sandwich tax</h2><div class="big">£1,040 a year</div><p>4 petrol-station lunches swapped for packed food. That's real deposit money.</p></section>
+<nav class="tabs"><button class="tab on" data-p="tips">💡 Tips</button><button class="tab" data-p="food">🍱 Shift food</button><button class="tab" data-p="deposit">🏠 Deposit</button></nav>
+<section class="panel on" id="tips"><div class="grid">
+<div class="tile"><span class="ico">💷</span><b>Payday first</b><p>Move it before rest days spend it.</p></div>
+<div class="tile"><span class="ico">⏰</span><b>Give overtime a job</b><p>Decide where it goes before the shift.</p></div>
+<div class="tile"><span class="ico">🔒</span><b>No-card account</b><p>Out of sight, out of the takeaway app.</p></div>
+<div class="tile"><span class="ico">🌙</span><b>Night-shift rule</b><p>One treat, planned — not 3am panic.</p></div>
+<div class="tile"><span class="ico">🧾</span><b>Claim what's yours</b><p>Uniform washing, fees, expenses.</p></div>
+<div class="tile"><span class="ico">📱</span><b>Subscription sweep</b><p>Cancel one. Jar it. Repeat monthly.</p></div></div></section>
+<section class="panel" id="food"><div class="grid">
+<div class="tile"><span class="ico">🥚</span><b>Egg &amp; cheese wraps</b><p>~85p · batch of 3</p></div>
+<div class="tile"><span class="ico">🍗</span><b>BBQ chicken wraps</b><p>~£1.60 · proper filling</p></div>
+<div class="tile"><span class="ico">🍔</span><b>Cheeseburger wraps</b><p>~£1.70 · tastes like a treat</p></div>
+<div class="tile"><span class="ico">🐟</span><b>Tuna pasta box</b><p>~£1.10 · eats cold</p></div>
+<div class="tile"><span class="ico">🍚</span><b>Chicken &amp; rice</b><p>~£1.55 · microwave hero</p></div>
+<div class="tile"><span class="ico">🥣</span><b>Overnight oats</b><p>~60p · 5am start sorted</p></div></div>
+<p><a class="cta" href="/cheap-shift-meals/">See the recipes →</a></p></section>
+<section class="panel" id="deposit">
+<details open><summary>🏠 Lifetime ISA — free 25%</summary><p>Save up to £4,000/yr, government adds up to £1,000/yr towards a first home up to £450k, bought with a mortgage at least 12 months after your first payment. Open at 18–39. <a href="https://www.gov.uk/lifetime-isa">Check GOV.UK rules</a>.</p></details>
+<details><summary>🪙 1p challenge</summary><p>1p, 2p, 3p… £667.95 in a year. <a href="/1p-saving-challenge/">Start it →</a></p></details>
+<details><summary>⚠️ Before the deposit</summary><p>Budget for legal fees, searches, survey and moving on top of the deposit. Keep a small emergency buffer and consider expensive debt first. Free help: MoneyHelper and StepChange. Not financial advice.</p></details>
+<p class="deposit-links"><a href="/key-worker-housing/">Key Worker Housing Finder</a> · <a href="/second-income-checker/">Second Income Checker</a> · <a href="/tools/">All Triple 9 tools</a></p></section>
 <section class="card faq">
 <h2>Questions, <em>answered straight</em></h2>
 <details><summary>How does the 1p challenge work?</summary><p>Save 1p on day one, 2p on day two, adding a penny a day. On day 365 you save £3.65 and the total is £667.95. Reverse it — start at £3.65 — if you would rather the hard part lands when motivation is fresh. A 2p version totals £1,334.90.</p></details>
 <details><summary>How much deposit do I need?</summary><p>It depends on the home's price and the mortgage you can get. As a rough illustration, 5% of £200,000 is £10,000 and 10% is £20,000, plus fees. Key-worker and First Homes schemes can change the maths — see our housing finder.</p></details>
 <details><summary>Should I save or clear debt first?</summary><p>Compare the interest rates. Expensive debt usually costs far more than savings earn, so many people clear that first while keeping a small emergency buffer. This is general information, not advice for your situation.</p></details>
 <details><summary>Is overtime worth it for saving?</summary><p>Only the take-home part counts, after tax, pension and any student loan. Put your real per-shift take-home into the calculator, and protect rest — burnout is expensive in every currency.</p></details>
-</section>
-<section class="card"><h2>Keep <em>going</em></h2><p class="sub">Two simple ways to feed the calculator every single shift.</p><div class="cluster"><a href="/1p-saving-challenge/"><b>1p Saving Challenge</b><span>Start at a penny, finish with £667.95 in a year. Tracker, reverse challenge and payday version.</span></a><a href="/cheap-shift-meals/"><b>Cheap Shift Meals</b><span>Packed lunches and night-shift food that beat the petrol-station sandwich, portion by portion.</span></a></div></section></main>
-<footer><div class="wrap"><b style="color:#fff">Triple 9 Careers</b> — built by people who've done the job.<br>
-General information only, not financial advice. Savings examples are illustrations; rates, bonuses and scheme rules can change — check GOV.UK and MoneyHelper for current rules.</div></footer>
-<nav class="bottomnav"><a href="/">Home</a><a href="/jobs/">Jobs</a><a href="/tools/" class="on">Tools</a><a href="/deals/">Deals</a><a href="/news/">News</a></nav>
-
+</section><section class="card"><h2>Keep <em>going</em></h2><div class="cluster"><a href="/1p-saving-challenge/"><b>1p Saving Challenge</b><span>Start at a penny, finish with £667.95 in a year.</span></a><a href="/cheap-shift-meals/"><b>Cheap Shift Meals</b><span>Packed lunches and night-shift food that beat the petrol-station sandwich.</span></a></div></section><p class="note">Illustrative only, not financial advice. Recipe costs approximate, December 2026.</p>
+</main>
+<footer><b style="color:#fff">Triple 9 Careers</b> — built by people who've done the job.<br>General information only, not financial advice. Rates, bonuses and scheme rules can change — check GOV.UK and MoneyHelper.</footer>
+<nav class="t9-pnav-bottom" aria-label="Quick navigation"><a href="/" data-pnav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>Home</a><a href="/#feed" data-pnav="jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Jobs</a><a href="/tools/" data-pnav="tools" class="t9-pnav-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5L3 17.6V21h3.4l6.3-6.3a4 4 0 0 0 5-5.4l-2.6 2.6-2.1-.7-.7-2.1Z"/></svg>Tools</a><a href="/deals/" data-pnav="deals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.4"/></svg>Deals</a><a href="/news/" data-pnav="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>News</a></nav>
 <script>
-const $=id=>document.getElementById(id), gbp=n=>'£'+n.toLocaleString('en-GB',{maximumFractionDigits:0}), gbp2=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
-const recipes=[
-['Egg & cheese wraps','~£0.85 a wrap','15 mins · makes 3','Eggs, cheese slices and wraps, cooked in one pan. Protein that survives a 12-hour shift and a locker. Add chilli sauce if the night is dragging.'],
-['BBQ chicken & cheese wraps','~£1.60 a wrap','20 mins · makes 3','Chicken strips, BBQ sauce and cheese in wraps. Batch on a rest day, foil-wrap, reheat or eat cold.'],
-['Cheeseburger wraps','~£1.70 a wrap','20 mins · makes 3','Beef mince, cheese, pickles and burger sauce in a wrap. Tastes like a takeaway, costs like a packed lunch.'],
-['Tuna & sweetcorn pasta','~£1.10 a portion','15 mins · makes 4','Pasta, tinned tuna, sweetcorn and a spoon of mayo or yoghurt. The control-room classic for a reason.'],
-['Chicken, rice & frozen veg box','~£1.55 a portion','25 mins · makes 4','Chicken thighs, rice and frozen mixed veg with soy or peri seasoning. Filling, cheap, reheats properly.'],
-['Overnight oats, shift edition','~£0.60 a portion','5 mins · makes 1','Oats, yoghurt, frozen berries and a drizzle of honey in a jar. Breakfast at 05:30 or 17:30 — the rota decides.']];
-$('recipes').innerHTML=recipes.map(r=>`<article class="recipe"><h3>${r[0]}</h3><span class="price">${r[1]}</span><p class="meta">${r[2]}</p><p>${r[3]}</p></article>`).join('');
-
-function calc(){
- const goal=+$('goal').value,saved=+$('saved').value,monthly=+$('monthly').value;
- const ot=+$('otn').value*+$('otp').value*+$('ots').value/100;
- const swap=+$('swaps').value*+$('swapv').value*52/12;
- const penny=$('penny').checked?667.95/12:0;
- const base=monthly+ot+swap;
- // LISA: 25% bonus on contributions up to £4,000/yr, modelled monthly, cap £83.33/mo
- const lisa=$('lisa').checked?Math.min(base,4000/12)*0.25:0;
- const total=base+penny+lisa, rate=+$('rate').value/100/12;
- $('o-goal').textContent=gbp(goal);$('o-saved').textContent=gbp(saved);$('o-monthly').textContent=gbp(monthly)+'/mo';
- $('o-otn').textContent=$('otn').value;$('o-otp').textContent=gbp(+$('otp').value);$('o-ots').textContent=$('ots').value+'%';
- $('o-swaps').textContent=$('swaps').value+'/wk';$('o-swapv').textContent=gbp2(+$('swapv').value);$('o-rate').textContent=$('rate').value+'%';
- let bal=saved,months=0;
- if(bal<goal&&total<=0&&rate<=0){months=Infinity}
- else{while(bal<goal&&months<600){bal=bal*(1+rate)+total;months++} if(bal<goal)months=Infinity}
- const yrs=Math.floor(months/12),mos=months%12;
- $('when').textContent=!isFinite(months)?'Not yet':months===0?'Already there':((yrs?yrs+' yr ':'')+(mos?mos+' mo':yrs?'':'<1 mo')).trim();
- const d=new Date();d.setMonth(d.getMonth()+ (isFinite(months)?months:0));
- $('dateline').textContent=!isFinite(months)?'Add a monthly amount, overtime or swaps and the date appears.':months===0?'Goal already covered by what you have saved.':'That lands around '+d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+' — saving '+gbp(total)+' a month in total.';
- $('bar').style.width=Math.min(100,saved/goal*100)+'%';
- const jarPct=goal>0?Math.min(100,(saved+total*12)/goal*100):0;$('jar-fill').style.height=jarPct+'%';$('jar-pct').textContent=Math.round(jarPct)+'% of goal';
- $('rows').innerHTML=[['Payday saving',monthly],['Overtime saved',ot],['Packed-lunch swaps',swap],['1p challenge (avg)',penny],['Lifetime ISA bonus',lisa],['Total a month',total],['Saved in year one',Math.min(goal,total*12)]].map(r=>`<div><span>${r[0]}</span><b>${gbp(r[1])}</b></div>`).join('');
-}
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
-document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('goal').value=b.dataset.goal;calc()});
+let goal=20000;const $=id=>document.getElementById(id);
+function calc(){const saved=+$('r0').value,payday=+$('r1').value,overtime=+$('r2').value,swaps=+$('r3').value*5*52/12,penny=$('penny').checked?667.95/12:0;
+const base=payday+overtime+swaps,lisa=$('lisa').checked?Math.min(base,4000/12)*0.25:0,m=base+penny+lisa;
+$('o0').textContent='£'+saved.toLocaleString('en-GB');$('o1').textContent='£'+payday;$('o2').textContent='£'+overtime;$('o3').textContent=$('r3').value;
+const pct=goal>0?Math.min(100,Math.round((saved+12*m)/goal*100)):0;
+let when,hero;
+if(saved>=goal){when='Goal already covered · '+pct+'% after year one';hero='£'+(goal/1000)+'k goal already covered'}
+else if(m<=0){when='Add a monthly amount and your date appears · '+pct+'% after year one';hero='£'+(goal/1000)+'k goal — add saving to see your date'}
+else{const months=Math.ceil((goal-saved)/m),d=new Date();d.setMonth(d.getMonth()+months);const label=d.toLocaleString('en-GB',{month:'short',year:'numeric'});when='Goal reached '+label+' · '+pct+'% after year one';hero='£'+(goal/1000)+'k goal by '+label}
+$('monthly').textContent='£'+Math.round(m)+'/mo';$('heroBig').innerHTML='£'+Math.round(m)+'<small>/month</small>';
+$('when').textContent=when;$('heroSub').textContent=hero;$('fill').style.height=pct+'%';$('bar').style.width=pct+'%'}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+document.querySelectorAll('#goals .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#goals .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');goal=+c.dataset.v;calc()});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});t.classList.add('on');t.setAttribute('aria-selected','true');document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p))});
 calc();
 </script></body></html>
