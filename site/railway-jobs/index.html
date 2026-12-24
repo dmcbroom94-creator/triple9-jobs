@@ -23,4 +23,4 @@ body{padding-bottom:74px}
 function render(){var q=document.getElementById('q').value.toLowerCase();var f=jobs.filter(function(j){return !q||(j.title+' '+j.org+' '+j.place).toLowerCase().includes(q)});document.getElementById('count').textContent=f.length+' live railway jobs';document.getElementById('list').innerHTML=f.map(function(j){return '<article class="card"><h2>'+j.title+'</h2><p><strong>'+j.org+'</strong> · '+j.place+'</p><p class="pay">'+j.pay+'</p><p>'+j.closes+'</p><a class="btn" href="'+j.url+'" target="_blank" rel="noopener">View official advert →</a></article>'}).join('')||'<p>No matches — try another search.</p>'}
 document.getElementById('q').addEventListener('input',render);
 fetch('https://triple9careers.co.uk/feed.php?f=jobs.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{jobs=d.jobs.filter(j=>j.cat==='civilian'&&RAIL.test(j.title+' '+j.org+' '+j.place));render()}).catch(()=>{document.getElementById('count').textContent='Jobs feed unavailable — please refresh.'});
-</script></body></html>
+</script><script src="/t9-search.js" defer></script></body></html>
