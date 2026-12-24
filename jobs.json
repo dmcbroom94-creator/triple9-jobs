@@ -2,6 +2,292 @@
  "updated": "24 Dec 2026",
  "jobs": [
   {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "search-rescue",
+    "maritime"
+   ],
+   "hours": "flex",
+   "region": "sw",
+   "title": "ALB Crew \u2013 St Mary\u2019s Lifeboat Station (volunteer)",
+   "org": "RNLI",
+   "place": "St Mary\u2019s, Isles of Scilly \u2014 live or work within 15 minutes, 18+",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Closes 10 Jan 2027",
+   "url": "https://volunteering.rnli.org/vacancy/alb-crew---st-mary39s-624919.html",
+   "source": "manual",
+   "sourceJobId": "olunteering-rnli-org-vacancy-alb-crew-st-mary39s-624919-html",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": false
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "search-rescue",
+    "maritime"
+   ],
+   "hours": "flex",
+   "region": "ne",
+   "title": "Boat Crew \u2013 Newbiggin Lifeboat Station (volunteer)",
+   "org": "RNLI",
+   "place": "Newbiggin-by-the-Sea, Northumberland \u2014 live or work within 15 minutes",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Closes 10 Jan 2027",
+   "url": "https://volunteering.rnli.org/vacancy/boat-crew-newbiggin-lifeboat-station-624386.html",
+   "source": "manual",
+   "sourceJobId": "org-vacancy-boat-crew-newbiggin-lifeboat-station-624386-html",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": false
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "search-rescue",
+    "maritime"
+   ],
+   "hours": "flex",
+   "region": "uk",
+   "title": "Lifeboat Crew & Shore Crew \u2013 volunteer recruitment (evergreen)",
+   "org": "RNLI",
+   "place": "238 lifeboat stations, UK & Ireland \u2014 live/work close to station, 18+ for crew",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 check station vacancies",
+   "url": "https://rnli.org/support-us/volunteer/how-you-can-volunteer",
+   "source": "manual",
+   "sourceJobId": "https-rnli-org-support-us-volunteer-how-you-can-volunteer",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "search-rescue",
+    "maritime"
+   ],
+   "hours": "flex",
+   "region": "uk",
+   "title": "Coastguard Rescue Officer (volunteer)",
+   "org": "HM Coastguard",
+   "place": "Coastguard rescue stations nationwide \u2014 18+, live/work within 30 minutes",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 station vacancies vary",
+   "url": "https://www.gov.uk/volunteer-as-a-coastguard",
+   "source": "manual",
+   "sourceJobId": "https-www-gov-uk-volunteer-as-a-coastguard",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "specialist"
+   ],
+   "hours": "flex",
+   "region": "uk",
+   "title": "NCA Special \u2013 specialist volunteer officer (evergreen)",
+   "org": "National Crime Agency",
+   "place": "UK-wide \u2014 specialist skills (cyber, finance, languages, forensics)",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 see NCA careers",
+   "url": "https://www.nationalcrimeagency.gov.uk/careers/how-to-join-the-nca/experienced-professionals",
+   "source": "manual",
+   "sourceJobId": "gov-uk-careers-how-to-join-the-nca-experienced-professionals",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "search-rescue"
+   ],
+   "hours": "flex",
+   "region": "uk",
+   "title": "Mountain Rescue Team Member (volunteer)",
+   "org": "Mountain Rescue England and Wales",
+   "place": "Local teams across England & Wales \u2014 hill, rope, navigation & first-aid skills",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 join via local team",
+   "url": "https://www.mountain.rescue.org.uk/how-to-volunteer/",
+   "source": "manual",
+   "sourceJobId": "https-www-mountain-rescue-org-uk-how-to-volunteer-",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "search-rescue"
+   ],
+   "hours": "flex",
+   "region": "uk",
+   "title": "Lowland Rescue Search Technician (volunteer)",
+   "org": "Lowland Rescue (ALSAR)",
+   "place": "Member teams nationwide \u2014 missing-person search, dogs & water roles",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 join via local team",
+   "url": "https://www.lowlandrescue.org/member-teams",
+   "source": "manual",
+   "sourceJobId": "https-www-lowlandrescue-org-member-teams",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "search-rescue"
+   ],
+   "hours": "flex",
+   "region": "mid",
+   "title": "Search Technician \u2013 recruitment open (volunteer)",
+   "org": "Staffordshire Search & Rescue Team",
+   "place": "Staffordshire \u2014 18+, walk 5 miles in 2 hours over rough terrain",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Open \u2013 see advert",
+   "url": "https://ssart.org/?page_id=41",
+   "source": "manual",
+   "sourceJobId": "https-ssart-org-page-id-41",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": false
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "medical",
+    "driving"
+   ],
+   "hours": "flex",
+   "region": "uk",
+   "title": "Blood Bikes Rider / Driver / Controller (volunteer)",
+   "org": "Nationwide Association of Blood Bikes",
+   "place": "36 member groups UK & Ireland \u2014 advanced qualification for riders/drivers",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 contact local group",
+   "url": "https://www.bloodbikes.org.uk/",
+   "source": "manual",
+   "sourceJobId": "https-www-bloodbikes-org-uk-",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "medical"
+   ],
+   "hours": "flex",
+   "region": "ne",
+   "title": "Volunteer Community First Responder",
+   "org": "Yorkshire Ambulance Service NHS Trust",
+   "place": "Throughout Yorkshire \u2014 18+, 20 hours/month, full driving licence",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Closes 8 Jan 2027",
+   "url": "https://www.nhsjobs.com/job/UK/West_Yorkshire/Throughout_Yorkshire/Yorkshire_Ambulance_Service_NHS_Trust/Volunteer/Volunteer-v4854114",
+   "source": "manual",
+   "sourceJobId": "ire-ambulance-service-nhs-trust-volunteer-volunteer-v4854114",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": false
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "medical"
+   ],
+   "hours": "flex",
+   "region": "wal",
+   "title": "Community First Responder / Community Welfare Responder (volunteer)",
+   "org": "Welsh Ambulance Service NHS Trust",
+   "place": "Communities across Wales \u2014 18+, full driving licence, training provided",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 see advert",
+   "url": "https://ambulance.nhs.wales/get-involved/working-for-us/volunteer-for-us/become-a-community-first-responder/",
+   "source": "manual",
+   "sourceJobId": "-for-us-volunteer-for-us-become-a-community-first-responder-",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "medical"
+   ],
+   "hours": "flex",
+   "region": "eng",
+   "title": "Emergency Responder (volunteer)",
+   "org": "St John Ambulance",
+   "place": "Communities & events across England \u2014 no first-aid experience needed, training provided",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 roles near you",
+   "url": "https://www.sja.org.uk/get-involved/volunteering/emergency-responder/",
+   "source": "manual",
+   "sourceJobId": "ww-sja-org-uk-get-involved-volunteering-emergency-responder-",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "medical",
+    "support"
+   ],
+   "hours": "flex",
+   "region": "uk",
+   "title": "Emergency Response Volunteer",
+   "org": "British Red Cross",
+   "place": "Local teams UK-wide \u2014 18+, on-call rota, training provided",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 roles near you",
+   "url": "https://www.redcross.org.uk/get-involved/volunteer/emergency-response-volunteer",
+   "source": "manual",
+   "sourceJobId": "s-org-uk-get-involved-volunteer-emergency-response-volunteer",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
+   "cat": "volunteer",
+   "entry": "volunteer",
+   "areas": [
+    "support"
+   ],
+   "hours": "flex",
+   "region": "uk",
+   "title": "Fire & Rescue Community Safety Volunteer (evergreen)",
+   "org": "Fire and rescue services (local)",
+   "place": "Your local fire & rescue service \u2014 home safety, events, cadets support",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
+   "closes": "Evergreen \u2013 contact local service",
+   "url": "https://www.local.gov.uk/topics/fire-and-rescue/find-role-protect-your-community",
+   "source": "manual",
+   "sourceJobId": "v-uk-topics-fire-and-rescue-find-role-protect-your-community",
+   "lastCheckedAt": "2026-12-24T19:55:00Z",
+   "manualReviewUntil": "2027-01-31",
+   "evergreen": true
+  },
+  {
    "cat": "civilian",
    "areas": [
     "operations",
@@ -2832,7 +3118,7 @@
    "lastCheckedAt": "2026-12-24T03:56:25Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -2843,7 +3129,7 @@
    "title": "- CIP - Volunteer Opportunity - Police Cadet Leader - Forcewide",
    "org": "Lancashire Constabulary",
    "place": "Forcewide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Open \u2013 see advert",
    "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/candidate/so/pm/6/pl/1/opp/6408-CIP-Volunteer-Opportunity-Police-Cadet-Leader-Forcewide/en-GB",
    "source": "lancashireconstabulary_oleeo",
@@ -2926,7 +3212,7 @@
    "lastCheckedAt": "2026-12-23T06:14:46Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -2937,7 +3223,7 @@
    "title": "Special Constable Transferee Opportunities - Starting in 2026",
    "org": "Cheshire Constabulary",
    "place": "TBC",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://cheshirepolice.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/candidate/so/pm/6/pl/24/opp/3409-Special-Constable-Transferee-Opportunities-Starting-in-2026/en-GB",
    "force": "special",
@@ -2952,7 +3238,7 @@
    "lastCheckedAt": "2026-12-23T06:13:16Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -2963,7 +3249,7 @@
    "title": "Special Constable Re-Joiner Opportunities - Starting in 2026",
    "org": "Cheshire Constabulary",
    "place": "TBC",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://cheshirepolice.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/candidate/so/pm/6/pl/24/opp/3410-Special-Constable-Re-Joiner-Opportunities-Starting-in-2026/en-GB",
    "force": "special",
@@ -3026,7 +3312,7 @@
    "entry": "new"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "wal"
@@ -3037,7 +3323,7 @@
    "title": "Special Constable (Volunteer Officer) Campaign September 2026",
    "org": "South Wales Police",
    "place": "Forcewide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-5/brand-3/wid-2/candidate/so/pm/6/pl/15/opp/9910-Special-Constable-Volunteer-Officer-Campaign-September-2026/en-GB",
    "force": "special",
@@ -3098,7 +3384,7 @@
    "lastCheckedAt": "2026-12-24T04:00:06Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "wal"
@@ -3109,7 +3395,7 @@
    "title": "Volunteer Multi-Faith Police Chaplain",
    "org": "North Wales Police",
    "place": "Colwyn Bay Force Headquarters",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 29 Jan 2027",
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/9896-Volunteer-Multi-Faith-Police-Chaplain/en-GB",
    "source": "northwales_oleeo",
@@ -3117,7 +3403,7 @@
    "lastCheckedAt": "2026-12-24T04:08:25Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "wal"
@@ -3133,7 +3419,7 @@
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/7740-Assistant-Cadet-Leader/en-GB"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "wal"
@@ -3149,7 +3435,7 @@
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/8320-Unit-Cadet-Leader/en-GB"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "wal"
@@ -3160,7 +3446,7 @@
    "title": "Volunteer Police Cadet Leader",
    "org": "Dyfed-Powys Police",
    "place": "Ammanford, Brecon, Carmarthen, Llanelli, Newtown, Pembroke Dock",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 4 Jan 2027",
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-3/wid-1/candidate/so/pm/6/pl/17/opp/10002-Volunteer-Police-Cadet-Leader/en-GB",
    "source": "dyfedpowys_oleeo",
@@ -3972,7 +4258,7 @@
    "url": "https://myjobscotland.gov.uk/emergency-services/scottish-fire-and-rescue-service/jobs/call-firefighter-485336"
   },
   {
-   "cat": "fire",
+   "cat": "volunteer",
    "nations": [
     "sco"
    ],
@@ -4083,7 +4369,7 @@
    "pmax": 40358
   },
   {
-   "cat": "fire",
+   "cat": "volunteer",
    "nations": [
     "eng"
    ],
@@ -4274,7 +4560,7 @@
    "url": "https://vacancies.btp.police.uk/jobs/job/Transferee-Police-Community-Support-Officer-PCSO/1865"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng",
@@ -4424,7 +4710,7 @@
    "lastCheckedAt": "2026-12-24T04:49:36.469587Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng",
@@ -4465,7 +4751,7 @@
    "lastCheckedAt": "2026-12-24T04:48:16.359829Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -4481,7 +4767,7 @@
    "url": "https://vacancies.btp.police.uk/jobs/job/Volunteer-Police-Cadets/1202"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng",
@@ -4574,7 +4860,7 @@
    ]
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -4594,7 +4880,7 @@
    "url": "https://policecareers.tal.net/vx/mobile-0/appcentre-External/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/22472-08-2026-Special-Constable-Volunteer-Police-Officer/en-GB"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -4670,7 +4956,7 @@
    ]
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -4686,7 +4972,7 @@
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14158-Special-Constable-Volunteer-Police-Officer/en-GB"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -4706,7 +4992,7 @@
    "url": "https://thamesvalleypolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/14159-Transferee-and-rejoiner-Special-Constable-Volunteer-Police-Officer-Forcewide/en-GB"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -4722,7 +5008,7 @@
    "hours": "flex"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -4738,7 +5024,7 @@
    "hours": "flex"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -4754,7 +5040,7 @@
    "hours": "flex"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -4770,7 +5056,7 @@
    "hours": "flex"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -5207,7 +5493,7 @@
    "lastCheckedAt": "2026-12-24T04:00:55Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -5221,7 +5507,7 @@
    "title": "Special Constable - Hampshire - HIOWC334",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Countywide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Mar 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/334-Special-Constable-Hampshire-HIOWC334/en-GB",
    "source": "hampshire-constabulary_oleeo",
@@ -5229,7 +5515,7 @@
    "lastCheckedAt": "2026-12-24T04:00:05Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -5243,7 +5529,7 @@
    "title": "Special Constable IOW - HIOWC304",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Countywide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 30 Apr 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/304-Special-Constable-IOW-HIOWC304/en-GB",
    "source": "hampshire-constabulary_oleeo",
@@ -5251,7 +5537,7 @@
    "lastCheckedAt": "2026-12-24T04:00:15Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -5265,7 +5551,7 @@
    "title": "Special Constable Transferee/Rejoinee - HIOWC336",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Countywide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Mar 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/336-Special-Constable-Transferee-Rejoinee-HIOWC336/en-GB",
    "source": "hampshire-constabulary_oleeo",
@@ -5273,7 +5559,7 @@
    "lastCheckedAt": "2026-12-24T03:59:55Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -5282,7 +5568,7 @@
    "title": "Volunteer Cadet Leader - HIOWC265",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Various",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/265-Volunteer-Cadet-Leader-HIOWC265/en-GB",
    "entry": "volunteer",
@@ -5292,7 +5578,7 @@
    "lastCheckedAt": "2026-12-24T04:00:25Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -5301,7 +5587,7 @@
    "title": "Volunteer Vehicle and Cycle Maintenance Support Assistant - HIOWC306",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Basingstoke, Portsmouth",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/306-Volunteer-Vehicle-and-Cycle-Maintenance-Support-Assistant-HIOWC306/en-GB",
    "entry": "volunteer",
@@ -5311,7 +5597,7 @@
    "lastCheckedAt": "2026-12-24T03:59:46Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -5320,7 +5606,7 @@
    "title": "Volunteer IAG Member - HIOWC268",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Various",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/268-Volunteer-IAG-Member-HIOWC268/en-GB",
    "entry": "volunteer",
@@ -5330,7 +5616,7 @@
    "lastCheckedAt": "2026-12-24T04:00:36Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -6207,11 +6493,11 @@
    "title": "Special Constable - Transferee",
    "org": "Avon and Somerset Police",
    "place": "Forcewide- Avon and Somerset area",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Jan 2028",
    "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/spa-1/candidate/so/pm/6/pl/24/opp/7441-Special-Constable-Transferee/en-GB",
    "region": "sw",
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -6233,11 +6519,11 @@
    "title": "Special Constable - Rejoiners/Former Officer",
    "org": "Avon and Somerset Police",
    "place": "Forcewide- Avon and Somerset area",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Jan 2028",
    "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/7674-Special-Constable-Rejoiners-Former-Officer/en-GB",
    "region": "sw",
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -6259,11 +6545,11 @@
    "title": "Police Chaplaincy Volunteer - Forcewide",
    "org": "Avon and Somerset Police",
    "place": "Forcewide- Avon and Somerset area",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 28 Feb 2027",
    "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/6570-Police-Chaplaincy-Volunteer-Forcewide/en-GB",
    "region": "sw",
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -6516,7 +6802,7 @@
    ]
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -6821,7 +7107,7 @@
    "sourceJobId": "3340"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "nations": [
     "eng"
    ],
@@ -6837,7 +7123,7 @@
    ],
    "entry": "volunteer",
    "hours": "flex",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "lastCheckedAt": "2026-12-24T03:55:04Z",
    "source": "northantspolice_oleeo",
    "sourceJobId": "3335"
@@ -7099,7 +7385,7 @@
    "lastCheckedAt": "2026-12-24T03:58:45Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "sco"
@@ -7113,7 +7399,7 @@
    "title": "Special Constable",
    "org": "Police Scotland",
    "place": "Forcewide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Open \u2013 see advert",
    "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/4896-Special-Constable/en-GB",
    "entry": "volunteer",
@@ -7178,7 +7464,7 @@
    "lastCheckedAt": "2026-12-24T03:55:14Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -7192,7 +7478,7 @@
    "title": "Special Constable 2026 (Q4)",
    "org": "West Yorkshire Police",
    "place": "Forcewide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/spa-1/candidate/so/pm/6/pl/1/opp/8015-Special-Constable-2026-Q4/en-GB",
    "entry": "volunteer",
@@ -7202,7 +7488,7 @@
    "sourceJobId": "8015"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -7211,7 +7497,7 @@
    "title": "HP - Community Safety Volunteer",
    "org": "Humberside & South Yorkshire Police",
    "place": "Force Wide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Open \u2013 see advert",
    "url": "https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/10157-HP-Community-Safety-Volunteer/en-GB",
    "entry": "volunteer",
@@ -7221,7 +7507,7 @@
    "sourceJobId": "10157"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -7230,7 +7516,7 @@
    "title": "HP - Band Volunteer Musician",
    "org": "Humberside & South Yorkshire Police",
    "place": "Beverley, Force Wide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Open \u2013 see advert",
    "url": "https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/9778-HP-Band-Volunteer-Musician/en-GB",
    "entry": "volunteer",
@@ -7240,7 +7526,7 @@
    "lastCheckedAt": "2026-12-24T03:55:45Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -7358,7 +7644,7 @@
    "entry": "new"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -8243,7 +8529,7 @@
    "url": "https://www.wmjobs.co.uk/job/282656/civil-enforcement-officers-2-posts-/"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -8259,7 +8545,7 @@
    "hours": "flex"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -8275,7 +8561,7 @@
    "hours": "flex"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -8291,7 +8577,7 @@
    "hours": "flex"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -8307,7 +8593,7 @@
    "hours": "flex"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -8323,7 +8609,7 @@
    "hours": "flex"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "staff",
    "nations": [
     "eng"
@@ -8427,7 +8713,7 @@
    "url": "https://bch.tal.net/vx/lang-en-GB/mobile-0/appcentre-14/brand-5/xf-99c5c1b3da38/candidate/so/pm/1/pl/26/opp/4076-Detention-Officer-Cambridgeshire/en-GB"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "ptype": "officer",
    "nations": [
     "eng"
@@ -10715,7 +11001,7 @@
    ]
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "nations": [
     "eng"
    ],
@@ -10737,7 +11023,7 @@
    "pay": "Volunteer \u2013 unpaid (expenses may be paid)"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "nations": [
     "eng"
    ],
@@ -11454,11 +11740,11 @@
    "ptype": "officer"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Special Constable (DP26D)",
    "org": "Derbyshire Constabulary",
    "place": "Derbyshire",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 26 Jan 2027",
    "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10261-Special-Constable-DP26D/en-GB",
    "region": "mid",
@@ -11984,11 +12270,11 @@
    "ptype": "officer"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Special Constable",
    "org": "West Mercia Police",
    "place": "Any West Mercia",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Open \u2013 see advert",
    "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6169-Special-Constable/en-GB",
    "region": "mid",
@@ -12112,11 +12398,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Volunteer Police Cadet Unit Leader - Hedge End - HIOWC625",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Hedge End",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 3 Jan 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/625-Volunteer-Police-Cadet-Unit-Leader-Hedge-End-HIOWC625/en-GB",
    "region": "se",
@@ -12253,11 +12539,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Volunteer Police Cadet Unit Leader - New Forest - HIOWC437",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Other",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 3 Jan 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/437-Volunteer-Police-Cadet-Unit-Leader-New-Forest-HIOWC437/en-GB",
    "region": "se",
@@ -12268,11 +12554,11 @@
    "entry": "volunteer"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Volunteer Police Cadet Unit Leader - Basingstoke - HIOWC418",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Basingstoke",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 3 Jan 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/418-Volunteer-Police-Cadet-Unit-Leader-Basingstoke-HIOWC418/en-GB",
    "region": "se",
@@ -12437,11 +12723,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Special Constable April 2027",
    "org": "Wiltshire Police",
    "place": "Any",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 10 Jan 2027",
    "url": "https://wiltshireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/2432-Special-Constable-April-2027/en-GB",
    "region": "sw",
@@ -12608,11 +12894,11 @@
    "ptype": "officer"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "- CIP - Volunteer Opportunity - Youth Independent Advisory Group - SOUTH",
    "org": "Lancashire Constabulary",
    "place": "Other",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Open \u2013 see advert",
    "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7280-CIP-Volunteer-Opportunity-Youth-Independent-Advisory-Group-SOUTH/en-GB",
    "region": "nw",
@@ -12934,11 +13220,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Special Constable",
    "org": "North Wales Police",
    "place": "Forcewide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 4 Apr 2027",
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-7/brand-3/candidate/so/pm/6/pl/18/opp/10199-Special-Constable/en-GB",
    "region": "wal",
@@ -13006,11 +13292,11 @@
    "entry": "new"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Biodiversity & Habitat Volunteer",
    "org": "Dyfed-Powys Police",
    "place": "Headquarters",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 15 Jan 2027",
    "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-3/spa-1/candidate/so/pm/6/pl/17/opp/10213-Biodiversity-Habitat-Volunteer/en-GB",
    "region": "wal",
@@ -13215,11 +13501,11 @@
    "lastCheckedAt": "2026-12-24T04:01:25Z"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Devon and Cornwall Special Constable",
    "org": "Devon & Cornwall Police",
    "place": "Other",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 26 Feb 2027",
    "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7942-Devon-and-Cornwall-Special-Constable/en-GB",
    "region": "sw",
@@ -13230,11 +13516,11 @@
    "entry": "volunteer"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Dorset Special Constable",
    "org": "Dorset Police",
    "place": "Other",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 26 Feb 2027",
    "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7943-Dorset-Special-Constable/en-GB",
    "region": "sw",
@@ -13357,11 +13643,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Special Constable - Suffolk Constabulary",
    "org": "Suffolk Constabulary",
    "place": "Forcewide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 26 Feb 2027",
    "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2514-Special-Constable-Suffolk-Constabulary/en-GB",
    "region": "east",
@@ -13400,11 +13686,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Police Support Volunteer \u2013 Visitor Services Representative",
    "org": "Cleveland Police",
    "place": "Force Headquarters",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 30 Dec 2026",
    "url": "https://clevelandpolice.engageats.co.uk/Vacancies/W/1398/0/478097/19486/police-support-volunteer-visitor-services-representative",
    "region": "ne",
@@ -13430,11 +13716,11 @@
    "entry": "new"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Police Support Volunteer \u2013 Lead Chaplain - Dec 2026",
    "org": "Cleveland Police",
    "place": "Forcewide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Dec 2026",
    "url": "https://clevelandpolice.engageats.co.uk/Vacancies/W/5819/0/477794/19486/police-support-volunteer-lead-chaplain-dec-2026",
    "region": "ne",
@@ -13459,11 +13745,11 @@
    "ptype": "officer"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "New Special Constable 2027",
    "org": "Cleveland Police",
    "place": "Forcewide",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Open \u2013 see advert",
    "url": "https://clevelandpolice.engageats.co.uk/Vacancies/W/3045/0/475428/19486/new-special-constable-2027",
    "region": "ne",
@@ -13670,11 +13956,11 @@
    "ptype": "officer"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Special Constable",
    "org": "West Midlands Police",
    "place": "West Midlands",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Open \u2013 see advert",
    "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/1894",
    "region": "mid",
@@ -13754,11 +14040,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Volunteer - Cadet Leader",
    "org": "West Midlands Police",
    "place": "Birmingham, West Midlands",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Open \u2013 see advert",
    "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2631",
    "region": "mid",
@@ -15224,11 +15510,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Special Constable",
    "org": "Leicestershire Police",
    "place": "Leicestershire",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 21 Feb 2027",
    "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10418-Special-Constable/en-GB",
    "region": "mid",
@@ -15281,11 +15567,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Volunteer Research Assistant - HIOWC635",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Various",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 15 Jan 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/635-Volunteer-Research-Assistant-HIOWC635/en-GB",
    "region": "se",
@@ -17448,11 +17734,11 @@
    ]
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Community SpeedWatch Roadside Trainer Volunteer",
    "org": "Avon and Somerset Police",
    "place": "Forcewide- Avon and Somerset area",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 13 Jan 2027",
    "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/7897-Community-SpeedWatch-Roadside-Trainer-Volunteer/en-GB",
    "region": "sw",
@@ -18427,11 +18713,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Special Constable Transferee",
    "org": "Wiltshire Police",
    "place": "Any",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Mar 2027",
    "url": "https://wiltshireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/2782-Special-Constable-Transferee/en-GB",
    "region": "sw",
@@ -19860,11 +20146,11 @@
    "ptype": "staff"
   },
   {
-   "cat": "police",
+   "cat": "volunteer",
    "title": "Volunteer Citizens in Policing Co-ordinator Administrative Assistant - HIOWC477",
    "org": "Hampshire & Isle of Wight Constabulary",
    "place": "Other",
-   "pay": "See advert",
+   "pay": "Volunteer \u2013 unpaid (expenses may be paid)",
    "closes": "Closes 31 Jan 2027",
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/477-Volunteer-Citizens-in-Policing-Co-ordinator-Administrative-Assistant-HIOWC477/en-GB",
    "region": "se",
