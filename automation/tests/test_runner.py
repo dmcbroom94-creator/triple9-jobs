@@ -63,6 +63,15 @@ class CategoryTests(unittest.TestCase):
                      org="National Crime Agency")
         runner.validate_feed(feed(nca), NOW)  # must not raise
 
+    def test_volunteer_category_accepted(self):
+        # Volunteer roles have their own headed section (cat="volunteer",
+        # 24 Dec 2026); the validator must accept them or the daily
+        # workflow deadlocks on its own published feed.
+        self.assertIn("volunteer", runner.CATEGORIES)
+        vol = legacy(cat="volunteer", title="Special Constable",
+                     org="Example Police", entry="volunteer")
+        runner.validate_feed(feed(vol), NOW)  # must not raise
+
 
 class MergeTests(unittest.TestCase):
     def test_curated_metadata_and_taxonomy_preserved(self):

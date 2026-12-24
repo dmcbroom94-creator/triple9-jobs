@@ -331,12 +331,12 @@ class TalTests(unittest.TestCase):
                       'Special Police Constable (Unpaid Voluntary Role) September 2027',
                       'Special Constable - Transferee'):
             self.assertEqual(tal._classify(title),
-                             {'cat': 'police', 'ptype': 'officer', 'entry': 'volunteer'}, title)
+                             {'cat': 'volunteer', 'ptype': 'officer', 'entry': 'volunteer'}, title)
         for title in ('Police Chaplaincy Volunteer - Forcewide', 'Community Safety Volunteer',
                       'Band Volunteer Musician', 'Welfare & Logistical Support Volunteer',
                       'Volunteer Police Cadet Leader'):
             self.assertEqual(tal._classify(title),
-                             {'cat': 'police', 'ptype': 'staff', 'entry': 'volunteer'}, title)
+                             {'cat': 'volunteer', 'ptype': 'staff', 'entry': 'volunteer'}, title)
 
     def test_widened_classification_rejections(self):
         # Junk stays out: campaign/talent pages, events, placements and
@@ -421,7 +421,7 @@ class TalTests(unittest.TestCase):
         self.assertEqual([j['sourceJobId'] for j in jobs],
                          ['8001', '8002', 'posting-3188', 'posting-3189', 'posting-3190', 'posting-3191'])
         self.assertEqual((jobs[0]['cat'], jobs[0]['ptype']), ('police', 'staff'))
-        self.assertEqual((jobs[1]['cat'], jobs[1]['ptype'], jobs[1]['entry']), ('police', 'officer', 'volunteer'))
+        self.assertEqual((jobs[1]['cat'], jobs[1]['ptype'], jobs[1]['entry']), ('volunteer', 'officer', 'volunteer'))
         self.assertEqual([j['title'] for j in jobs[2:]],
                          ['Transferees - Uniformed Officers (Q3)',
                           'Transferee - Detective Constable (Q3)',

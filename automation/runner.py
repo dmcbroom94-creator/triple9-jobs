@@ -21,7 +21,7 @@ from taxonomy import annotate_job
 sys.dont_write_bytecode = True
 
 ADAPTERS = ("tal", "engageats", "oracle", "octo", "nhs", "btp", "moj", "adzuna")
-CATEGORIES = frozenset(("police", "justice", "ambulance", "control", "fire", "nca", "civilian"))
+CATEGORIES = frozenset(("police", "justice", "ambulance", "control", "fire", "nca", "civilian", "volunteer"))
 REGIONS = frozenset(("lon", "se", "sw", "east", "mid", "nw", "ne", "wal", "sco", "uk"))
 # Explicit recruitment tenants already represented in the curated feed. Adding a
 # tenant is an operator-reviewed code change, not a wildcard trust decision.
@@ -649,7 +649,15 @@ def merge_feed(base, results, now=None):
                 old_pay = item["pay"]
                 for field in METADATA + ("source", "sourceJobId", "lastCheckedAt"):
                     item[field] = copy.deepcopy(current[field])
-                # Category, region and all other filter values remain curated.
+                # Category, region and all other filter values remain curated,
+                # except volunteer: a Special Constable / volunteer-titled
+                # advert belongs under Volunteer only (24 Dec 2026), so
+                # a stale police-categorised copy must not regress it.
+                if current.get("cat") == "volunteer":
+                    item["cat"] = "volunteer"
+                    item["entry"] = "volunteer"
+                    if current.get("ptype"):
+                        item["ptype"] = current["ptype"]
                 if item["pay"] != old_pay:
                     for field in ("pmin", "pmax"):
                         item.pop(field, None)

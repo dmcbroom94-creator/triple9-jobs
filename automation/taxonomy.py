@@ -4,8 +4,9 @@ Call ``annotate_job(candidate)`` on an individual candidate from an official,
 verified adapter, before the runner validates it. This is not a source, URL,
 status or vacancy verifier. It performs no I/O, preserves existing filter
 fields (even malformed ones), and returns a deep copy. The sole category
-change is the specified NHS E0059 custody-role correction from justice to
-ambulance. Unknown sources are copied without annotation.
+changes are the specified NHS E0059 custody-role correction from justice to
+ambulance and the volunteer rule below. Unknown sources are copied without
+annotation, except that the volunteer title rule applies to every source.
 """
 from __future__ import annotations
 
@@ -75,6 +76,28 @@ def rank_codes(title):
     return codes
 
 
+# Volunteer rule (24 Dec 2026): Special Constable and volunteer-titled
+# roles sit under the Volunteer category only, never mixed into Police (or
+# any other category). A paid role managing volunteers (Volunteer
+# Coordinator/Manager) is staff, not a volunteer role, and is exempt.
+_SPECIAL_CONSTABLE = re.compile(r"\bspecial\s+(?:police\s+)?constables?\b", re.I)
+# NB: bare "unpaid" is not enough here -- paid probation roles work in
+# "Unpaid Work" teams. Police-board "unpaid" labels are handled in tal.py.
+_VOLUNTEER_TITLE = re.compile(r"\b(?:volunteers?|voluntary)\b", re.I)
+_VOLUNTEER_MANAGER_TITLE = re.compile(
+    r"\bvolunteers?\s+(?:co-?ordinator|manager|administrator|recruitment)\b"
+    r"|\bco-?ordinator\s+of\s+volunteers?\b", re.I)
+
+
+def is_volunteer_title(title):
+    if not isinstance(title, str):
+        return False
+    if _SPECIAL_CONSTABLE.search(title):
+        return True
+    return bool(_VOLUNTEER_TITLE.search(title)
+                and not _VOLUNTEER_MANAGER_TITLE.search(title))
+
+
 _TRANSFEREE = re.compile(r"\btransferees?\b", re.I)
 _REJOINER = re.compile(r"\bre[\s\-\u2010-\u2015]?joiners?\b", re.I)
 
@@ -105,7 +128,14 @@ def annotate_job(candidate: dict) -> dict:
     out = deepcopy(candidate)
     source = out.get("source")
     title = out.get("title")
-    if not isinstance(source, str) or not isinstance(title, str):
+    if not isinstance(title, str):
+        return out
+    if is_volunteer_title(title):
+        out["cat"] = "volunteer"
+        out["entry"] = "volunteer"
+        if "ptype" not in out and _SPECIAL_CONSTABLE.search(title):
+            out["ptype"] = "officer"
+    if not isinstance(source, str):
         return out
 
     if (source == _NHS_CUSTODY_SOURCE

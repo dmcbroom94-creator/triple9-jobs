@@ -141,7 +141,7 @@ class BtpTests(unittest.TestCase):
 
     def test_ambiguous_non_officer_titles_are_unchanged(self):
         titles = (
-            "First Contact Centre - Contact Handler", "PCSO", "Special Constable",
+            "First Contact Centre - Contact Handler", "PCSO",
             "Police Community Support Officer", "Police Officer Trainer",
             "Police Officer Recruitment Manager", "Police Constable Support Staff",
             "Former Police Officer", "Retired Police Officer", "Detective Officer Recruitment Manager",
@@ -272,6 +272,37 @@ class DetectiveRankCodingTests(unittest.TestCase):
                      "title": "Transferee - SOC Detective Inspector - East"}
         annotated = taxonomy.annotate_job(candidate)
         self.assertEqual(set(annotated["ranks"]), {"di", "insp"})
+
+
+class VolunteerCategoryTests(unittest.TestCase):
+    # 24 Dec 2026: Special Constable / volunteer titles belong under
+    # the Volunteer category only, whatever collector emitted them.
+    def test_special_constable_forced_to_volunteer(self):
+        for title in ("Special Constable", "Special Constables (Volunteer)",
+                      "Transferee Special Constable",
+                      "Volunteer Police Officer (Special Constable) 2027"):
+            out = annotate({"source": "westmerciapolice_oleeo",
+                            "cat": "police", "ptype": "officer", "title": title})
+            self.assertEqual((out["cat"], out["entry"]),
+                             ("volunteer", "volunteer"), title)
+
+    def test_volunteer_title_forced_to_volunteer_any_source(self):
+        out = annotate({"source": "cleveland_engageats", "cat": "police",
+                        "ptype": "staff",
+                        "title": "Police Support Volunteer - Lead Chaplain"})
+        self.assertEqual((out["cat"], out["entry"]),
+                         ("volunteer", "volunteer"))
+
+    def test_unpaid_work_probation_role_stays_justice(self):
+        out = annotate({"source": "moj", "cat": "justice",
+                        "title": "Senior Probation Officer - Unpaid Work"})
+        self.assertEqual(out["cat"], "justice")
+
+    def test_paid_volunteer_manager_stays_staff(self):
+        out = annotate({"source": "avon_oleeo", "cat": "police",
+                        "ptype": "staff", "title": "Volunteer Coordinator"})
+        self.assertEqual(out["cat"], "police")
+        self.assertNotIn("entry", out)
 
 
 if __name__ == "__main__":

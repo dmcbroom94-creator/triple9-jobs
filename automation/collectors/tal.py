@@ -351,8 +351,8 @@ class _Client:
 #            location and closing date before it can publish).
 #   control  cat=control -- call handler / dispatcher / control-room /
 #            contact-centre variants.
-#   specials cat=police ptype=officer entry=volunteer; other volunteers
-#            cat=police ptype=staff entry=volunteer, admitted only when
+#   specials cat=volunteer ptype=officer entry=volunteer; other volunteers
+#            cat=volunteer ptype=staff entry=volunteer, admitted only when
 #            the title clearly labels the role volunteer/unpaid (a bare
 #            "Cadet Leader" is a known volunteer role with no label and
 #            stays out).
@@ -413,9 +413,9 @@ def _classify(title, advert_text=None):
     if re.search(r"\bpolice\s+constable\s+volunteer\b", title, re.I):
         return None  # Ambiguous: not a labelled Special Constable advert.
     if _SPECIAL.search(title):
-        return {"cat": "police", "ptype": "officer", "entry": "volunteer"}
+        return {"cat": "volunteer", "ptype": "officer", "entry": "volunteer"}
     if _VOLUNTEER_LABEL.search(title) and not _VOLUNTEER_MANAGER.search(title):
-        return {"cat": "police", "ptype": "staff", "entry": "volunteer"}
+        return {"cat": "volunteer", "ptype": "staff", "entry": "volunteer"}
     if _UNLABELLED_VOLUNTEER.search(title):
         return None
     if _CONTROL_TITLE.search(title) and not _OFFICER_TITLE.search(title):
