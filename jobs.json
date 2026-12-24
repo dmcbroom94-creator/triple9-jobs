@@ -29,7 +29,7 @@
     "management"
    ],
    "hours": "mf",
-   "region": "yh",
+   "region": "ne",
    "pmin": 45349,
    "pmax": 45349,
    "title": "Regional Operations Manager \u2013 Train Presentation",
@@ -71,7 +71,7 @@
     "management"
    ],
    "hours": "flex",
-   "region": "yh",
+   "region": "ne|nw",
    "pmin": 45400,
    "pmax": 45400,
    "title": "Traincrew Utilisation Manager",
@@ -113,7 +113,7 @@
     "operations"
    ],
    "hours": "mf",
-   "region": "wm",
+   "region": "mid",
    "pmin": 55000,
    "pmax": 55000,
    "title": "Fleet Operations Compliance Manager",
@@ -322,7 +322,7 @@
     "safety"
    ],
    "hours": "shift",
-   "region": "wm",
+   "region": "mid",
    "pmin": 49866,
    "pmax": 49866,
    "title": "Grade 6 Signaller",
