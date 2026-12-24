@@ -4,6 +4,70 @@
   {
    "cat": "civilian",
    "areas": [
+    "operations",
+    "management"
+   ],
+   "hours": "mf",
+   "region": "lon",
+   "pmin": 45000,
+   "pmax": 45000,
+   "title": "Clinical Supplies Manager",
+   "org": "Practice Plus Group",
+   "place": "Ilford, Essex \u2014 permanent, full-time, hospital supplies/procurement leadership",
+   "pay": "Up to \u00a345,000 a year depending on experience",
+   "closes": "Closes 31 Dec 2026",
+   "url": "https://apply.practiceplusgroup.com/vacancies/14783/clinical-supplies-manager.html",
+   "source": "manual",
+   "sourceJobId": "clinical-supplies-manager.html",
+   "lastCheckedAt": "2026-12-24T09:31:00Z",
+   "manualReviewUntil": "2026-12-31"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
+    "operations",
+    "management",
+    "safety"
+   ],
+   "hours": "mf",
+   "region": "sw",
+   "pmin": 50777,
+   "pmax": 50777,
+   "title": "Building Services Engineering Supervisor",
+   "org": "Practice Plus Group",
+   "place": "Plymouth base, regular travel across western hospital sites \u2014 permanent, 40 hrs/week, management on-call rota, engineering experience required",
+   "pay": "\u00a350,777 a year",
+   "closes": "Closes 15 Jan 2027",
+   "url": "https://apply.practiceplusgroup.com/vacancies/14787/building-services-engineering-supervisor.html",
+   "source": "manual",
+   "sourceJobId": "building-services-engineering-supervisor.html",
+   "lastCheckedAt": "2026-12-24T09:31:00Z",
+   "manualReviewUntil": "2027-01-15"
+  },
+  {
+   "cat": "ambulance",
+   "areas": [
+    "medical",
+    "management"
+   ],
+   "hours": "mf",
+   "region": "mid",
+   "pmin": 70000,
+   "pmax": 74000,
+   "title": "Head of Healthcare \u2013 HMP Oakwood",
+   "org": "Practice Plus Group \u2013 Health in Justice",
+   "place": "HMP Oakwood, Featherstone, Staffordshire \u2014 full-time, Mon\u2013Fri core office hours, CQC registered manager role",
+   "pay": "Up to \u00a370,000 a year + \u00a34,000 car allowance & 10% discretionary bonus",
+   "closes": "Open \u2013 see advert",
+   "url": "https://apply.practiceplushij.com/vacancies/16121/head-of-healthcare.html",
+   "source": "manual",
+   "sourceJobId": "head-of-healthcare.html",
+   "lastCheckedAt": "2026-12-24T09:31:00Z",
+   "manualReviewUntil": "2027-01-07"
+  },
+  {
+   "cat": "civilian",
+   "areas": [
     "security",
     "management"
    ],
