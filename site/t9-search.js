@@ -1,0 +1,215 @@
+/* Triple 9 universal search (24 Dec 2026).
+   One search bar on every page: pages, categories, tools, live jobs,
+   deals, discount codes and CJS offence codes (sounds-like / misspellings).
+   Index: /search-index.json (rebuild: universal-search build_index.py).
+   Jobs are fetched live from the feed so they are never stale. */
+(function () {
+  'use strict';
+  if (window.__t9Search) return;
+  window.__t9Search = true;
+
+  var CSS = ''
+    + '.t9us{background:#071633;border-bottom:3px solid #FFD21F;padding:12px 16px;font-family:Inter,system-ui,Arial,sans-serif;position:relative;z-index:60}'
+    + '.t9us-in{max-width:1240px;margin:0 auto;position:relative}'
+    + '.t9us-box{display:flex;align-items:center;gap:10px;background:#0B1B3F;border:2px solid #38BDF8;border-radius:14px;padding:0 16px;min-height:54px}'
+    + '.t9us-box svg{width:22px;height:22px;flex:0 0 auto;color:#FFD21F}'
+    + '.t9us-box input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:600 16px Inter,system-ui,Arial,sans-serif;min-height:50px}'
+    + '.t9us-box input::placeholder{color:#8FA3C8}'
+    + '.t9us-clear{background:none;border:0;color:#C7D3EA;font-size:22px;cursor:pointer;padding:6px;display:none}'
+    + '.t9us-panel{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(3,10,30,.45);overflow:hidden;display:none;max-height:min(72vh,640px);overflow-y:auto;text-align:left}'
+    + '.t9us-panel.open{display:block}'
+    + '.t9us-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px}'
+    + '.t9us-head b{color:#0B1B3F;font-size:13px;letter-spacing:.07em;text-transform:uppercase}'
+    + '.t9us-allcjs{background:#FFD21F;color:#0B1B3F;font-weight:800;font-size:13px;padding:8px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}'
+    + '.t9us-row{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;text-decoration:none;border-top:1px solid #EDF1F8}'
+    + '.t9us-row:hover,.t9us-row.sel{background:#F2F6FF}'
+    + '.t9us-pill{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;margin-top:2px}'
+    + '.t9us-pill.cjs{background:#0B1B3F;color:#FFD21F}.t9us-pill.tool{background:#E0F2FE;color:#075985}'
+    + '.t9us-pill.page{background:#EEF2FF;color:#3730A3}.t9us-pill.job{background:#DCFCE7;color:#166534}'
+    + '.t9us-pill.deal{background:#FFE4E6;color:#9F1239}.t9us-pill.code{background:#FEF3C7;color:#92400E}'
+    + '.t9us-t{color:#0B1B3F;font-weight:700;font-size:15.5px;line-height:1.3}'
+    + '.t9us-s{color:#5A6B8C;font-size:13px;line-height:1.35;margin-top:1px}'
+    + '.t9us-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:6px 16px 14px}'
+    + '.t9us-cat{background:#F2F6FF;border:1.5px solid #D9E1F0;border-radius:12px;padding:10px 12px;text-decoration:none}'
+    + '.t9us-cat b{display:block;color:#0B1B3F;font-size:14.5px}.t9us-cat span{color:#5A6B8C;font-size:12.5px;line-height:1.3;display:block;margin-top:2px}'
+    + '.t9us-cat:hover{border-color:#38BDF8}'
+    + '.t9us-note{padding:12px 16px;color:#5A6B8C;font-size:14px}'
+    + '@media(max-width:820px){.t9us{padding:10px 12px}.t9us-cats{grid-template-columns:1fr 1fr}}';
+
+  var ALIASES = { cgs: 'cjs', offence: 'offence', offenses: 'offence', assualt: 'assault', burgalry: 'burglary',
+    theftt: 'theft', curries: 'currys', buts: 'boots', argo: 'argos', amazn: 'amazon', myprotien: 'myprotein',
+    penison: 'pension', salery: 'salary', vacancys: 'vacancies', toolbx: 'toolbox', custady: 'custody' };
+  var OFFENCE_TERMS = /offence|offense|cjs|assault|burglary|theft|robbery|affray|arson|fraud|drink|drug|weapon|knife|harass|stalking|damage|public order|shoplift|possession|supply|rape|sexual|murder|manslaughter|kidnap|blackmail|pervert|dangerous driving|speeding|no insurance|disqualified/;
+
+  function norm(s) { return (s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function sound(s) { return norm(s).replace(/ph/g, 'f').replace(/c(?=[aou])/g, 'k').replace(/[^a-z]/g, '').replace(/(.)\1+/g, '$1').replace(/[aeiou]/g, ''); }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 3) return 99;
+    var d = [], i, j;
+    for (j = 0; j <= b.length; j++) d[j] = j;
+    for (i = 1; i <= a.length; i++) { var p = d[0]; d[0] = i;
+      for (j = 1; j <= b.length; j++) { var t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] !== b[j - 1] ? 1 : 0)); p = t; } }
+    return d[b.length];
+  }
+  function termScore(term, words, text) {
+    if (text.indexOf(term) > -1) return 10;
+    var best = 0, st = sound(term);
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.indexOf(term) === 0 || term.indexOf(w) === 0) best = Math.max(best, 7);
+      else if (term.length >= 4 && w[0] === term[0] && lev(term, w) <= Math.max(1, Math.floor(w.length / 4))) best = Math.max(best, 6);
+      else if (st.length > 2 && w[0] === term[0] && sound(w) === st) best = Math.max(best, 6);
+      else if (st.length > 3 && sound(w).indexOf(st) === 0) best = Math.max(best, 4);
+    }
+    return best;
+  }
+  function score(query, entry) {
+    var q = norm(query); if (!q) return 0;
+    var title = norm(entry[1]), text = norm(entry[1] + ' ' + entry[2] + ' ' + entry[4]);
+    var words = text.split(' '), terms = q.split(' ').map(function (t) { return ALIASES[t] || t; });
+    var total = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var s = termScore(terms[i], words, text);
+      if (!s) return 0;
+      total += s;
+      if (title.indexOf(terms[i]) > -1) total += 6;
+      if (title.indexOf(terms[i]) === 0) total += 4;
+    }
+    if (title.indexOf(q) > -1) total += 12;
+    if (entry[0] === 'tool') total += 3;
+    return total;
+  }
+
+  var index = null, jobs = null, loading = null;
+  function load() {
+    if (loading) return loading;
+    loading = Promise.all([
+      fetch('/search-index.json').then(function (r) { return r.json(); }).catch(function () { return { entries: [], categories: [] }; }),
+      fetch('/feed.php?f=jobs.json').then(function (r) { return r.json(); }).catch(function () { return { jobs: [] }; })
+    ]).then(function (res) {
+      index = res[0];
+      jobs = (res[1].jobs || []).map(function (j) {
+        return ['job', j.title + (j.org ? ' — ' + j.org : ''),
+          'Job · ' + [j.place, j.pay, j.closes].filter(Boolean).join(' · '),
+          j.url, (j.cat || '') + ' ' + (j.place || '')];
+      });
+      return true;
+    });
+    return loading;
+  }
+
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var LABEL = { cjs: 'CJS code', tool: 'Tool', page: 'Page', job: 'Job', deal: 'Deal', code: 'Code' };
+
+  function build() {
+    if (document.querySelector('.t9us')) return;
+    var style = document.createElement('style'); style.id = 't9us-css'; style.textContent = CSS;
+    document.head.appendChild(style);
+
+    var wrap = document.createElement('div');
+    wrap.className = 't9us';
+    wrap.innerHTML = '<div class="t9us-in"><div class="t9us-box">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
+      + '<input type="search" id="t9us-input" placeholder="Search jobs, tools, deals, codes, offences…" aria-label="Search Triple 9 — jobs, tools, deals, codes and offences" autocomplete="off">'
+      + '<button type="button" class="t9us-clear" aria-label="Clear search">×</button></div>'
+      + '<div class="t9us-panel" id="t9us-panel" role="listbox" aria-label="Search results"></div></div>';
+
+    var header = document.querySelector('header');
+    if (header && header.parentNode) header.parentNode.insertBefore(wrap, header.nextSibling);
+    else document.body.insertBefore(wrap, document.body.firstChild);
+
+    var input = wrap.querySelector('input'), panel = wrap.querySelector('.t9us-panel'),
+        clear = wrap.querySelector('.t9us-clear'), sel = -1;
+
+    function rows() { return Array.prototype.slice.call(panel.querySelectorAll('.t9us-row')); }
+    function setSel(n) {
+      var r = rows(); sel = Math.max(-1, Math.min(n, r.length - 1));
+      r.forEach(function (el, i) { el.classList.toggle('sel', i === sel); });
+      if (sel >= 0) r[sel].scrollIntoView({ block: 'nearest' });
+    }
+    function browse() {
+      load().then(function () {
+        if (input.value.trim()) return;
+        var cats = (index && index.categories) || [];
+        panel.innerHTML = '<div class="t9us-head"><b>Explore Triple 9</b></div><div class="t9us-cats">'
+          + cats.map(function (c) {
+              return '<a class="t9us-cat" href="' + esc(c[1]) + '"><b>' + esc(c[0]) + '</b><span>' + esc(c[2]) + '</span></a>';
+            }).join('') + '</div>';
+        panel.classList.add('open');
+      });
+    }
+    function render(q) {
+      var all = (index ? index.entries : []).concat(jobs || []);
+      var scored = [];
+      for (var i = 0; i < all.length; i++) {
+        var s = score(q, all[i]);
+        if (s) scored.push([s, all[i]]);
+      }
+      scored.sort(function (a, b) { return b[0] - a[0]; });
+      var offencey = OFFENCE_TERMS.test(norm(q).split(' ').map(function (t) { return ALIASES[t] || t; }).join(' ')) || scored.some(function (x) { return x[1][0] === 'cjs' && x[0] >= 22; });
+      var groups = offencey
+        ? [['cjs', 'CJS offence codes'], ['page', 'Pages & categories'], ['tool', 'Tools'], ['job', 'Jobs'], ['deal', 'Deals'], ['code', 'Discount codes']]
+        : [['page', 'Pages & categories'], ['tool', 'Tools'], ['job', 'Jobs'], ['cjs', 'CJS offence codes'], ['deal', 'Deals'], ['code', 'Discount codes']];
+      var htmlOut = '', shown = 0;
+      groups.forEach(function (g) {
+        var items = scored.filter(function (x) { return x[1][0] === g[0]; }).slice(0, g[0] === 'cjs' ? 6 : 5);
+        if (!items.length) return;
+        htmlOut += '<div class="t9us-head"><b>' + g[1] + '</b>'
+          + (g[0] === 'cjs' ? '<a class="t9us-allcjs" href="/sergeants-toolbox/#cjs-codes">See all CJS codes</a>' : '')
+          + '</div>';
+        items.forEach(function (x) {
+          var e = x[1], ext = /^https?:/.test(e[3]);
+          htmlOut += '<a class="t9us-row" role="option" href="' + esc(e[3]) + '"'
+            + (ext ? ' target="_blank" rel="nofollow sponsored noopener"' : '') + '>'
+            + '<span class="t9us-pill ' + e[0] + '">' + LABEL[e[0]] + '</span>'
+            + '<span><span class="t9us-t">' + esc(e[1]) + '</span>'
+            + '<span class="t9us-s" style="display:block">' + esc(e[2]) + '</span></span></a>';
+          shown++;
+        });
+      });
+      if (!shown) {
+        htmlOut = '<div class="t9us-note">Nothing found for “' + esc(q) + '” — try a shorter word, '
+          + 'or browse a category below.</div><div class="t9us-cats">'
+          + ((index && index.categories) || []).map(function (c) {
+              return '<a class="t9us-cat" href="' + esc(c[1]) + '"><b>' + esc(c[0]) + '</b><span>' + esc(c[2]) + '</span></a>';
+            }).join('') + '</div>';
+      }
+      panel.innerHTML = htmlOut;
+      panel.classList.add('open');
+      sel = -1;
+    }
+    var timer = null;
+    input.addEventListener('focus', function () { load(); if (!input.value.trim()) browse(); });
+    input.addEventListener('input', function () {
+      clear.style.display = input.value ? 'block' : 'none';
+      clearTimeout(timer);
+      var q = input.value.trim();
+      if (q.length < 2) { browse(); return; }
+      timer = setTimeout(function () { load().then(function () { if (input.value.trim() === q) render(q); }); }, 120);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setSel(sel + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setSel(sel - 1); }
+      else if (e.key === 'Enter') { var r = rows(); if (r[sel]) { e.preventDefault(); r[sel].click(); } }
+      else if (e.key === 'Escape') { panel.classList.remove('open'); }
+    });
+    clear.addEventListener('click', function () { input.value = ''; clear.style.display = 'none'; input.focus(); browse(); });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) panel.classList.remove('open'); });
+
+    /* Header search button focuses the universal bar instead of menu-only search. */
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('.t9-nav-search-btn');
+      if (btn) {
+        e.preventDefault(); e.stopPropagation();
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(function () { input.focus(); }, 250);
+      }
+    }, true);
+
+    var qParam = new URLSearchParams(location.search).get('q');
+    if (qParam) { input.value = qParam; clear.style.display = 'block'; load().then(function () { render(qParam); }); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();

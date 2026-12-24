@@ -216,3 +216,12 @@
     buildAlertsUrl: buildAlertsUrl
   };
 })();
+
+/* Universal search loader (24 Dec 2026): job pages load this file, so the
+   sitewide search bar rides along without editing 813 job pages. */
+(function () {
+  if (window.__t9Search || document.querySelector('script[src="/t9-search.js"]')) return;
+  var s = document.createElement('script');
+  s.src = '/t9-search.js'; s.defer = true;
+  document.head.appendChild(s);
+})();
