@@ -9,6 +9,11 @@
   window.__t9Search = true;
 
   var CSS = ''
+    + 'html,body{overflow-x:clip}'
+    + 'img,video,iframe{max-width:100%}img,video{height:auto}'
+    + 'table{max-width:100%}pre{max-width:100%;overflow-x:auto}'
+    + 'body{overflow-wrap:break-word}'
+    + '@media(max-width:700px){[style*="minmax(300px"]{grid-template-columns:minmax(0,1fr)!important}}'
     + '.t9us{background:#071633;border-bottom:3px solid #FFD21F;padding:12px 16px;font-family:Inter,system-ui,Arial,sans-serif;position:relative;z-index:60}'
     + '.t9us-in{max-width:1240px;margin:0 auto;position:relative}'
     + '.t9us-box{display:flex;align-items:center;gap:10px;background:#0B1B3F;border:2px solid #38BDF8;border-radius:14px;padding:0 16px;min-height:54px}'
