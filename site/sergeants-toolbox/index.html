@@ -14044,6 +14044,64 @@ body *::placeholder{text-align:center!important}
 #offence-list .detail-head div,#case-list .detail-head div{text-align:center!important}
 #offence-list .detail-head p,#case-list .detail-head p{color:#24344D!important;font-size:16.5px!important}
 </style>
+<style id="t9-offences-pills-readable-2026-12-25">
+/* Offences pills + detail readability (25 Dec follow-up: pills not
+   readable; detail still hard to read). Bigger, darker, centred. */
+/* Filter pills: full-height, strong border, never clipped */
+#sec-offences .toolbar,#sec-cases .toolbar{overflow:visible!important}
+#sec-offences .toolbar .chips,#sec-cases .toolbar .chips{
+ display:flex!important;flex-wrap:wrap!important;justify-content:center!important;
+ align-items:center!important;gap:10px!important;width:100%!important;margin:6px 0 2px!important}
+#sec-offences .toolbar .chip,#sec-cases .toolbar .chip{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:46px!important;padding:11px 20px!important;box-sizing:border-box!important;
+ background:#fff!important;color:#0B1B3F!important;border:2.5px solid #0B1B3F!important;
+ border-radius:999px!important;font-size:16.5px!important;font-weight:800!important;
+ line-height:1.2!important;text-align:center!important;white-space:normal!important}
+#sec-offences .toolbar .chip.on,#sec-cases .toolbar .chip.on{
+ background:#0B1B3F!important;color:#fff!important;border-color:#C9A94E!important;
+ box-shadow:inset 0 0 0 2px #C9A94E!important}
+/* Badge/category pills on cards + in detail: dark fill, white text */
+#offence-list .badge,#offence-list .cat-tag,#case-list .badge,#case-list .cat-tag{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:38px!important;padding:9px 15px!important;box-sizing:border-box!important;
+ font-size:15px!important;font-weight:800!important;line-height:1.25!important;
+ text-align:center!important;white-space:normal!important;border-radius:999px!important;
+ border:2px solid transparent!important;max-width:100%!important}
+#offence-list .badge-police,#case-list .badge-police{background:#14532D!important;color:#fff!important;border-color:#14532D!important}
+#offence-list .badge-gap,#case-list .badge-gap{background:#166534!important;color:#fff!important;border-color:#0B3D22!important}
+#offence-list .badge-cps,#case-list .badge-cps{background:#7F1D1D!important;color:#fff!important;border-color:#7F1D1D!important}
+#offence-list .badge-verified,#case-list .badge-verified{background:#14532D!important;color:#fff!important;border-color:#14532D!important}
+#offence-list .badge-tocheck,#case-list .badge-tocheck{background:#92400E!important;color:#fff!important;border-color:#92400E!important}
+#offence-list .cat-tag,#case-list .cat-tag{background:#0B1B3F!important;color:#fff!important;border-color:#C9A94E!important;margin-top:0!important}
+#offence-list .badges,#case-list .badges{gap:9px!important;margin-top:14px!important}
+/* List meta a touch bigger/darker */
+#offence-list .list-card .meta,#case-list .list-card .meta{
+ color:#162A4A!important;font-size:17.5px!important;font-weight:550!important}
+/* Detail: bigger, darker, centred throughout */
+#offence-list .detail-head h2,#case-list .detail-head h2{
+ font-size:2rem!important;line-height:1.15!important;color:#0B1B3F!important;text-align:center!important}
+#offence-list .detail-head p,#case-list .detail-head p{
+ color:#162A4A!important;font-size:18px!important;line-height:1.6!important;font-weight:550!important;text-align:center!important}
+#offence-list .detail-field,#case-list .detail-field{text-align:center!important}
+#offence-list .detail-field p,#case-list .detail-field p{
+ color:#12233F!important;font-size:18px!important;line-height:1.65!important;font-weight:500!important;text-align:center!important}
+#offence-list .detail-field .flabel,#case-list .detail-field .flabel{
+ color:#6B4E00!important;font-size:15.5px!important;font-weight:800!important;
+ letter-spacing:.04em!important;text-align:center!important}
+#offence-list .detail-field li,#case-list .detail-field li{
+ color:#12233F!important;font-size:17.5px!important;line-height:1.6!important;text-align:center!important}
+#offence-list .detail-field ul,#case-list .detail-field ul{
+ list-style-position:inside!important;padding-left:0!important;text-align:center!important}
+#offence-list .detail-head .badges,#case-list .detail-head .badges{justify-content:center!important}
+#offence-list .detail-head .who,#case-list .detail-head .who{color:#162A4A!important;font-size:17px!important;font-weight:700!important}
+#offence-list .detail-head>div,#case-list .detail-head>div{text-align:center!important}
+@media(max-width:640px){
+ #sec-offences .toolbar .chip,#sec-cases .toolbar .chip{font-size:15.5px!important;padding:10px 16px!important;min-height:44px!important}
+ #offence-list .badge,#offence-list .cat-tag,#case-list .badge,#case-list .cat-tag{font-size:14.5px!important;padding:8px 13px!important}
+ #offence-list .detail-field p,#case-list .detail-field p{font-size:17.5px!important}
+ #offence-list .detail-head h2,#case-list .detail-head h2{font-size:1.7rem!important}}
+</style>
 <footer data-t9-footer-c style="background:#0B1B3F;color:#B9C1D3;padding:36px 24px 30px;border-top:3px solid #FFD21F;text-align:center;font-family:Inter,Arial,sans-serif"><div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px"><span style="display:inline-flex;align-items:center;gap:14px;line-height:1"><span aria-hidden="true" style="width:3px;height:48px;background:#fff;border-radius:2px"></span><span style="text-align:left"><span style="display:block;font-family:Montserrat,Inter,Arial,sans-serif;font-weight:900;font-size:30px;color:#fff">TRIPLE <span style="color:#0099FE">9</span></span><span style="display:block;margin-top:5px;font-family:Montserrat,Inter,Arial,sans-serif;font-weight:500;font-size:13px;letter-spacing:.62em;color:#fff">CAREERS</span></span></span><nav aria-label="Footer" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:15px;font-weight:600"><a href="/jobs-by-force-and-role/" style="color:#fff;text-decoration:none">Jobs</a><a href="/deals/" style="color:#fff;text-decoration:none">Deals</a><a href="/support/" style="color:#7CE0A6;font-weight:800;text-decoration:none">Support</a><a href="/about/" style="color:#fff;text-decoration:none">About</a><a href="mailto:info@triple9careers.co.uk" style="color:#fff;text-decoration:none">Email us</a><a href="/editorial-standards/" style="color:#fff;text-decoration:none">Editorial standards</a><a href="/corrections-policy/" style="color:#fff;text-decoration:none">Corrections</a></nav><p style="margin:0;font-size:11.5px;line-height:1.55;color:#7C8CAB;max-width:760px">Independent job board, not affiliated with any police force, ambulance, fire, prison or border service. Ministry of Justice vacancy information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" style="color:#A9BEE0">Open Government Licence v3.0</a>.</p></div></footer>
 </body>
 </html>
