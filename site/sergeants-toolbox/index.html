@@ -14135,6 +14135,80 @@ body *::placeholder{text-align:center!important}
  #vin-details .vin-card>p:has(>b){padding:16px 14px 14px!important;font-size:17px!important}
  #vin-details .vin-card>p:has(>b)>b{font-size:15.5px!important;padding:7px 14px!important}}
 </style>
+<style id="t9-custody-headings-white-2026-12-25">
+/* Custody handbook section headings (25 Dec, Dan screenshot): all 24
+   accordion headings computed navy on the navy head - black text on
+   dark. Headings white, sub-line light on navy (was a stretched white
+   bar), law pill kept light with navy text, all centred. */
+#sec-custody-handbook .cv-acc-head{color:#FFFFFF!important;text-align:center!important}
+#sec-custody-handbook .cv-acc-head h2{
+ color:#FFFFFF!important;font-size:23px!important;font-weight:800!important;
+ line-height:1.3!important;text-align:center!important;margin:10px auto 0!important}
+#sec-custody-handbook .cv-acc-head .cv-sub{
+ background:transparent!important;color:#DCE7FF!important;
+ font-size:16.5px!important;font-weight:600!important;line-height:1.5!important;
+ text-align:center!important;margin:8px auto 0!important;padding:0 10px!important}
+#sec-custody-handbook .cv-acc-head .cv-law{
+ display:inline-block!important;box-sizing:border-box!important;max-width:100%!important;
+ background:#EEF3FF!important;color:#0B1B3F!important;
+ font-size:14.5px!important;font-weight:800!important;
+ padding:8px 16px!important;border-radius:999px!important;
+ text-align:center!important;white-space:normal!important}
+#sec-custody-handbook .cv-acc-head .cv-acc-chev{color:#FFD21F!important}
+body section[style*="020F26"] h2{color:#FFFFFF!important}
+body section[style*="020F26"] p{color:#DCE7FF!important}
+@media(max-width:640px){
+ #sec-custody-handbook .cv-acc-head h2{font-size:21px!important}
+ #sec-custody-handbook .cv-acc-head .cv-sub{font-size:15.5px!important}}
+</style>
+<script id="t9-toolbox-contrast-shield-2026-12-25">
+/* Toolbox contrast shield (25 Dec, Dan: black text still showing).
+   Every section: if text contrast against its real background is too
+   low, flip it - light text on dark, dark text on light. Headings
+   white on navy; links sky on navy / dark blue on light; gold kept
+   as dark gold on light. Runs again when lists render. */
+(function(){
+ function parse(c){var m=/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(c||'');
+  if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])<0.5)return null;
+  return [+m[1],+m[2],+m[3]];}
+ function rel(rgb){function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+  return 0.2126*f(rgb[0])+0.7152*f(rgb[1])+0.0722*f(rgb[2]);}
+ function bgLum(e){var n=e;
+  while(n&&n!==document.body){var c=getComputedStyle(n);
+   if(c.backgroundImage&&c.backgroundImage!=='none'){
+    var cols=c.backgroundImage.match(/rgba?\(\d+,\s*\d+,\s*\d+(?:,\s*[\d.]+)?\)/g)||[];
+    var ls=cols.map(function(x){var r=parse(x);return r?rel(r):null;}).filter(function(x){return x!==null;});
+    if(ls.length)return ls.reduce(function(a,b){return a+b;},0)/ls.length;}
+   var r=parse(c.backgroundColor);if(r)return rel(r);n=n.parentElement;}
+  var b=parse(getComputedStyle(document.body).backgroundColor);return b?rel(b):0.01;}
+ function fix(){
+  var els=document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,span,a,button,summary,td,th,label,div,b,strong,dd,dt,figcaption');
+  els.forEach(function(e){
+   if(e.closest('header,footer,.t9us,.sr-only'))return;
+   var hasText=false;
+   for(var i=0;i<e.childNodes.length;i++){var n=e.childNodes[i];
+    if(n.nodeType===3&&n.textContent.trim()){hasText=true;break;}}
+   if(!hasText)return;
+   var cs=getComputedStyle(e);var fg=parse(cs.color);if(!fg)return;
+   var fl=rel(fg),bl=bgLum(e);
+   var ratio=(Math.max(fl,bl)+0.05)/(Math.min(fl,bl)+0.05);
+   if(ratio>=3.5)return;
+   var dark=bl<0.18;var tag=e.tagName;
+   var gold=fg[0]>180&&fg[1]>140&&fg[2]<120;
+   var col;
+   if(dark)col=(tag==='A')?'#7DD3FC':(/H[1-6]|B|STRONG|SUMMARY|BUTTON/.test(tag)?'#FFFFFF':'#E6EDF9');
+   else col=(tag==='A')?'#17457E':(gold?'#7A5C00':(/H[1-6]|B|STRONG|SUMMARY|BUTTON/.test(tag)?'#0B1B3F':'#24344D'));
+   e.style.setProperty('color',col,'important');
+  });
+ }
+ function run(){try{fix();}catch(err){}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ setTimeout(run,150);setTimeout(run,700);setTimeout(run,1800);
+ var t=null;
+ new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,350);})
+  .observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 <footer data-t9-footer-c style="background:#0B1B3F;color:#B9C1D3;padding:36px 24px 30px;border-top:3px solid #FFD21F;text-align:center;font-family:Inter,Arial,sans-serif"><div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px"><span style="display:inline-flex;align-items:center;gap:14px;line-height:1"><span aria-hidden="true" style="width:3px;height:48px;background:#fff;border-radius:2px"></span><span style="text-align:left"><span style="display:block;font-family:Montserrat,Inter,Arial,sans-serif;font-weight:900;font-size:30px;color:#fff">TRIPLE <span style="color:#0099FE">9</span></span><span style="display:block;margin-top:5px;font-family:Montserrat,Inter,Arial,sans-serif;font-weight:500;font-size:13px;letter-spacing:.62em;color:#fff">CAREERS</span></span></span><nav aria-label="Footer" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:15px;font-weight:600"><a href="/jobs-by-force-and-role/" style="color:#fff;text-decoration:none">Jobs</a><a href="/deals/" style="color:#fff;text-decoration:none">Deals</a><a href="/support/" style="color:#7CE0A6;font-weight:800;text-decoration:none">Support</a><a href="/about/" style="color:#fff;text-decoration:none">About</a><a href="mailto:info@triple9careers.co.uk" style="color:#fff;text-decoration:none">Email us</a><a href="/editorial-standards/" style="color:#fff;text-decoration:none">Editorial standards</a><a href="/corrections-policy/" style="color:#fff;text-decoration:none">Corrections</a></nav><p style="margin:0;font-size:11.5px;line-height:1.55;color:#7C8CAB;max-width:760px">Independent job board, not affiliated with any police force, ambulance, fire, prison or border service. Ministry of Justice vacancy information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" style="color:#A9BEE0">Open Government Licence v3.0</a>.</p></div></footer>
 </body>
 </html>
