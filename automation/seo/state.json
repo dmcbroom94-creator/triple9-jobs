@@ -456,7 +456,7 @@
   }
  },
  "assistant-cadet-leader-volunteer-north-wales-police-c8e3805613": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -574,7 +574,7 @@
   }
  },
  "biodiversity-habitat-volunteer-dyfed-powys-police-10213": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -593,7 +593,7 @@
   }
  },
  "btp-police-officer-to-special-constable-serving-recently-left-btp-officers-british-transport-police-f8590aaf7f": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -715,7 +715,7 @@
   }
  },
  "business-services-officer-west-midlands-police-2826": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -848,7 +848,7 @@
   }
  },
  "cadet-leader-volunteer-derbyshire-constabulary-04f7b51463": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1296,7 +1296,7 @@
   }
  },
  "cip-volunteer-opportunity-police-cadet-leader-forcewide-lancashire-constabulary-6408": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1334,7 +1334,7 @@
   }
  },
  "cip-volunteer-opportunity-youth-independent-advisory-group-south-lancashire-constabulary-7280": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1600,7 +1600,7 @@
   }
  },
  "community-safety-team-volunteer-coordinator-thames-valley-police-63f121f170": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1638,7 +1638,7 @@
   }
  },
  "community-speedwatch-roadside-trainer-volunteer-avon-and-somerset-police-7897": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-18",
   "job": {
    "cat": "police",
@@ -1843,6 +1843,25 @@
    "sourceJobId": "5867",
    "title": "Criminal Justice Police Custody and Security Officer",
    "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5867-Criminal-Justice-Police-Custody-and-Security-Officer/en-GB"
+  }
+ },
+ "criminal-justice-police-custody-and-security-officer-police-scotland-5899": {
+  "closed": null,
+  "first_seen": "2026-12-25",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 14 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Police Scotland",
+   "pay": "£34,750",
+   "place": "Glasgow Govan",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "5899",
+   "title": "Criminal Justice Police Custody and Security Officer",
+   "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5899-Criminal-Justice-Police-Custody-and-Security-Officer/en-GB"
   }
  },
  "criminal-justice-strategic-support-officer-devon-cornwall-police-7910": {
@@ -2963,7 +2982,7 @@
   }
  },
  "devon-and-cornwall-special-constable-devon-cornwall-police-7942": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -2998,6 +3017,25 @@
    "sourceJobId": "8347",
    "title": "DI Operations - South West Regional Organised Crime Unit (SWROCU)",
    "url": "https://asp.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/8347-DI-Operations-South-West-Regional-Organised-Crime-Unit-SWROCU/en-GB"
+  }
+ },
+ "digital-content-officer-gwent-police-10275": {
+  "closed": null,
+  "first_seen": "2026-12-25",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 14 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Gwent Police",
+   "pay": "£41,796-£44,103",
+   "place": "Gwent Police Headquarters",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10275",
+   "title": "Digital Content Officer",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-11/brand-3/candidate/so/pm/6/pl/16/opp/10275-Digital-Content-Officer/en-GB"
   }
  },
  "digital-data-engineer-bedfordshire-police-ee61c4e960": {
@@ -3305,7 +3343,7 @@
   }
  },
  "dorset-special-constable-dorset-police-7943": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3741,7 +3779,7 @@
   }
  },
  "expression-of-interest-special-constable-volunteer-police-officer-surrey-police-sysx-exp00070-9": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4705,7 +4743,7 @@
   }
  },
  "hp-band-volunteer-musician-humberside-south-yorkshire-police-9778": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4724,7 +4762,7 @@
   }
  },
  "hp-community-safety-volunteer-humberside-south-yorkshire-police-10157": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -5133,7 +5171,7 @@
    "entry": null,
    "hours": null,
    "org": "Derbyshire Constabulary",
-   "pay": "£34,662 - £42,612",
+   "pay": "£35,877 - £44,106",
    "place": "Forcewide",
    "ptype": "staff",
    "ranks": null,
@@ -5295,6 +5333,25 @@
    "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/595-Internal-Communications-Business-Partner-HIOWC595/en-GB"
   }
  },
+ "investigation-support-officer-protective-orders-team-gwent-police-10276": {
+  "closed": null,
+  "first_seen": "2026-12-25",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 14 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Gwent Police",
+   "pay": "£34,779-£37,026",
+   "place": "Gwent Police Headquarters",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10276",
+   "title": "Investigation Support Officer- Protective Orders Team",
+   "url": "https://policejobswales.tal.net/vx/lang-en-GB/mobile-0/appcentre-11/brand-3/candidate/so/pm/6/pl/16/opp/10276-Investigation-Support-Officer-Protective-Orders-Team/en-GB"
+  }
+ },
  "investigations-officer-des-south-west-regional-organised-crime-unit-swrocu-avon-and-somerset-police-8497": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -5353,7 +5410,7 @@
   }
  },
  "investigative-trainer-south-wales-police-10144": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -5771,7 +5828,7 @@
   }
  },
  "lpb-reviews-officer-norfolk-constabulary-and-suffolk-constabulary-2564": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-18",
   "job": {
    "cat": "police",
@@ -5790,7 +5847,7 @@
   }
  },
  "management-assistant-criminal-justice-hiowc609-hampshire-isle-of-wight-constabulary-609": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -5863,6 +5920,25 @@
    "sourceJobId": "5606",
    "title": "- Master Transferee Candidate Details",
    "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/5606-Master-Transferee-Candidate-Details/en-GB"
+  }
+ },
+ "mental-health-enhanced-partnership-working-epw-officer-hiowc645-hampshire-isle-of-wight-constabulary-645": {
+  "closed": null,
+  "first_seen": "2026-12-25",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 17 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Hampshire & Isle of Wight Constabulary",
+   "pay": "£38,316 - £40,653",
+   "place": "Hamble",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "645",
+   "title": "Mental Health - Enhanced Partnership Working (EPW) Officer - HIOWC645",
+   "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/645-Mental-Health-Enhanced-Partnership-Working-EPW-Officer-HIOWC645/en-GB"
   }
  },
  "mental-health-specialist-registered-mental-nurse-part-time-people-branch-ref-821-greater-manchester-police-821": {
@@ -6350,7 +6426,7 @@
   }
  },
  "new-special-constable-2027-cleveland-police-475428": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -6369,7 +6445,7 @@
   }
  },
  "nfrs-community-safety-advocate-unpaid-voluntary-role-northamptonshire-fire-and-rescue-service-e53656adf9": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "fire",
@@ -6625,6 +6701,25 @@
    "sourceJobId": "1656",
    "title": "NPCC Vetting Hub Coordinator",
    "url": "https://warwickshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/1656-NPCC-Vetting-Hub-Coordinator/en-GB"
+  }
+ },
+ "occupational-health-administrator-west-mercia-police-6209": {
+  "closed": null,
+  "first_seen": "2026-12-25",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 8 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "West Mercia Police",
+   "pay": "£16,552 - £18,168 (based on 21.75 hours)",
+   "place": "Hindlip",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "6209",
+   "title": "Occupational Health Administrator",
+   "url": "https://westmerciapolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-5/brand-5/candidate/so/pm/6/pl/17/opp/6209-Occupational-Health-Administrator/en-GB"
   }
  },
  "occupational-health-and-wellbeing-manager-gwent-police-10220": {
@@ -8303,7 +8398,7 @@
   }
  },
  "police-chaplaincy-volunteer-forcewide-avon-and-somerset-police-6570": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -10385,7 +10480,7 @@
   }
  },
  "police-staff-support-investigator-domestic-abuse-video-response-suffolk-constabulary-2519": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -10404,7 +10499,7 @@
   }
  },
  "police-support-volunteer-lead-chaplain-dec-2026-cleveland-police-477794": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -10423,7 +10518,7 @@
   }
  },
  "police-support-volunteer-visitor-services-representative-cleveland-police-478097": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -10648,6 +10743,25 @@
    "sourceJobId": "5890",
    "title": "Production Officer",
    "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5890-Production-Officer/en-GB"
+  }
+ },
+ "productions-management-officer-police-scotland-5717": {
+  "closed": null,
+  "first_seen": "2026-12-25",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 14 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Police Scotland",
+   "pay": "£32,104",
+   "place": "Elgin",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "5717",
+   "title": "Productions Management Officer",
+   "url": "https://policescotland-spacareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/5717-Productions-Management-Officer/en-GB"
   }
  },
  "productions-management-officer-police-scotland-5843": {
@@ -11592,22 +11706,22 @@
   }
  },
  "resource-coordinator-assistant-hiowc-593-hampshire-isle-of-wight-constabulary-593": {
-  "closed": "2026-12-14",
-  "first_seen": "2026-12-11",
+  "closed": null,
+  "first_seen": "2026-12-25",
   "job": {
    "cat": "police",
-   "closes": "Closes 13 Dec 2026",
+   "closes": "Closes 10 Jan 2027",
    "entry": null,
    "hours": null,
    "org": "Hampshire & Isle of Wight Constabulary",
-   "pay": "£25,242 - £26,703",
+   "pay": "£26,127 - £27,639",
    "place": "Hamble",
    "ptype": "staff",
    "ranks": null,
    "routes": null,
    "sourceJobId": "593",
    "title": "Resource Coordinator Assistant- HIOWC 593",
-   "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-13/brand-3/wid-9/spa-1/candidate/so/pm/6/pl/24/opp/593-Resource-Coordinator-Assistant-HIOWC-593/en-GB"
+   "url": "https://hampshire-constabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/593-Resource-Coordinator-Assistant-HIOWC-593/en-GB"
   }
  },
  "resource-management-officer-north-yorkshire-police-477792": {
@@ -11748,7 +11862,7 @@
   "first_seen": "2026-12-16",
   "job": {
    "cat": "police",
-   "closes": "Closes 29 Dec 2026",
+   "closes": "Closes 12 Jan 2027",
    "entry": null,
    "hours": null,
    "org": "Lancashire Constabulary",
@@ -12849,7 +12963,7 @@
   }
  },
  "special-constable-2026-q4-west-yorkshire-police-8015": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -12870,7 +12984,7 @@
   }
  },
  "special-constable-april-2027-wiltshire-police-2432": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -12889,7 +13003,7 @@
   }
  },
  "special-constable-dp26d-derbyshire-constabulary-10261": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -12908,7 +13022,7 @@
   }
  },
  "special-constable-hampshire-hiowc334-hampshire-isle-of-wight-constabulary-334": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -12929,7 +13043,7 @@
   }
  },
  "special-constable-iow-hiowc304-hampshire-isle-of-wight-constabulary-304": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -12950,7 +13064,7 @@
   }
  },
  "special-constable-leicestershire-police-10418": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-16",
   "job": {
    "cat": "police",
@@ -12969,7 +13083,7 @@
   }
  },
  "special-constable-north-wales-police-10199": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -12988,7 +13102,7 @@
   }
  },
  "special-constable-police-scotland-4896": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13032,7 +13146,7 @@
   }
  },
  "special-constable-re-joiner-opportunities-starting-in-2026-cheshire-constabulary-3410": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13055,7 +13169,7 @@
   }
  },
  "special-constable-rejoiners-former-officer-avon-and-somerset-police-7674": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13101,7 +13215,7 @@
   }
  },
  "special-constable-suffolk-constabulary-suffolk-constabulary-2514": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13120,7 +13234,7 @@
   }
  },
  "special-constable-transferee-avon-and-somerset-police-7441": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13143,7 +13257,7 @@
   }
  },
  "special-constable-transferee-durham-constabulary-0abd858a68": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13187,7 +13301,7 @@
   }
  },
  "special-constable-transferee-opportunities-starting-in-2026-cheshire-constabulary-3409": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13210,7 +13324,7 @@
   }
  },
  "special-constable-transferee-rejoinee-hiowc336-hampshire-isle-of-wight-constabulary-336": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13275,7 +13389,7 @@
   }
  },
  "special-constable-transferee-wiltshire-police-2782": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-19",
   "job": {
    "cat": "police",
@@ -13294,7 +13408,7 @@
   }
  },
  "special-constable-transferees-rejoiners-thames-valley-police-71c884f753": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13316,7 +13430,7 @@
   }
  },
  "special-constable-volunteer-officer-campaign-september-2026-south-wales-police-9910": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13358,7 +13472,7 @@
   }
  },
  "special-constable-volunteer-police-officer-bedfordshire-police-5013cb71a9": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13400,7 +13514,7 @@
   }
  },
  "special-constable-volunteer-police-officer-hertfordshire-constabulary-bd51ea2784": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13442,7 +13556,7 @@
   }
  },
  "special-constable-volunteer-police-officer-metropolitan-police-service-1f9bab4a67": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13526,7 +13640,7 @@
   }
  },
  "special-constable-volunteer-police-officer-thames-valley-police-4dba4e03be": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13545,7 +13659,7 @@
   }
  },
  "special-constable-west-mercia-police-6169": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13564,7 +13678,7 @@
   }
  },
  "special-constable-west-midlands-police-1894": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13604,7 +13718,7 @@
   }
  },
  "special-constables-volunteer-british-transport-police-104987f866": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13625,7 +13739,7 @@
   }
  },
  "special-police-constable-unpaid-voluntary-role-september-2027-northamptonshire-police-3335": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -13759,6 +13873,25 @@
    "url": "https://capita.wd3.myworkdayjobs.com/CapitaGlobal/job/Middlesex/Sponsored-Reserve-Firefighter---RAF-Northolt_10106430"
   }
  },
+ "staff-civil-orders-officer-northamptonshire-police-3377": {
+  "closed": null,
+  "first_seen": "2026-12-25",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 21 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Northamptonshire Police",
+   "pay": "£34,782",
+   "place": "Northampton, Force Headquarters - NN4 0JQ",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "3377",
+   "title": "Staff - Civil Orders Officer",
+   "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/3377-Staff-Civil-Orders-Officer/en-GB"
+  }
+ },
  "staff-crime-investigation-department-protecting-vulnerable-people-police-staff-investigator-northamptonshire-police-3367": {
   "closed": null,
   "first_seen": "2026-12-23",
@@ -13871,6 +14004,25 @@
    "sourceJobId": "3348",
    "title": "Staff - Intelligence Support Officer",
    "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/3348-Staff-Intelligence-Support-Officer/en-GB"
+  }
+ },
+ "staff-lawyer-northamptonshire-police-3378": {
+  "closed": null,
+  "first_seen": "2026-12-25",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 21 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Northamptonshire Police",
+   "pay": "£58,098 - £68,982",
+   "place": "Northampton, Force Headquarters - NN4 0JQ",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "3378",
+   "title": "Staff - Lawyer",
+   "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/3378-Staff-Lawyer/en-GB"
   }
  },
  "staff-raneem-s-law-domestic-abuse-specialist-opfcc-northamptonshire-police-3142": {
@@ -15166,7 +15318,7 @@
   }
  },
  "transferee-and-re-joiner-police-constables-southend-british-transport-police-1971": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -17300,7 +17452,7 @@
   }
  },
  "transferee-re-joiner-special-constable-surrey-police-sysx-unfm00339": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -17593,7 +17745,7 @@
   }
  },
  "transferee-special-constables-british-transport-police-5e6e5e51b5": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -17754,7 +17906,7 @@
   }
  },
  "unit-cadet-leader-volunteer-north-wales-police-39a44deb81": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18020,7 +18172,7 @@
   }
  },
  "victim-liaison-officer-staffordshire-police-3252": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18058,7 +18210,7 @@
   }
  },
  "volunteer-cadet-leader-beaconsfield-thames-valley-police-ab5a2e61c2": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18077,7 +18229,7 @@
   }
  },
  "volunteer-cadet-leader-bicester-thames-valley-police-8c543c4378": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18115,7 +18267,7 @@
   }
  },
  "volunteer-cadet-leader-hiowc265-hampshire-isle-of-wight-constabulary-265": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18134,7 +18286,7 @@
   }
  },
  "volunteer-cadet-leader-west-midlands-police-2631": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18153,7 +18305,7 @@
   }
  },
  "volunteer-chaplain-forcewide-thames-valley-police-09b9340b5c": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18210,7 +18362,7 @@
   }
  },
  "volunteer-citizens-in-policing-co-ordinator-administrative-assistant-hiowc477-hampshire-isle-of-wight-constabulary-477": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-23",
   "job": {
    "cat": "police",
@@ -18229,7 +18381,7 @@
   }
  },
  "volunteer-humane-animal-dispatch-thames-valley-police-35a438c73a": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18267,7 +18419,7 @@
   }
  },
  "volunteer-iag-member-hiowc268-hampshire-isle-of-wight-constabulary-268": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18305,7 +18457,7 @@
   }
  },
  "volunteer-multi-faith-police-chaplain-north-wales-police-9896": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18362,7 +18514,7 @@
   }
  },
  "volunteer-police-cadet-leader-dyfed-powys-police-10002": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18400,7 +18552,7 @@
   }
  },
  "volunteer-police-cadet-leader-metropolitan-police-service-961069b255": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18419,7 +18571,7 @@
   }
  },
  "volunteer-police-cadet-scheme-leader-abingdon-thames-valley-police-f2a566162a": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18438,7 +18590,7 @@
   }
  },
  "volunteer-police-cadet-scheme-leader-bracknell-and-wokingham-thames-valley-police-27c288eeea": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18457,7 +18609,7 @@
   }
  },
  "volunteer-police-cadet-scheme-leader-oxford-thames-valley-police-a409788ded": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18476,7 +18628,7 @@
   }
  },
  "volunteer-police-cadet-scheme-leader-reading-thames-valley-police-a5c2850b7b": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18495,7 +18647,7 @@
   }
  },
  "volunteer-police-cadet-scheme-leader-slough-thames-valley-police-90f20c1510": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18514,7 +18666,7 @@
   }
  },
  "volunteer-police-cadet-unit-leader-basingstoke-hiowc418-hampshire-isle-of-wight-constabulary-418": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18533,7 +18685,7 @@
   }
  },
  "volunteer-police-cadet-unit-leader-hedge-end-hiowc625-hampshire-isle-of-wight-constabulary-625": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18552,7 +18704,7 @@
   }
  },
  "volunteer-police-cadet-unit-leader-new-forest-hiowc437-hampshire-isle-of-wight-constabulary-437": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18571,7 +18723,7 @@
   }
  },
  "volunteer-police-cadets-british-transport-police-a99d59ace9": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18590,7 +18742,7 @@
   }
  },
  "volunteer-police-officer-special-constable-2027-northumbria-police-34104e6367": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18611,7 +18763,7 @@
   }
  },
  "volunteer-puppy-socialiser-dog-section-psv-thames-valley-police-0239bab164": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18630,7 +18782,7 @@
   }
  },
  "volunteer-research-assistant-hiowc635-hampshire-isle-of-wight-constabulary-635": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-16",
   "job": {
    "cat": "police",
@@ -18668,7 +18820,7 @@
   }
  },
  "volunteer-vehicle-and-cycle-maintenance-support-assistant-hiowc306-hampshire-isle-of-wight-constabulary-306": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -18706,7 +18858,7 @@
   }
  },
  "volunteer-youth-instructor-scottish-fire-and-rescue-service-435537": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "fire",
@@ -18858,7 +19010,7 @@
   }
  },
  "workforce-planning-lead-south-wales-police-10177": {
-  "closed": null,
+  "closed": "2026-12-25",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
