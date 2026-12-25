@@ -14001,6 +14001,49 @@ body *::placeholder{text-align:center!important}
  .t9-find{position:relative!important;top:auto!important}
 }
 </style>
+<style id="t9-offences-readable-2026-12-25">
+/* Offences list + detail readability (25 Dec: not clear to read;
+   detail dark text on dark background). Scoped to offences/cases lists. */
+#sec-offences,#sec-cases{max-width:1040px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+#offence-list,#case-list{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#offence-list .list-card,#case-list .list-card{box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+ margin:0 auto 14px!important;padding:20px 22px!important;text-align:center!important;
+ background:#fff!important;color:#0B1B3F!important;border:1px solid #D9DEE7!important;
+ border-top:4px solid #C9A94E!important;border-radius:16px!important;overflow:hidden!important}
+#offence-list .list-card h3,#case-list .list-card h3{color:#0B1B3F!important;text-align:center!important;
+ font-size:1.45rem!important;line-height:1.15!important;margin:0 0 8px!important}
+#offence-list .list-card .meta,#case-list .list-card .meta{color:#24344D!important;text-align:center!important;
+ font-size:16.5px!important;line-height:1.55!important;font-weight:500!important;
+ max-width:880px!important;margin:0 auto!important;overflow-wrap:break-word!important}
+#offence-list .list-card .badges,#case-list .list-card .badges{display:flex!important;flex-wrap:wrap!important;
+ justify-content:center!important;align-items:center!important;gap:8px!important;margin-top:12px!important}
+#offence-list .badge,#offence-list .cat-tag,#case-list .badge,#case-list .cat-tag{
+ font-size:13.5px!important;line-height:1.35!important;padding:7px 12px!important;
+ white-space:normal!important;text-align:center!important;box-sizing:border-box!important;max-width:100%!important}
+#sec-offences .toolbar,#sec-cases .toolbar{box-sizing:border-box!important;max-width:100%!important}
+#sec-offences .count,#sec-cases .count{color:#0B1B3F!important;font-weight:700!important;text-align:center!important}
+/* Detail view: white panel, navy text — never dark on navy */
+#offence-list:has(.detail-head),#case-list:has(.detail-head){background:#fff!important;color:#0B1B3F!important;
+ border:1px solid #D9DEE7!important;border-top:4px solid #C9A94E!important;border-radius:16px!important;
+ padding:22px!important;box-shadow:0 14px 30px rgba(0,0,0,.28)!important}
+#offence-list .detail-head h2,#case-list .detail-head h2{color:#0B1B3F!important;text-align:center!important}
+#offence-list .detail-head,#offence-list .detail-field,#case-list .detail-head,#case-list .detail-field{
+ color:#24344D!important;text-align:center!important;max-width:880px!important;margin-left:auto!important;margin-right:auto!important}
+#offence-list .detail-field p,#case-list .detail-field p{color:#24344D!important;text-align:center!important;
+ font-size:16.5px!important;line-height:1.6!important}
+#offence-list .detail-field .flabel,#case-list .detail-field .flabel{color:#8A6D1F!important;text-align:center!important}
+#offence-list .detail-field a,#case-list .detail-field a{color:#1450D2!important;font-weight:600!important}
+#offence-list .btn.secondary,#case-list .btn.secondary{display:block!important;margin:0 auto 16px!important;
+ background:#0B1B3F!important;color:#fff!important;border:2px solid #C9A94E!important;
+ border-radius:999px!important;padding:10px 20px!important;font-weight:700!important;text-align:center!important}
+@media(max-width:640px){#offence-list .list-card,#case-list .list-card{padding:16px 14px!important}
+ #offence-list:has(.detail-head),#case-list:has(.detail-head){padding:16px 14px!important}}
+#sec-offences>p,#sec-cases>p,#sec-offences>ul li,#sec-cases>ul li{color:#DCE6F7!important;text-align:center!important;line-height:1.6!important}
+#sec-offences>p a,#sec-cases>p a{color:#7DD3FC!important;font-weight:600!important}
+#sec-offences>p strong,#sec-cases>p strong{color:#fff!important}
+#offence-list .detail-head div,#case-list .detail-head div{text-align:center!important}
+#offence-list .detail-head p,#case-list .detail-head p{color:#24344D!important;font-size:16.5px!important}
+</style>
 <footer data-t9-footer-c style="background:#0B1B3F;color:#B9C1D3;padding:36px 24px 30px;border-top:3px solid #FFD21F;text-align:center;font-family:Inter,Arial,sans-serif"><div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px"><span style="display:inline-flex;align-items:center;gap:14px;line-height:1"><span aria-hidden="true" style="width:3px;height:48px;background:#fff;border-radius:2px"></span><span style="text-align:left"><span style="display:block;font-family:Montserrat,Inter,Arial,sans-serif;font-weight:900;font-size:30px;color:#fff">TRIPLE <span style="color:#0099FE">9</span></span><span style="display:block;margin-top:5px;font-family:Montserrat,Inter,Arial,sans-serif;font-weight:500;font-size:13px;letter-spacing:.62em;color:#fff">CAREERS</span></span></span><nav aria-label="Footer" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:15px;font-weight:600"><a href="/jobs-by-force-and-role/" style="color:#fff;text-decoration:none">Jobs</a><a href="/deals/" style="color:#fff;text-decoration:none">Deals</a><a href="/support/" style="color:#7CE0A6;font-weight:800;text-decoration:none">Support</a><a href="/about/" style="color:#fff;text-decoration:none">About</a><a href="mailto:info@triple9careers.co.uk" style="color:#fff;text-decoration:none">Email us</a><a href="/editorial-standards/" style="color:#fff;text-decoration:none">Editorial standards</a><a href="/corrections-policy/" style="color:#fff;text-decoration:none">Corrections</a></nav><p style="margin:0;font-size:11.5px;line-height:1.55;color:#7C8CAB;max-width:760px">Independent job board, not affiliated with any police force, ambulance, fire, prison or border service. Ministry of Justice vacancy information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" style="color:#A9BEE0">Open Government Licence v3.0</a>.</p></div></footer>
 </body>
 </html>
