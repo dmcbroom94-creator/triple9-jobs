@@ -13942,5 +13942,56 @@ nav.sticky .nav-search{margin:0!important;font-family:Inter,system-ui,sans-serif
 #vin-details .vin-card>div:first-child span{display:block;width:fit-content;margin:0 auto;text-align:center}
 @media(max-width:420px){#vin-details .vin-head{font-size:27px}#vin-details .vin-stats span{font-size:13px;padding:6px 11px}}
 </style>
+
+<style id="t9-centre-sticky-2026-12-25">
+/* 25 Dec: centre all Toolbox text; railway in a pill;
+   desktop search+quick chips stuck compactly at top, opaque, not obstructing */
+body,body *{text-align:center!important}
+body ul,body ol{list-style-position:inside!important;padding-left:0!important}
+body p,body li{margin-left:auto!important;margin-right:auto!important}
+body input,body select,body textarea{text-align:center!important}
+body table{margin-left:auto!important;margin-right:auto!important}
+body th,body td{text-align:center!important}
+body *::placeholder{text-align:center!important}
+.hub-row a,.t9c-tile,a[class*="tile"],a[class*="card"],.tool-tile,.cat-tile{align-items:center!important;justify-items:center!important;text-align:center!important}
+/* MG forms centred explicitly */
+#mg-search,#mg-results,#mg-detail,#mg-count,#mg-chips,.mg-list,.mg-hit,.mg-note,.mg-gap,.mg-ngap{text-align:center!important}
+#mg-chips{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important}
+.mg-list{display:flex!important;flex-direction:column!important;align-items:center!important}
+.mg-hit{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;box-sizing:border-box!important}
+#mg-q{margin-left:auto!important;margin-right:auto!important;display:block!important}
+/* Railway byelaws as a proper pill, like the other Most used pills */
+.t9c-railway{display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:wrap!important;gap:4px!important;width:fit-content!important;max-width:calc(100% - 24px)!important;
+ margin:12px auto 0!important;padding:11px 18px!important;border-radius:999px!important;
+ border:1px solid rgba(255,210,31,.55)!important;background:rgba(255,210,31,.08)!important;
+ color:#fff!important;font-size:13.5px!important;font-weight:600!important;line-height:1.35!important;
+ text-align:center!important;text-decoration:none!important;box-sizing:border-box!important}
+.t9c-railway strong{color:#FFD21F!important;font-weight:700!important}
+/* Sticky search: opaque navy so content never shows through */
+.t9-find{background:#0B1B3F!important;opacity:1!important}
+@media(min-width:901px){
+ /* Slim one-row bar stuck directly under the sticky nav (71px):
+    search left-of-centre, 4 quick chips beside it, ~58px tall total */
+ .t9-find{position:sticky!important;top:71px!important;z-index:46!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:center!important;gap:8px!important;
+  padding:8px 14px!important;margin:0 auto!important;width:100%!important;max-width:1040px!important;
+  box-sizing:border-box!important;border:1px solid #2A4A7A!important;border-top:3px solid #FFD21F!important;
+  border-radius:0 0 16px 16px!important;box-shadow:0 10px 24px rgba(0,0,0,.45)!important}
+ .t9-find h2,.t9-find-sub{display:none!important}
+ .t9-find input{order:1!important;flex:1 1 320px!important;max-width:460px!important;width:auto!important;
+  min-height:40px!important;height:40px!important;padding:6px 16px!important;font-size:15px!important}
+ .t9-find .t9-chips{order:2!important;flex:0 1 auto!important;display:flex!important;flex-wrap:nowrap!important;
+  overflow:visible!important;justify-content:center!important;gap:6px!important;padding:0!important;margin:0!important;mask-image:none!important}
+ .t9-find .t9-chips button{min-height:36px!important;height:36px!important;padding:5px 13px!important;font-size:13.5px!important;white-space:nowrap!important}
+ .t9-find .t9-results{order:3!important;flex:1 1 100%!important;width:100%!important;max-height:44vh!important;margin:0!important}
+ .t9-find .t9-results:empty{display:none!important;margin:0!important}
+ html{scroll-padding-top:140px!important}
+}
+@media(max-width:900px){
+ .t9-find{position:relative!important;top:auto!important}
+}
+</style>
 </body>
 </html>
