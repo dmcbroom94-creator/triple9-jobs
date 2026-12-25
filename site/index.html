@@ -1922,9 +1922,11 @@ class Component extends DCLogic {
       { cat: 'civilian', areas: ['retail', 'management'], hours: 'shift', region: 'nw', title: 'Store Manager – Wirral & Chester area', org: 'Morrisons', place: 'Chester', pay: 'Competitive – see advert', closes: 'Closes 31 Dec 2026', url: 'https://www.morrisons.jobs/jobs/store-manager-opportunities-wirral-chester-area-in-chester.6613' },
       { cat: 'civilian', areas: ['aviation', 'customer'], hours: 'shift', region: 'lon', title: 'Cabin Crew (talent pool)', org: 'British Airways', place: 'Heathrow, Gatwick & London City', pay: 'See advert', closes: 'Closes 31 Dec 2026', url: 'https://careers.ba.com/job/heathrow/cabin-crew-talent-pool/22348/94593554544' },
     ];
-    const all = ((this.state.remote && this.state.remote.jobs) || listed).filter(withinReview).filter((j) => { const d = closesDate(j); return d === null || d >= TODAY0; }).map((j) => { const id = this.jid(j.url); const closing = closesDate(j); const closingSoon = closing !== null && closing >= TODAY0 && closing <= IN7D; return {
+    const NON_HOME_OFFICE_ORGS = ['British Transport Police', 'Civil Nuclear Constabulary', 'Ministry of Defence Police', 'Mersey Tunnels Police', 'York Minster Police'];
+    const isNonHomeOffice = (j) => j.force === 'special' || NON_HOME_OFFICE_ORGS.includes(j.org) || /port police|harbour police|cathedral constab/i.test(j.org || '');
+    const all = ((this.state.remote && this.state.remote.jobs) || listed).filter(withinReview).filter((j) => { const d = closesDate(j); return d === null || d >= TODAY0; }).map((j) => { const id = this.jid(j.url); const closing = closesDate(j); const closingSoon = closing !== null && closing >= TODAY0 && closing <= IN7D; const forceType = isNonHomeOffice(j) ? 'special' : (j.force || 'home'); return {
       payLabel: /^£/.test(j.pay) ? j.pay : 'Pay: ' + j.pay,
-      ...j,
+      ...j, force: forceType,
       isAdzuna: typeof j.source === 'string' && j.source.indexOf('adzuna_') === 0,
       crest: this.crestOf(j.org), hasCrest: !!this.crestOf(j.org), hasHours: !!j.hours, hoursLabel: ({ mf: 'Mon–Fri', shift: 'Shifts', oncall: 'On-call', flex: 'Flexible' })[j.hours] || '',
       id, closingSoon, share: () => this.shareJob(j, id), shareLabel: this.state.copied === id ? 'Link copied' : 'Share', shared: id === this.sharedId,
@@ -1932,7 +1934,7 @@ class Component extends DCLogic {
       hasDist: false, distLabel: '', showDistUnknown: false,
       badge: badge[j.ptype === 'staff' ? 'staff' : j.cat].t,
       badgeStyle: badge[j.ptype === 'staff' ? 'staff' : j.cat].s,
-      tags: [].concat(j.entry ? [ENTRY[j.entry]] : [], (j.routes || []).map((r) => ROUTES[r]), (j.ranks || []).map((r) => RANKS[r]), j.custodyHealthcare === true ? ['Custody healthcare'] : [], (j.skills || []).map((k) => SKILLS[k]), (j.areas || []).map((k) => AREAS[k]), j.ptype === 'staff' ? ['Police staff'] : [], (j.nations || []).map((k) => NATIONS[k]), (j.jroles || []).map((k) => JROLES[k]), j.force === 'special' ? ['Other forces'] : [])
+      tags: [].concat(j.entry ? [ENTRY[j.entry]] : [], (j.routes || []).map((r) => ROUTES[r]), (j.ranks || []).map((r) => RANKS[r]), j.custodyHealthcare === true ? ['Custody healthcare'] : [], (j.skills || []).map((k) => SKILLS[k]), (j.areas || []).map((k) => AREAS[k]), j.ptype === 'staff' ? ['Police staff'] : [], (j.nations || []).map((k) => NATIONS[k]), (j.jroles || []).map((k) => JROLES[k]), forceType === 'special' ? ['Other forces'] : [])
     }; });
     if (this.state.pcOrigin) all.forEach((j) => { j.hasDist = j.dist !== null; j.distLabel = j.dist === null ? '' : (j.dist < 1 ? 'Under 1 mile away' : '~' + Math.round(j.dist) + (Math.round(j.dist) === 1 ? ' mile' : ' miles') + ' away'); j.showDistUnknown = j.dist === null; });
     const inCategory = (j, category) => j.cat === category;
