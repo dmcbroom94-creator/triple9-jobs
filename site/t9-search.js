@@ -262,6 +262,24 @@
       if (exam && exam.nextSibling) g.insertBefore(row, exam.nextSibling);
       else g.appendChild(row);
     });
+    /* Footer Shop link (26 Dec 2026, Dan: Shop in the menu everywhere). */
+    document.querySelectorAll('footer nav[aria-label="Footer"]').forEach(function (nav) {
+      if (nav.querySelector('a[href="/shop/"]')) return;
+      var a = document.createElement('a');
+      a.href = '/shop/'; a.textContent = 'Shop';
+      a.setAttribute('style', 'color:#fff;text-decoration:none');
+      var deals = nav.querySelector('a[href="/deals/"]');
+      if (deals && deals.nextSibling) nav.insertBefore(a, deals.nextSibling);
+      else nav.appendChild(a);
+    });
+    document.querySelectorAll('.t9-pnav-eyebrow').forEach(function (e) {
+      if (e.textContent.indexOf('Shop') === -1) e.textContent = 'Jobs \u00b7 Shop \u00b7 Tools \u00b7 Deals \u00b7 News';
+    });
+    if (location.pathname === '/shop/' || location.pathname.indexOf('/shop/') === 0) {
+      document.querySelectorAll('header .t9-subnav a[href="/shop/"]').forEach(function (a) {
+        a.setAttribute('aria-current', 'page');
+      });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addShop);
   else addShop();
