@@ -1410,11 +1410,11 @@
   }
  },
  "civil-litigation-solicitor-x2-hiowc598-hampshire-isle-of-wight-constabulary-598": {
-  "closed": "2026-12-23",
-  "first_seen": "2026-12-11",
+  "closed": null,
+  "first_seen": "2026-12-26",
   "job": {
    "cat": "police",
-   "closes": "Closes 22 Dec 2026",
+   "closes": "Closes 17 Jan 2027",
    "entry": null,
    "hours": null,
    "org": "Hampshire & Isle of Wight Constabulary",
@@ -14023,6 +14023,25 @@
    "sourceJobId": "3378",
    "title": "Staff - Lawyer",
    "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/3378-Staff-Lawyer/en-GB"
+  }
+ },
+ "staff-out-of-court-resolutions-administrator-northamptonshire-police-3336": {
+  "closed": null,
+  "first_seen": "2026-12-26",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 17 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Northamptonshire Police",
+   "pay": "£28,158",
+   "place": "Wellingborough, Darby House - NN8 6GS",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "3336",
+   "title": "Staff - Out of Court Resolutions Administrator",
+   "url": "https://northantspolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/3336-Staff-Out-of-Court-Resolutions-Administrator/en-GB"
   }
  },
  "staff-raneem-s-law-domestic-abuse-specialist-opfcc-northamptonshire-police-3142": {
