@@ -207,7 +207,7 @@
     clear.addEventListener('click', function () { input.value = ''; clear.style.display = 'none'; input.focus(); browse(); });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) panel.classList.remove('open'); });
 
-    /* Header search icon only: strip hidden until tapped (Dan, 24 Dec). */
+    /* Header search icon only: strip hidden until tapped (Owner, 24 Dec). */
     document.addEventListener('click', function (e) {
       var btn = e.target.closest && e.target.closest('.t9-nav-search-btn');
       if (btn) {
@@ -231,4 +231,38 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
+})();
+
+/* Shop link (26 Dec 2026): /shop/ was only in search + sitemap, not linked
+   from nav/menu/homepage. Inject one Shop entry into the desktop subnav
+   (after Exam prep) and the menu's Jobs & exams group (after Promotion
+   exams) on every page loading this script. No duplicates. */
+(function () {
+  'use strict';
+  function addShop() {
+    document.querySelectorAll('header .t9-subnav').forEach(function (nav) {
+      if (nav.querySelector('a[href="/shop/"]')) return;
+      var a = document.createElement('a');
+      a.href = '/shop/'; a.textContent = 'Shop';
+      var exam = nav.querySelector('a[href="/exam-prep/"]');
+      if (exam && exam.nextSibling) nav.insertBefore(a, exam.nextSibling);
+      else nav.appendChild(a);
+    });
+    document.querySelectorAll('header .t9-pnav-group').forEach(function (g) {
+      var h = g.querySelector('.t9-pnav-gh');
+      if (!h || h.textContent.trim() !== 'Jobs & exams') return;
+      if (g.querySelector('a[href="/shop/"]')) return;
+      var row = document.createElement('a');
+      row.className = 't9-pnav-row'; row.href = '/shop/';
+      row.innerHTML = '<span class="t9-pnav-ico" aria-hidden="true">S</span>'
+        + '<span class="t9-pnav-txt"><strong>Shop</strong>'
+        + '<small>Mock exams, revision guide &amp; flashcards</small></span>'
+        + '<span class="t9-pnav-chev" aria-hidden="true">›</span>';
+      var exam = g.querySelector('a[href="/exam-prep/"]');
+      if (exam && exam.nextSibling) g.insertBefore(row, exam.nextSibling);
+      else g.appendChild(row);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addShop);
+  else addShop();
 })();
