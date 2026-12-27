@@ -14,7 +14,7 @@
     + '[hidden]{display:none!important}body>header[style*=background]{padding:0!important;margin:0!important}footer[data-t9-footer-c]{padding:0!important;margin:0!important}body>header[style*=background]>div{gap:8px!important}body>header[style*=background] a[aria-label*=home] img{height:32px!important;width:auto!important;max-width:110px!important;object-fit:contain!important}p.t9-page-note{color:#C7D3EA!important;background:#0B1B3F!important;padding:14px 18px!important;text-align:center!important}p.t9-page-note a{color:#B9D6FF!important}@media(max-width:400px){body>header[style*=background]>div{padding:12px 14px!important;gap:6px!important}body>header[style*=background] a[aria-label*=home] img{height:28px!important;max-width:92px!important}}'
     + 'body h1,body h2,body h3,body h4,body h5,body h6{text-align:center!important}body .t9-job h3,body article.job h3,body .dp-job h3,body .card.job h3{text-align:left!important}header .t9-subnav a{color:#FFFFFF!important}header .t9-dd>nav.t9-pnav .t9-pnav-title{color:#FFFFFF!important;text-align:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-eyebrow{color:#7DD3FC!important;text-align:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-gh{color:#FFD21F!important;text-align:center!important;justify-content:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-gh::after{display:none!important}header .t9-dd>nav.t9-pnav .t9-pnav-txt{align-items:center!important;text-align:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-txt strong{color:#FFFFFF!important;text-align:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-txt small{color:#C7D3EA!important;text-align:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-search{background:#0B1B3F!important}header .t9-dd>nav.t9-pnav .t9-pnav-search input{background:transparent!important;color:#FFFFFF!important;border:0!important;text-align:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-search input::placeholder{color:#A9BAD6!important;text-align:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-close{color:#FFFFFF!important;background:#0B1B3F!important}header .t9-dd>nav.t9-pnav .t9-pnav-foot,header .t9-dd>nav.t9-pnav .t9-pnav-none{color:#C7D3EA!important;text-align:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-foot a{color:#E6EDF9!important}footer[data-t9-footer-c]{background:#0B1B3F!important;color:#E6EDF9!important;text-align:center!important}footer[data-t9-footer-c] span{text-align:center!important}footer[data-t9-footer-c]>div>span>span>span:last-child{text-indent:.62em!important}footer[data-t9-footer-c] nav a{color:#FFFFFF!important}footer[data-t9-footer-c] nav a[href="/support/"]{color:#7CE0A6!important}footer[data-t9-footer-c] p{color:#C7D3EA!important;font-size:12.5px!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important}footer[data-t9-footer-c] p a{color:#B9D6FF!important}.t9-smallprint:has(>div>nav[aria-label="Footer"]){background:#0B1B3F!important;padding:18px 24px!important;margin:0!important}.t9-smallprint:has(>div>nav[aria-label="Footer"])>div>span,.t9-smallprint:has(>div>nav[aria-label="Footer"])>div>nav,.t9-smallprint:has(>div>nav[aria-label="Footer"])>div>p:first-of-type{display:none!important}.t9-smallprint:has(>div>nav[aria-label="Footer"]) p{color:#C7D3EA!important;font-size:12.5px!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important}.t9-smallprint:has(>div>nav[aria-label="Footer"]) a{color:#B9D6FF!important}section[style*="background:#020F26"] h2{color:#FFFFFF!important;text-align:center!important}section[style*="background:#020F26"] p{color:#C7D2E8!important;text-align:center!important}body p.t9-direct-answer{color:#0B1B3F!important}section[style*=\"background:#fff\"] h2,section[style*=\"background:#fff\"] summary,section[style*=\"background:#fff\"] p{color:#0B1B3F!important;text-align:center!important}.t9-next-step h2{color:#FFFFFF!important;text-align:center!important}a[href=\"/emergency-services-jobs-snapshot-2026-12-23/\"],a[href=\"/paramedic-cpd/\"]{color:#B9D6FF!important}'
     + '/* t9-contrast-audit 25 Dec: dark bg = light text, light bg = dark text */body details.sub-block .gist{color:#C7D3EA!important}body .sub-body ol.idcheck li,body .sub-body ol.idcheck strong{color:#E6EDF9!important}body #sec-orders h3{color:#FFFFFF!important}body .tool-section .small.muted,body .tool-section .small.muted strong{color:#C7D3EA!important}body .tile-num{color:#0B1B3F!important;background:#FFD21F!important}body .t9-smallprint{background:#0B1B3F!important;color:#C7D3EA!important}body .t9-smallprint p,body .t9-smallprint .header-note{color:#C7D3EA!important}body .t9-smallprint a{color:#B9D6FF!important}body div.t9-reveal p[style][style][style],body div.t9-reveal p,body div.t9-reveal p strong{color:#24344D!important}body details.t9-sec--navy{background:#0B1B3F!important}body .t9-next-step{background:#0B1B3F!important}body .price-card:not(.featured),body .price-card:not(.featured) h3{color:#0B1B3F!important}body .card .eyebrow{color:#8A6D1F!important}body p.t9-page-note{color:#44557A!important}body p.kick{filter:brightness(.72)}body a.rel span{filter:brightness(.78)}body h2 span.gold{filter:brightness(.82)}body .t9-cta-blue{background:#0369A1!important;color:#FFFFFF!important}body .card-visual.v-travel{background:#01875A!important}body .card-visual.v-food{background:#C2410C!important}'
-    + '/* t9-menu-compact 26 Dec: restore previous compact menu rows (Dan: stacked cards looked bad), keep Shop */'
+    + '/* t9-menu-compact 26 Dec: restore previous compact menu rows (stacked cards looked bad), keep Shop */'
     + 'header .t9-dd>nav.t9-pnav{padding:20px 14px 96px!important}header .t9-dd>nav.t9-pnav .t9-pnav-title{font-size:34px!important;margin-bottom:10px!important}header .t9-dd>nav.t9-pnav .t9-pnav-group{max-width:560px!important;margin:16px auto 0!important}header .t9-dd>nav.t9-pnav .t9-pnav-gh{justify-content:center!important;font-size:20px!important;margin-bottom:8px!important}header .t9-dd>nav.t9-pnav a.t9-pnav-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;padding:10px 14px!important;margin:0 0 7px!important;min-height:0!important;text-align:left!important;background:#0B1B3F!important;border:1px solid #22355E!important;border-radius:14px!important;box-shadow:none!important}header .t9-dd>nav.t9-pnav a.t9-pnav-row>svg{display:none!important}header .t9-dd>nav.t9-pnav .t9-pnav-ico{width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important;font-size:17px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important}header .t9-dd>nav.t9-pnav .t9-pnav-txt{flex:1!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;gap:1px!important}header .t9-dd>nav.t9-pnav .t9-pnav-txt strong{font-size:16px!important;line-height:1.25!important;text-transform:none!important;text-align:left!important}header .t9-dd>nav.t9-pnav .t9-pnav-txt small{font-size:13px!important;line-height:1.3!important;text-transform:none!important;text-align:left!important}header .t9-dd>nav.t9-pnav .t9-pnav-chev{font-size:22px!important;line-height:1!important;margin-left:auto!important}'
     + 'img,video,iframe{max-width:100%}img,video{height:auto}'
     + 'table{max-width:100%}pre{max-width:100%;overflow-x:auto}'
@@ -264,7 +264,7 @@
       if (exam && exam.nextSibling) g.insertBefore(row, exam.nextSibling);
       else g.appendChild(row);
     });
-    /* Footer Shop link (26 Dec 2026, Dan: Shop in the menu everywhere). */
+    /* Footer Shop link (26 Dec 2026: Shop in the menu everywhere). */
     document.querySelectorAll('footer nav[aria-label="Footer"]').forEach(function (nav) {
       if (nav.querySelector('a[href="/shop/"]')) return;
       var a = document.createElement('a');
@@ -285,4 +285,47 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addShop);
   else addShop();
+})();
+
+/* Student Officer + Roadcraft menu rows (27 Dec 2026): both pages were
+   only findable via search. Inject compact rows into the main menu groups
+   on every page loading this script. No duplicates. */
+(function () {
+  'use strict';
+  function row(href, ico, title, sub) {
+    var a = document.createElement('a');
+    a.className = 't9-pnav-row'; a.href = href;
+    a.innerHTML = '<span class="t9-pnav-ico" aria-hidden="true">' + ico + '</span>'
+      + '<span class="t9-pnav-txt"><strong>' + title + '</strong>'
+      + '<small>' + sub + '</small></span>'
+      + '<span class="t9-pnav-chev" aria-hidden="true">›</span>';
+    return a;
+  }
+  function addRows() {
+    document.querySelectorAll('header .t9-pnav-group').forEach(function (g) {
+      var h = g.querySelector('.t9-pnav-gh');
+      if (!h) return;
+      var group = h.textContent.trim();
+      if (group === 'Jobs & exams' && !g.querySelector('a[href="/student-officer-guides/"]')) {
+        var r = row('/student-officer-guides/', 'S', 'Student Officer Hub',
+          'Training school tips, free guide &amp; kit list');
+        var shop = g.querySelector('a[href="/shop/"]');
+        var exam = g.querySelector('a[href="/exam-prep/"]');
+        if (shop) g.insertBefore(r, shop);
+        else if (exam && exam.nextSibling) g.insertBefore(r, exam.nextSibling);
+        else g.appendChild(r);
+      }
+      if (group === 'Tools & Toolbox' && !g.querySelector('a[href="/roadcraft-driving-course-tips/"]')) {
+        var r2 = row('/roadcraft-driving-course-tips/', 'R', 'Roadcraft Driving Tips',
+          'IPSGA, positions P1–P4 &amp; free PDF');
+        var toolbox = g.querySelector('a[href="/sergeants-toolbox/"]');
+        var tools = g.querySelector('a[href="/tools/"]');
+        if (toolbox && toolbox.nextSibling) g.insertBefore(r2, toolbox.nextSibling);
+        else if (tools && tools.nextSibling) g.insertBefore(r2, tools.nextSibling);
+        else g.appendChild(r2);
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addRows);
+  else addRows();
 })();
