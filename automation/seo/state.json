@@ -1095,7 +1095,7 @@
   }
  },
  "cd8202-safeguarding-clerical-officer-external-west-yorkshire-police-8202": {
-  "closed": null,
+  "closed": "2026-12-28",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3584,6 +3584,25 @@
    "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2865"
   }
  },
+ "employment-lawyer-joint-legal-services-west-midlands-police-2531": {
+  "closed": null,
+  "first_seen": "2026-12-28",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 18 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "West Midlands Police",
+   "pay": "£59,190",
+   "place": "Birmingham, West Midlands",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2531",
+   "title": "Employment Lawyer - Joint Legal Services",
+   "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2531"
+  }
+ },
  "enquiry-officer-avon-and-somerset-police-8197": {
   "closed": null,
   "first_seen": "2026-12-16",
@@ -4857,7 +4876,7 @@
   }
  },
  "hr-advisor-south-yorkshire-police-11254": {
-  "closed": null,
+  "closed": "2026-12-28",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4911,6 +4930,25 @@
    "sourceJobId": "11331",
    "title": "HR Hub Assistant",
    "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11331"
+  }
+ },
+ "hr-ops-support-team-administrator-dorset-police-7796": {
+  "closed": null,
+  "first_seen": "2026-12-28",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 18 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Dorset Police",
+   "pay": "Scale C - Starts at £26,127 rising by yearly increments to a maximum of £27,639 per annum",
+   "place": "Police Headquarters, Winfrith, Dorset",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "7796",
+   "title": "HR Ops Support Team Administrator",
+   "url": "https://dcpanddp-jobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-9/brand-4/candidate/so/pm/6/pl/1/opp/7796-HR-Ops-Support-Team-Administrator/en-GB"
   }
  },
  "iam-system-engineer-civil-nuclear-constabulary-803": {
@@ -11820,7 +11858,7 @@
   }
  },
  "roving-team-assistant-west-midlands-police-2819": {
-  "closed": null,
+  "closed": "2026-12-28",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
