@@ -225,3 +225,15 @@
   s.src = '/t9-search.js'; s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* Cookie consent loader (30 Dec 2026): this shared file rides along on most
+   pages, so the cookie banner and consent-gated Analytics load sitewide
+   without editing every page. Pages that load /cookie-consent.js directly
+   are skipped. */
+(function () {
+  if (window.__t9ConsentLoader || document.querySelector('script[src="/cookie-consent.js"]')) return;
+  window.__t9ConsentLoader = true;
+  var s = document.createElement('script');
+  s.src = '/cookie-consent.js'; s.defer = true;
+  document.head.appendChild(s);
+})();
