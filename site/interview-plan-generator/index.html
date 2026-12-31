@@ -77,8 +77,7 @@
 .t9iv ul.ck li{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--pline);font-size:14.5px;line-height:1.5;align-items:flex-start}
 .t9iv ul.ck li input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--navy)}
 .t9iv ul.qs{list-style:none}
-.t9iv ul.qs li{display:flex;gap:8px;padding:7px 2px 7px 16px;border-bottom:1px solid var(--pline);font-size:14.5px;line-height:1.5;position:relative;align-items:flex-start}
-.t9iv ul.qs li:before{content:"›";position:absolute;left:2px;top:6px;color:var(--navy);font-weight:900}
+.t9iv ul.qs li{counter-increment:qno;padding:10px 2px 12px;border-bottom:1px solid var(--pline);font-size:15px;line-height:1.55}
 .t9iv .ed{flex:1;min-width:0;overflow-wrap:break-word;border-bottom:1px dashed rgba(11,27,63,.35)}
 .t9iv .ed:focus{outline:2px solid var(--gold);outline-offset:1px;border-bottom-color:transparent}
 .t9iv td.ed{display:table-cell}
@@ -97,6 +96,33 @@
 .t9iv #planOut.lvl-checklist .planhead{padding:13px 14px}
 .t9iv #planOut.lvl-checklist .planhead h2{font-size:27px}
 @media (max-width:480px){.t9iv .t9hero h1{font-size:37px}.t9iv .panel{padding:18px 14px 20px}.t9iv .phasebody{padding:14px}.t9iv .phasehead .ptitle{font-size:19px}}
+
+/* --- question picker + reply boxes (31 Dec upgrade) --- */
+.t9iv .picknote{font-size:13.5px;color:var(--mist);line-height:1.55;margin:2px 0 4px}
+.t9iv .picknote b{color:var(--gold)}
+.t9iv .qgroup{border:1px solid rgba(255,255,255,.18);border-radius:12px;margin-top:10px;background:rgba(255,255,255,.04);overflow:hidden}
+.t9iv .qghead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.t9iv .qgtitle{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#fff;flex:1;min-width:150px}
+.t9iv .qgcount{font-size:12px;font-weight:800;color:var(--navy);background:var(--gold);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.t9iv .qgbtn{background:transparent;border:1px solid rgba(255,255,255,.35);color:#E9EEF8;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer}
+.t9iv .qgbtn:hover{border-color:var(--gold);color:var(--gold)}
+.t9iv .qgbtn:disabled{opacity:.5;cursor:not-allowed}
+.t9iv .qitem{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;font-size:13.5px;line-height:1.45;color:#E9EEF8}
+.t9iv .qitem:last-child{border-bottom:0}
+.t9iv .qitem input{width:19px;height:19px;flex:0 0 19px;margin-top:1px;accent-color:var(--gold)}
+.t9iv .qgroup.off{opacity:.45}
+.t9iv .qmaster{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.t9iv .qmaster .qgcount{background:#fff}
+.t9iv #planOut .planhead .meta{margin-top:5px;font-size:13px;color:#fff;font-weight:700}
+.t9iv ul.qs .qrow{display:flex;gap:9px;align-items:flex-start}
+.t9iv ul.qs .qno{flex:0 0 auto;background:var(--navy);color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.03em;border-radius:999px;padding:2px 9px;margin-top:1px}
+.t9iv ul.qs .qno:before{content:"Q" counter(qno)}
+.t9iv .phase.acct{counter-reset:qno}
+.t9iv .replylab{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7C8CAB;margin:8px 0 0 2px}
+.t9iv .reply{margin-top:3px;border:1px solid var(--pline);border-radius:8px;background-color:#FDFEFF;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#D7DEEB 27px,#D7DEEB 28px);min-height:112px;padding:0 10px;font-size:14.5px;line-height:28px;color:var(--ink);overflow-wrap:break-word;cursor:text}
+.t9iv .reply.big{min-height:196px}
+.t9iv .reply:empty:before{content:"Write the reply here \2014  or leave blank and write on the printout";color:#9AA7BF;font-size:13px}
+.t9iv .reply:focus{outline:2px solid var(--gold);outline-offset:1px}
 @media print{
 @page{size:A4;margin:11mm}
 html,body{margin:0!important;padding:0!important}
@@ -135,6 +161,24 @@ html,body{margin:0!important;padding:0!important}
 .t9iv #planOut.lvl-checklist .note{font-size:9.5px;margin-top:5px}
 .t9iv #planOut.lvl-checklist table.cov{font-size:9.8px}
 .t9iv #planOut.lvl-checklist table.cov td,.t9iv #planOut.lvl-checklist table.cov th{padding:3px}
+
+.t9iv #planOut.lvl-full,.t9iv #planOut.lvl-short{font-size:12pt}
+.t9iv #planOut.lvl-full .phase,.t9iv #planOut.lvl-short .phase{break-inside:auto}
+.t9iv #planOut.lvl-full .phasebody,.t9iv #planOut.lvl-short .phasebody{font-size:12pt;line-height:1.5;padding:12px 14px 14px}
+.t9iv #planOut.lvl-full .phasehead,.t9iv #planOut.lvl-short .phasehead{break-after:avoid}
+.t9iv #planOut.lvl-full h4,.t9iv #planOut.lvl-short h4{font-size:15pt;margin:14px 0 6px;break-after:avoid}
+.t9iv #planOut.lvl-full ul.ck li,.t9iv #planOut.lvl-short ul.ck li{font-size:11.5pt;line-height:1.5;padding:6px 2px}
+.t9iv #planOut.lvl-full ul.qs li,.t9iv #planOut.lvl-short ul.qs li{font-size:12pt;line-height:1.5;padding:9px 2px 11px;break-inside:avoid}
+.t9iv #planOut.lvl-full .qno,.t9iv #planOut.lvl-short .qno{background:#fff;color:#000;border:1.5px solid #000}
+.t9iv #planOut.lvl-full p.intro,.t9iv #planOut.lvl-short p.intro{font-size:11.5pt}
+.t9iv #planOut.lvl-full .quote,.t9iv #planOut.lvl-short .quote{font-size:12pt}
+.t9iv #planOut.lvl-full .flag,.t9iv #planOut.lvl-short .flag{font-size:11pt}
+.t9iv #planOut.lvl-full table.cov,.t9iv #planOut.lvl-short table.cov{font-size:11pt}
+.t9iv #planOut .planhead .meta{color:#000;font-size:11pt}
+.t9iv .reply{height:112px;min-height:0;border:1px solid #AEB9CF;border-radius:0;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#AEB9CF 27px,#AEB9CF 28px);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12pt;line-height:28px;margin-top:2px}
+.t9iv .reply.big{height:196px}
+.t9iv .reply:empty:before{display:none}
+.t9iv .replylab{color:#000;font-size:9pt;margin-top:6px}
 }</style>
 <style id="t9-canonical-bottom-nav-css">
 .t9-pnav-bottom{display:none}
@@ -377,7 +421,7 @@ p.t9-page-note{color:#C7D3EA!important;background:#0B1B3F!important;padding:14px
   <p class="cap">Photography illustrative via Pexels.</p>
   <section class="panel" id="builder">
     <h2>Build the plan</h2>
-    <p class="sub">England &amp; Wales. Points to prove are taken from the offence statute shown; every plan carries the Code C caution and the compliance checks that apply to the circumstances you select. Shape the plan below — full, short or quick checklist — then edit it on screen before you print.</p>
+    <p class="sub">England &amp; Wales. Points to prove are taken from the offence statute shown; every plan carries the Code C caution and the compliance checks that apply to the circumstances you select. Shape the plan below — choose your questions, pick full, short or quick checklist — then edit it on screen before you print.</p>
     <div class="inputs">
       <div class="privacy"><b>🔒 Privacy — please read before you start.</b> Do not enter any personal information — no names, dates of birth, addresses or case details. This tool only needs the offence and circumstances. Nothing you enter is stored, saved or sent anywhere — everything runs on your device and is gone when you close the page.</div>
       <label class="lbl" for="offSel">Offence</label>
@@ -423,6 +467,10 @@ p.t9-page-note{color:#C7D3EA!important;background:#0B1B3F!important;padding:14px
       <label class="tgl">
 <input type="checkbox" id="tglEval" checked> Evaluation section</label>
 
+      <label class="lbl">Choose your questions — Account stage</label>
+      <p class="picknote">Tick the questions to include, then generate — unticked questions are left out of the plan. On the Quick checklist, a topic is included when at least one of its questions is ticked. <b>Always included, and cannot be unticked:</b> the points to prove, the caution and the compliance checklist — a plan without them would not be safe to use. Every question in the plan gets a Reply box under it, on screen and on the printout, for the suspect&rsquo;s answer.</p>
+      <div id="qpick"></div>
+
       <label class="lbl" for="evNotes">Evidence available (optional — one item per line, becomes topics to cover — describe the evidence only, no names or personal details)</label>
       <textarea id="evNotes" placeholder="e.g. CCTV from the shop&#10;Witness account from the store detective&#10;Property recovered on arrest&#10;Describe evidence only — no names or personal details"></textarea>
 
@@ -465,6 +513,15 @@ var GENERIC = [
    "Explain any money you received, spent or transferred around [date].",
    "Describe how you paid for [item / journey / goods]."]}
 ];
+
+var TED_QS = ["Tell me everything that happened, from the beginning, in your own words. Take your time — I will not interrupt.","Explain anything I have not asked about that you think is important.","Describe [the event] in as much detail as you can — people, places, times, what was said."];
+var CLARIFY = [
+ "Admissions: explore the detail around any admission — sequence, motive, opportunity, detail only the person involved would know — and note corroboration to seek afterwards. Do not suggest answers.",
+ "Denials: record the denial precisely, then work through the topics above so the account can be tested against the evidence fairly.",
+ "Inconsistencies: list each inconsistency (within the account, or against evidence/witnesses) and put it neutrally: &lsquo;Earlier you said X; the CCTV appears to show Y — help me understand that.&rsquo;",
+ "No-comment answers: keep putting the planned questions calmly and completely — a full set of questions asked matters for any later s.34 argument (below). Do not comment on the suspect&rsquo;s choice beyond the caution.",
+ "<b>Adverse inference — s.34 CJPOA 1994:</b> if the suspect fails to mention a fact now that they later rely on in court, the court may draw inferences. The caution covers this — make sure the full topic list is actually put, so any later reliance can be compared with what was asked.",
+ "Bad character / previous convictions / earlier interviews: do NOT script or improvise this — <b>check force policy and seek advice</b> (supervisor / CPS) before any use, and record the decision."];
 
 var OFFENCES = {
 theft:{name:"Theft", statute:"Theft Act 1968, s.1", fin:true, sw36:true, sw37:true,
@@ -561,18 +618,22 @@ aew:{name:"Assault on an emergency worker", statute:"Assaults on Emergency Worke
 };
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function ck(items){return '<ul class="ck">'+items.map(function(i){return '<li><input type="checkbox"><span class="ed" contenteditable="true" spellcheck="false">'+i+'</span><button type="button" class="del" title="Remove item" aria-label="Remove item">&times;</button></li>';}).join("")+'</ul><button type="button" class="add" data-kind="ck">+ Add item</button>';}
-function qlist(qs){return '<ul class="qs">'+qs.map(function(q){return '<li><span class="ed" contenteditable="true" spellcheck="false">'+esc(q)+'</span><button type="button" class="del" title="Remove question" aria-label="Remove question">&times;</button></li>';}).join("")+'</ul><button type="button" class="add" data-kind="qs">+ Add question</button>';}
+function qlist(qs,big){return '<ul class="qs">'+qs.map(function(q){return '<li><div class="qrow"><span class="qno"></span><span class="ed" contenteditable="true" spellcheck="false">'+esc(q)+'</span><button type="button" class="del" title="Remove question" aria-label="Remove question">&times;</button></div><div class="replylab">Reply — write the answer here</div><div class="reply'+(big?' big':'')+'" contenteditable="true" spellcheck="false"></div></li>';}).join("")+'</ul><button type="button" class="add" data-kind="qs">+ Add question</button>';}
 function ref(r){return ' <span class="ref">'+esc(r)+'</span>';}
-function phaseOpen(n,t){return '<div class="phase"><button type="button" class="phasehead" aria-expanded="true"><span class="pnum">'+n+'</span><span class="ptitle">'+t+'</span><span class="chev">&#9662;</span></button><div class="phasebody">';}
+function phaseOpen(n,t,cls){return '<div class="phase'+(cls?' '+cls:'')+'"><button type="button" class="phasehead" aria-expanded="true"><span class="pnum">'+n+'</span><span class="ptitle">'+t+'</span><span class="chev">&#9662;</span></button><div class="phasebody">';}
 function phaseClose(){return '</div></div>';}
 
+function qOn(o,id){return !o.sel||o.sel[id]!==false;}
+function tedAny(o){return TED_QS.some(function(q,i){return qOn(o,"ted:"+i);});}
+function genAny(o,gi){return GENERIC[gi].qs.some(function(q,qi){return qOn(o,"gen:"+gi+":"+qi);});}
+function offAny(o,ei){var f=OFFENCES[o.off];return !!(f&&f.elements[ei]&&f.elements[ei].qs.some(function(q,qi){return qOn(o,"off:"+ei+":"+qi);}));}
 function buildPlan(o){
  var off=OFFENCES[o.off]; if(!off) return "";
  var lvl=o.level||"full"; var FULL=(lvl==="full"), CHK=(lvl==="checklist");
  var inc=o.inc||{};
  var incComp=inc.comp!==false, incOffQ=inc.offq!==false, incGenQ=inc.genq!==false, incEval=inc.eval!==false;
  var H="";
- H+='<div class="planhead"><div class="t">INTERVIEW PLAN · PEACE MODEL</div><h2>'+esc(off.name)+'</h2><p>'+esc(off.statute)+' · '+(o.type==="further"?"Further interview":"First interview")+' · '+(o.aa?"Juvenile / vulnerable suspect — appropriate adult":"Adult suspect")+(o.interp?" · Interpreter needed":"")+' · '+(lvl==="short"?"Short plan":lvl==="checklist"?"Quick checklist":"Full plan")+'</p></div>';
+ H+='<div class="planhead"><div class="t">INTERVIEW PLAN · PEACE MODEL</div><h2>'+esc(off.name)+'</h2><p>'+esc(off.statute)+' · '+(o.type==="further"?"Further interview":"First interview")+' · '+(o.aa?"Juvenile / vulnerable suspect — appropriate adult":"Adult suspect")+(o.interp?" · Interpreter needed":"")+' · '+(lvl==="short"?"Short plan":lvl==="checklist"?"Quick checklist":"Full plan")+'</p><p class="meta">'+({present:"Solicitor present",phone:"Solicitor consulted by phone",awaiting:"Solicitor requested — not yet consulted",declined:"Solicitor declined",notyet:"Solicitor not yet asked"}[o.sol]||"Solicitor present")+' · Caution: '+(o.sol==="awaiting"?"restricted caution (Code C, Annex C para 2)":"full caution (Code C, para 10.5)")+'</p></div>';
  H+='<div class="flag"><b>Unofficial planning aid — follow PACE, Codes C &amp; E and force policy; it does not replace interviewer training or legal advice.</b> This plan generates topics and open questions only. It does not script answers and must never be used to pressure a suspect.<span class="priv"><b>Privacy:</b> this plan was built from the offence and circumstances only. Nothing entered into the tool is stored, saved or sent anywhere — never add names, dates of birth, addresses or case details.</span></div>';
  if(off.note) H+='<div class="phase"><div class="phasehead"><span class="pnum">!</span><span class="ptitle">Offence note</span></div><div class="phasebody"><p class="intro ed" contenteditable="true" spellcheck="false">'+esc(off.note)+'</p></div></div>';
 
@@ -620,29 +681,23 @@ function buildPlan(o){
  H+=ck(ee)+phaseClose();
 
  /* ---- 3 ACCOUNT ---- */
- H+=phaseOpen(3,"Account, Clarification &amp; Challenge");
+ H+=phaseOpen(3,"Account, Clarification &amp; Challenge","acct");
  if(CHK){
- H+='<h4>Free account</h4>'+ck(["Take a free account first (TED: Tell, Explain, Describe) — do not interrupt."]);
- if(incGenQ){H+='<h4>Generic topics to cover</h4>'+ck(GENERIC.filter(function(g){return g.t!=="Finances"||off.fin;}).map(function(g){return 'Ask about: '+esc(g.t.toLowerCase());}));}
- if(incOffQ){H+='<h4>Offence topics to cover</h4>'+ck(off.elements.map(function(e){return 'Ask about: '+esc(e.t.toLowerCase());}));}
+ if(tedAny(o)) H+='<h4>Free account</h4>'+ck(["Take a free account first (TED: Tell, Explain, Describe) — do not interrupt."]);
+ if(incGenQ){var gtl=GENERIC.filter(function(g,gi){return (g.t!=="Finances"||off.fin)&&genAny(o,gi);}); if(gtl.length) H+='<h4>Generic topics to cover</h4>'+ck(gtl.map(function(g){return 'Ask about: '+esc(g.t.toLowerCase());}));}
+ if(incOffQ){var etl=off.elements.filter(function(e,ei){return offAny(o,ei);}); if(etl.length) H+='<h4>Offence topics to cover</h4>'+ck(etl.map(function(e){return 'Ask about: '+esc(e.t.toLowerCase());}));}
  } else {
  if(FULL) H+='<p class="intro ed" contenteditable="true" spellcheck="false">Free account first — do not interrupt. Then clarify topic by topic with open questions (TED: Tell, Explain, Describe), and challenge fairly where the account conflicts with evidence or itself (College of Policing APP — PEACE).</p>';
- H+='<h4>Free account — open with TED</h4>'+qlist(["Tell me everything that happened, from the beginning, in your own words. Take your time — I will not interrupt.","Explain anything I have not asked about that you think is important.","Describe [the event] in as much detail as you can — people, places, times, what was said."]);
- if(incGenQ){H+='<h4>Generic question bank</h4>';
- GENERIC.forEach(function(g){ if(g.t==="Finances" && !off.fin) return; H+='<h4 style="margin-top:10px">'+esc(g.t)+'</h4>'+qlist(g.qs); });}
- if(incOffQ){H+='<h4>Offence topics — one block per point to prove</h4>';
- off.elements.forEach(function(e){ H+='<h4 style="margin-top:10px">'+esc(e.t)+ref(e.ref)+'</h4>'+qlist(e.qs); });}
+ var tedSel=TED_QS.filter(function(q,i){return qOn(o,"ted:"+i);});
+ if(tedSel.length) H+='<h4>Free account — open with TED</h4>'+qlist(tedSel,true);
+ if(incGenQ){var gh=""; GENERIC.forEach(function(g,gi){ if(g.t==="Finances" && !off.fin) return; var sq=g.qs.filter(function(q,qi){return qOn(o,"gen:"+gi+":"+qi);}); if(sq.length) gh+='<h4 style="margin-top:10px">'+esc(g.t)+'</h4>'+qlist(sq); }); if(gh) H+='<h4>Generic question bank</h4>'+gh;}
+ if(incOffQ){var oh=""; off.elements.forEach(function(e,ei){ var sq=e.qs.filter(function(q,qi){return qOn(o,"off:"+ei+":"+qi);}); if(sq.length) oh+='<h4 style="margin-top:10px">'+esc(e.t)+ref(e.ref)+'</h4>'+qlist(sq); }); if(oh) H+='<h4>Offence topics — one block per point to prove</h4>'+oh;}
  }
- if(off.defences){H+='<h4>Defences to explore if raised (or fairly put)</h4>'+ck(off.defences.map(function(d){return esc(d)+' — if raised, take a full account: what exactly is said to have happened, and what supports it.';}));}
- H+='<h4>Clarification &amp; challenge prompts</h4>'+ck([
- "Admissions: explore the detail around any admission — sequence, motive, opportunity, detail only the person involved would know — and note corroboration to seek afterwards. Do not suggest answers.",
- "Denials: record the denial precisely, then work through the topics above so the account can be tested against the evidence fairly.",
- "Inconsistencies: list each inconsistency (within the account, or against evidence/witnesses) and put it neutrally: &lsquo;Earlier you said X; the CCTV appears to show Y — help me understand that.&rsquo;",
- "No-comment answers: keep putting the planned questions calmly and completely — a full set of questions asked matters for any later s.34 argument (below). Do not comment on the suspect&rsquo;s choice beyond the caution.",
- "<b>Adverse inference — s.34 CJPOA 1994:</b> if the suspect fails to mention a fact now that they later rely on in court, the court may draw inferences. The caution covers this — make sure the full topic list is actually put, so any later reliance can be compared with what was asked.",
- "Bad character / previous convictions / earlier interviews: do NOT script or improvise this — <b>check force policy and seek advice</b> (supervisor / CPS) before any use, and record the decision."]);
- if(off.sw36){H+='<div class="flag"><b>Special warning — s.36 CJPOA 1994 (objects, substances or marks):</b> only where the factual trigger applies — an object, substance or mark was found on the suspect, in/on their clothing or footwear, in their possession, or at the place of arrest, and an officer reasonably believes it may be attributable to the suspect&rsquo;s participation in the specified offence. The suspect must be told in ordinary language: the belief, what they are asked to account for, and that a court may draw inferences from a failure or refusal to account (Code C, paras 10.10–10.11). Note s.36(4A): at a police station it does not apply unless the suspect has had the opportunity to consult a solicitor first.</div>';}
- if(off.sw37){H+='<div class="flag"><b>Special warning — s.37 CJPOA 1994 (presence at a place):</b> only where the factual trigger applies — the suspect was found at a place at or about the time of the offence and an officer reasonably believes their presence there may be attributable to participation in the offence. Same requirements: ordinary-language explanation of the belief, the request to account, and the inference warning (Code C, paras 10.10–10.11; s.37(3A) solicitor-opportunity condition at a police station).</div>';}
+ if(off.defences){var dsel=off.defences.filter(function(d,di){return qOn(o,"def:"+di);}); if(dsel.length) H+='<h4>Defences to explore if raised (or fairly put)</h4>'+ck(dsel.map(function(d){return esc(d)+' — if raised, take a full account: what exactly is said to have happened, and what supports it.';}));}
+ var csel=CLARIFY.filter(function(c,ci){return qOn(o,"clr:"+ci);});
+ if(csel.length) H+='<h4>Clarification &amp; challenge prompts</h4>'+ck(csel);
+ if(off.sw36 && qOn(o,"sw36")){H+='<div class="flag"><b>Special warning — s.36 CJPOA 1994 (objects, substances or marks):</b> only where the factual trigger applies — an object, substance or mark was found on the suspect, in/on their clothing or footwear, in their possession, or at the place of arrest, and an officer reasonably believes it may be attributable to the suspect&rsquo;s participation in the specified offence. The suspect must be told in ordinary language: the belief, what they are asked to account for, and that a court may draw inferences from a failure or refusal to account (Code C, paras 10.10–10.11). Note s.36(4A): at a police station it does not apply unless the suspect has had the opportunity to consult a solicitor first.</div>';}
+ if(off.sw37 && qOn(o,"sw37")){H+='<div class="flag"><b>Special warning — s.37 CJPOA 1994 (presence at a place):</b> only where the factual trigger applies — the suspect was found at a place at or about the time of the offence and an officer reasonably believes their presence there may be attributable to participation in the offence. Same requirements: ordinary-language explanation of the belief, the request to account, and the inference warning (Code C, paras 10.10–10.11; s.37(3A) solicitor-opportunity condition at a police station).</div>';}
  H+=phaseClose();
 
  /* ---- 4 CLOSURE ---- */
@@ -680,9 +735,9 @@ Object.keys(OFFENCES).forEach(function(k){var op=document.createElement("option"
 function generate(){
  var ev=document.getElementById("evNotes").value.split("\n").map(function(x){return x.trim();}).filter(Boolean);
  var lvl=segVal("segLevel")||"full";
- var html=buildPlan({off:sel.value,aa:segVal("segAA")==="aa",interp:document.getElementById("tglInterp").checked,sol:segVal("segSol"),type:segVal("segType"),evidence:ev,level:lvl,inc:{comp:document.getElementById("tglComp").checked,offq:document.getElementById("tglOffQ").checked,genq:document.getElementById("tglGenQ").checked,eval:document.getElementById("tglEval").checked}});
+ var html=buildPlan({off:sel.value,aa:segVal("segAA")==="aa",interp:document.getElementById("tglInterp").checked,sol:segVal("segSol"),type:segVal("segType"),evidence:ev,level:lvl,inc:{comp:document.getElementById("tglComp").checked,offq:document.getElementById("tglOffQ").checked,genq:document.getElementById("tglGenQ").checked,eval:document.getElementById("tglEval").checked},sel:(qSelStore[sel.value]||{})});
  var out=document.getElementById("planOut");
- var tools='<div class="plantools"><button type="button" id="expandAll">Expand all sections</button><button type="button" id="collapseAll">Collapse all</button><button type="button" id="printPlan2">Print / save the plan (A4)</button></div><p class="editnote"><b>Make it yours before you print:</b> tap any plan text to edit it, tick items off as you cover them, use &times; to remove a line and + Add to add your own. <b>Your edits and ticks are not saved</b> — they live on this page only, so print or save as PDF before you close it.</p>';
+ var tools='<div class="plantools"><button type="button" id="expandAll">Expand all sections</button><button type="button" id="collapseAll">Collapse all</button><button type="button" id="printPlan2">Print / save the plan (A4)</button></div><p class="editnote"><b>Make it yours before you print:</b> tap any plan text to edit it, tick items off as you cover them, type the suspect&rsquo;s replies in the Reply box under each question (or leave the boxes blank and write on the printout), use &times; to remove a line and + Add to add your own. <b>Your edits and ticks are not saved</b> — they live on this page only, so print or save as PDF before you close it.</p>';
  out.innerHTML=tools+html;
  out.className="show lvl-"+lvl;
  document.getElementById("printBtn").style.display="block";
@@ -698,9 +753,69 @@ planOutEl.addEventListener("click",function(e){
  if(t.classList&&t.classList.contains("del")){var li=t.closest("li");if(li)li.parentNode.removeChild(li);return;}
  if(t.classList&&t.classList.contains("add")){var ul=t.previousElementSibling;if(!ul)return;var kind=t.getAttribute("data-kind");var nli=document.createElement("li");
   if(kind==="ck"){nli.innerHTML='<input type="checkbox"><span class="ed" contenteditable="true" spellcheck="false">New item — tap to edit</span><button type="button" class="del" title="Remove item" aria-label="Remove item">&times;</button>';}
-  else{nli.innerHTML='<span class="ed" contenteditable="true" spellcheck="false">New question — tap to edit</span><button type="button" class="del" title="Remove question" aria-label="Remove question">&times;</button>';}
+  else{nli.innerHTML='<div class="qrow"><span class="qno"></span><span class="ed" contenteditable="true" spellcheck="false">New question — tap to edit</span><button type="button" class="del" title="Remove question" aria-label="Remove question">&times;</button></div><div class="replylab">Reply — write the answer here</div><div class="reply" contenteditable="true" spellcheck="false"></div>';}
   ul.appendChild(nli);var sp=nli.querySelector(".ed");if(sp){sp.focus();try{document.execCommand("selectAll",false,null);}catch(err){}}return;}
 });
+/* ---- question picker (page-memory only; nothing is stored) ---- */
+var qSelStore={};
+function qCur(){return qSelStore[sel.value]||(qSelStore[sel.value]={});}
+function qIsOn(id){var m=qSelStore[sel.value];return !m||m[id]!==false;}
+function stripT(s){var d=document.createElement("div");d.innerHTML=s;return d.textContent||"";}
+function qGroup(title,kind,items){
+ var on=items.filter(function(it){return qIsOn(it.id);}).length;
+ var h='<div class="qgroup" data-kind="'+kind+'"><div class="qghead"><span class="qgtitle">'+title+'</span><span class="qgcount">'+on+'/'+items.length+'</span><button type="button" class="qgbtn" data-act="all">Select all</button><button type="button" class="qgbtn" data-act="none">Clear</button></div>';
+ items.forEach(function(it){h+='<label class="qitem"><input type="checkbox" data-qid="'+it.id+'"'+(qIsOn(it.id)?' checked':'')+'><span>'+esc(it.label)+'</span></label>';});
+ return h+'</div>';
+}
+function renderPicker(){
+ var off=OFFENCES[sel.value]; if(!off) return;
+ var h="";
+ h+=qGroup("Free account — TED openers","ted",TED_QS.map(function(q,i){return{id:"ted:"+i,label:q};}));
+ GENERIC.forEach(function(g,gi){ if(g.t==="Finances"&&!off.fin) return; h+=qGroup("Generic — "+esc(g.t),"gen",g.qs.map(function(q,qi){return{id:"gen:"+gi+":"+qi,label:q};})); });
+ off.elements.forEach(function(e,ei){ h+=qGroup("Offence — "+esc(e.t),"off",e.qs.map(function(q,qi){return{id:"off:"+ei+":"+qi,label:q};})); });
+ var misc=[];
+ if(off.defences) off.defences.forEach(function(d,di){misc.push({id:"def:"+di,label:stripT(d)});});
+ CLARIFY.forEach(function(c,ci){misc.push({id:"clr:"+ci,label:stripT(c)});});
+ if(misc.length) h+=qGroup("Defences, clarification &amp; challenge","misc",misc);
+ var sw=[];
+ if(off.sw36) sw.push({id:"sw36",label:"Special warning — s.36 CJPOA 1994 (objects, substances or marks) — include the warning box"});
+ if(off.sw37) sw.push({id:"sw37",label:"Special warning — s.37 CJPOA 1994 (presence at a place) — include the warning box"});
+ if(sw.length) h+=qGroup("Special warnings","sw",sw);
+ h+='<div class="qmaster"><button type="button" class="qgbtn" id="qAll">Select all questions</button><button type="button" class="qgbtn" id="qNone">Clear all</button><span class="qgcount" id="qTotal"></span></div>';
+ document.getElementById("qpick").innerHTML=h;
+ qSyncDisabled(); qTotal();
+}
+function qTotal(){var boxes=document.querySelectorAll("#qpick input[data-qid]");var on=0;Array.prototype.forEach.call(boxes,function(b){if(b.checked)on++;});var t=document.getElementById("qTotal");if(t)t.textContent=on+" of "+boxes.length+" questions ticked";}
+function qSyncDisabled(){
+ var gOff=!document.getElementById("tglOffQ").checked, gGen=!document.getElementById("tglGenQ").checked;
+ Array.prototype.forEach.call(document.querySelectorAll("#qpick .qgroup"),function(gr){
+  var kind=gr.getAttribute("data-kind");
+  var dis=(kind==="off"&&gOff)||(kind==="gen"&&gGen);
+  gr.classList.toggle("off",dis);
+  Array.prototype.forEach.call(gr.querySelectorAll("input,button"),function(el){el.disabled=dis;});
+ });
+}
+var qpickEl=document.getElementById("qpick");
+qpickEl.addEventListener("change",function(e){
+ var b=e.target; if(!b.getAttribute||!b.getAttribute("data-qid"))return;
+ var m=qCur(); var id=b.getAttribute("data-qid");
+ if(b.checked){delete m[id];}else{m[id]=false;}
+ var gr=b.closest?b.closest(".qgroup"):null;
+ if(gr){var boxes=gr.querySelectorAll("input[data-qid]");var on=0;Array.prototype.forEach.call(boxes,function(x){if(x.checked)on++;});var c=gr.querySelector(".qgcount");if(c)c.textContent=on+"/"+boxes.length;}
+ qTotal();
+});
+qpickEl.addEventListener("click",function(e){
+ var btn=e.target.closest?e.target.closest(".qgbtn"):null; if(!btn)return;
+ function setGroup(gr,val){Array.prototype.forEach.call(gr.querySelectorAll("input[data-qid]"),function(b){if(b.checked!==val){b.checked=val;b.dispatchEvent(new Event("change",{bubbles:true}));}});}
+ if(btn.id==="qAll"||btn.id==="qNone"){var v=(btn.id==="qAll");Array.prototype.forEach.call(document.querySelectorAll("#qpick .qgroup"),function(gr){if(!gr.classList.contains("off"))setGroup(gr,v);});return;}
+ var gr=btn.closest(".qgroup"); if(!gr||gr.classList.contains("off"))return;
+ setGroup(gr,btn.getAttribute("data-act")==="all");
+});
+sel.addEventListener("change",renderPicker);
+document.getElementById("tglOffQ").addEventListener("change",qSyncDisabled);
+document.getElementById("tglGenQ").addEventListener("change",qSyncDisabled);
+renderPicker();
+
 </script>
 
 </div>
