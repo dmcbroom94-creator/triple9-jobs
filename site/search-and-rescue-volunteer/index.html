@@ -273,10 +273,18 @@ p.t9-page-note{color:#C7D3EA!important;background:#0B1B3F!important;padding:14px
 </script>
 
 <script>var jobs=[];
+function t9prog(j){
+  if(!j||!j.pmin||!j.pmax||j.pmax<=j.pmin)return '';
+  var pay=String(j.pay||'');
+  if(/scales/i.test(pay))return '';
+  if(!/(constable|sergeant|inspector|chief inspector|pc|firefighter|paramedic)\s+scale/i.test(pay)&&!/pay scale/i.test(pay))return '';
+  var f=function(n){return '£'+Number(n).toLocaleString('en-GB')};
+  return '<div class="t9-prog" style="font-size:13.5px;font-weight:700;color:#0B1B3F;margin-top:2px">Starts '+f(j.pmin)+' · rises to '+f(j.pmax)+' at the top of the scale</div>';
+}
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function render(){var q=document.getElementById('q').value.toLowerCase();var f=jobs.filter(function(j){return !q||(j.title+' '+j.org+' '+j.place).toLowerCase().includes(q)});
 document.getElementById('count').textContent=f.length+' volunteer roles shown';
-document.getElementById('list').innerHTML=f.map(function(j){return '<article class="card job"><h3>'+esc(j.title)+'</h3><p><strong>'+esc(j.org)+'</strong> · '+esc(j.place)+'</p><p class="pay">'+esc(j.pay)+'</p><p>'+esc(j.closes)+'</p><a class="btn" href="'+esc(j.url)+'" target="_blank" rel="noopener">View official advert →</a></article>'}).join('')||'<p style="text-align:center">No matches — try another search.</p>'}
+document.getElementById('list').innerHTML=f.map(function(j){return '<article class="card job"><h3>'+esc(j.title)+'</h3><p><strong>'+esc(j.org)+'</strong> · '+esc(j.place)+'</p><p class="pay">'+esc(j.pay)+'</p>'+t9prog(j)+'<p>'+esc(j.closes)+'</p><a class="btn" href="'+esc(j.url)+'" target="_blank" rel="noopener">View official advert →</a></article>'}).join('')||'<p style="text-align:center">No matches — try another search.</p>'}
 document.getElementById('q').addEventListener('input',render);
 fetch('https://triple9careers.co.uk/feed.php?f=jobs.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{jobs=d.jobs.filter(function(j){return j.cat==='volunteer'&&(/mountain rescue|lowland|search & rescue|search and rescue|search technician|search dog/i.test(j.org+' '+j.title))});render()}).catch(()=>{document.getElementById('count').textContent='Roles feed unavailable — please refresh.'});
 </script><script src="/t9-search.js" defer></script><script id="t9-canonical-bottom-nav-js">(function(){var p=location.pathname;var key=(p==='/'&&location.hash==='#feed')?'jobs':p==='/'?'home':p.indexOf('/news')===0?'news':(p.indexOf('/deals')===0||p.indexOf('/discounts')===0)?'deals':(p.indexOf('/tools')===0||p.indexOf('/can-i-join')===0||p.indexOf('/leaving-translator')===0||p.indexOf('/fitness-test-plan')===0)?'tools':null;if(key){var a=document.querySelector('.t9-pnav-bottom [data-pnav="'+key+'"]');if(a){a.classList.add('t9-pnav-on');a.setAttribute('aria-current','page');}}})();</script>

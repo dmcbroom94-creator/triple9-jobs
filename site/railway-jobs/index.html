@@ -249,7 +249,15 @@ p.t9-page-note{color:#C7D3EA!important;background:#0B1B3F!important;padding:14px
 <script>(function(){var p=location.pathname;var key=(p==='/'&&location.hash==='#feed')?'jobs':p==='/'?'home':p.indexOf('/news')===0?'news':(p.indexOf('/deals')===0||p.indexOf('/discounts')===0)?'deals':(p.indexOf('/tools')===0||p.indexOf('/can-i-join')===0||p.indexOf('/leaving-translator')===0||p.indexOf('/fitness-test-plan')===0)?'tools':null;if(key){var a=document.querySelector('.t9-pnav-bottom [data-pnav="'+key+'"]');if(a){a.classList.add('t9-pnav-on');a.setAttribute('aria-current','page');}}})();
 </script>
 <script>var RAIL=/network rail|railway|south western railway|northern|avanti|gwr|c2c|west midlands railway|office of rail|british transport police|train/i;var jobs=[];
-function render(){var q=document.getElementById('q').value.toLowerCase();var f=jobs.filter(function(j){return !q||(j.title+' '+j.org+' '+j.place).toLowerCase().includes(q)});document.getElementById('count').textContent=f.length+' live railway jobs';document.getElementById('list').innerHTML=f.map(function(j){return '<article class="card"><h2>'+j.title+'</h2><p><strong>'+j.org+'</strong> · '+j.place+'</p><p class="pay">'+j.pay+'</p><p>'+j.closes+'</p><a class="btn" href="'+j.url+'" target="_blank" rel="noopener">View official advert →</a></article>'}).join('')||'<p>No matches — try another search.</p>'}
+function t9prog(j){
+  if(!j||!j.pmin||!j.pmax||j.pmax<=j.pmin)return '';
+  var pay=String(j.pay||'');
+  if(/scales/i.test(pay))return '';
+  if(!/(constable|sergeant|inspector|chief inspector|pc|firefighter|paramedic)\s+scale/i.test(pay)&&!/pay scale/i.test(pay))return '';
+  var f=function(n){return '£'+Number(n).toLocaleString('en-GB')};
+  return '<div class="t9-prog" style="font-size:13.5px;font-weight:700;color:#0B1B3F;margin-top:2px">Starts '+f(j.pmin)+' · rises to '+f(j.pmax)+' at the top of the scale</div>';
+}
+function render(){var q=document.getElementById('q').value.toLowerCase();var f=jobs.filter(function(j){return !q||(j.title+' '+j.org+' '+j.place).toLowerCase().includes(q)});document.getElementById('count').textContent=f.length+' live railway jobs';document.getElementById('list').innerHTML=f.map(function(j){return '<article class="card"><h2>'+j.title+'</h2><p><strong>'+j.org+'</strong> · '+j.place+'</p><p class="pay">'+j.pay+'</p>'+t9prog(j)+'<p>'+j.closes+'</p><a class="btn" href="'+j.url+'" target="_blank" rel="noopener">View official advert →</a></article>'}).join('')||'<p>No matches — try another search.</p>'}
 document.getElementById('q').addEventListener('input',render);
 fetch('https://triple9careers.co.uk/feed.php?f=jobs.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{jobs=d.jobs.filter(j=>j.cat==='civilian'&&RAIL.test(j.title+' '+j.org+' '+j.place));render()}).catch(()=>{document.getElementById('count').textContent='Jobs feed unavailable — please refresh.'});
 </script><script src="/t9-search.js" defer></script><script id="t9-premium-nav-js">

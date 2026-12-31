@@ -687,6 +687,14 @@ p.t9-page-note{color:#C7D3EA!important;background:#0B1B3F!important;padding:14px
 </div></section>
 <script>
 (function(){var jobs=[],filter='all',shown=30;
+function t9prog(j){
+  if(!j||!j.pmin||!j.pmax||j.pmax<=j.pmin)return '';
+  var pay=String(j.pay||'');
+  if(/scales/i.test(pay))return '';
+  if(!/(constable|sergeant|inspector|chief inspector|pc|firefighter|paramedic)\s+scale/i.test(pay)&&!/pay scale/i.test(pay))return '';
+  var f=function(n){return '£'+Number(n).toLocaleString('en-GB')};
+  return '<div class="t9-prog" style="font-size:13.5px;font-weight:700;color:#0B1B3F;margin-top:2px">Starts '+f(j.pmin)+' · rises to '+f(j.pmax)+' at the top of the scale</div>';
+}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function match(j){var q=document.getElementById('pj-q').value.trim().toLowerCase();
  
@@ -694,7 +702,7 @@ function match(j){var q=document.getElementById('pj-q').value.trim().toLowerCase
 function render(){var list=jobs.filter(match);
  document.getElementById('pj-showing').textContent='Showing '+Math.min(shown,list.length)+' of '+list.length+' live PCSO vacancies';
  document.getElementById('pj-list').innerHTML=list.slice(0,shown).map(function(j){
-  return '<article class="pj-card"><div><h3>'+esc(j.title)+'</h3><div class="pj-meta">'+esc(j.org)+' · '+esc(j.place)+'</div><div class="pj-pay">'+esc(j.pay||'See advert')+'</div><div class="pj-meta">'+esc(j.closes||'')+'</div></div><a class="pj-apply" href="'+esc(j.url)+'" target="_blank" rel="noopener">View &amp; apply</a></article>'}).join('')||'<p class="pj-copy">No PCSO vacancies match that search right now — recruitment opens force by force, so set a job alert and we will email you when your force hires.</p>';
+  return '<article class="pj-card"><div><h3>'+esc(j.title)+'</h3><div class="pj-meta">'+esc(j.org)+' · '+esc(j.place)+'</div><div class="pj-pay">'+esc(j.pay||'See advert')+'</div>'+t9prog(j)+'<div class="pj-meta">'+esc(j.closes||'')+'</div></div><a class="pj-apply" href="'+esc(j.url)+'" target="_blank" rel="noopener">View &amp; apply</a></article>'}).join('')||'<p class="pj-copy">No PCSO vacancies match that search right now — recruitment opens force by force, so set a job alert and we will email you when your force hires.</p>';
  document.getElementById('pj-more').hidden=list.length<=shown}
 fetch('https://triple9careers.co.uk/feed.php?f=jobs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  jobs=(d.jobs||[]).filter(function(j){return /pcso|community support officer/i.test(j.title)});
