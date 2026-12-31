@@ -47,6 +47,7 @@
     + '.t9us-cat b{display:block;color:#0B1B3F;font-size:14.5px}.t9us-cat span{color:#5A6B8C;font-size:12.5px;line-height:1.3;display:block;margin-top:2px}'
     + '.t9us-cat:hover{border-color:#38BDF8}'
     + '.t9us-note{padding:12px 16px;color:#5A6B8C;font-size:14px}'
+    + '.t9us-hero{z-index:200;text-align:left}'
     + '@media(max-width:820px){.t9us{padding:10px 12px}.t9us-cats{grid-template-columns:1fr 1fr}}';
 
   var ALIASES = { cgs: 'cjs', offence: 'offence', offenses: 'offence', assualt: 'assault', burgalry: 'burglary',
@@ -151,7 +152,8 @@
         panel.classList.add('open');
       });
     }
-    function render(q) {
+    function render(q, targetPanel) {
+      targetPanel = targetPanel || panel;
       var all = (index ? index.entries : []).concat(jobs || []);
       var scored = [];
       for (var i = 0; i < all.length; i++) {
@@ -187,8 +189,8 @@
               return '<a class="t9us-cat" href="' + esc(c[1]) + '"><b>' + esc(c[0]) + '</b><span>' + esc(c[2]) + '</span></a>';
             }).join('') + '</div>';
       }
-      panel.innerHTML = htmlOut;
-      panel.classList.add('open');
+      targetPanel.innerHTML = htmlOut;
+      targetPanel.classList.add('open');
       sel = -1;
     }
     var timer = null;
@@ -229,6 +231,64 @@
 
     var qParam = new URLSearchParams(location.search).get('q');
     if (qParam) { wrap.classList.add('open'); input.value = qParam; clear.style.display = 'block'; load().then(function () { render(qParam); }); }
+
+    /* Homepage "Find your job" keyword box (31 Dec 2026): it only ever
+       searched the jobs board, so tools, news, deals and codes typed there
+       found nothing. Show the same universal results as a dropdown under
+       the form while typing. The form's own Search jobs submit (jobs board
+       + location/postcode behaviour) is untouched. Delegated listeners are
+       used because the homepage app re-renders the form. */
+    var heroPanel = document.createElement('div');
+    heroPanel.className = 't9us-panel t9us-hero';
+    heroPanel.setAttribute('role', 'listbox');
+    heroPanel.setAttribute('aria-label', 'Search the whole site');
+    document.body.appendChild(heroPanel);
+    var heroInput = null, heroSel = -1, heroTimer = null;
+    function heroRows() { return Array.prototype.slice.call(heroPanel.querySelectorAll('.t9us-row')); }
+    function heroSetSel(n) {
+      var r = heroRows(); heroSel = Math.max(-1, Math.min(n, r.length - 1));
+      r.forEach(function (el, i) { el.classList.toggle('sel', i === heroSel); });
+      if (heroSel >= 0) r[heroSel].scrollIntoView({ block: 'nearest' });
+    }
+    function heroPlace() {
+      if (!heroInput) return;
+      var form = heroInput.closest('form') || heroInput;
+      var r = form.getBoundingClientRect();
+      heroPanel.style.left = (r.left + window.scrollX) + 'px';
+      heroPanel.style.top = (r.bottom + window.scrollY + 8) + 'px';
+      heroPanel.style.width = r.width + 'px';
+    }
+    function heroClose() { heroPanel.classList.remove('open'); heroSel = -1; }
+    function heroSearch(el) {
+      heroInput = el;
+      var q = el.value.trim();
+      if (q.length < 2) { heroClose(); return; }
+      clearTimeout(heroTimer);
+      heroTimer = setTimeout(function () {
+        load().then(function () {
+          if (!heroInput || heroInput.value.trim() !== q) return;
+          heroPlace();
+          render(q, heroPanel);
+          heroSel = -1;
+        });
+      }, 120);
+    }
+    function isHeroInput(el) {
+      return el && el.tagName === 'INPUT' && el.getAttribute('name') === 'q' && el.closest && el.closest('#feed form');
+    }
+    document.addEventListener('input', function (e) { if (isHeroInput(e.target)) heroSearch(e.target); });
+    document.addEventListener('focusin', function (e) { if (isHeroInput(e.target)) heroSearch(e.target); });
+    document.addEventListener('keydown', function (e) {
+      if (!isHeroInput(e.target) || !heroPanel.classList.contains('open')) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); heroSetSel(heroSel + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); heroSetSel(heroSel - 1); }
+      else if (e.key === 'Enter') { var r = heroRows(); if (r[heroSel]) { e.preventDefault(); r[heroSel].click(); } }
+      else if (e.key === 'Escape') { heroClose(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (heroPanel.classList.contains('open') && !heroPanel.contains(e.target) && !isHeroInput(e.target)) heroClose();
+    });
+    window.addEventListener('resize', heroClose);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
