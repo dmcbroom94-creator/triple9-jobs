@@ -85,7 +85,7 @@
 .t9iv td.ed{display:table-cell}
 .t9iv .del{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:1px solid #C6CFDF;background:#fff;color:#8A94A6;font-size:15px;line-height:1;cursor:pointer;font-family:inherit;padding:0}
 .t9iv .del:hover{color:#B00020;border-color:#B00020}
-.t9iv .add{margin-top:9px;background:transparent;border:1.5px dashed rgba(11,27,63,.4);color:var(--navy);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.t9iv .add{margin-top:10px;background:#EEF3FF;border:2px dashed rgba(20,80,210,.55);color:var(--blue);border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer}
 .t9iv .ref{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;background:#EEF1F7;border:1px solid var(--pline);border-radius:999px;padding:1px 8px;color:var(--navy);white-space:normal;overflow-wrap:anywhere;max-width:100%}
 .t9iv .phase h4 .ref{vertical-align:middle}
 .t9iv .quote{background:#F6F8FC;border-left:5px solid var(--gold);padding:11px 13px;font-size:15px;line-height:1.55;margin:10px 0 2px;border-radius:0 10px 10px 0;color:var(--ink)}
@@ -125,11 +125,23 @@
 .t9iv .reply.big{min-height:196px}
 .t9iv .reply:empty:before{content:"Write the reply here \2014  or leave blank and write on the printout";color:#9AA7BF;font-size:13px}
 .t9iv .reply:focus{outline:2px solid var(--gold);outline-offset:1px}
+.t9iv .addown{display:block;width:100%;margin-top:16px;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:12px;padding:15px 14px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;letter-spacing:.02em}
+.t9iv .addown:hover{background:#12295C}
+.t9iv .planfoot{margin-top:16px}
+.t9iv .planfoot button{width:100%;padding:15px;font-family:"Barlow Condensed",Inter,sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--navy);color:#fff;border:0;border-radius:10px;cursor:pointer}
+.t9iv .qown-lab{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:0;cursor:pointer}
+.t9iv .qown-text{flex:1;min-width:0;overflow-wrap:break-word}
+.t9iv .qown-del{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:1px solid #C6CFDF;background:#fff;color:#8A94A6;font-size:15px;line-height:1;cursor:pointer;font-family:inherit;padding:0}
+.t9iv .qown-del:hover{color:#B00020;border-color:#B00020}
+.t9iv .qown-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #E7EDF6;background:#F6F8FC}
+.t9iv .qown-form input[type=text]{flex:1;min-width:0;padding:10px 12px;font-size:14.5px}
+.t9iv .qown-add{flex:0 0 auto;background:var(--gold);color:#050D1D;border:0;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer}
+.t9iv .qown-empty{padding:2px 12px 8px;font-size:13px;color:#46536E;line-height:1.5}
 @media print{
 @page{size:A4;margin:11mm}
 html,body{margin:0!important;padding:0!important}
 .t9iv{background:#fff;color:#000}
-.t9iv .t9hero,.t9iv .warn,.t9iv .hero,.t9iv .cap,.t9iv #builder,.t9iv .reltools,.t9iv .plantools,.t9iv .editnote,.t9iv .del,.t9iv .add,.t9iv button.printb{display:none!important}
+.t9iv .t9hero,.t9iv .warn,.t9iv .hero,.t9iv .cap,.t9iv #builder,.t9iv .reltools,.t9iv .plantools,.t9iv .editnote,.t9iv .del,.t9iv .add,.t9iv button.printb,.t9iv .planfoot,.t9iv .addown{display:none!important}
 .t9iv main{max-width:none;padding:0}
 .t9iv #planOut{display:block!important;margin:0}
 .t9iv #planOut .planhead{background:#fff;color:#000;border:2px solid #000;border-radius:0;padding:12px}
@@ -469,7 +481,7 @@ p.t9-page-note{color:#C7D3EA!important;background:#0B1B3F!important;padding:14px
 <input type="checkbox" id="tglEval" checked> Evaluation section</label>
 
       <label class="lbl">Choose your questions — Account stage</label>
-      <p class="picknote">Tick the questions to include, then generate — unticked questions are left out of the plan. On the Quick checklist, a topic is included when at least one of its questions is ticked. <b>Always included, and cannot be unticked:</b> the points to prove, the caution and the compliance checklist — a plan without them would not be safe to use. Every question in the plan gets a Reply box under it, on screen and on the printout, for the suspect&rsquo;s answer.</p>
+      <p class="picknote">Tick the questions to include, then generate — unticked questions are left out of the plan. On the Quick checklist, a topic is included when at least one of its questions is ticked. <b>Always included, and cannot be unticked:</b> the points to prove, the caution and the compliance checklist — a plan without them would not be safe to use. Every question in the plan gets a Reply box under it, on screen and on the printout, for the suspect&rsquo;s answer. <b>Your own questions:</b> add them in the Your own questions section at the bottom of this list — type the question, tap Add question, and it joins your selection and appears in the plan with its own Reply box.</p>
       <div id="qpick"></div>
 
       <label class="lbl" for="evNotes">Evidence available (optional — one item per line, becomes topics to cover — describe the evidence only, no names or personal details)</label>
@@ -694,11 +706,13 @@ function buildPlan(o){
  if(incGenQ){var gh=""; GENERIC.forEach(function(g,gi){ if(g.t==="Finances" && !off.fin) return; var sq=g.qs.filter(function(q,qi){return qOn(o,"gen:"+gi+":"+qi);}); if(sq.length) gh+='<h4 style="margin-top:10px">'+esc(g.t)+'</h4>'+qlist(sq); }); if(gh) H+='<h4>Generic question bank</h4>'+gh;}
  if(incOffQ){var oh=""; off.elements.forEach(function(e,ei){ var sq=e.qs.filter(function(q,qi){return qOn(o,"off:"+ei+":"+qi);}); if(sq.length) oh+='<h4 style="margin-top:10px">'+esc(e.t)+ref(e.ref)+'</h4>'+qlist(sq); }); if(oh) H+='<h4>Offence topics — one block per point to prove</h4>'+oh;}
  }
+ if(o.own&&o.own.length){ if(CHK){ H+='<h4>Your own questions</h4><ul class="ck" id="ownPlanList">'+o.own.map(function(q){return '<li><input type="checkbox"><span class="ed" contenteditable="true" spellcheck="false">'+esc(q)+'</span><button type="button" class="del" title="Remove item" aria-label="Remove item">&times;</button></li>';}).join('')+'</ul>'; } else { H+='<h4>Your own questions</h4>'+qlist(o.own).replace('<ul class="qs">','<ul class="qs" id="ownPlanList">'); } }
  if(off.defences){var dsel=off.defences.filter(function(d,di){return qOn(o,"def:"+di);}); if(dsel.length) H+='<h4>Defences to explore if raised (or fairly put)</h4>'+ck(dsel.map(function(d){return esc(d)+' — if raised, take a full account: what exactly is said to have happened, and what supports it.';}));}
  var csel=CLARIFY.filter(function(c,ci){return qOn(o,"clr:"+ci);});
  if(csel.length) H+='<h4>Clarification &amp; challenge prompts</h4>'+ck(csel);
  if(off.sw36 && qOn(o,"sw36")){H+='<div class="flag"><b>Special warning — s.36 CJPOA 1994 (objects, substances or marks):</b> only where the factual trigger applies — an object, substance or mark was found on the suspect, in/on their clothing or footwear, in their possession, or at the place of arrest, and an officer reasonably believes it may be attributable to the suspect&rsquo;s participation in the specified offence. The suspect must be told in ordinary language: the belief, what they are asked to account for, and that a court may draw inferences from a failure or refusal to account (Code C, paras 10.10–10.11). Note s.36(4A): at a police station it does not apply unless the suspect has had the opportunity to consult a solicitor first.</div>';}
  if(off.sw37 && qOn(o,"sw37")){H+='<div class="flag"><b>Special warning — s.37 CJPOA 1994 (presence at a place):</b> only where the factual trigger applies — the suspect was found at a place at or about the time of the offence and an officer reasonably believes their presence there may be attributable to participation in the offence. Same requirements: ordinary-language explanation of the belief, the request to account, and the inference warning (Code C, paras 10.10–10.11; s.37(3A) solicitor-opportunity condition at a police station).</div>';}
+ H+='<button type="button" class="addown" id="addOwnQ">＋ Add your own question</button>';
  H+=phaseClose();
 
  /* ---- 4 CLOSURE ---- */
@@ -736,10 +750,11 @@ Object.keys(OFFENCES).forEach(function(k){var op=document.createElement("option"
 function generate(){
  var ev=document.getElementById("evNotes").value.split("\n").map(function(x){return x.trim();}).filter(Boolean);
  var lvl=segVal("segLevel")||"full";
- var html=buildPlan({off:sel.value,aa:segVal("segAA")==="aa",interp:document.getElementById("tglInterp").checked,sol:segVal("segSol"),type:segVal("segType"),evidence:ev,level:lvl,inc:{comp:document.getElementById("tglComp").checked,offq:document.getElementById("tglOffQ").checked,genq:document.getElementById("tglGenQ").checked,eval:document.getElementById("tglEval").checked},sel:(qSelStore[sel.value]||{})});
+ var html=buildPlan({off:sel.value,aa:segVal("segAA")==="aa",interp:document.getElementById("tglInterp").checked,sol:segVal("segSol"),type:segVal("segType"),evidence:ev,level:lvl,inc:{comp:document.getElementById("tglComp").checked,offq:document.getElementById("tglOffQ").checked,genq:document.getElementById("tglGenQ").checked,eval:document.getElementById("tglEval").checked},sel:(qSelStore[sel.value]||{}),own:(qOwnStore[sel.value]||[]).filter(function(q){return q.on!==false;}).map(function(q){return q.t;})});
  var out=document.getElementById("planOut");
- var tools='<div class="plantools"><button type="button" id="expandAll">Expand all sections</button><button type="button" id="collapseAll">Collapse all</button><button type="button" id="printPlan2">Print / save the plan (A4)</button></div><p class="editnote"><b>Make it yours before you print:</b> tap any plan text to edit it, tick items off as you cover them, type the suspect&rsquo;s replies in the Reply box under each question (or leave the boxes blank and write on the printout), use &times; to remove a line and + Add to add your own. <b>Your edits and ticks are not saved</b> — they live on this page only, so print or save as PDF before you close it.</p>';
- out.innerHTML=tools+html;
+ var tools='<div class="plantools"><button type="button" id="expandAll">Expand all sections</button><button type="button" id="collapseAll">Collapse all</button><button type="button" id="printPlan2">Print / save the plan (A4)</button></div><p class="editnote"><b>Make it yours before you print:</b> tap any plan text to edit it, tick items off as you cover them, type the suspect&rsquo;s replies in the Reply box under each question (or leave the boxes blank and write on the printout), use &times; to remove a line, + Add to add a line, or the <b>＋ Add your own question</b> button at the end of the Account section to add a question with its own Reply box. <b>Your edits and ticks are not saved</b> — they live on this page only, so print or save as PDF before you close it.</p>';
+ var foot='<div class="planfoot"><button type="button" id="printPlanBottom">Print plan</button></div>';
+ out.innerHTML=tools+html+foot;
  out.className="show lvl-"+lvl;
  document.getElementById("printBtn").style.display="block";
  out.scrollIntoView({behavior:"smooth",block:"start"});
@@ -751,6 +766,24 @@ planOutEl.addEventListener("click",function(e){
  if(head&&head.tagName==="BUTTON"){var ph=head.parentNode;var closed=ph.classList.toggle("closed");head.setAttribute("aria-expanded",closed?"false":"true");return;}
  if(t.id==="expandAll"||t.id==="collapseAll"){var shut=(t.id==="collapseAll");Array.prototype.forEach.call(planOutEl.querySelectorAll(".phase"),function(ph){ph.classList.toggle("closed",shut);var b=ph.querySelector(".phasehead");if(b)b.setAttribute("aria-expanded",shut?"false":"true");});return;}
  if(t.id==="printPlan2"){window.print();return;}
+ if(t.id==="printPlanBottom"){window.print();return;}
+ if(t.id==="addOwnQ"){
+  var acct=t.closest(".phase"); if(!acct)return;
+  var chk=planOutEl.classList.contains("lvl-checklist");
+  var list=planOutEl.querySelector("#ownPlanList");
+  if(!list){
+   var body=acct.querySelector(".phasebody"); if(!body)return;
+   var h4=document.createElement("h4"); h4.textContent="Your own questions";
+   list=document.createElement("ul"); list.id="ownPlanList"; list.className=chk?"ck":"qs";
+   body.insertBefore(h4,t); body.insertBefore(list,t);
+   if(!chk){var ab=document.createElement("button");ab.type="button";ab.className="add";ab.setAttribute("data-kind","qs");ab.textContent="+ Add question";body.insertBefore(ab,t);}
+  }
+  var nli=document.createElement("li");
+  if(chk){nli.innerHTML='<input type="checkbox"><span class="ed" contenteditable="true" spellcheck="false">New question — tap to edit</span><button type="button" class="del" title="Remove item" aria-label="Remove item">&times;</button>';}
+  else{nli.innerHTML='<div class="qrow"><span class="qno"></span><span class="ed" contenteditable="true" spellcheck="false">New question — tap to edit</span><button type="button" class="del" title="Remove question" aria-label="Remove question">&times;</button></div><div class="replylab">Reply — write the answer here</div><div class="reply" contenteditable="true" spellcheck="false"></div>';}
+  list.appendChild(nli);var sp2=nli.querySelector(".ed");if(sp2){sp2.focus();try{document.execCommand("selectAll",false,null);}catch(err){}}
+  return;
+ }
  if(t.classList&&t.classList.contains("del")){var li=t.closest("li");if(li)li.parentNode.removeChild(li);return;}
  if(t.classList&&t.classList.contains("add")){var ul=t.previousElementSibling;if(!ul)return;var kind=t.getAttribute("data-kind");var nli=document.createElement("li");
   if(kind==="ck"){nli.innerHTML='<input type="checkbox"><span class="ed" contenteditable="true" spellcheck="false">New item — tap to edit</span><button type="button" class="del" title="Remove item" aria-label="Remove item">&times;</button>';}
@@ -759,6 +792,8 @@ planOutEl.addEventListener("click",function(e){
 });
 /* ---- question picker (page-memory only; nothing is stored) ---- */
 var qSelStore={};
+var qOwnStore={};
+function qOwn(){return qOwnStore[sel.value]||(qOwnStore[sel.value]=[]);}
 function qCur(){return qSelStore[sel.value]||(qSelStore[sel.value]={});}
 function qIsOn(id){var m=qSelStore[sel.value];return !m||m[id]!==false;}
 function stripT(s){var d=document.createElement("div");d.innerHTML=s;return d.textContent||"";}
@@ -782,11 +817,22 @@ function renderPicker(){
  if(off.sw36) sw.push({id:"sw36",label:"Special warning — s.36 CJPOA 1994 (objects, substances or marks) — include the warning box"});
  if(off.sw37) sw.push({id:"sw37",label:"Special warning — s.37 CJPOA 1994 (presence at a place) — include the warning box"});
  if(sw.length) h+=qGroup("Special warnings","sw",sw);
+ h+=qOwnGroup();
  h+='<div class="qmaster"><button type="button" class="qgbtn" id="qAll">Select all questions</button><button type="button" class="qgbtn" id="qNone">Clear all</button><span class="qgcount" id="qTotal"></span></div>';
  document.getElementById("qpick").innerHTML=h;
  qSyncDisabled(); qTotal();
 }
-function qTotal(){var boxes=document.querySelectorAll("#qpick input[data-qid]");var on=0;Array.prototype.forEach.call(boxes,function(b){if(b.checked)on++;});var t=document.getElementById("qTotal");if(t)t.textContent=on+" of "+boxes.length+" questions ticked";}
+function qOwnGroup(){
+ var arr=qOwnStore[sel.value]||[];
+ var on=arr.filter(function(q){return q.on!==false;}).length;
+ var h='<div class="qgroup" data-kind="own"><div class="qghead"><span class="qgtitle">Your own questions</span><span class="qgcount">'+on+'/'+arr.length+'</span></div>';
+ if(!arr.length) h+='<p class="qown-empty">None added yet. Type a question below and tap <b>Add question</b> — it appears here with a tick box, counts towards your total, and is added to the plan in the Account section with its own Reply box.</p>';
+ arr.forEach(function(q,i){ h+='<div class="qitem"><label class="qown-lab"><input type="checkbox" data-ownidx="'+i+'"'+(q.on!==false?' checked':'')+'><span class="qown-text">'+esc(q.t)+'</span></label><button type="button" class="qown-del" data-owndel="'+i+'" title="Remove your question" aria-label="Remove your question">&times;</button></div>'; });
+ h+='<div class="qown-form"><input type="text" id="ownQInput" placeholder="Type your own question…" aria-label="Type your own question"><button type="button" class="qown-add" id="ownQAdd">Add question</button></div>';
+ return h+'</div>';
+}
+function addOwnQ(){var inp=document.getElementById("ownQInput");if(!inp)return;var v=inp.value.trim();if(!v){inp.focus();return;}qOwn().push({t:v,on:true});renderPicker();var n=document.getElementById("ownQInput");if(n)n.focus();}
+function qTotal(){var boxes=document.querySelectorAll("#qpick input[data-qid], #qpick input[data-ownidx]");var on=0;Array.prototype.forEach.call(boxes,function(b){if(b.checked)on++;});var t=document.getElementById("qTotal");if(t)t.textContent=on+" of "+boxes.length+" questions ticked";}
 function qSyncDisabled(){
  var gOff=!document.getElementById("tglOffQ").checked, gGen=!document.getElementById("tglGenQ").checked;
  Array.prototype.forEach.call(document.querySelectorAll("#qpick .qgroup"),function(gr){
@@ -798,7 +844,10 @@ function qSyncDisabled(){
 }
 var qpickEl=document.getElementById("qpick");
 qpickEl.addEventListener("change",function(e){
- var b=e.target; if(!b.getAttribute||!b.getAttribute("data-qid"))return;
+ var b=e.target; if(!b.getAttribute)return;
+ var oi=b.getAttribute("data-ownidx");
+ if(oi!==null){var arr=qOwn(); if(arr[+oi])arr[+oi].on=b.checked; var gr2=b.closest?b.closest(".qgroup"):null; if(gr2){var ob=gr2.querySelectorAll("input[data-ownidx]");var on2=0;Array.prototype.forEach.call(ob,function(x){if(x.checked)on2++;});var c2=gr2.querySelector(".qgcount");if(c2)c2.textContent=on2+"/"+ob.length;} qTotal(); return;}
+ if(!b.getAttribute("data-qid"))return;
  var m=qCur(); var id=b.getAttribute("data-qid");
  if(b.checked){delete m[id];}else{m[id]=false;}
  var gr=b.closest?b.closest(".qgroup"):null;
@@ -806,12 +855,16 @@ qpickEl.addEventListener("change",function(e){
  qTotal();
 });
 qpickEl.addEventListener("click",function(e){
+ if(e.target.id==="ownQAdd"){addOwnQ();return;}
+ var od=e.target.closest?e.target.closest(".qown-del"):null;
+ if(od){var arr2=qOwn();arr2.splice(+od.getAttribute("data-owndel"),1);renderPicker();return;}
  var btn=e.target.closest?e.target.closest(".qgbtn"):null; if(!btn)return;
- function setGroup(gr,val){Array.prototype.forEach.call(gr.querySelectorAll("input[data-qid]"),function(b){if(b.checked!==val){b.checked=val;b.dispatchEvent(new Event("change",{bubbles:true}));}});}
+ function setGroup(gr,val){Array.prototype.forEach.call(gr.querySelectorAll("input[data-qid], input[data-ownidx]"),function(b){if(b.checked!==val){b.checked=val;b.dispatchEvent(new Event("change",{bubbles:true}));}});}
  if(btn.id==="qAll"||btn.id==="qNone"){var v=(btn.id==="qAll");Array.prototype.forEach.call(document.querySelectorAll("#qpick .qgroup"),function(gr){if(!gr.classList.contains("off"))setGroup(gr,v);});return;}
  var gr=btn.closest(".qgroup"); if(!gr||gr.classList.contains("off"))return;
  setGroup(gr,btn.getAttribute("data-act")==="all");
 });
+qpickEl.addEventListener("keydown",function(e){if(e.target.id==="ownQInput"&&(e.key==="Enter"||e.keyCode===13)){e.preventDefault();addOwnQ();}});
 sel.addEventListener("change",renderPicker);
 document.getElementById("tglOffQ").addEventListener("change",qSyncDisabled);
 document.getElementById("tglGenQ").addEventListener("change",qSyncDisabled);
