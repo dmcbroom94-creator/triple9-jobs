@@ -1251,7 +1251,7 @@
   }
  },
  "chief-inspector-or-inspector-on-promotion-to-chief-inspector-greater-manchester-police-983": {
-  "closed": null,
+  "closed": "2026-12-31",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -1694,8 +1694,32 @@
    "url": "https://norfolkandsuffolk.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-6/candidate/so/pm/6/pl/24/opp/2490-Complaints-Manager/en-GB"
   }
  },
- "constable-sergeant-inspector-chief-inspector-chief-superintendent-transferee-rejoiners-south-yorkshire-police-10754": {
+ "constable-sergeant-inspector-chief-inspector-chief-superintendent-transferee-re-joiners-south-yorkshire-police-11391": {
   "closed": null,
+  "first_seen": "2026-12-31",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 31 Dec 2027",
+   "entry": null,
+   "hours": null,
+   "org": "South Yorkshire Police",
+   "pay": "See advert",
+   "place": "South Yorkshire",
+   "ptype": "officer",
+   "ranks": [
+    "supt",
+    "ci",
+    "insp",
+    "ps"
+   ],
+   "routes": null,
+   "sourceJobId": "11391",
+   "title": "Constable/Sergeant/Inspector/Chief Inspector/Chief Superintendent Transferee & Re-joiners",
+   "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11391"
+  }
+ },
+ "constable-sergeant-inspector-chief-inspector-chief-superintendent-transferee-rejoiners-south-yorkshire-police-10754": {
+  "closed": "2026-12-31",
   "first_seen": "2026-12-17",
   "job": {
    "cat": "police",
@@ -2925,7 +2949,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 6 Jan 2027",
+   "closes": "Closes 21 Feb 2027",
    "entry": null,
    "hours": null,
    "org": "Derbyshire Constabulary",
@@ -3717,6 +3741,25 @@
    "url": "https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/10351-ESFM-Heavy-Vehicle-Technician/en-GB"
   }
  },
+ "estates-support-technician-caretaker-north-yorkshire-police-478718": {
+  "closed": null,
+  "first_seen": "2026-12-31",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 13 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "North Yorkshire Police",
+   "pay": "£25,000 - £30,000",
+   "place": "Scarborough",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "478718",
+   "title": "Estates Support Technician (Caretaker)",
+   "url": "https://northyorkshirepolice.engageats.co.uk/Vacancies/W/6664/0/478718/21992/estates-support-technician-caretaker"
+  }
+ },
  "evidential-property-officer-wiltshire-police-2661": {
   "closed": "2026-12-22",
   "first_seen": "2026-12-11",
@@ -3753,6 +3796,25 @@
    "sourceJobId": "11309",
    "title": "EVOLVE Research & Development Assistant",
    "url": "https://fa-exru-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11309"
+  }
+ },
+ "executive-assistant-force-executive-team-west-midlands-police-2783": {
+  "closed": null,
+  "first_seen": "2026-12-31",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 14 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "West Midlands Police",
+   "pay": "See advert",
+   "place": "West Midlands",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2783",
+   "title": "Executive Assistant (Force Executive Team)",
+   "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2783"
   }
  },
  "executive-assistant-lincolnshire-police-353": {
@@ -4913,6 +4975,25 @@
    "url": "https://hpandsyp.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/candidate/so/pm/6/pl/1/opp/10362-HP-Solicitor-Senior-Solicitor/en-GB"
   }
  },
+ "hr-admin-assistant-12-month-ftc-west-midlands-police-2841": {
+  "closed": null,
+  "first_seen": "2026-12-31",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 13 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "West Midlands Police",
+   "pay": "£27,639 - £29,055",
+   "place": "Birmingham, West Midlands",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2841",
+   "title": "HR Admin Assistant (12 month FTC)",
+   "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2841"
+  }
+ },
  "hr-advisor-south-west-regional-collaborations-avon-and-somerset-police-8474": {
   "closed": null,
   "first_seen": "2026-12-11",
@@ -5258,7 +5339,7 @@
   }
  },
  "integrated-offender-management-co-ordinator-derbyshire-constabulary-10075": {
-  "closed": null,
+  "closed": "2026-12-31",
   "first_seen": "2026-12-23",
   "job": {
    "cat": "police",
@@ -5979,6 +6060,25 @@
    "url": "https://cheshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-13/brand-3/candidate/so/pm/6/pl/24/opp/3949-Legal-Officer-Civil-and-Employment-Unit/en-GB"
   }
  },
+ "local-support-team-officer-lsto-leicestershire-police-10412": {
+  "closed": null,
+  "first_seen": "2026-12-31",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 17 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "Leicestershire Police",
+   "pay": "£28,158 - £31,395",
+   "place": "Leicestershire",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "10412",
+   "title": "Local Support Team Officer (LSTO)",
+   "url": "https://shrsc.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-5/candidate/so/pm/6/pl/1/opp/10412-Local-Support-Team-Officer-LSTO/en-GB"
+  }
+ },
  "lpb-reviews-officer-norfolk-constabulary-and-suffolk-constabulary-2564": {
   "closed": "2026-12-25",
   "first_seen": "2026-12-18",
@@ -6302,6 +6402,25 @@
    "sourceJobId": "7946",
    "title": "- MW / Chief Inspector Promotion 2027 - Lancashire Constabulary",
    "url": "https://lancashireconstabulary.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-4/spa-1/candidate/so/pm/6/pl/1/opp/7946-MW-Chief-Inspector-Promotion-2027-Lancashire-Constabulary/en-GB"
+  }
+ },
+ "nabis-ballistic-apprentice-ftc-april-2029-west-midlands-police-2793": {
+  "closed": null,
+  "first_seen": "2026-12-31",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 15 Jan 2027",
+   "entry": null,
+   "hours": null,
+   "org": "West Midlands Police",
+   "pay": "See advert",
+   "place": "Birmingham, West Midlands",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2793",
+   "title": "NABIS Ballistic Apprentice (FTC April 2029)",
+   "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2793"
   }
  },
  "nabis-ballistic-expert-west-midlands-police-2669": {
@@ -6877,7 +6996,7 @@
   }
  },
  "npcc-police-dog-instructor-operations-west-midlands-police-2861": {
-  "closed": null,
+  "closed": "2026-12-31",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -8150,7 +8269,7 @@
   }
  },
  "opportunities-for-military-personnel-west-midlands-police-1513": {
-  "closed": null,
+  "closed": "2026-12-31",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -8166,6 +8285,25 @@
    "sourceJobId": "1513",
    "title": "Opportunities for Military Personnel",
    "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/1513"
+  }
+ },
+ "opportunities-for-military-personnel-west-midlands-police-2914": {
+  "closed": null,
+  "first_seen": "2026-12-31",
+  "job": {
+   "cat": "police",
+   "closes": "Open – see advert",
+   "entry": null,
+   "hours": null,
+   "org": "West Midlands Police",
+   "pay": "See advert",
+   "place": "West Midlands",
+   "ptype": "staff",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2914",
+   "title": "Opportunities for Military Personnel",
+   "url": "https://ecwz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMP/job/2914"
   }
  },
  "oss-distribution-driver-hgv2-c1-metropolitan-police-service-5a533ef374": {
@@ -9774,7 +9912,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 6 Jan 2027",
+   "closes": "Closes 21 Feb 2027",
    "entry": null,
    "hours": null,
    "org": "Derbyshire Constabulary",
@@ -12115,7 +12253,7 @@
    "entry": null,
    "hours": null,
    "org": "West Yorkshire Police",
-   "pay": "£28,158 - £33,756",
+   "pay": "£28,158 - £30,906",
    "place": "YatH Region",
    "ptype": "staff",
    "ranks": null,
@@ -13007,7 +13145,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 6 Jan 2027",
+   "closes": "Closes 21 Feb 2027",
    "entry": null,
    "hours": null,
    "org": "Derbyshire Constabulary",
@@ -15245,7 +15383,7 @@
   }
  },
  "transferee-and-re-joiner-detective-constables-london-british-transport-police-1732": {
-  "closed": null,
+  "closed": "2026-12-31",
   "first_seen": "2026-12-17",
   "job": {
    "cat": "police",
@@ -19373,7 +19511,7 @@
   }
  },
  "yg8190-visor-assistant-external-west-yorkshire-police-8190": {
-  "closed": null,
+  "closed": "2026-12-31",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
