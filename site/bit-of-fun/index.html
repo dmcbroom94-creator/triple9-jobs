@@ -69,7 +69,7 @@ section.light .sub{text-align:center;color:var(--mut);max-width:640px;margin:8px
 .tool{background:#f6f8fc;border:2px solid #e2e8f4;border-radius:14px;padding:22px 18px;margin-top:24px;text-align:center}
 .tool h3{color:var(--navy);font-size:26px;margin-bottom:4px}
 .tool .lbl{display:block;font-weight:800;color:var(--navy);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:20px 0 8px}
-.tool input[type=text],.tool select{width:100%;max-width:520px;padding:13px 14px;font-size:16px;border:2px solid #c6d2e8;border-radius:10px;font-family:Inter;text-align:center;background:#fff}
+.tool input[type=text],.tool input[type=date],.tool select{width:100%;max-width:520px;padding:13px 14px;font-size:16px;border:2px solid #c6d2e8;border-radius:10px;font-family:Inter;text-align:center;background:#fff}
 .offlist{max-width:640px;margin:10px auto 0;text-align:left;max-height:300px;overflow:auto;border:2px solid #c6d2e8;border-radius:10px;background:#fff}
 .off{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;border:0;background:#fff;padding:11px 14px;cursor:pointer;font-family:Inter;font-size:15px;border-bottom:1px solid #e6ecf6;text-align:left}
 .off:hover{background:#f0f4fd}
@@ -103,7 +103,10 @@ section.light .sub{text-align:center;color:var(--mut);max-width:640px;margin:8px
 .sheet td.k{width:34%;background:#f4f4f4;font-weight:700}
 .sheet td.v{font-family:"Courier Prime",monospace;font-weight:700;text-transform:uppercase}
 .sheet p.charge{font-size:15.5px;line-height:1.6}
-.sheet .sentence{border:2.5px solid #111;padding:14px 16px;text-align:center;margin-top:8px}
+.sheet .sentence{border:2.5px solid #8a6d1f;background:#fdf6e0;padding:14px 16px;text-align:center;margin-top:8px}
+.sheet .hl-charge{background:#fdf6e0;border:1.5px solid #c9a227;padding:10px 14px}
+.sheet td.hl-date{background:#fdf6e0}
+.sheet .hl-charge,.sheet .sentence,.sheet td.hl-date{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet .sentence strong{font-size:19px;letter-spacing:.03em}
 .sheet .sigs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:8px;font-size:13.5px}
 .sheet .sigs .line{border-bottom:1.5px solid #111;height:34px;margin-bottom:4px}
@@ -155,15 +158,17 @@ footer small{font-size:11.5px;color:#7C8CAB;display:block;max-width:720px;margin
 @media print{
  body>*{display:none!important}
  #printArea{display:block!important}
- #printArea .sheet{box-shadow:none;max-width:100%;padding:18px 22px;zoom:.93}
+ #printArea .sheet{box-shadow:none;max-width:100%;padding:18px 22px;zoom:.90}
  #printArea .sheet .brand h4{font-size:24px}
  #printArea .sheet hr.rule{margin:9px 0}
  #printArea .sheet h5{margin:9px 0 6px;padding:4px 9px}
  #printArea .sheet td{padding:4px 8px}
  #printArea .sheet p.charge{font-size:14.5px;line-height:1.4}
+ #printArea .sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printArea .sheet .hl-charge{padding:6px 10px}
  #printArea .sheet .sentence{padding:9px 12px}
  #printArea .sheet .sigs .line{height:22px}
- #printArea .sheet .foot{margin-top:10px}
+ #printArea .sheet .foot{margin-top:6px}
 }
 @page{size:A4;margin:10mm}
 #printArea{display:none}
@@ -254,7 +259,7 @@ section.panel,section.light{margin:16px auto}
 .hero h1{font-size:clamp(40px,8vw,64px)}
 .morebtn{display:block;margin:12px auto 0;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 22px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:Inter}
 #offListMore{margin-top:10px}
-.tool input[type=text]{margin-left:auto;margin-right:auto;display:block}
+.tool input[type=text],.tool input[type=date]{margin-left:auto;margin-right:auto;display:block}
 /* printables: calm list, not dense cards */
 #printables .pcards{display:flex;flex-direction:column;gap:0;margin-top:10px}
 #printables .pcard{background:transparent;border:0;border-bottom:1px solid #e2e8f4;border-radius:0;padding:16px 2px;flex-direction:column}
@@ -640,6 +645,9 @@ Alex</textarea>
     <input type="text" id="fName" value="Dave" maxlength="24" autocomplete="off">
     <label class="lbl" for="fCrew">Crew / team (optional)</label>
     <input type="text" id="fCrew" value="Crew B — Nights" maxlength="40" autocomplete="off">
+    <label class="lbl" for="fCourtDate">Cake Court date</label>
+    <input type="date" id="fCourtDate">
+    <p class="suggest">The day the defendant is up before the Cake Court — it goes on the charge sheet.</p>
 
     <h3 style="margin-top:26px">2 · What's the offence?</h3>
     <label class="lbl" for="fSearch">Search the Cake Fines Code</label>
@@ -933,6 +941,8 @@ document.getElementById('aggChips').addEventListener('click',e=>{
   if(e.target.classList.contains('chip')){e.target.classList.toggle('sel');suggestFine();}
 });
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const courtDateEl=document.getElementById('fCourtDate');
+(function(){const t=new Date();const p=n=>String(n).padStart(2,'0');courtDateEl.value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());})();
 document.getElementById('btnIssue').onclick=()=>{
   const name=(document.getElementById('fName').value||'THE ACCUSED').trim();
   const crew=(document.getElementById('fCrew').value||'The Crew').trim();
@@ -941,6 +951,8 @@ document.getElementById('btnIssue').onclick=()=>{
   const now=new Date();
   const dateStr=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const timeStr=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  let courtStr=dateStr;
+  if(courtDateEl.value){const cd=new Date(courtDateEl.value+'T12:00:00');if(!isNaN(cd))courtStr=cd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
   const ref='T9-CAKE-'+String(Math.floor(100+Math.random()*900));
   const aggTxt=aggs.length?'<p class="charge" style="margin-top:8px"><strong>Aggravating features:</strong> '+aggs.map((a,i)=>'('+(i+1)+') '+esc(a.toLowerCase())).join('; ')+'.</p>':'';
   const html=
@@ -950,14 +962,15 @@ document.getElementById('btnIssue').onclick=()=>{
   '<h5>1. DEFENDANT DETAILS</h5><table>'+
   '<tr><td class="k">Defendant (first name only)</td><td class="v">'+esc(name)+'</td></tr>'+
   '<tr><td class="k">Crew / Team</td><td class="v">'+esc(crew)+'</td></tr>'+
-  '<tr><td class="k">Date &amp; time of issue</td><td class="v">'+esc(dateStr)+' · '+esc(timeStr)+'</td></tr></table>'+
-  '<h5>2. CHARGE(S)</h5><p class="charge"><strong>CHARGE 1 OF 1</strong></p>'+
+  '<tr><td class="k">Date &amp; time of issue</td><td class="v">'+esc(dateStr)+' · '+esc(timeStr)+'</td></tr>'+
+  '<tr><td class="k">Cake Court date</td><td class="v hl-date">COURT DATE: '+esc(courtStr)+'</td></tr></table>'+
+  '<h5>2. CHARGE(S)</h5><div class="hl-charge"><p class="charge"><strong>CHARGE 1 OF 1</strong></p>'+
   '<p class="charge">On '+esc(dateStr)+', you, <strong>'+esc(name.toUpperCase())+'</strong>, '+esc(selOff.w)+'.</p>'+
-  '<p class="charge" style="margin-top:6px"><strong>CONTRARY TO SECTION '+esc(selOff.s.replace('S',''))+', TRIPLE 9 CAKE FINES CODE</strong> ('+esc(selOff.t)+')</p>'+aggTxt+
+  '<p class="charge" style="margin-top:6px"><strong>CONTRARY TO SECTION '+esc(selOff.s.replace('S',''))+', TRIPLE 9 CAKE FINES CODE</strong> ('+esc(selOff.t)+')</p>'+aggTxt+'</div>'+
   '<h5>3. CAUTION, PLEA AND CREW VOTE</h5><p class="charge">You do not have to say anything, but anything you do say will be repeated in the crew room for at least a month. The defendant was offered mitigation. The court was not persuaded.</p>'+
   '<table style="margin-top:8px"><tr><td class="k">Plea / Crew vote</td><td class="v">'+esc(vote)+'</td></tr></table>'+
   '<h5>4. DISPOSAL — SENTENCE OF THE COURT</h5><div class="sentence"><strong>'+esc(getFine())+'</strong><br><span style="font-size:14px">Payable by the start of the next shift. Costs: one packet of biscuits, to be shared fairly and without argument.</span></div>'+
-  '<h5>5. NEXT APPEARANCE AND RIGHT OF APPEAL</h5><p class="charge">The defendant will appear in the crew room on the next shift for production of the above. Right of appeal: spin Brew Roulette — if it lands on your accuser, they pay instead.</p>'+
+  '<h5>5. NEXT APPEARANCE AND RIGHT OF APPEAL</h5><p class="charge">The defendant will appear before the Cake Court on '+esc(courtStr)+' in the crew room, for production of the above. Right of appeal: spin Brew Roulette — if it lands on your accuser, they pay instead.</p>'+
   '<h5>6. SIGNATURES</h5><div class="sigs"><div><div class="line"></div>Officer in the Case</div><div><div class="line"></div>Cake Custody Officer (the Sergeant)</div><div><div class="line"></div>Defendant</div></div>'+
   '<div class="foot"><div class="site">triple9careers.co.uk</div><small>MG-CAKE (T9) · Page 1 of 1 · Print on A4, white paper · One copy for the defendant, one for the crew-room wall<br>This is a novelty charge sheet — a crew joke only. It is not a real police document and has no legal effect.</small></div>';
   document.getElementById('sheet').innerHTML=html;
