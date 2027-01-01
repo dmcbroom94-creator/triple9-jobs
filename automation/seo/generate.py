@@ -22,7 +22,7 @@ What it does, from the published feed (jobs.json):
   baseSalary. Nothing is estimated or invented (Search Console
   missing-baseSalary warning, 24 Dec 2026).
 - employmentType is emitted only where the feed/title states it
-  explicitly (volunteer, part/full-time, fixed-term/temporary, casual/
+  explicitly (volunteer, part/full-time, fixed-term/FTC/temporary, casual/
   zero-hours/on-call). directApply is false: applications happen on the
   employer's official advert, never on Triple 9.
 - Description text is a factual summary built from feed fields (employer,
@@ -162,7 +162,7 @@ def employment_types(job):
         types.append("PART_TIME")
     elif re.search(r"full[- ]time", text):
         types.append("FULL_TIME")
-    if re.search(r"fixed[- ]term|maternity cover|temporary|secondment", text):
+    if re.search(r"fixed[- ]term|\bftc\b|maternity cover|temporary|secondment", text):
         types.append("TEMPORARY")
     if not types and (job.get("entry") == "oncall"
                       or re.search(r"casual|zero[- ]hours|on[- ]call", text)):
