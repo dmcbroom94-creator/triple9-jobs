@@ -2508,3 +2508,36 @@ pre{white-space:pre-wrap;word-break:break-word}
 @media(min-width:601px){
   .sum-title,details.sub-block>summary .sum-title{font-size:26px!important}
 }
+
+/* CJS section density + centred sub-block titles — 1 Jan 2027.
+   The codes list was rendering all 1,558 codes as tall stacked cards
+   (a section-scoped column/centre rule above), making the section
+   ~277,000px tall on desktop. Rows are now compact reference rows at
+   the density used elsewhere in the Toolbox; all row content and the
+   search behaviour are unchanged. Sub-block titles in this section
+   are centred as compositions, with the badge and chevron pinned to
+   the edges (they previously sat hard left on desktop). */
+#sec-cjs-codes .cjs-list{gap:6px!important}
+#sec-cjs-codes .cjs-row{flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:12px!important;padding:10px 14px!important;margin:0!important}
+#sec-cjs-codes .cjs-code{flex:0 0 86px!important;align-self:flex-start!important;margin:0!important;text-align:center!important}
+#sec-cjs-codes .cjs-main{display:block!important;flex:1 1 auto!important;width:auto!important;justify-items:normal!important;text-align:left!important;min-width:0!important}
+#sec-cjs-codes .cjs-main strong{display:inline!important;justify-self:auto!important;text-align:left!important;font-size:16px!important;line-height:1.35!important}
+#sec-cjs-codes .cjs-leg{display:inline!important;justify-self:auto!important;text-align:left!important;margin-left:8px!important;line-height:1.35!important}
+#sec-cjs-codes .cjs-tb{display:inline!important;text-align:left!important;margin-left:8px!important}
+#sec-cjs-codes .cjs-note{display:inline!important;text-align:left!important;margin-left:8px!important}
+@media(max-width:600px){
+#sec-cjs-codes .cjs-row{gap:9px!important;padding:9px 10px!important}
+#sec-cjs-codes .cjs-code{flex-basis:74px!important;font-size:12.5px!important;padding:4px 5px!important}
+#sec-cjs-codes .cjs-main strong{font-size:15px!important}
+#sec-cjs-codes .cjs-leg{font-size:13px!important;margin-left:6px!important}
+}
+#sec-cjs-codes details.sub-block>summary{position:relative!important;justify-content:center!important}
+#sec-cjs-codes details.sub-block>summary .sum-title{flex:0 1 auto!important;text-align:center!important;margin:0 auto!important;max-width:calc(100% - 110px)!important}
+#sec-cjs-codes details.sub-block>summary .sum-num{position:absolute!important;left:16px!important;top:50%!important;transform:translateY(-50%)!important;white-space:nowrap!important}
+#sec-cjs-codes details.sub-block>summary .chev{position:absolute!important;right:16px!important;top:50%!important;transform:translateY(-50%)!important}
+#sec-cjs-codes details.sub-block[open]>summary .chev{transform:translateY(-50%) rotate(90deg)!important}
+@media(max-width:600px){
+#sec-cjs-codes details.sub-block>summary .sum-title{max-width:calc(100% - 92px)!important}
+#sec-cjs-codes details.sub-block>summary .sum-num{left:10px!important}
+#sec-cjs-codes details.sub-block>summary .chev{right:10px!important}
+}
