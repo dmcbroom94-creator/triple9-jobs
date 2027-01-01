@@ -13,7 +13,7 @@
     ],
     "answer": 2,
     "explanation": "Generally the physical element (actus reus) and the fault element (mens rea) must coincide in time. Strict-liability offences are the exception: no mens rea need be proved for one or more elements.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "Common law — coincidence of actus reus and mens rea"
   },
   {
     "id": "BOTH-CRIME-002",
@@ -29,7 +29,7 @@
     ],
     "answer": 2,
     "explanation": "Continuing act: no offence while the contact is accidental and unknown; the offence is complete when he realises and deliberately maintains the unlawful force.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "Fagan v Metropolitan Police Commissioner [1969] 1 QB 439"
   },
   {
     "id": "BOTH-CRIME-003",
@@ -45,7 +45,7 @@
     ],
     "answer": 0,
     "explanation": "Intention is the top rung: the defendant wants the consequence to occur. Murder, burglary under s.9(1)(a) Theft Act 1968 and s.18 GBH with intent are specific-intent offences.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "Common law — intention and specific-intent offences"
   },
   {
     "id": "BOTH-CRIME-004",
@@ -61,7 +61,7 @@
     ],
     "answer": 1,
     "explanation": "Transferred malice: intent transfers only to the same kind of offence. The punch landed, so it is battery of C (applying unlawful force), not merely assault.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "R v Latimer (1886) 17 QBD 359"
   },
   {
     "id": "BOTH-CRIME-005",
@@ -77,7 +77,7 @@
     ],
     "answer": 3,
     "explanation": "Transferred malice works only within the same kind of offence. It does not turn intent to hit B into intent to damage property. D could still commit criminal damage if he foresaw a risk of damaging the window and unreasonably took it (recklessness).",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "R v Pembliton (1874) LR 2 CCR 119"
   },
   {
     "id": "BOTH-CRIME-006",
@@ -93,7 +93,7 @@
     ],
     "answer": 0,
     "explanation": "Subjective recklessness: the defendant foresaw a risk of the consequence, took it, and it was unreasonable to do so. If the defendant did not see the risk, they cannot be reckless. This is the Cunningham test — subjective, not objective.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "R v Cunningham [1957] 2 QB 396"
   },
   {
     "id": "BOTH-CRIME-007",
@@ -109,7 +109,7 @@
     ],
     "answer": 1,
     "explanation": "Cunningham recklessness is subjective: foresight of the risk plus unreasonably taking it. If he had never foreseen any risk, he would not be reckless (negligence at most, where that suffices).",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "R v Cunningham [1957] 2 QB 396"
   },
   {
     "id": "BOTH-CRIME-008",
@@ -205,7 +205,7 @@
     ],
     "answer": 2,
     "explanation": "Duress: a threat of death or serious injury that the defendant reasonably believed would be carried out, leaving no reasonable escape. Not available for murder, attempted murder or treason.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "R v Howe [1987] AC 417; R v Gotts [1992] 2 AC 412"
   },
   {
     "id": "BOTH-CRIME-014",
@@ -221,7 +221,7 @@
     ],
     "answer": 3,
     "explanation": "Ask what intent the offence requires. Intoxication does not excuse basic-intent offending; it may prevent proof of a specific intent. Dutch courage (drinking to nerve yourself) does not help the defendant.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "DPP v Majewski [1977] AC 443"
   },
   {
     "id": "BOTH-CRIME-015",
@@ -237,7 +237,7 @@
     ],
     "answer": 2,
     "explanation": "A child under ten cannot be guilty of an offence.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "Children and Young Persons Act 1933, s.50"
   },
   {
     "id": "BOTH-CRIME-016",
@@ -253,7 +253,7 @@
     ],
     "answer": 3,
     "explanation": "Murder: unlawful killing of a person under the King's peace (i.e. not in lawful war/combat) with malice aforethought — intent to kill or intent to cause GBH. Mandatory life sentence.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "Common law — murder (malice aforethought)"
   },
   {
     "id": "BOTH-CRIME-017",
@@ -269,7 +269,7 @@
     ],
     "answer": 2,
     "explanation": "Murder carries a mandatory life sentence; the court sets the minimum term to be served before parole can be considered.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "Murder (Abolition of Death Penalty) Act 1965, s.1"
   },
   {
     "id": "BOTH-CRIME-018",
@@ -285,7 +285,7 @@
     ],
     "answer": 3,
     "explanation": "Voluntary manslaughter: murder reduced by a partial defence — loss of control, diminished responsibility, or a suicide pact.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "Homicide Act 1957, ss.2, 4; Coroners and Justice Act 2009, ss.54–55"
   },
   {
     "id": "BOTH-CRIME-019",
@@ -301,7 +301,7 @@
     ],
     "answer": 2,
     "explanation": "Involuntary manslaughter is unlawful killing without intent to kill or cause GBH: either a dangerous unlawful act that causes death, or a gross breach of a duty of care that causes death. A merely criminal act that is not dangerous is not enough.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "R v Church [1966] 1 QB 59; R v Adomako [1995] 1 AC 171"
   },
   {
     "id": "BOTH-CRIME-020",
@@ -365,7 +365,7 @@
     ],
     "answer": 2,
     "explanation": "False imprisonment: the unlawful and total restraint of a person's liberty. Total restraint means there is no reasonable means of escape. Lawful arrest or detention is not false imprisonment.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "Common law — false imprisonment"
   },
   {
     "id": "BOTH-CRIME-024",
@@ -797,7 +797,7 @@
     ],
     "answer": 3,
     "explanation": "Causation: the defendant's act must be a substantial cause of the result.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 1"
+    "source": "R v Cheshire [1991] 1 WLR 844"
   },
   {
     "id": "BOTH-EVIDENCE-001",
@@ -1245,7 +1245,7 @@
     ],
     "answer": 0,
     "explanation": "Instituting proceedings: a prosecution is instituted by charge, by written charge and requisition, or by information laid before a magistrate. A summons requires the defendant to attend court; a warrant authorises arrest.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 2"
+    "source": "Criminal Justice Act 2003, s.29; Magistrates’ Courts Act 1980, s.1"
   },
   {
     "id": "BOTH-EVIDENCE-029",
@@ -1261,7 +1261,7 @@
     ],
     "answer": 2,
     "explanation": "Court procedure: summary offences in the magistrates' court; indictable-only in the Crown Court; either-way offences go through allocation (mode of trial) and the defendant may elect Crown Court trial. Youth cases go to the youth court.",
-    "source": "Blackstone's Police Manuals 2027, Vol. 2"
+    "source": "Magistrates’ Courts Act 1980, ss.17A–21; Crime and Disorder Act 1998, s.51"
   },
   {
     "id": "BOTH-EVIDENCE-030",
@@ -8796,7 +8796,7 @@
     ],
     "question": "What is the factual test for causation in criminal law?",
     "rank": "nie",
-    "source": "Blackstone's Police Investigators' Manual 2027, Part 1, ch.3",
+    "source": "R v White [1910] 2 KB 124; R v Pagett (1983) 76 Cr App R 279",
     "topic": "Powers and Procedures"
   },
   {
