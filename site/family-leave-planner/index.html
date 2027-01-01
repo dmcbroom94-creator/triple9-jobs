@@ -288,7 +288,7 @@ function calc(){
  Leave starts <b>${fmtDate($('start').value)}</b> · Return to work <b>${fmtDate(r.returnDate)}</b> (day after ${r.totalWeeks} weeks)
  <div class="bar">${bar}</div><div class="legend">Gold/blue = paid weeks in order · grey = unpaid</div>
  <div class="scroll"><table><tr><th>Period</th><th>What</th><th>Per week</th><th>Split</th><th>Subtotal</th></tr>${bandRows}</table></div>
- ${r.notes.map(n=>`<p><svg class="t9-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.3S5.2 15.9 5.2 10.4a6.8 6.8 0 0 1 13.6 0c0 5.5-6.8 10.9-6.8 10.9Z"/><circle cx="12" cy="10.4" r="2.5"/></svg> ${n}</p>`).join('')}
+ ${r.notes.map(n=>`<p><svg class="t9-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.85S5.2 15.45 5.2 9.95a6.8 6.8 0 0 1 13.6 0c0 5.5 -6.8 10.9 -6.8 10.9Z"/><circle cx="12" cy="9.95" r="2.5"/></svg> ${n}</p>`).join('')}
  <details><summary><b>Show every week</b></summary><div class="scroll"><table>
  <tr><th>Wk</th><th>Starts</th><th>What</th><th>Occupational</th><th>Statutory</th><th>Total</th></tr>${weekRows}</table></div></details>
  <p>Before tax, National Insurance and pension. Confirm service dates, average weekly earnings and any return-to-work condition with HR/payroll in writing.</p>
