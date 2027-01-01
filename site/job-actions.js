@@ -153,9 +153,33 @@
 
   function renderSave() {
     var saved = isSaved();
-    saveBtn.textContent = saved ? '\u2713 Saved' : '\u2606 Save job';
+    saveBtn.textContent = saved ? '\u2665 Saved' : '\u2661 Save job';
     saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
     saveBtn.setAttribute('aria-label', saved ? 'Remove this job from saved jobs' : 'Save this job');
+  }
+
+  /* Closing date and place, for the saved-jobs list: the JSON-LD posting
+     rarely carries them on this site, so fall back to the page's own
+     "Closes 8 Jan 2027" wording. Best-effort only. */
+  function scrapeCloses() {
+    if (posting.validThrough) {
+      var d = new Date(posting.validThrough);
+      if (!isNaN(d.getTime())) {
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return 'Closes ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+      }
+    }
+    var meta = document.querySelector('meta[name="description"]');
+    var text = (meta && meta.getAttribute('content')) || (document.body && document.body.textContent) || '';
+    var m = /Closes \d{1,2} [A-Za-z]+ \d{4}/.exec(text);
+    return m ? m[0] : '';
+  }
+
+  function scrapePlace() {
+    var loc = posting.jobLocation;
+    var addr = loc && (Array.isArray(loc) ? loc[0] : loc).address;
+    if (addr) return addr.addressLocality || addr.addressRegion || '';
+    return '';
   }
 
   saveBtn.addEventListener('click', function () {
@@ -163,7 +187,11 @@
       return entry && entry.url !== url && entry !== url;
     });
     if (!isSaved()) {
-      list.push({ url: url, title: title, org: org, savedAt: new Date().toISOString() });
+      list.push({
+        url: url, title: title, org: org,
+        place: scrapePlace(), closes: scrapeCloses(),
+        savedAt: new Date().toISOString()
+      });
     }
     writeSaved(list);
     renderSave();

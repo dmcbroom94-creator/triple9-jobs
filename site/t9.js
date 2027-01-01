@@ -136,3 +136,19 @@
   s.src = '/cookie-consent.js'; s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* Saved jobs loader (1 Jan 2027): only pages with job cards or the alerts
+   form need the hearts — the homepage feed (#feed), Closing This Week
+   rails ([data-t9cw-list]), static job lists (#pj-list) and the job-alerts
+   page (#t9-alerts-form) — so /saved-jobs.js rides along on this shared
+   file and loads just there. Runs after boot() above, so it sees the
+   rendered (patched) DOM. */
+(function () {
+  if (window.__t9SavedJobsLoader || document.querySelector('script[src="/saved-jobs.js"]')) return;
+  if (!document.getElementById('feed') && !document.getElementById('pj-list') &&
+      !document.getElementById('t9-alerts-form') && !document.querySelector('[data-t9cw-list]')) return;
+  window.__t9SavedJobsLoader = true;
+  var s = document.createElement('script');
+  s.src = '/saved-jobs.js'; s.defer = true;
+  document.head.appendChild(s);
+})();
