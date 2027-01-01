@@ -429,7 +429,7 @@ class TalTests(unittest.TestCase):
                           'Transferee - Detective Inspector (Q3)'])
         for j in jobs[2:]:
             self.assertEqual((j['cat'], j['ptype'], j['org'], j['region']), ('police', 'officer', 'West Yorkshire Police', 'ne'))
-            self.assertEqual(j['closes'], 'Closes 31 Dec 2026')
+            self.assertEqual(j['closes'], 'Closes 31 Dec 2099')
             self.assertEqual(j['pay'], 'See advert')
             self.assertEqual(j['source'], 'westyorkshirepolice_oleeo')
             self.assertTrue(j['lastCheckedAt'].endswith('Z'))
@@ -627,7 +627,7 @@ class Phase2TenantTests(unittest.TestCase):
         self.assertIsNone(tal._canonical_org(None))
 
 
-def posting(pid, title, location='Various', closing='Closing date: 31st December 2026 at 23:55 hours.', apply=True):
+def posting(pid, title, location='Various', closing='Closing date: 31st December 2099 at 23:55 hours.', apply=True):
     """Minimal TAL postings advert, modelled on the live West Yorkshire
     Police transferee pages (verified 11 Dec 2026)."""
     submit = ('<form action="https://westyorkshirepolice.tal.net/vx/lang-en-GB/mobile-0/appcentre-3/brand-3/xf-abc/candidate/postings/%s/apply">'
