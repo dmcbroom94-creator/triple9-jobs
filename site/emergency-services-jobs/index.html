@@ -350,6 +350,13 @@ footer[data-t9-footer-c]{background:#0B1B3F!important;border-top:3px solid #FFD2
 <p class="pj-answer">Looking for emergency services jobs? This page brings every live vacancy we track — police, fire and rescue, ambulance, prison and probation, NHS clinical and control room roles — into one daily-updated list, with pay, closing dates and a direct link to the official advert. Use the service filters, or start from a service hub below.</p>
 <div class="pj-stats"><div class="pj-stat"><b id="pj-count">—</b>live emergency services vacancies</div><div class="pj-stat"><b id="pj-s1">—</b>police vacancies</div><div class="pj-stat"><b id="pj-s2">—</b>ambulance, fire & prison vacancies</div><div class="pj-stat"><b id="pj-updated">Daily</b>feed updated</div></div>
 </div></section>
+<!-- CLOSING THIS WEEK rail (1 Jan 2027): populated from the live jobs feed
+     by /closing-week.js; stays hidden when nothing closes within 7 days. -->
+<section class="pj-sec" data-t9cw-section hidden style="display:none;padding-bottom:6px"><div class="pj-wrap">
+<h2 style="text-align:center">Closing this week</h2>
+<p class="pj-meta" style="text-align:center;max-width:640px;margin:0 auto 16px">Live vacancies closing in the next 7 days — soonest first. When they&rsquo;re gone, they&rsquo;re gone.</p>
+<div data-t9cw-list data-cap="8"></div>
+</div></section>
 <section class="pj-sec"><div class="pj-wrap">
 <h2>Latest emergency services vacancies</h2>
 <div class="pj-tools"><input id="pj-q" type="search" placeholder="Search by role, service, force, trust or place…" aria-label="Search emergency services jobs">
@@ -444,6 +451,15 @@ document.getElementById('pj-more').addEventListener('click',function(){shown+=30
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #000000 0 24px, #FFFFFF 24px 48px)"></div>
 <div style="height: 12px; background: repeating-linear-gradient(90deg, #FFFFFF 0 24px, #000000 24px 48px)"></div>
 </div>
+<!-- CLOSING THIS WEEK rail (1 Jan 2027): populated from the live jobs feed
+     by /closing-week.js; stays hidden when nothing closes within 7 days. -->
+<section data-t9cw-section hidden style="display:none;padding: 40px 24px 4px; background: #0B1B3F" aria-label="Jobs closing this week">
+<div style="max-width: 1100px; margin: 0 auto">
+<h2 style="margin: 0; font-size: clamp(30px, 5vw, 40px); font-weight: 800; line-height: 1.05; text-align: center; color: #FFFFFF">Closing this week</h2>
+<p style="margin: 10px auto 18px; color: #D5DBE8; font-size: 16px; text-align: center; max-width: 640px">Live vacancies closing in the next 7 days — soonest first. When they&rsquo;re gone, they&rsquo;re gone.</p>
+<div data-t9cw-list data-cap="8"></div>
+</div>
+</section>
 <section style="padding: 48px 24px 64px; background: #F2F4F8">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
 
@@ -599,6 +615,6 @@ p.indexOf('/news')===0?'news':
 (p.indexOf('/tools')===0||p.indexOf('/can-i-join')===0||p.indexOf('/leaving-translator')===0||p.indexOf('/fitness-test-plan')===0)?'tools':null;
 if(key){var a=document.querySelector('.t9-pnav-bottom [data-pnav="'+key+'"]');if(a){a.classList.add('t9-pnav-on');a.setAttribute('aria-current','page');}}
 })();
-</script><script src="/t9-search.js" defer></script><style id="t9-hero-centre">/* Hero centring — Dan 31 Dec 2026: main header sections centred */.pj-hero{text-align:center}.pj-answer{margin-left:auto;margin-right:auto}.pj-stats{justify-content:center}</style>
+</script><script src="/t9-search.js" defer></script><script src="/closing-week.js" defer></script><style id="t9-hero-centre">/* Hero centring — Dan 31 Dec 2026: main header sections centred */.pj-hero{text-align:center}.pj-answer{margin-left:auto;margin-right:auto}.pj-stats{justify-content:center}</style>
 </body>
 </html>
