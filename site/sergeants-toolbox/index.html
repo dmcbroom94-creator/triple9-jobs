@@ -321,6 +321,71 @@ document.addEventListener('DOMContentLoaded',function(){
  window.__t9SearchIndex=uniq;
 });
 </script>
+<script id="t9-offence-deeplink-js">
+/* Offence deep links (1 Jan 2027): the site-wide search links CJS code
+   results to /sergeants-toolbox/?cjs=CODE#cjs-codes and "Am I Charging
+   This?" results to /sergeants-toolbox/?charge=NAME#flow. On load, act
+   exactly like a tap on the matching result in this page's own search:
+   open the section, filter/select the offence, highlight it. */
+(function(){
+ var params=new URLSearchParams(location.search);
+ var cjs=params.get('cjs'),charge=params.get('charge');
+ if(!cjs&&!charge)return;
+ function flashRow(row){
+  if(!row||!row.scrollIntoView)return;
+  row.scrollIntoView({block:'center'});
+  var old=row.style.background;
+  row.style.transition='background .3s';
+  row.style.background='rgba(255,210,31,.35)';
+  setTimeout(function(){row.style.background=old||''},1800);
+ }
+ function normT(s){return (s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()}
+ function doCjs(code){
+  if(window.openSection)openSection('cjs-codes');
+  setTimeout(function(){
+   var q=document.getElementById('cjs-q');
+   if(q){q.value=code;q.dispatchEvent(new Event('input',{bubbles:true}));}
+   setTimeout(function(){
+    var want=code.replace(/\s+/g,'').toUpperCase(),found=null;
+    document.querySelectorAll('#cjs-list .cjs-row').forEach(function(r){
+     var c=r.querySelector('.cjs-code');
+     if(c&&c.textContent.replace(/\s+/g,'').toUpperCase()===want)found=r;
+    });
+    if(found)flashRow(found);
+   },150);
+  },120);
+ }
+ function doCharge(name){
+  if(typeof OFFENCES==='undefined')return false;
+  var want=normT(name),idx=-1;
+  OFFENCES.forEach(function(o,i){if(idx<0&&normT(o.name||'')===want)idx=i;});
+  if(idx<0)OFFENCES.forEach(function(o,i){
+   if(idx>-1)return;
+   var raw=o.name||'',m=/\(([^)]+)\)/.exec(raw);
+   var base=normT(raw.replace(/\([^)]*\)/g,' ')),alias=m?normT(m[1]):'';
+   if(base===want||alias===want)idx=i;
+  });
+  if(idx<0)return false;
+  if(window.openSection)openSection('flow');
+  setTimeout(function(){
+   var inp=document.getElementById('flow-pick-filter'),sel=document.getElementById('flow-pick-select');
+   if(inp&&inp.value){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));}
+   if(sel)sel.value=String(idx);
+   if(window.flowPickChange)flowPickChange(String(idx));
+   var pk=document.getElementById('flow-picker');
+   if(pk)setTimeout(function(){pk.scrollIntoView({block:'start'})},50);
+  },120);
+  return true;
+ }
+ var tries=0;
+ (function wait(){
+  tries++;
+  var ready=!!window.openSection&&(!charge||(typeof OFFENCES!=='undefined'&&!!window.flowPickChange));
+  if(ready){if(cjs)doCjs(cjs);else doCharge(charge);}
+  else if(tries<60)setTimeout(wait,100);
+ })();
+})();
+</script>
 
 <div class="t9-mostused" aria-label="Quick tools">
 <div class="t9c-sec">

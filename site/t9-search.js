@@ -37,7 +37,7 @@
     + '.t9us-row{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;text-decoration:none;border-top:1px solid #EDF1F8}'
     + '.t9us-row:hover,.t9us-row.sel{background:#F2F6FF}'
     + '.t9us-pill{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;margin-top:2px}'
-    + '.t9us-pill.cjs{background:#0B1B3F;color:#FFD21F}.t9us-pill.tool{background:#E0F2FE;color:#075985}'
+    + '.t9us-pill.cjs{background:#0B1B3F;color:#FFD21F}.t9us-pill.charge{background:#FFD21F;color:#0B1B3F}.t9us-pill.tool{background:#E0F2FE;color:#075985}'
     + '.t9us-pill.page{background:#EEF2FF;color:#3730A3}.t9us-pill.job{background:#DCFCE7;color:#166534}'
     + '.t9us-pill.deal{background:#FFE4E6;color:#9F1239}.t9us-pill.code{background:#FEF3C7;color:#92400E}'
     + '.t9us-t{color:#0B1B3F;font-weight:700;font-size:15.5px;line-height:1.3}'
@@ -90,6 +90,16 @@
       if (title.indexOf(terms[i]) === 0) total += 4;
     }
     if (title.indexOf(q) > -1) total += 12;
+    /* Offence pairing (1 Jan 2027): an exact CJS code puts its own CJS
+       entry top of the codes group and its "Am I Charging This?" pair top
+       of the charging group; an exact keyword token (e.g. the alias
+       "abh") lifts the genuine CJS rows above fuzzy lookalikes. */
+    if (entry[0] === 'cjs') {
+      var cm = /—\s*([a-z]{2}\d{3,})\s*$/i.exec(entry[1]);
+      if (cm && norm(cm[1]) === q) total += 40;
+      else if (q.length >= 3 && (' ' + norm(entry[4]) + ' ').indexOf(' ' + q + ' ') > -1) total += 15;
+    }
+    if (entry[0] === 'charge' && q.length >= 3 && (' ' + norm(entry[4]) + ' ').indexOf(' ' + q + ' ') > -1) total += 25;
     if (entry[0] === 'tool') total += 3;
     return total;
   }
@@ -113,7 +123,7 @@
   }
 
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var LABEL = { cjs: 'CJS code', tool: 'Tool', page: 'Page', job: 'Job', deal: 'Deal', code: 'Code' };
+  var LABEL = { cjs: 'CJS code', charge: 'Am I Charging This?', tool: 'Tool', page: 'Page', job: 'Job', deal: 'Deal', code: 'Code' };
 
   function build() {
     if (document.querySelector('.t9us')) return;
@@ -163,8 +173,8 @@
       scored.sort(function (a, b) { return b[0] - a[0]; });
       var offencey = OFFENCE_TERMS.test(norm(q).split(' ').map(function (t) { return ALIASES[t] || t; }).join(' ')) || scored.some(function (x) { return x[1][0] === 'cjs' && x[0] >= 22; });
       var groups = offencey
-        ? [['cjs', 'CJS offence codes'], ['page', 'Pages & categories'], ['tool', 'Tools'], ['job', 'Jobs'], ['deal', 'Deals'], ['code', 'Discount codes']]
-        : [['page', 'Pages & categories'], ['tool', 'Tools'], ['job', 'Jobs'], ['cjs', 'CJS offence codes'], ['deal', 'Deals'], ['code', 'Discount codes']];
+        ? [['cjs', 'CJS offence codes'], ['charge', 'Am I Charging This?'], ['page', 'Pages & categories'], ['tool', 'Tools'], ['job', 'Jobs'], ['deal', 'Deals'], ['code', 'Discount codes']]
+        : [['page', 'Pages & categories'], ['tool', 'Tools'], ['charge', 'Am I Charging This?'], ['job', 'Jobs'], ['cjs', 'CJS offence codes'], ['deal', 'Deals'], ['code', 'Discount codes']];
       var htmlOut = '', shown = 0;
       groups.forEach(function (g) {
         var items = scored.filter(function (x) { return x[1][0] === g[0]; }).slice(0, g[0] === 'cjs' ? 6 : 5);
