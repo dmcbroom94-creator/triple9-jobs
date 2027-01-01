@@ -49,7 +49,7 @@ function flowAuthText(o){
 }
 function flowFactsHtml(o){
   var flags='';
-  if(o.flags.indexOf('statok')>=0)flags+='<span class="flag flag-ok" title="Classification, mode of trial, time limit, maximum sentence and consent checked against the statute and CPS guidance, 10 Dec 2026. Who charges, straight charge and interview position come from CPS DG7.">✓ Checked against statute/CPS guidance — Dec 2026</span>';
+  if(o.flags.indexOf('statok')>=0)flags+='<span class="flag flag-ok" title="Classification, mode of trial, time limit, maximum sentence and consent checked against the statute and CPS guidance, 10 Dec 2026. Who charges, straight charge and interview position come from CPS DG7.">✓ Verified</span>';
   if(o.flags.indexOf('nip')>=0)flags+='<span class="flag" title="Notice of intended prosecution 14-day rule — verify exact wording and the offences it applies to against RTOA 1988 s.1.">Caution: NIP rule — verify</span>';
   if(o.flags.indexOf('cc')>=0)flags+='<span class="flag" title="Conditional-caution position for adult knife offences was not fully verified in the research.">Caution: Conditional caution — verify</span>';
   var authNote=o.auth_note?'<div class="flow-fact-note">'+escHtml(o.auth_note)+'</div>':'';
@@ -462,8 +462,8 @@ function flagHtml(flags){
   // Same human-readable labels as the list cards — never render the raw
   // data slugs ("statok", "nip", "cc", "sent") into the page.
   var map={
-    'statok':'<span class="flag flag-ok" title="Classification, mode of trial, time limit, maximum sentence and consent checked against the statute and CPS guidance, 10 Dec 2026. Who charges, straight charge and interview position come from CPS DG7.">✓ Checked against statute/CPS guidance — Dec 2026</span>',
-    'verified2026':'<span class="flag flag-ok" title="Checked 16 Dec 2026 against Sentencing Act 2020 s.339 (legislation.gov.uk), CPS Criminal Behaviour Orders guidance, DG7 Division of Charging Responsibility and the Sentencing Council breach guideline.">✓ Checked against legislation, CPS & DG7 — 16 Dec 2026</span>',
+    'statok':'<span class="flag flag-ok" title="Classification, mode of trial, time limit, maximum sentence and consent checked against the statute and CPS guidance, 10 Dec 2026. Who charges, straight charge and interview position come from CPS DG7.">✓ Verified</span>',
+    'verified2026':'<span class="flag flag-ok" title="Checked 16 Dec 2026 against Sentencing Act 2020 s.339 (legislation.gov.uk), CPS Criminal Behaviour Orders guidance, DG7 Division of Charging Responsibility and the Sentencing Council breach guideline.">✓ Verified</span>',
     'nip':'<span class="flag" title="Notice of intended prosecution 14-day rule — verify exact wording and the offences it applies to against RTOA 1988 s.1.">Caution: NIP rule — verify</span>',
     'cc':'<span class="flag" title="Conditional-caution position for adult knife offences was not fully verified in the research.">Caution: Conditional caution — verify</span>',
     'sent':'<span class="flag" title="Maximum sentence or Sentencing Council guideline for this offence could not be verified from a primary source — verify before relying on this.">Caution: Sentencing info — verify</span>'
@@ -526,7 +526,7 @@ function filteredCases(){
 }
 function caseCard(c,i){
   var badge=c.status==='bailii'
-    ?'<span class="badge badge-verified">✓ Checked against BAILII / National Archives</span>'
+    ?'<span class="badge badge-verified">✓ Verified</span>'
     :'<span class="badge badge-tocheck">Caution: Not held on BAILII — verify elsewhere</span>';
   return '<button type="button" class="list-card" onclick="openCaseDetail('+i+')">'
     +'<h3>'+escHtml(c.case)+'</h3>'
@@ -613,7 +613,7 @@ function offenceDetailHtml(idx){
 function caseDetailHtml(idx){
   var c=CASES[idx];
   var badge=c.status==='bailii'
-    ?'<span class="badge badge-verified">✓ Checked against BAILII / National Archives</span>'
+    ?'<span class="badge badge-verified">✓ Verified</span>'
     :'<span class="badge badge-tocheck">Caution: Not held on BAILII — standard authority, verify elsewhere</span>';
   var html='<div class="detail-head"><h2>'+escHtml(c.case)+'</h2>'
     +'<p class="muted">'+escHtml(c.cite)+' · '+escHtml(c.theme)+'</p>'
