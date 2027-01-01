@@ -2494,3 +2494,15 @@ pre{white-space:pre-wrap;word-break:break-word}
    and centre the rows instead (PAGE-RULES: no sideways slide, ever). */
 #sec-cjs-codes .cjs-chips{flex-wrap:wrap!important;overflow-x:visible!important;justify-content:center!important;max-width:100%!important}
 #sec-cjs-codes .cjs-chip{flex:0 1 auto!important;white-space:normal!important;text-align:center!important}
+
+/* Scale fix 1 Jan 2027: the merged "large titles" block further up sets
+   .sum-title with a phone-style clamp(27px,5.5vw,34px) at EVERY width.
+   On desktop 5.5vw always exceeds the cap, so every sub-block title renders
+   34px - bigger than the 24.8px section heading above it - defeating this
+   sheet's own desktop rule (@media(min-width:901px): .sum-title 26px).
+   Sections built from sub-blocks end to end (Case Files worst) looked
+   zoomed. From 601px up, restore the desktop title size. Phone widths
+   (600px and under) keep the clamp exactly as they are. */
+@media(min-width:601px){
+  .sum-title,details.sub-block>summary .sum-title{font-size:26px!important}
+}
