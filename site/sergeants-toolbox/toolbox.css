@@ -2541,3 +2541,40 @@ pre{white-space:pre-wrap;word-break:break-word}
 #sec-cjs-codes details.sub-block>summary .sum-num{left:10px!important}
 #sec-cjs-codes details.sub-block>summary .chev{right:10px!important}
 }
+
+/* === Supervisor Crime Reviews (live 1 Jan 2027) === */
+#sec-crime-reviews .cr-doc{background:#fff;color:#14213d;border:2px solid #C9A24B;border-radius:14px;padding:18px;margin:14px 0;white-space:pre-wrap;font-family:Inter,system-ui,sans-serif;font-size:15.5px;line-height:1.55;text-align:left}
+#sec-crime-reviews .cr-checklist{display:grid;gap:10px;margin:14px 0}
+#sec-crime-reviews .cr-check{display:flex;gap:12px;align-items:flex-start;background:#fff;color:#14213d;border-radius:12px;padding:13px 15px;font-size:16px;line-height:1.45;text-align:left;cursor:pointer}
+#sec-crime-reviews .cr-check input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:#0B1B3F}
+#sec-crime-reviews .cr-example p{text-align:left}
+#sec-crime-reviews .sub-body ul{text-align:left}
+
+/* === Supervisor Crime Reviews v2: spacing, sectioning, example badges (live 1 Jan 2027) === */
+#sec-crime-reviews details.sub-block{margin:16px 0}
+#sec-crime-reviews .sub-body{padding:12px 20px 22px}
+#sec-crime-reviews .sub-body p{margin:0 0 14px;line-height:1.65;text-align:left}
+#sec-crime-reviews .sub-body ul{margin:10px 0 18px}
+#sec-crime-reviews .sub-body li{margin-bottom:9px;line-height:1.6}
+#sec-crime-reviews .cr-doc{margin:16px 0}
+#sec-crime-reviews .cr-checklist{gap:12px;margin:16px 0}
+#sec-crime-reviews .cr-part{margin:28px 0 8px;padding:12px 16px;background:#0E2247;border-left:6px solid #C9A24B;border-radius:10px;color:#fff;font-family:'Barlow Condensed',Inter,sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:.02em;line-height:1.25;text-align:left}
+#sec-crime-reviews .cr-part small{display:block;font-family:Inter,system-ui,sans-serif;font-size:.85rem;font-weight:500;color:#c8d4ec;letter-spacing:0;line-height:1.5;margin-top:3px}
+#sec-crime-reviews .cr-group{margin:22px 0 2px;color:#FFD21F;font-size:.95rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;text-align:left}
+#sec-crime-reviews .cr-contents{background:#0E2247;border:1px solid rgba(255,210,31,.4);border-radius:14px;padding:16px 18px 8px;margin:18px 0 6px;text-align:left}
+#sec-crime-reviews .cr-contents-title{margin:0 0 10px;color:#FFD21F;font-weight:800;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+#sec-crime-reviews .cr-contents ul{margin:0;padding-left:20px}
+#sec-crime-reviews .cr-contents li{margin-bottom:8px;line-height:1.5}
+#sec-crime-reviews .cr-contents a{color:#dbe6fb;text-decoration:underline;text-underline-offset:3px}
+#sec-crime-reviews .cr-badge{display:inline-block;background:#C9A24B;color:#0B1B3F;font-family:Inter,system-ui,sans-serif;font-size:.66rem;font-weight:800;letter-spacing:.09em;padding:3px 8px;border-radius:999px;vertical-align:middle;margin-right:9px;text-transform:uppercase}
+#sec-crime-reviews .cr-exnote{background:#FFF6DC;color:#14213d;border-left:5px solid #C9A24B;border-radius:8px;padding:11px 14px;font-size:.93rem;line-height:1.55;margin:0 0 16px;text-align:left}
+@media(max-width:640px){
+#sec-crime-reviews .sub-body{padding:10px 15px 19px}
+#sec-crime-reviews .cr-part{font-size:1.25rem;padding:11px 13px}
+#sec-crime-reviews details.sub-block{margin:14px 0}
+}
+#sec-crime-reviews .cr-contents ul{list-style:none;padding-left:2px}
+#sec-crime-reviews .cr-contents li{text-align:left;margin-bottom:9px}
+#sec-crime-reviews .cr-part{text-align:left!important}
+#sec-crime-reviews .cr-group{text-align:left!important}
+#sec-crime-reviews .cr-contents li{text-align:left!important}
