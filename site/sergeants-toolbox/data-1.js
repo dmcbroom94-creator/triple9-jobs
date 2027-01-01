@@ -489,8 +489,8 @@ function offenceCard(o,i){
     +'<div class="meta">'+escHtml(o.statute)+' · '+escHtml(o.cls)+' · Max: '+escHtml(o.max)+'</div>'
     +'<div class="badges"><span class="badge '+lab[1]+'">'+lab[0]+'</span>'
     +'<span class="cat-tag">'+escHtml(o.cat)+'</span>'
-    +(o.flags&&o.flags.indexOf('statok')>=0?'<span class="badge badge-verified">✓ Statute/CPS checked 10 Dec 2026</span>':'')
-    +(o.flags&&o.flags.indexOf('verified2026')>=0?'<span class="badge badge-verified">✓ Legislation/CPS/DG7 checked 16 Dec 2026</span>':'')
+    +(o.flags&&o.flags.indexOf('statok')>=0?'<span class="badge badge-verified">✓ Verified</span>':'')
+    +(o.flags&&o.flags.indexOf('verified2026')>=0?'<span class="badge badge-verified">✓ Verified</span>':'')
     +(o.flags&&o.flags.some(function(f){return f!=='statok'&&f!=='verified2026';})?'<span class="badge badge-tocheck">Caution — verify</span>':'')
     +'</div></button>';
 }
