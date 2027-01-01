@@ -2,7 +2,10 @@
    Populates every [data-t9cw-list] container from the live jobs feed with
    the jobs whose verified closing date falls within the next 7 days
    (today included), soonest first, capped per container (data-cap,
-   default 8). The wrapping [data-t9cw-section] starts hidden and is only
+   default 8). Only the first 3 cards show by default; when more than 3
+   qualify, a gold "See more" button (built by this script, so both pages
+   behave identically) folds the rest out in place and toggles to
+   "See less". The wrapping [data-t9cw-section] starts hidden and is only
    revealed when at least one job qualifies, so the rail never shows
    empty and never goes stale — it is rebuilt from the feed on every
    page load. Closing-date parsing matches the homepage feed exactly. */
@@ -63,8 +66,17 @@
     return 'Closes ' + base;
   }
 
+  var INITIAL_VISIBLE = 3;
+
   var CSS = '.t9cw-list{display:flex;flex-direction:column;gap:10px}' +
     '@media(min-width:820px){.t9cw-list.t9cw-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}}' +
+    '.t9cw-list .t9cw-extra{display:none}' +
+    '.t9cw-list[data-t9cw-expanded="1"] .t9cw-extra{display:flex;animation:t9cwIn .35s ease both}' +
+    '@keyframes t9cwIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}' +
+    '.t9cw-toggle-wrap{text-align:center;margin-top:14px}' +
+    '.t9cw-toggle{background:#FFD21F;color:#0B1B3F;border:0;cursor:pointer;font:800 14px Inter,sans-serif;padding:12px 24px;border-radius:999px}' +
+    '.t9cw-toggle:hover{filter:brightness(.96)}' +
+    '.t9cw-toggle .t9cw-chev{font-weight:900;margin-left:2px}' +
     '.t9cw-card{background:#fff;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center;box-shadow:0 1px 4px rgba(11,27,63,.08);text-align:left}' +
     '.t9cw-card h3{margin:0 0 4px;font:700 17px Inter,sans-serif;color:#0B1B3F}' +
     '.t9cw-card h3 a{color:inherit;text-decoration:none}' +
@@ -87,14 +99,56 @@
       list.classList.add('t9cw-list');
       var cap = parseInt(list.getAttribute('data-cap') || '8', 10);
       if (!(cap > 0)) cap = 8;
-      list.innerHTML = picked.slice(0, cap).map(function (p) {
+      var items = picked.slice(0, cap);
+      list.removeAttribute('data-t9cw-expanded');
+      list.innerHTML = items.map(function (p, i) {
         var j = p.job;
-        return '<article class="t9cw-card"><div><h3><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' +
+        var extra = i >= INITIAL_VISIBLE;
+        return '<article class="t9cw-card' + (extra ? ' t9cw-extra' : '') + '"' +
+          (extra ? ' style="animation-delay:' + ((i - INITIAL_VISIBLE) * 45) + 'ms"' : '') +
+          '><div><h3><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' +
           esc(j.title) + '</a></h3><div class="t9cw-meta">' + esc(j.org) + ' · ' + esc(j.place) + '</div>' +
           (j.pay ? '<div class="t9cw-pay">' + esc(j.pay) + '</div>' : '') +
           '<span class="t9cw-pill">' + esc(pillLabel(p.date, today0)) + '</span></div>' +
           '<a class="t9cw-apply" href="' + esc(j.url) + '" target="_blank" rel="noopener">View &amp; apply</a></article>';
       }).join('');
+      /* Fold-out toggle: only the first INITIAL_VISIBLE cards show until
+         the visitor asks for more. The button is built here (not in the
+         page HTML) so homepage and jobs page behave identically. No
+         button at all when there is nothing more to fold out. */
+      var host = section || list.parentNode;
+      if (host) {
+        var stale = host.querySelector('.t9cw-toggle-wrap');
+        if (stale) stale.remove();
+        if (items.length > INITIAL_VISIBLE) {
+          var wrap = document.createElement('div');
+          wrap.className = 't9cw-toggle-wrap';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 't9cw-toggle';
+          btn.setAttribute('aria-expanded', 'false');
+          var setLabel = function (expanded) {
+            btn.innerHTML = expanded
+              ? 'See less <span class="t9cw-chev">&#9652;</span>'
+              : 'See more <span class="t9cw-chev">&#9662;</span>';
+          };
+          setLabel(false);
+          btn.addEventListener('click', function () {
+            var expanded = list.getAttribute('data-t9cw-expanded') === '1';
+            if (expanded) {
+              list.removeAttribute('data-t9cw-expanded');
+              btn.setAttribute('aria-expanded', 'false');
+              setLabel(false);
+            } else {
+              list.setAttribute('data-t9cw-expanded', '1');
+              btn.setAttribute('aria-expanded', 'true');
+              setLabel(true);
+            }
+          });
+          wrap.appendChild(btn);
+          list.parentNode.insertBefore(wrap, list.nextSibling);
+        }
+      }
       if (section) { section.hidden = false; section.style.display = ''; }
     });
   }
