@@ -2667,3 +2667,20 @@ pre{white-space:pre-wrap;word-break:break-word}
 #sec-crime-reviews .cr-mini ul,
 #sec-crime-reviews .sub-body ul{list-style:none!important;padding-left:0!important}
 #sec-crime-reviews .cr-mini ul{padding:2px 14px 12px!important}
+
+/* Toolbox-wide TRUE centring (1 Jan 2027) — the v3c measured fix from
+   #sec-crime-reviews applied to every other Toolbox section whose accordion summaries
+   use the same chev + .sum-text pattern. Before: the summary was a flex row whose
+   chevron column pushed .sum-text +9.9px right of the card centre at 375px (and far
+   further at desktop widths, where the text hugged the left of a full-width card);
+   gist text was left-aligned inside its box. Fix: summary becomes a block, the
+   chevron is parked absolute at the right edge (out of flow), .sum-text spans the
+   full card width, and title + gist centre on the CARD. Sections with a different
+   summary pattern (Roads sum-num rows) and #sec-crime-reviews (already fixed) are
+   excluded via :has(.sum-text) and the section :not(). */
+.tool-section:not(#sec-crime-reviews) details.sub-block>summary:has(.sum-text){display:block!important;position:relative!important;text-align:center!important}
+.tool-section:not(#sec-crime-reviews) details.sub-block>summary:has(.sum-text) .chev{position:absolute!important;right:16px!important;top:50%!important;transform:translateY(-50%)!important;flex:none!important}
+.tool-section:not(#sec-crime-reviews) details.sub-block[open]>summary:has(.sum-text) .chev{transform:translateY(-50%) rotate(90deg)!important}
+.tool-section:not(#sec-crime-reviews) details.sub-block>summary:has(.sum-text) .sum-text{display:block!important;width:100%!important;min-width:0!important}
+.tool-section:not(#sec-crime-reviews) details.sub-block>summary:has(.sum-text) .sum-title{display:block!important;text-align:center!important}
+.tool-section:not(#sec-crime-reviews) details.sub-block>summary:has(.sum-text) .gist{text-align:center!important}
