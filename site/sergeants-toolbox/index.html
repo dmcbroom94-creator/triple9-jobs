@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var key=sec.id.replace(/^sec-/,''); if(key==='az'||key.indexOf('cat-')===0)return;
   var ctx=label(sec.querySelector('h2')||sec);
   items.push({t:ctx,sec:key,anchor:null,ctx:ctx,body:(sec.textContent||'').replace(/\s+/g,' ').toLowerCase()});
-  sec.querySelectorAll('h3, h4, summary, details.sub-block>summary .sum-title, .tile-title, .vin-card h3, .vin-card h4, .cv-acc-head, .traffic-tile-title, .cjs-code').forEach(function(el){
+  sec.querySelectorAll('h3, h4, summary, details.sub-block>summary .sum-title, .tile-title, .vin-card h3, .vin-card h4, .cv-acc-head, .traffic-tile-title').forEach(function(el){
    var t=label(el); if(t.length<3)return;
    var host=el.closest('details,.vin-card,.cv-sec')||el.parentElement; var tileBtn=el.closest('.tile[data-panel]'); var anchorId=tileBtn?tileBtn.getAttribute('data-panel'):(el.id||(host&&host.id)||null); if(el.closest('a.tile-link'))anchorId='cjs-codes';
    items.push({t:t,sec:(anchorId==='cjs-codes'?'cjs-codes':key),anchor:anchorId,ctx:ctx,body:((host?host.textContent:'')+' '+t).replace(/\s+/g,' ').toLowerCase().slice(0,3000)});
@@ -186,21 +186,135 @@ document.addEventListener('DOMContentLoaded',function(){
  });
  var SYN_ITEMS=[['Use of force','ndm','ndm-force','Incidents & Decisions','use of force PLAN'],['ID parade / ID procedures','id','id-procedures','Custody & Detention','id parade identification code d'],['DAPO / DAPN orders','orders','orders','Charging, Court & Orders','dapo dapn domestic abuse protection order'],['MG10 / MG forms','case-files','case-files','Charging, Court & Orders','mg10 mg forms case files'],['Strip search','custody-handbook','strip-intimate-search','Custody & Detention','strip search intimate search'],['VIN checker','roads','vin-details','Roads & Vehicles','vin checker vin locations'],['CJS codes','cjs-codes','cjs-codes','Charging, Court & Orders','cjs codes offence codes'],['Custody clock','custody','custody','Custody & Detention','custody clock pace detention'],['Sentencing — guidelines & plea discount','sentencing','sentencing','Charging, Court & Orders','sentencing guidelines plea discount']];
  SYN_ITEMS.forEach(function(x){items.push({t:x[0],sec:x[1],anchor:x[2],ctx:x[3],body:x[4]})});
- var seen={},uniq=items.filter(function(i){var k=i.t+i.sec;if(seen[k])return false;seen[k]=1;return true});
+ // ---- Offence pairing (1 Jan 2027): every offence is indexed twice — once as its
+ // CJS Codes entry and once as its "Am I Charging This?" entry — and the two are
+ // paired by name matching, so a search by offence name OR by CJS code surfaces both.
+ function normT(s){return (s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()}
+ var TSTOP={the:1,of:1,a:1,an:1,and:1,or:1,to:1,in:1,on:1,by:1,with:1,without:1,under:1,over:1,person:1,persons:1,being:1};
+ function toks(s){return normT(s).split(' ').filter(function(w){return w.length>2&&!TSTOP[w]})}
+ function tokSet(s){var o={};toks(s).forEach(function(w){o[w]=1});return o}
+ function tokIn(w,set){if(set[w])return true;for(var k in set){if(k.length>=4&&w.length>=4&&(k.indexOf(w)===0||w.indexOf(k)===0))return true}return false}
+ function overlapCnt(tokArr,set){var n=0;tokArr.forEach(function(w){if(tokIn(w,set))n++});return n}
+ var cjsItems=[];
+ document.querySelectorAll('#cjs-list .cjs-row').forEach(function(row){
+  var codeEl=row.querySelector('.cjs-code'),nameEl=row.querySelector('.cjs-main strong'),legEl=row.querySelector('.cjs-leg');
+  if(!codeEl||!nameEl)return;
+  var code=codeEl.textContent.replace(/\s+/g,' ').trim(),nm=nameEl.textContent.replace(/\s+/g,' ').trim();
+  cjsItems.push({t:code+' \u2014 '+nm,sec:'cjs-codes',anchor:null,ctx:'CJS Codes',kind:'cjs',code:code,offName:nm,row:row,
+   body:((row.getAttribute('data-search')||'')+' '+nm+' '+(legEl?legEl.textContent:'')).replace(/\s+/g,' ').toLowerCase(),
+   _set:tokSet(nm+' '+(row.getAttribute('data-search')||'')),_nameSet:tokSet(nm)});
+ });
+ var flowItems=[];
+ if(typeof OFFENCES!=='undefined'){
+  OFFENCES.forEach(function(o,idx){
+   var alias='',m=/\(([^)]+)\)/.exec(o.name||'');if(m)alias=m[1];
+   flowItems.push({t:o.name,sec:'flow',anchor:null,ctx:'Am I Charging This?',kind:'flow',flowIndex:idx,offName:o.name,
+    body:((o.name||'')+' '+(o.statute||'')+' '+(o.cat||'')+' '+alias).replace(/\s+/g,' ').toLowerCase(),_nameSet:tokSet(o.name||'')});
+  });
+ }
+ var FLOW_ALIAS={'Upskirting':'operate equipment beneath clothing record image','Fly-tipping':'deposit waste land','Perjury':'false statement oath judicial proceedings','No MOT':'test certificate','Taking conveyance without authority (TWOC)':'take conveyance consent','Tinted glass below legal limit':'transmission light glass vehicle','Excessive noise / horn misuse':'sound horn stationary','Motorway offences (wrong way / U-turn / hard shoulder)':'motorway turn','Quitting vehicle (engine running / brake off)':'quitting motor vehicle'};
+ flowItems.forEach(function(fi){
+  var ftLists=[toks(fi.offName)];
+  if(FLOW_ALIAS[fi.offName])ftLists.push(toks(FLOW_ALIAS[fi.offName]));
+  var scoredPairs=[];
+  var fm=/class ([abc])\b/.exec(normT(fi.offName)),fiClass=fm?fm[1]:null;
+  cjsItems.forEach(function(ci){
+   if(fiClass){
+    var cm,cls={},re=/class ([abc])\b/g,nn=normT(ci.offName);
+    while((cm=re.exec(nn))!==null)cls[cm[1]]=1;
+    if(Object.keys(cls).length&&!cls[fiClass])return;
+   }
+   var best=null;
+   ftLists.forEach(function(ft){
+    var need=Math.min(ft.length,Math.max(2,Math.ceil(ft.length*0.6)));
+    var ovAll=overlapCnt(ft,ci._set),ovName=overlapCnt(ft,ci._nameSet);
+    if(ovAll>=need&&ovName>=1&&(!best||ovName>best.ovName||(ovName===best.ovName&&ovAll>best.ovAll)))best={ovName:ovName,ovAll:ovAll,ci:ci};
+   });
+   if(best)scoredPairs.push(best);
+  });
+  scoredPairs.sort(function(a,b){return (b.ovName-a.ovName)||(b.ovAll-a.ovAll)});
+  fi.pairs=scoredPairs.slice(0,4).map(function(x){return x.ci});
+  fi.pairs.forEach(function(ci){
+   if(!ci.pairs)ci.pairs=[];
+   if(ci.pairs.indexOf(fi)<0)ci.pairs.push(fi);
+   fi.body+=' '+ci.code.toLowerCase()+' '+ci.offName.toLowerCase();
+  });
+ });
+ cjsItems.forEach(function(ci){items.push(ci)});
+ flowItems.forEach(function(fi){items.push(fi)});
+ function cscore(i,q){
+  if(!i.kind)return 0;
+  var sc=0,nq=normT(q),nn=normT(i.offName);
+  if(i.kind==='cjs'){
+   if(nq===i.code.toLowerCase())sc+=120;
+   else if(nq.length>=3&&i.code.toLowerCase().indexOf(nq)>-1)sc+=40;
+  }
+  if(nn&&nq.length>=3){
+   if(nn===nq)sc+=60;
+   else if(nn.indexOf(nq)>-1)sc+=35;
+   else if(nq.indexOf(nn)>-1&&nn.length>=8)sc+=25;
+  }
+  var qt=toks(q);
+  if(qt.length){if(!i._nameSet)i._nameSet=tokSet(i.offName||'');sc+=overlapCnt(qt,i._nameSet)*8}
+  return sc;
+ }
+ function flashRow(row){
+  if(!row||!row.scrollIntoView)return;
+  row.scrollIntoView({block:'center'});
+  var old=row.style.background;
+  row.style.transition='background .3s';
+  row.style.background='rgba(255,210,31,.35)';
+  setTimeout(function(){row.style.background=old||''},1800);
+ }
+ function openCjsItem(it){
+  if(window.openSection)openSection('cjs-codes');
+  setTimeout(function(){
+   var q=document.getElementById('cjs-q');
+   if(q){q.value=it.code;q.dispatchEvent(new Event('input',{bubbles:true}));}
+   setTimeout(function(){flashRow(it.row)},90);
+  },90);
+ }
+ function openFlowItem(it){
+  if(window.openSection)openSection('flow');
+  setTimeout(function(){
+   var inp=document.getElementById('flow-pick-filter'),sel=document.getElementById('flow-pick-select');
+   if(inp&&inp.value){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));}
+   if(sel)sel.value=String(it.flowIndex);
+   if(window.flowPickChange)flowPickChange(String(it.flowIndex));
+   var pk=document.getElementById('flow-picker');
+   if(pk)setTimeout(function(){pk.scrollIntoView({block:'start'})},50);
+  },90);
+ }
+ var seen={},uniq=items.filter(function(i){var k=i.t+i.sec+(i.kind||'');if(seen[k])return false;seen[k]=1;return true});
  function run(q){
   q=(q||'').trim().toLowerCase().replace(/seat[- ]?belt/g,'seat belt').replace(/mobile phone/g,'phone'); box.innerHTML=''; if(q.length<2)return;
   function score(i){var t=(i.t+' '+i.ctx).toLowerCase();var sc=0;
    if(t.indexOf(q)>-1)sc+=10; q.split(/\s+/).forEach(function(w){if(w.length>2&&t.indexOf(w)>-1)sc+=4;}); if(i.body.indexOf(q)>-1)sc+=6; 
    if(q==='vin'&&i.sec==='roads')sc+=20; if(q==='custody'&&i.sec==='custody-handbook')sc+=20;
    if(q==='traffic'&&i.sec==='roads')sc+=20;var syn={'sentencing':'sentencing','bail':'bail','id parade':'id-procedures','id procedures':'id-procedures','parade':'id-procedures','dapo':'orders','dapn':'orders','strip search':'strip-intimate-search','strip':'strip-intimate-search','mg10':'case-files','mg forms':'case-files','use of force':'ndm-force','custody clock':'custody','cjs codes':'cjs-codes','vin checker':'vin-details','overtime':'police-regulations','fatal rtc':'panel-fatalrtc','fatal':'panel-fatalrtc','flo':'panel-fatalrtc','coroner':'panel-fatalrtc','drug wipe':'panel-roadside','fit':'panel-roadside','fpn':'panel-fpn','seizure':'panel-seizure','anpr':'panel-anpr','dvla':'panel-dvla','trailer':'panel-trailer','hgv':'panel-hgv','tachograph':'panel-hgv','load':'panel-load','cjs':'cjs-codes','vin':'vin-details','seat belt':'panel-fpn','phone':'panel-fpn','careless':'panel-fpn'};if(syn[q]&&(i.anchor===syn[q]||i.sec===syn[q]))sc+=30; return sc}
-  var ranked=uniq.map(function(i){return{i:i,sc:score(i)}}).filter(function(x){return x.sc>0})
+  var ranked=uniq.map(function(i){return{i:i,sc:score(i)+cscore(i,q)}}).filter(function(x){return x.sc>0})
    .sort(function(a,b){return b.sc-a.sc});
   var seenHit={},hits=[];
-  ranked.forEach(function(x){var k=x.i.t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seenHit[k])return;seenHit[k]=1;hits.push(x.i)});
-  hits=hits.slice(0,30);
+  ranked.forEach(function(x){var k=(x.i.t+'|'+x.i.sec+'|'+(x.i.kind||'')).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seenHit[k])return;seenHit[k]=1;hits.push(x.i)});
+  hits.forEach(function(h){
+   if(!h.kind||cscore(h,q)<30||!h.pairs)return;
+   h.pairs.forEach(function(pr){if(hits.indexOf(pr)<0)hits.push(pr)});
+  });
+  var ordered=[];
+  hits.forEach(function(h){
+   if(ordered.indexOf(h)>-1)return;
+   ordered.push(h);
+   if(h.kind&&cscore(h,q)>=30&&h.pairs)h.pairs.forEach(function(pr){
+    if(hits.indexOf(pr)>-1&&ordered.indexOf(pr)<0)ordered.push(pr);
+   });
+  });
+  hits=ordered.slice(0,30);
   if(!hits.length){box.innerHTML='<a>No match — try a shorter word<small>e.g. bail, VIN, MG10, custody</small></a>';return}
   hits.forEach(function(h){var a=document.createElement('a');a.href='#';a.textContent=h.t;var sm=document.createElement('small');sm.textContent=h.ctx;a.appendChild(sm);
-   a.addEventListener('click',function(e){e.preventDefault();box.innerHTML='';if(window.openSection)openSection(h.sec,h.anchor||undefined);});box.appendChild(a)});
+   a.addEventListener('click',function(e){e.preventDefault();box.innerHTML='';
+    if(h.kind==='cjs')openCjsItem(h);
+    else if(h.kind==='flow')openFlowItem(h);
+    else if(window.openSection)openSection(h.sec,h.anchor||undefined);});box.appendChild(a)});
  }
  input.addEventListener('input',function(){run(input.value)});
  document.querySelectorAll('.t9-chips button').forEach(function(b){b.addEventListener('click',function(){input.value=b.dataset.q;run(b.dataset.q)})});
