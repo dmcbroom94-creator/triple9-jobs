@@ -1596,6 +1596,9 @@ h1{font-size:clamp(1.55rem,4.5vw,2.2rem)!important;line-height:1.2!important;mar
 h2{font-size:clamp(1.2rem,3.6vw,1.55rem)!important;line-height:1.25!important;margin:.5em 0!important}
 h3{font-size:1.02rem!important;line-height:1.35!important;margin:.45em 0!important}
 p,li,td,th,dd,dt{color:#232A35!important;text-align:left}
+/* t9-dark-fix 2 Jan 2027: a bare paragraph sitting directly on a dark tool-section (no card of its
+   own) keeps the light ink — the blanket rule above is for the white cards. */
+.tool-section>p:not([class]):not([style]){color:#E6EDF9!important}
 .card p,.sub-body p,.cv-sec p{margin:0 0 .7em!important}
 strong,b{color:var(--ink)!important;font-weight:600!important}
 a{color:var(--link)}
