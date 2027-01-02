@@ -346,6 +346,22 @@ p.t9-page-note{color:#C7D3EA!important;background:#0B1B3F!important;padding:14px
   #sCustomWrap.open{display:block}
   #courtSimple .s-fine{max-width:520px;margin:16px auto 0;background:#fff7d6;border:2px solid #FFD21F;color:var(--navy);border-radius:10px;padding:12px 14px;font-weight:800;font-size:15px}
   #sIssue{width:100%;max-width:520px;font-size:19px;padding:18px 20px}
+  #courtSimple .s-modes{display:flex;gap:10px;max-width:520px}
+  #courtSimple .s-mode{flex:1;border:2px solid #c6d2e8;background:#fff;border-radius:12px;padding:14px 10px;cursor:pointer;font-family:Inter,Arial,sans-serif;text-align:center;color:var(--navy)}
+  #courtSimple .s-mode strong{display:block;font-size:16px;color:var(--navy)}
+  #courtSimple .s-mode small{color:var(--mut);font-weight:600}
+  #courtSimple .s-mode.sel{border-color:var(--navy);background:var(--navy)}
+  #courtSimple .s-mode.sel strong{color:var(--gold)}
+  #courtSimple .s-mode.sel small{color:#cdd7ee}
+  #sOwnFineWrap{display:none}
+  #sOwnFineWrap.open{display:block}
+  #courtSimple .s-fines{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin-top:14px}
+  #courtSimple .sfineopt{border:2px solid #c6d2e8;background:#fff;border-radius:12px;padding:14px 8px;cursor:pointer;font-family:Inter,Arial,sans-serif;text-align:center;color:var(--navy)}
+  #courtSimple .sfineopt strong{display:block;font-size:16px;color:var(--navy)}
+  #courtSimple .sfineopt small{color:var(--mut);font-weight:600}
+  #courtSimple .sfineopt.sel{border-color:var(--navy);background:var(--navy)}
+  #courtSimple .sfineopt.sel strong{color:var(--gold)}
+  #courtSimple .sfineopt.sel small{color:#cdd7ee}
   #courtSimple .s-err{outline:3px solid #d43a47!important;outline-offset:1px}
 }
 </style>
@@ -568,14 +584,31 @@ Alex</textarea>
     <div id="courtSimple">
       <label class="lbl" for="sName">1 &middot; Who are you charging?</label>
       <input type="text" id="sName" value="Dave" maxlength="24" autocomplete="off" placeholder="First name only">
-      <label class="lbl" for="sOffence">2 &middot; What&rsquo;s the offence?</label>
+      <label class="lbl" for="sTeam">2 &middot; What team are they on?</label>
+      <input type="text" id="sTeam" value="Crew B — Nights" maxlength="40" autocomplete="off">
+      <label class="lbl" for="sOffence">3 &middot; What&rsquo;s the offence?</label>
       <select id="sOffence" class="s-big" aria-label="Pick the offence"></select>
       <div id="sCustomWrap">
         <label class="lbl" for="sCustomOff">Write your offence</label>
         <input type="text" id="sCustomOff" maxlength="140" autocomplete="off" placeholder="e.g. Ate the last custard cream and denied everything">
         <p class="suggest">Word for word on the charge sheet &mdash; exactly as the crew would say it.</p>
       </div>
-      <p class="s-fine" id="sFineLine">Pick an offence &mdash; the court sets the fine for you. Nothing else to fill in.</p>
+      <span class="lbl" id="sFineStepLbl">4 &middot; The fine</span>
+      <div class="s-modes" role="radiogroup" aria-label="Who sets the fine">
+        <button type="button" class="s-mode sel" id="sModeCourt" role="radio" aria-checked="true"><strong>Let the court decide</strong><small>Fine set by the offence</small></button>
+        <button type="button" class="s-mode" id="sModeOwn" role="radio" aria-checked="false"><strong>Choose your own fine</strong><small>Overrule the court</small></button>
+      </div>
+      <div id="sOwnFineWrap">
+        <div class="s-fines">
+          <button type="button" class="sfineopt" data-fine="BISCUITS"><strong>Biscuits</strong><small>Minor</small></button>
+          <button type="button" class="sfineopt" data-fine="CAKES FOR THE CREW"><strong>Cakes</strong><small>Standard</small></button>
+          <button type="button" class="sfineopt" data-fine="DOUGHNUTS FOR THE CREW"><strong>Doughnuts</strong><small>Aggravated</small></button>
+          <button type="button" class="sfineopt" data-fine="DOUGHNUTS FOR THE CREW + BREWS FOR A WEEK"><strong>Legendary</strong><small>Doughnuts + brews</small></button>
+        </div>
+        <label class="lbl" for="sCustomFine">&hellip;or write your own fine</label>
+        <input type="text" id="sCustomFine" maxlength="120" autocomplete="off" placeholder="e.g. Two packets of Hobnobs and the good mug, washed up">
+      </div>
+      <p class="s-fine" id="sFineLine">Pick an offence &mdash; the court sets the fine for you.</p>
       <p class="suggest" id="sErr" style="display:none;color:#b22234;font-weight:700"></p>
       <div style="margin-top:20px">
         <button type="button" class="btn btn-gold" id="sIssue">Issue the charge sheet</button>
@@ -1434,19 +1467,45 @@ if(key){var a=document.querySelector('.t9-pnav-bottom [data-pnav="'+key+'"]');if
   var sel=document.getElementById('sOffence'); if(!sel)return;
   var FINES={MINOR:'BISCUITS',STANDARD:'CAKES FOR THE CREW',AGGRAVATED:'DOUGHNUTS FOR THE CREW'};
   var ph=document.createElement('option'); ph.value=''; ph.textContent='Tap to pick an offence\u2026'; sel.appendChild(ph);
-  OFFENCES.forEach(function(o,i){var op=document.createElement('option');op.value=String(i);op.textContent=o.s+' \u2014 '+o.t;sel.appendChild(op);});
   var cu=document.createElement('option'); cu.value='custom'; cu.textContent='Add my own offence\u2026'; sel.appendChild(cu);
+  OFFENCES.forEach(function(o,i){var op=document.createElement('option');op.value=String(i);op.textContent=o.s+' \u2014 '+o.t;sel.appendChild(op);});
   var fineLine=document.getElementById('sFineLine'), wrap=document.getElementById('sCustomWrap'),
       custom=document.getElementById('sCustomOff'), err=document.getElementById('sErr');
+  var teamEl=document.getElementById('sTeam'),
+      modeCourtBtn=document.getElementById('sModeCourt'), modeOwnBtn=document.getElementById('sModeOwn'),
+      ownWrap=document.getElementById('sOwnFineWrap'),
+      ownBtns=[].slice.call(document.querySelectorAll('#courtSimple .sfineopt')),
+      customFineEl2=document.getElementById('sCustomFine');
+  var fineMode='court', ownFine=null;
+  function paintOwnBtns(){ownBtns.forEach(function(b){b.classList.toggle('sel',!!ownFine&&!customFineEl2.value.trim()&&b.dataset.fine===ownFine);});}
+  function setMode(m){
+    fineMode=m;
+    modeCourtBtn.classList.toggle('sel',m==='court'); modeCourtBtn.setAttribute('aria-checked',String(m==='court'));
+    modeOwnBtn.classList.toggle('sel',m==='own'); modeOwnBtn.setAttribute('aria-checked',String(m==='own'));
+    ownWrap.classList.toggle('open',m==='own');
+    upd();
+  }
+  modeCourtBtn.addEventListener('click',function(){setMode('court');});
+  modeOwnBtn.addEventListener('click',function(){setMode('own');});
+  ownBtns.forEach(function(b){b.addEventListener('click',function(){ownFine=b.dataset.fine;customFineEl2.value='';paintOwnBtns();upd();});});
+  customFineEl2.addEventListener('input',function(){paintOwnBtns();upd();});
   function showErr(m){err.textContent=m;err.style.display=m?'block':'none';}
   function fineFor(){ if(sel.value==='custom')return FINES.STANDARD; if(sel.value==='')return null; return FINES[OFFENCES[+sel.value].lvl]; }
   function upd(){
     sel.classList.remove('s-err'); custom.classList.remove('s-err'); showErr('');
     wrap.classList.toggle('open',sel.value==='custom');
     var f=fineFor();
-    fineLine.textContent=f?('THE COURT\u2019S FINE: '+f+' \u2014 set by the offence, nothing else to pick.'):'Pick an offence \u2014 the court sets the fine for you. Nothing else to fill in.';
+    if(fineMode==='own'){
+      if(ownFine===null&&f)ownFine=f;
+      paintOwnBtns();
+      var c=customFineEl2.value.trim();
+      fineLine.textContent=c?('YOUR FINE: '+c+' \u2014 word for word on the charge sheet.')
+        :(ownFine?('YOUR FINE: '+ownFine+' \u2014 your pick. The court has been overruled.'):'Pick a fine above \u2014 or write your own below.');
+    } else {
+      fineLine.textContent=f?('THE COURT\u2019S FINE: '+f+' \u2014 set by the offence, nothing else to pick.'):'Pick an offence \u2014 the court sets the fine for you.';
+    }
   }
-  sel.addEventListener('change',upd);
+  sel.addEventListener('change',function(){ownFine=null;upd();});
   custom.addEventListener('input',function(){custom.classList.remove('s-err');showErr('');});
   document.getElementById('sIssue').addEventListener('click',function(){
     if(sel.value===''){sel.classList.add('s-err');showErr('Pick an offence first \u2014 or choose \u201CAdd my own offence\u2026\u201D.');sel.focus();return;}
@@ -1458,10 +1517,23 @@ if(key){var a=document.querySelector('.t9-pnav-bottom [data-pnav="'+key+'"]');if
       selOff=OFFENCES[+sel.value];
     }
     document.getElementById('fName').value=document.getElementById('sName').value;
+    document.getElementById('fCrew').value=teamEl.value;
     document.getElementById('fCustomOff').value='';
-    document.getElementById('fCustomFine').value='';
     document.querySelectorAll('#aggChips .chip.sel').forEach(function(c){c.classList.remove('sel');});
-    selFine=null; suggestFine();
+    if(fineMode==='own'){
+      var cf=customFineEl2.value.trim();
+      if(cf){
+        document.getElementById('fCustomFine').value=cf;
+        selFine=null;
+        document.querySelectorAll('#fineGrid .fineopt').forEach(function(b){b.classList.remove('sel');});
+      } else {
+        document.getElementById('fCustomFine').value='';
+        setFine(ownFine||fineFor());
+      }
+    } else {
+      document.getElementById('fCustomFine').value='';
+      selFine=null; suggestFine();
+    }
     document.getElementById('btnIssue').click();
   });
   upd();
