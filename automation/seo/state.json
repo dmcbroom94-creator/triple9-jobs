@@ -2421,7 +2421,7 @@
   }
  },
  "data-science-manager-south-yorkshire-police-11321": {
-  "closed": null,
+  "closed": "2027-01-02",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -3105,7 +3105,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 31 Jan 2027",
+   "closes": "Open – see advert",
    "entry": null,
    "hours": "shift",
    "org": "Cambridgeshire Constabulary",
@@ -3405,7 +3405,7 @@
   }
  },
  "disruptions-and-performance-analyst-south-wales-police-10219": {
-  "closed": null,
+  "closed": "2027-01-02",
   "first_seen": "2026-12-12",
   "job": {
    "cat": "police",
@@ -3959,7 +3959,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "fire",
-   "closes": "Closes 1 Jan 2028",
+   "closes": "Open – see advert",
    "entry": null,
    "hours": null,
    "org": "Greater Manchester Fire and Rescue Service",
@@ -4299,7 +4299,7 @@
   }
  },
  "firearms-enquiry-officer-norfolk-norfolk-constabulary-2513": {
-  "closed": null,
+  "closed": "2027-01-02",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4318,7 +4318,7 @@
   }
  },
  "firearms-enquiry-officer-suffolk-suffolk-constabulary-2509": {
-  "closed": null,
+  "closed": "2027-01-02",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4375,7 +4375,7 @@
   }
  },
  "firearms-licensing-administrator-norfolk-norfolk-constabulary-2525": {
-  "closed": null,
+  "closed": "2027-01-02",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -4805,7 +4805,7 @@
   }
  },
  "head-of-digital-development-and-delivery-south-yorkshire-police-11322": {
-  "closed": null,
+  "closed": "2027-01-02",
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
@@ -7363,7 +7363,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "fire",
-   "closes": "Closes 10 Feb 2027",
+   "closes": "Open – see advert",
    "entry": "oncall",
    "hours": "oncall",
    "org": "Leicestershire Fire and Rescue Service",
@@ -8104,7 +8104,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "fire",
-   "closes": "Closes 10 Jan 2027",
+   "closes": "Open – see advert",
    "entry": "oncall",
    "hours": "oncall",
    "org": "Surrey Fire and Rescue Service",
@@ -8408,7 +8408,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "fire",
-   "closes": "Closes 31 Dec 2027",
+   "closes": "Open – see advert",
    "entry": "oncall",
    "hours": "oncall",
    "org": "East Sussex Fire and Rescue Service",
@@ -9095,7 +9095,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 31 Jan 2027",
+   "closes": "Open – see advert",
    "entry": "new",
    "hours": "shift",
    "org": "British Transport Police",
@@ -17699,7 +17699,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 31 Jan 2027",
+   "closes": "Closes 19 Dec 2027",
    "entry": null,
    "hours": "shift",
    "org": "British Transport Police",
@@ -19688,7 +19688,7 @@
   "first_seen": "2026-12-11",
   "job": {
    "cat": "police",
-   "closes": "Closes 3 Jan 2027",
+   "closes": "Closes 4 Jan 2027",
    "entry": null,
    "hours": null,
    "org": "British Transport Police",
