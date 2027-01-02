@@ -220,9 +220,11 @@ footer small{font-size:11.5px;color:#7C8CAB;display:block;max-width:720px;margin
 .qz-center{text-align:center}
 /* competition placeholder */
 .comp-table{max-width:560px;margin:20px auto 0;border:1px solid #2a3f74;border-radius:12px;overflow:hidden}
-.comp-table div{display:flex;justify-content:space-between;padding:12px 16px;background:var(--navy2);color:#cdd7ee;font-weight:700;border-bottom:1px solid #2a3f74}
-.comp-table div:last-child{border-bottom:0}
-.comp-table b{color:#fff}
+.comp-row{display:grid;grid-template-columns:2.4em 2.2em 1fr;align-items:center;padding:12px 16px;background:var(--navy2);color:#cdd7ee;font-weight:700;border-bottom:1px solid #2a3f74}
+.comp-row b{color:#fff;text-align:center}
+.comp-row .comp-dash{text-align:center}
+.comp-row .comp-name{text-align:left}
+.comp-note{padding:12px 16px;background:var(--navy2);color:var(--gold);font-weight:700;text-align:center}
 /* printable sheets (print area only) */
 .psheet{color:#111;font-family:Inter,Arial,sans-serif;padding:8px}
 .psheet .ps-band{background:#0B1B3F;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #D8B75C}
@@ -825,9 +827,9 @@ Alex</textarea>
   <h2>COMPETITION — <span>COMING SOON</span></h2>
   <p class="sub">A monthly prize draw is planned for Word Shift players — finish the daily word, share your result, and you'll be in with a shout once it launches. Nothing to enter yet, no dates, no forms: this board is where the leaderboard will live.</p>
   <div class="comp-table" aria-label="Leaderboard placeholder">
-    <div><b>1.</b><span>—</span><span>Your name could be here</span></div>
-    <div><b>2.</b><span>—</span><span>Coming soon</span></div>
-    <div><b>3.</b><span>—</span><span>Monthly prize draw — watch this space</span></div>
+    <div class="comp-row"><b>1.</b><span class="comp-dash">—</span><span class="comp-name">Your name could be here</span></div>
+    <div class="comp-row"><b>2.</b><span class="comp-dash">—</span><span class="comp-name">Coming soon</span></div>
+    <div class="comp-note">Monthly prize draw — watch this space</div>
   </div>
   <p class="sub" style="margin-top:16px">Until then: play daily, keep your streak alive, and don't let days beat you.</p>
 </section>
