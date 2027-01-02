@@ -10488,6 +10488,25 @@
    "url": "https://vacancies.btp.police.uk/jobs/job/Police-Officer-Inner-London-No-Degree-Required/1871"
   }
  },
+ "police-officer-inner-london-no-degree-required-british-transport-police-2004": {
+  "closed": null,
+  "first_seen": "2027-01-02",
+  "job": {
+   "cat": "police",
+   "closes": "Closes 31 January, 2027",
+   "entry": null,
+   "hours": null,
+   "org": "British Transport Police",
+   "pay": "£33,609 per annum rising year-on-year to £52,014 after five years. plus £5,783.75 London Allowance and £3,261 London Weighting Allowance",
+   "place": "Inner London, United Kingdom",
+   "ptype": "officer",
+   "ranks": null,
+   "routes": null,
+   "sourceJobId": "2004",
+   "title": "Police Officer - Inner London (No Degree Required)",
+   "url": "https://vacancies.btp.police.uk/jobs/job/Police-Officer-Inner-London-No-Degree-Required/2004"
+  }
+ },
  "police-officer-pc-entry-routes-only-october-january-dorset-police-7786": {
   "closed": null,
   "first_seen": "2026-12-11",
