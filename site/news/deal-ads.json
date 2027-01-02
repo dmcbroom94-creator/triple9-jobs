@@ -1,0 +1,34 @@
+{
+ "generated": "2027-01-02T09:30:29.522949+00:00",
+ "source": "Parsed from the live Blue Light Deals page (Deal of the Day + top ranked card) by news-tools/deal_ads.py",
+ "slots": {
+  "1": {
+   "kind": "dod",
+   "label": "Deal of the Day",
+   "name": "Beats Solo 4 On-Ear Headphones - Cloud Pink",
+   "retailer": "Amazon",
+   "now": "£85.99",
+   "was": "£199.95",
+   "saveChip": "SAVE 57%",
+   "img": "https://m.media-amazon.com/images/I/314VE0AG1CL._AC_SL500_.jpg",
+   "alt": "Beats Solo 4 On-Ear Headphones - Cloud Pink",
+   "href": "https://www.amazon.co.uk/dp/B0CZPGX972?tag=triple9career-21",
+   "cta": "Get deal at Amazon",
+   "checked": "Price checked 2 Jan, 09:10"
+  },
+  "2": {
+   "name": "Impact Creatine - 500g - Unflavoured",
+   "retailer": "Myprotein",
+   "now": "£11.99",
+   "was": "£29.99",
+   "saveChip": "SAVE 60%",
+   "img": "https://www.myprotein.com/images?url=https://static.thcdn.com/productimg/original/10530050-6355359875807027.png&width=774&height=774&fit=cover&format=webp&auto=avif",
+   "alt": "Impact Creatine - 500g - Unflavoured",
+   "href": "https://www.awin1.com/cread.php?awinmid=3196&awinaffid=3157621&p=https%3A%2F%2Fwww.myprotein.com%2Fp%2Fsports-nutrition%2Fcreatine-monohydrate-powder%2F10530050%2F",
+   "checked": "Price checked 2 Jan, 09:05",
+   "kind": "featured",
+   "label": "Featured deal",
+   "cta": "Get deal at Myprotein"
+  }
+ }
+}
