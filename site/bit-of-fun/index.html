@@ -158,17 +158,17 @@ footer small{font-size:11.5px;color:#7C8CAB;display:block;max-width:720px;margin
 @media print{
  body>*{display:none!important}
  #printArea{display:block!important}
- #printArea .sheet{box-shadow:none;max-width:100%;padding:18px 22px;zoom:.90}
- #printArea .sheet .brand h4{font-size:24px}
- #printArea .sheet hr.rule{margin:9px 0}
- #printArea .sheet h5{margin:9px 0 6px;padding:4px 9px}
- #printArea .sheet td{padding:4px 8px}
- #printArea .sheet p.charge{font-size:14.5px;line-height:1.4}
+ #printArea .sheet{box-shadow:none;max-width:100%;padding:16px 20px;zoom:.84;page-break-inside:avoid}
+ #printArea .sheet .brand h4{font-size:23px}
+ #printArea .sheet hr.rule{margin:7px 0}
+ #printArea .sheet h5{margin:7px 0 5px;padding:3px 9px}
+ #printArea .sheet td{padding:3px 8px}
+ #printArea .sheet p.charge{font-size:14px;line-height:1.35}
  #printArea .sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #printArea .sheet .hl-charge{padding:6px 10px}
- #printArea .sheet .sentence{padding:9px 12px}
- #printArea .sheet .sigs .line{height:22px}
- #printArea .sheet .foot{margin-top:6px}
+ #printArea .sheet .hl-charge{padding:5px 10px}
+ #printArea .sheet .sentence{padding:8px 12px}
+ #printArea .sheet .sigs .line{height:20px}
+ #printArea .sheet .foot{margin-top:4px}
 }
 @page{size:A4;margin:10mm}
 #printArea{display:none}
@@ -644,9 +644,11 @@ Alex</textarea>
     <div class="sheet" id="sheet"></div>
     <div class="sheetActions">
       <button type="button" class="btn btn-gold" id="btnPrint">Print / Download A4 PDF</button>
-      <a class="btn btn-navy" id="btnWhats" href="#" target="_blank" rel="noopener">Share to crew WhatsApp</a>
+      <button type="button" class="btn btn-navy" id="btnSaveImg">Save the sheet as an image</button>
+      <button type="button" class="btn btn-navy" id="btnShare">Share the charge sheet</button>
       <button type="button" class="btn btn-white" id="btnAppeal" style="border:2px solid var(--navy)">Appeal — spin Brew Roulette</button>
     </div>
+    <p class="suggest" id="shareNote" style="text-align:center" role="status"></p>
     <p class="suggest" id="appealNote" style="text-align:center"></p>
   </div>
 </section>
@@ -900,6 +902,7 @@ document.getElementById('aggChips').addEventListener('click',e=>{
   if(e.target.classList.contains('chip')){e.target.classList.toggle('sel');suggestFine();}
 });
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let lastChargeMsg='',sheetPngCache=null;
 const courtDateEl=document.getElementById('fCourtDate');
 (function(){const t=new Date();const p=n=>String(n).padStart(2,'0');courtDateEl.value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());})();
 document.getElementById('btnIssue').onclick=()=>{
@@ -934,9 +937,11 @@ document.getElementById('btnIssue').onclick=()=>{
   '<div class="foot"><div class="site">triple9careers.co.uk</div><small>MG-CAKE (T9) · Page 1 of 1 · Print on A4, white paper · One copy for the defendant, one for the crew-room wall<br>This is a novelty charge sheet — a crew joke only. It is not a real police document and has no legal effect.</small></div>';
   document.getElementById('sheet').innerHTML=html;
   document.getElementById('sheetWrap').style.display='block';
-  const msg='CAKE FINE COURT — '+name+' has been charged under '+selOff.s+' ('+selOff.t+'). Sentence: '+getFine()+'. Full charge sheet at triple9careers.co.uk';
-  document.getElementById('btnWhats').href='https://wa.me/?text='+encodeURIComponent(msg);
+  lastChargeMsg='CAKE FINE COURT — '+name+' has been charged under '+selOff.s+' ('+selOff.t+'). Sentence: '+getFine()+'. Full charge sheet at triple9careers.co.uk';
+  sheetPngCache=null;
+  document.getElementById('shareNote').textContent='';
   document.getElementById('sheetWrap').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>{makeSheetPng().catch(()=>{});},500);
 };
 document.getElementById('btnPrint').onclick=()=>{
   const area=document.getElementById('printArea');
@@ -951,6 +956,80 @@ document.getElementById('btnAppeal').onclick=()=>{
   document.getElementById('modeNamesBtn').click();
   document.getElementById('roulette').scrollIntoView({behavior:'smooth',block:'start'});
   setTimeout(()=>spinWheel(),700);
+};
+
+/* ===== Charge sheet as an image: save + share =====
+   The sheet is re-rendered off-screen at the full 820px layout and exported
+   as a PNG (x2 resolution) with the vendored dom-to-image-more library,
+   loaded lazily on first issue. Share uses the Web Share API with the image
+   file attached where the browser supports it (WhatsApp etc. get the sheet
+   itself, not just text); otherwise the image is saved and the old WhatsApp
+   text share opens, with a one-line hint. */
+let sheetLibPromise=null;
+function loadSheetLib(){
+  if(window.domtoimage)return Promise.resolve();
+  if(sheetLibPromise)return sheetLibPromise;
+  sheetLibPromise=new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='dom-to-image-more.min.js?v=1';
+    sc.onload=()=>res();
+    sc.onerror=()=>{sheetLibPromise=null;rej(new Error('image library failed to load'));};
+    document.head.appendChild(sc);
+  });
+  return sheetLibPromise;
+}
+function makeSheetPng(){
+  if(sheetPngCache)return sheetPngCache;
+  sheetPngCache=loadSheetLib().then(()=>{
+    const wrap=document.createElement('div');
+    wrap.style.cssText='position:absolute;left:-9999px;top:0;width:820px;background:#ffffff';
+    const cl=document.getElementById('sheet').cloneNode(true);
+    cl.removeAttribute('id');
+    cl.style.maxWidth='820px';cl.style.margin='0';
+    wrap.appendChild(cl);document.body.appendChild(wrap);
+    return window.domtoimage.toBlob(cl,{scale:2,bgcolor:'#ffffff'}).then(b=>{wrap.remove();if(!b)throw new Error('empty image');return b;},e=>{wrap.remove();throw e;});
+  }).catch(e=>{sheetPngCache=null;throw e;});
+  return sheetPngCache;
+}
+function downloadSheetPng(blob){
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(blob);
+  a.href=url;a.download='cake-fine-charge-sheet.png';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+const shareNoteEl=document.getElementById('shareNote');
+function sheetBusy(btn,on){
+  if(!btn)return;
+  if(on){btn.dataset.label=btn.textContent;btn.disabled=true;btn.textContent='Making image…';}
+  else{btn.disabled=false;if(btn.dataset.label)btn.textContent=btn.dataset.label;}
+}
+document.getElementById('btnSaveImg').onclick=()=>{
+  const btn=document.getElementById('btnSaveImg');sheetBusy(btn,true);
+  makeSheetPng().then(b=>{
+    downloadSheetPng(b);
+    shareNoteEl.textContent='Image saved — look in your downloads or photos, then send it to the crew chat.';
+  }).catch(()=>{
+    shareNoteEl.textContent='Sorry — the image could not be made on this device. Use Print / Download A4 PDF instead.';
+  }).finally(()=>sheetBusy(btn,false));
+};
+document.getElementById('btnShare').onclick=async()=>{
+  const btn=document.getElementById('btnShare');sheetBusy(btn,true);
+  try{
+    const blob=await makeSheetPng();
+    const file=new File([blob],'cake-fine-charge-sheet.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      sheetBusy(btn,false);
+      try{await navigator.share({files:[file],title:'Cake Fine Court — charge sheet',text:lastChargeMsg});}
+      catch(e){/* the user closed the share sheet — nothing to do */}
+      return;
+    }
+    downloadSheetPng(blob);
+    shareNoteEl.textContent='This browser can\u2019t share images directly, so the sheet image has been saved for you — attach it in WhatsApp.';
+    window.open('https://wa.me/?text='+encodeURIComponent(lastChargeMsg),'_blank','noopener');
+  }catch(e){
+    shareNoteEl.textContent='Sorry — the image could not be made on this device. Use Print / Download A4 PDF instead.';
+  }finally{sheetBusy(btn,false);}
 };
 
 /* ===== Brew Roulette ===== */
