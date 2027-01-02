@@ -3,6 +3,12 @@ RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://triple9careers.co.uk%{REQUEST_URI} [L,R=301]
+# Stale legacy /jobs.json: deleted from the repo 1 Jan 2027 (commit fc0dac4c),
+# but the custom-domain mirror copies new/changed files and never deletes, so
+# the 17 Nov 2026 copy still sits on the host disk. Answer 410 for the exact
+# path. Nothing uses it — every page fetches /feed.php?f=jobs.json instead.
+RewriteCond %{THE_REQUEST} \s/jobs\.json(\?|\s) [NC]
+RewriteRule ^jobs\.json$ - [G,L]
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \s/index\.html [NC]
 RewriteRule ^index\.html$ / [L,R=301]
