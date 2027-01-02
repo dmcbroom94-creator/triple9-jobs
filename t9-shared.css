@@ -205,3 +205,5 @@ body>header[style*=background]>div{gap:8px!important}body>header[style*=backgrou
 @media(max-width:400px){body>header[style*=background]>div{padding:12px 14px!important;gap:6px!important}body>header[style*=background] a[aria-label*=home] img{height:28px!important;max-width:92px!important}}
 p.t9-page-note{color:#C7D3EA!important;background:#0B1B3F!important;padding:14px 18px!important;text-align:center!important}p.t9-page-note a{color:#B9D6FF!important}
 
+/* MENU button Option A override (2 Jan 2027): generated pages carry an inline !important copy of the old blue summary rule; this higher-specificity rule keeps the gold-outline button consistent sitewide. */
+body header:first-of-type details.t9-dd.t9-dd>summary{background:#0B1B3F!important;color:#FFFFFF!important;border:2px solid #FFD21F!important;box-sizing:border-box!important}
