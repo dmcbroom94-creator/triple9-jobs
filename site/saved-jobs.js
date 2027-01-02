@@ -144,8 +144,9 @@
     '.t9-saved-use{flex:0 0 auto;background:#FFD21F;color:#0B1B3F;border:0;border-radius:10px;padding:11px 16px;font:800 14px Inter,sans-serif;cursor:pointer}' +
     '.t9-saved-use:hover{background:#FFE14D}' +
     '.t9-saved-use:focus-visible{outline:3px solid #38BDF8;outline-offset:2px}' +
-    '.t9-saved-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;background:#0B1B3F;color:#FFFFFF;font:600 14.5px Inter,sans-serif;padding:13px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(11,27,63,.35);display:none;align-items:center;gap:10px;max-width:92vw;text-align:center}' +
-    '.t9-saved-toast a{color:#FFD21F;font-weight:800;text-decoration:underline;white-space:nowrap}';
+    '.t9-saved-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));width:calc(100vw - 32px);max-width:430px;box-sizing:border-box;z-index:9999;background:#0B1B3F;color:#FFFFFF;font:600 14.5px/1.45 Inter,sans-serif;padding:12px 18px;border-radius:16px;box-shadow:0 10px 30px rgba(11,27,63,.35);display:none;flex-direction:column;align-items:center;gap:2px;text-align:center;cursor:pointer}' +
+    '.t9-saved-toast-msg{display:block}' +
+    '.t9-saved-toast a{color:#FFD21F;font-weight:800;text-decoration:underline}';
   document.head.appendChild(style);
 
   function paintHeart(btn, saved) {
@@ -166,18 +167,23 @@
   /* ---- Toast (shown when a job is saved from a card) ---- */
 
   var toastEl = null, toastTimer = null;
+  function hideToast() {
+    if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
+    if (toastEl) toastEl.style.display = 'none';
+  }
   function showToast() {
     if (!toastEl) {
       toastEl = document.createElement('div');
       toastEl.className = 't9-saved-toast';
       toastEl.setAttribute('role', 'status');
+      toastEl.addEventListener('click', hideToast);
       document.body.appendChild(toastEl);
     }
-    var link = document.getElementById('t9-saved') ? ' <a href="#t9-saved">See your saved jobs</a>' : '';
-    toastEl.innerHTML = 'Saved — it lives on this device only.' + link;
+    var link = document.getElementById('t9-saved') ? '<a href="#t9-saved">See your saved jobs</a>' : '';
+    toastEl.innerHTML = '<span class="t9-saved-toast-msg">Saved — it lives on this device only.</span>' + link;
     toastEl.style.display = 'flex';
     if (toastTimer) window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () { toastEl.style.display = 'none'; }, 4000);
+    toastTimer = window.setTimeout(hideToast, 4000);
   }
 
   /* ---- Card decoration ---- */
