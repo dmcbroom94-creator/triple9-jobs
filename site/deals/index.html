@@ -671,7 +671,12 @@ main.wrap>.deal-tools{width:100%;max-width:760px;margin:10px auto 0;box-sizing:b
 .t9-app-ig{background:linear-gradient(45deg,#F9CE34,#EE2A7B 55%,#6228D7)}
 .t9-app-fb{background:#1877F2}
 .t9-app-tg{background:#229ED9}
-@media(max-width:560px){.t9-follow-row{gap:7px}.t9-app{gap:6px;padding:8px 4px}.t9-app svg{width:24px;height:24px}.t9-app b{font-size:13.5px}.t9-app small{font-size:10px}}
+@media(max-width:560px){/* Stacked full-width rows on phones (2 Jan 2027): three-across squeezed the labels (@triple9careers, Blue Light Deals) past the pill edges at 375px. Icon left, name + handle on two lines, everything inside the pill. */
+.t9-follow-apps .t9-follow-row{flex-direction:column;gap:8px}
+.t9-follow-apps .t9-app{flex:0 0 auto;width:100%;max-width:none;justify-content:flex-start;gap:12px;min-height:54px;padding:10px 16px}
+.t9-follow-apps .t9-app svg{width:26px;height:26px}
+.t9-follow-apps .t9-app b{font-size:15px}
+.t9-follow-apps .t9-app small{font-size:12px}}
 </style>
 <link rel="stylesheet" href="/t9-shared.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Montserrat:wght@500;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap"><style id="t9-icon-refresh">.t9-ic{width:1.05em;height:1.05em;vertical-align:-.16em;flex:none}.cat-ico .t9-ic{width:20px;height:20px;vertical-align:-3px}.t9-ic-box{display:inline-grid;place-items:center}</style><style id="t9-chrome-shield">/* t9-chrome-shield 25 Dec 2026 — same CSS as t9-search.js shield.
    Menu/footer contrast + centred headers; beats page global styles. */
