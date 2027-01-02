@@ -20,6 +20,8 @@ header .t9-subnav,header .blnav{flex:1 1 100%!important;justify-content:center!i
 .t9-subnav{gap:8px!important;align-items:center}
 .t9-dd{display:none}
 .t9-dd>summary{list-style:none;min-height:46px;padding:0 16px;display:inline-flex;align-items:center;gap:10px;background:#0B1B3F;color:#FFFFFF;border:2px solid #FFD21F;box-sizing:border-box;border-radius:8px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;cursor:pointer}
+/* Option A shield (2 Jan 2027): outranks the legacy inline shield rule (body header:first-of-type details.t9-dd>summary, !important, blue) still baked into many pages. */
+html body header:first-of-type details.t9-dd>summary{background:#0B1B3F!important;color:#FFFFFF!important;border:2px solid #FFD21F!important}
 .t9-dd>summary::-webkit-details-marker{display:none}
 .t9-dd>nav{position:absolute;left:0;right:0;top:100%;z-index:60;background:#0B1B3F;border-top:1px solid #22355E;padding:8px 16px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;box-shadow:0 12px 24px rgba(0,0,0,0.35)}
 .t9-dd>nav a{min-height:48px;padding:12px 14px;display:flex;align-items:center;justify-content:center;text-align:center;background:#16295A;border-radius:10px;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:700}
